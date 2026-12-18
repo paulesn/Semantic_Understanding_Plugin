@@ -53,6 +53,10 @@ When a foldable Rust PSI block has no `///` doc comment or `@step` description, 
 3. **"Add model here"** *(fallback when no model is configured)*
    - Replaces the "Generate" button and opens the plugin's **Settings** page directly so the user can configure a model connection.
 
+### 2.4 Global Fold Controls (Bottom Toolbar / Status Bar)
+- **"Collapse All" button:** Placed at the bottom of the screen/editor (e.g., editor bottom bar or status bar widget) to collapse all semantic blocks (both Virtual Semantic Blocks and Rust PSI blocks) into their description boxes/cards in one click.
+- **"Expand All" button:** Placed alongside "Collapse All" at the bottom of the screen/editor to expand all collapsed semantic blocks back to full code.
+
 ---
 
 ## 3. Split-View Line Comments
@@ -101,6 +105,7 @@ Separates inline commentary from code lines so long comments never push the main
 ### Phase 1: Virtual Semantic Blocks & Basic Cards
 - Implement `@step` / `@end` (and optional `region` / `endregion`) comment parser and `FoldingBuilderEx`.
 - Implement `CustomFoldRegionRenderer` for color-coded summary cards and hover popups for multi-line descriptions.
+- Add **"Collapse All"** and **"Expand All"** buttons at the bottom of the screen/editor.
 - Unit tests for comment pairing, nesting, and description extraction.
 
 ### Phase 2: Rust PSI Folding Cards & "Add yourself"
