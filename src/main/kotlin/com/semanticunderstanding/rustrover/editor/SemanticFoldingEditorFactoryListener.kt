@@ -14,7 +14,16 @@ class SemanticFoldingEditorFactoryListener : EditorFactoryListener {
     private val controllerKey = Key.create<SemanticFoldingController>("semantic.understanding.folding.controller")
 
     override fun editorCreated(event: EditorFactoryEvent) {
-        val editor: Editor = event.editor
+        attachIfRust(event.editor)
+    }
+
+    /**
+     * Attaches a [SemanticFoldingController] to [editor] if it is a Rust editor and
+     * does not already have one attached.
+     */
+    fun attachIfRust(editor: Editor) {
+        if (editor.isDisposed) return
+        if (editor.getUserData(controllerKey) != null) return
         if (!SemanticFoldingController.isRustEditor(editor)) return
 
         val controller = SemanticFoldingController(editor)

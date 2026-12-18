@@ -36,16 +36,17 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
     fun install() {
         editor.addEditorMouseMotionListener(hoverListener, this)
         editor.document.addDocumentListener(documentListener, this)
-        syncFolding()
+        // Run after built-in CodeFoldingManager passes so custom regions aren't blocked.
+        scheduleSync(delayMs = 150)
     }
 
-    private fun scheduleSync() {
+    private fun scheduleSync(delayMs: Int = 250) {
         alarm.cancelAllRequests()
         alarm.addRequest({
             if (!editor.isDisposed) {
                 syncFolding()
             }
-        }, 250)
+        }, delayMs)
     }
 
     /**
@@ -61,20 +62,28 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
 
         val foldingModel = editor.foldingModel
         foldingModel.runBatchFoldingOperation {
-            val existing = foldingModel.allFoldRegions
+            val existingCustom = foldingModel.allFoldRegions
                 .filterIsInstance<CustomFoldRegion>()
                 .filter { it.renderer is SemanticCardFoldRenderer }
 
-            val collapsedKeys = existing
+            val collapsedKeys = existingCustom
                 .filter { !it.isExpanded }
                 .mapTo(mutableSetOf()) { region ->
                     val block = (region.renderer as SemanticCardFoldRenderer).block
                     block.startLine to block.summary
                 }
 
-            existing.forEach { foldingModel.removeFoldRegion(it) }
+            existingCustom.forEach { foldingModel.removeFoldRegion(it) }
 
             for (block in blocks) {
+                val blockStartOffset = document.getLineStartOffset(block.startLine)
+                val blockEndOffset = document.getLineEndOffset(block.endLine)
+                // Remove any overlapping standard FoldRegion (e.g., built-in // region fold)
+                // so addCustomLinesFolding does not return null.
+                foldingModel.allFoldRegions
+                    .filter { it !is CustomFoldRegion && it.startOffset == blockStartOffset && it.endOffset == blockEndOffset }
+                    .forEach { foldingModel.removeFoldRegion(it) }
+
                 val region = foldingModel.addCustomLinesFolding(
                     block.startLine,
                     block.endLine,
