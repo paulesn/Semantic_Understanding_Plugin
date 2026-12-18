@@ -1,0 +1,19 @@
+# Gradle & IntelliJ Platform cache
+.gradle/
+.intellijPlatform/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IntelliJ IDEA / JetBrains
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local / Scratch
+*.log

@@ -1,0 +1,18 @@
+<idea-plugin>
+    <id>com.semanticunderstanding.rustrover</id>
+    <name>Semantic Understanding</name>
+    <vendor>Semantic Understanding</vendor>
+
+    <description><![CDATA[
+        Understanding-first developer tools for RustRover: semantic block folding,
+        comment-delimited virtual blocks, and code comprehension aids.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.jetbrains.rust</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <projectService
+            serviceImplementation="com.semanticunderstanding.rustrover.SemanticUnderstandingService"/>
+    </extensions>
+</idea-plugin>
