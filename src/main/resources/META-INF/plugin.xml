@@ -14,5 +14,10 @@
     <extensions defaultExtensionNs="com.intellij">
         <projectService
             serviceImplementation="com.semanticunderstanding.rustrover.SemanticUnderstandingService"/>
+        <editorFactoryListener
+            implementation="com.semanticunderstanding.rustrover.editor.SemanticFoldingEditorFactoryListener"/>
+        <statusBarWidgetFactory
+            id="com.semanticunderstanding.rustrover.SemanticFoldStatusBarWidget"
+            implementation="com.semanticunderstanding.rustrover.ui.SemanticFoldStatusBarWidgetFactory"/>
     </extensions>
 </idea-plugin>
