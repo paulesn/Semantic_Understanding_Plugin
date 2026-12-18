@@ -25,6 +25,9 @@ import java.awt.geom.RoundRectangle2D
 class SemanticCardFoldRenderer(val block: SemanticBlock) : CustomFoldRegionRenderer {
 
     @Volatile
+    private var lastCardBounds: Rectangle2D? = null
+
+    @Volatile
     private var lastAddButtonBounds: Rectangle2D? = null
 
     private data class Palette(
@@ -34,6 +37,14 @@ class SemanticCardFoldRenderer(val block: SemanticBlock) : CustomFoldRegionRende
         val badgeBackground: Color,
         val text: Color,
     )
+
+    /**
+     * Returns `true` if [point] (in editor content coordinates) hits the rendered card.
+     */
+    fun isCardHit(point: Point): Boolean {
+        val bounds = lastCardBounds ?: return false
+        return bounds.contains(point.x.toDouble(), point.y.toDouble())
+    }
 
     /**
      * Returns `true` if [point] (in editor content coordinates) hits the `+ Add yourself` pill.
@@ -81,6 +92,7 @@ class SemanticCardFoldRenderer(val block: SemanticBlock) : CustomFoldRegionRende
 
             // Card background & border
             val cardShape = RoundRectangle2D.Double(x, y, w, h, 8.0, 8.0)
+            lastCardBounds = Rectangle2D.Double(x, y, w, h)
             g2.color = palette.background
             g2.fill(cardShape)
             g2.color = palette.border

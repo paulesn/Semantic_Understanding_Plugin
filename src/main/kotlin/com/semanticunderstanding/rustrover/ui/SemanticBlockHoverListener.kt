@@ -21,13 +21,10 @@ class SemanticBlockHoverListener(private val editor: Editor) : EditorMouseMotion
         val hovered = editor.foldingModel.allFoldRegions
             .asSequence()
             .filterIsInstance<CustomFoldRegion>()
-            .filter { !it.isExpanded && it.renderer is SemanticCardFoldRenderer }
+            .filter { !it.isExpanded }
             .firstOrNull { region ->
-                val loc = region.location ?: return@firstOrNull false
-                point.x >= loc.x &&
-                    point.x <= loc.x + region.widthInPixels &&
-                    point.y >= loc.y &&
-                    point.y <= loc.y + region.heightInPixels
+                val renderer = region.renderer as? SemanticCardFoldRenderer ?: return@firstOrNull false
+                renderer.isCardHit(point)
             }
 
         if (hovered == lastHoveredRegion) return
