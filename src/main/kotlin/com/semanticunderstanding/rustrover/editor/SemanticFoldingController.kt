@@ -7,14 +7,18 @@ import com.intellij.openapi.editor.event.DocumentEvent
 import com.intellij.openapi.editor.event.DocumentListener
 import com.intellij.openapi.fileEditor.FileDocumentManager
 import com.intellij.openapi.util.Disposer
+import com.intellij.psi.PsiDocumentManager
 import com.intellij.util.Alarm
+import com.semanticunderstanding.rustrover.blocks.RustPsiBlockExtractor
 import com.semanticunderstanding.rustrover.blocks.SemanticBlock
 import com.semanticunderstanding.rustrover.blocks.SemanticBlockParser
 import com.semanticunderstanding.rustrover.ui.SemanticBlockHoverListener
+import com.semanticunderstanding.rustrover.ui.SemanticCardClickListener
 import com.semanticunderstanding.rustrover.ui.SemanticCardFoldRenderer
 
 /**
- * Synchronizes parsed [SemanticBlock]s with [CustomFoldRegion]s on a single Rust [Editor].
+ * Synchronizes parsed virtual [SemanticBlock]s and Rust PSI blocks with [CustomFoldRegion]s
+ * on a single Rust [Editor].
  *
  * New blocks default to expanded on file open; existing collapsed states are preserved
  * across document edits by matching `(startLine, summary)`.
@@ -23,6 +27,7 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
 
     private val alarm = Alarm(Alarm.ThreadToUse.SWING_THREAD, this)
     private val hoverListener = SemanticBlockHoverListener(editor)
+    private val clickListener = SemanticCardClickListener(editor)
 
     private val documentListener = object : DocumentListener {
         override fun documentChanged(event: DocumentEvent) {
@@ -35,6 +40,7 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
      */
     fun install() {
         editor.addEditorMouseMotionListener(hoverListener, this)
+        editor.addEditorMouseListener(clickListener, this)
         editor.document.addDocumentListener(documentListener, this)
         // Run after built-in CodeFoldingManager passes so custom regions aren't blocked.
         scheduleSync(delayMs = 150)
@@ -50,14 +56,27 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
     }
 
     /**
-     * Re-parses the document and updates semantic [CustomFoldRegion]s in [editor].
+     * Re-parses virtual and Rust PSI blocks and updates semantic [CustomFoldRegion]s in [editor].
      */
     fun syncFolding() {
         val document = editor.document
         val lineCount = document.lineCount
         if (lineCount == 0) return
 
-        val blocks = SemanticBlockParser.parse(document.charsSequence)
+        val virtualBlocks = SemanticBlockParser.parse(document.charsSequence)
+        val project = editor.project
+        val psiFile = if (project != null && !project.isDisposed) {
+            PsiDocumentManager.getInstance(project).getPsiFile(document)
+        } else {
+            null
+        }
+        val psiBlocks = if (psiFile != null) {
+            RustPsiBlockExtractor.extract(psiFile, document)
+        } else {
+            emptyList()
+        }
+
+        val blocks = RustPsiBlockExtractor.mergeBlocks(virtualBlocks, psiBlocks)
             .filter { it.startLine in 0 until lineCount && it.endLine in it.startLine until lineCount }
 
         val foldingModel = editor.foldingModel
@@ -76,12 +95,14 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
             existingCustom.forEach { foldingModel.removeFoldRegion(it) }
 
             for (block in blocks) {
-                val blockStartOffset = document.getLineStartOffset(block.startLine)
-                val blockEndOffset = document.getLineEndOffset(block.endLine)
-                // Remove any overlapping standard FoldRegion (e.g., built-in // region fold)
-                // so addCustomLinesFolding does not return null.
+                // Remove any built-in FoldRegion spanning the same start..end lines
+                // (e.g., // region folds or Rust { ... } folds) so custom cards can attach.
                 foldingModel.allFoldRegions
-                    .filter { it !is CustomFoldRegion && it.startOffset == blockStartOffset && it.endOffset == blockEndOffset }
+                    .filter { region ->
+                        region !is CustomFoldRegion &&
+                            document.getLineNumber(region.startOffset) == block.startLine &&
+                            document.getLineNumber((region.endOffset - 1).coerceAtLeast(region.startOffset)) == block.endLine
+                    }
                     .forEach { foldingModel.removeFoldRegion(it) }
 
                 val region = foldingModel.addCustomLinesFolding(

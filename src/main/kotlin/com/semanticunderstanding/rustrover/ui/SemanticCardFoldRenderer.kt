@@ -10,6 +10,7 @@ import com.semanticunderstanding.rustrover.blocks.SemanticBlockKind
 import java.awt.Color
 import java.awt.Font
 import java.awt.Graphics2D
+import java.awt.Point
 import java.awt.RenderingHints
 import java.awt.geom.Rectangle2D
 import java.awt.geom.RoundRectangle2D
@@ -17,9 +18,14 @@ import java.awt.geom.RoundRectangle2D
 /**
  * Renders a collapsed [SemanticBlock] as a color-coded rounded summary card inside the editor.
  *
+ * Unannotated blocks also render an interactive `+ Add yourself` action pill.
+ *
  * @property block The parsed semantic block represented by this fold region.
  */
 class SemanticCardFoldRenderer(val block: SemanticBlock) : CustomFoldRegionRenderer {
+
+    @Volatile
+    private var lastAddButtonBounds: Rectangle2D? = null
 
     private data class Palette(
         val background: Color,
@@ -29,15 +35,27 @@ class SemanticCardFoldRenderer(val block: SemanticBlock) : CustomFoldRegionRende
         val text: Color,
     )
 
+    /**
+     * Returns `true` if [point] (in editor content coordinates) hits the `+ Add yourself` pill.
+     */
+    fun isAddYourselfHit(point: Point): Boolean {
+        val bounds = lastAddButtonBounds ?: return false
+        return bounds.contains(point.x.toDouble(), point.y.toDouble())
+    }
+
     override fun calcWidthInPixels(region: CustomFoldRegion): Int {
         val editor = region.editor
         val boldFont = editor.colorsScheme.getFont(EditorFontType.BOLD)
         val metrics = editor.contentComponent.getFontMetrics(boldFont)
         val summaryWidth = metrics.stringWidth(block.summary)
-        val badgeWidth = metrics.stringWidth(block.kind.label) + metrics.stringWidth("${block.lineCount} lines") + 80
+        val actionWidth = if (!block.hasExplicitDescription) 115 else 0
+        val badgeWidth = metrics.stringWidth(block.kind.label) +
+            metrics.stringWidth("${block.lineCount} lines") +
+            actionWidth +
+            88
         val desired = summaryWidth + badgeWidth
-        val visibleWidth = (editor.scrollingModel.visibleArea.width - 48).coerceAtLeast(360)
-        return maxOf(desired, visibleWidth).coerceAtMost(960)
+        val visibleWidth = (editor.scrollingModel.visibleArea.width - 48).coerceAtLeast(420)
+        return maxOf(desired, visibleWidth).coerceAtMost(1020)
     }
 
     override fun calcHeightInPixels(region: CustomFoldRegion): Int {
@@ -106,11 +124,36 @@ class SemanticCardFoldRenderer(val block: SemanticBlock) : CustomFoldRegionRende
                 (y + (h + pillMetrics.ascent - pillMetrics.descent) / 2.0).toFloat(),
             )
 
+            // Optional "+ Add yourself" button on unannotated blocks
+            var rightBoundary = countX - 10.0
+            if (!block.hasExplicitDescription) {
+                val btnLabel = "+ Add yourself"
+                val btnW = pillMetrics.stringWidth(btnLabel) + 14.0
+                val btnH = pillH
+                val btnX = rightBoundary - btnW
+                val btnY = pillY
+                val btnBounds = RoundRectangle2D.Double(btnX, btnY, btnW, btnH, 6.0, 6.0)
+                g2.color = JBColor(Color(255, 255, 255, 210), Color(56, 66, 82))
+                g2.fill(btnBounds)
+                g2.color = palette.border
+                g2.draw(btnBounds)
+                g2.color = palette.accent
+                g2.drawString(
+                    btnLabel,
+                    (btnX + 7.0).toFloat(),
+                    (btnY + (btnH + pillMetrics.ascent - pillMetrics.descent) / 2.0).toFloat(),
+                )
+                lastAddButtonBounds = Rectangle2D.Double(btnX, btnY, btnW, btnH)
+                rightBoundary = btnX - 10.0
+            } else {
+                lastAddButtonBounds = null
+            }
+
             // Summary text
             g2.font = summaryFont
             val summaryMetrics = g2.fontMetrics
             val textX = pillX + pillW + 10.0
-            val maxTextW = (countX - textX - 12.0).coerceAtLeast(20.0)
+            val maxTextW = (rightBoundary - textX).coerceAtLeast(20.0)
             val summary = clipText(block.summary, summaryMetrics, maxTextW.toInt())
             g2.color = palette.text
             g2.drawString(
@@ -135,21 +178,28 @@ class SemanticCardFoldRenderer(val block: SemanticBlock) : CustomFoldRegionRende
     }
 
     private fun paletteFor(kind: SemanticBlockKind): Palette = when (kind) {
-        SemanticBlockKind.STEP -> Palette(
+        SemanticBlockKind.STEP, SemanticBlockKind.FUNCTION -> Palette(
             background = JBColor(Color(236, 244, 255), Color(35, 48, 68)),
             border = JBColor(Color(175, 205, 245), Color(62, 92, 138)),
             accent = JBColor(Color(42, 108, 212), Color(102, 163, 255)),
             badgeBackground = JBColor(Color(214, 230, 252), Color(46, 67, 99)),
             text = JBColor(Color(24, 38, 60), Color(224, 235, 250)),
         )
-        SemanticBlockKind.VALIDATION -> Palette(
+        SemanticBlockKind.IMPL -> Palette(
+            background = JBColor(Color(235, 246, 250), Color(32, 52, 62)),
+            border = JBColor(Color(162, 210, 226), Color(54, 102, 122)),
+            accent = JBColor(Color(24, 128, 160), Color(78, 186, 220)),
+            badgeBackground = JBColor(Color(212, 236, 244), Color(42, 74, 88)),
+            text = JBColor(Color(20, 48, 58), Color(216, 240, 248)),
+        )
+        SemanticBlockKind.VALIDATION, SemanticBlockKind.CONTROL_FLOW -> Palette(
             background = JBColor(Color(255, 246, 230), Color(64, 50, 30)),
             border = JBColor(Color(240, 204, 140), Color(138, 102, 50)),
             accent = JBColor(Color(200, 122, 18), Color(245, 178, 72)),
             badgeBackground = JBColor(Color(252, 233, 198), Color(86, 66, 36)),
             text = JBColor(Color(60, 42, 16), Color(248, 235, 210)),
         )
-        SemanticBlockKind.IO -> Palette(
+        SemanticBlockKind.IO, SemanticBlockKind.LOOP -> Palette(
             background = JBColor(Color(234, 249, 240), Color(32, 60, 46)),
             border = JBColor(Color(162, 222, 186), Color(54, 118, 84)),
             accent = JBColor(Color(32, 142, 82), Color(86, 204, 138)),
@@ -163,7 +213,7 @@ class SemanticCardFoldRenderer(val block: SemanticBlock) : CustomFoldRegionRende
             badgeBackground = JBColor(Color(250, 214, 214), Color(92, 46, 52)),
             text = JBColor(Color(68, 20, 24), Color(250, 224, 226)),
         )
-        SemanticBlockKind.TRANSFORM -> Palette(
+        SemanticBlockKind.TRANSFORM, SemanticBlockKind.CLOSURE -> Palette(
             background = JBColor(Color(244, 238, 255), Color(52, 40, 72)),
             border = JBColor(Color(205, 180, 245), Color(102, 74, 148)),
             accent = JBColor(Color(124, 68, 212), Color(178, 132, 255)),

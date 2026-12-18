@@ -1,7 +1,7 @@
 package com.semanticunderstanding.rustrover.blocks
 
 /**
- * Semantic category for a virtual block, used for color-coding and badge display.
+ * Semantic category for a virtual or Rust PSI block, used for color-coding and badge display.
  */
 enum class SemanticBlockKind(val label: String) {
     STEP("STEP"),
@@ -9,7 +9,12 @@ enum class SemanticBlockKind(val label: String) {
     IO("IO"),
     ERROR("ERROR"),
     TRANSFORM("TRANSFORM"),
-    REGION("REGION");
+    REGION("REGION"),
+    FUNCTION("FN"),
+    IMPL("IMPL"),
+    CONTROL_FLOW("FLOW"),
+    LOOP("LOOP"),
+    CLOSURE("CLOSURE");
 
     companion object {
         /**
@@ -24,14 +29,25 @@ enum class SemanticBlockKind(val label: String) {
 }
 
 /**
- * Represents a parsed comment-delimited virtual semantic block in a source file.
+ * Comment syntax used when inserting a new description via "Add yourself".
+ */
+enum class CommentTemplate(val prefix: String) {
+    DOC_COMMENT("/// "),
+    LINE_COMMENT("// "),
+}
+
+/**
+ * Represents a foldable semantic block (comment-delimited or Rust PSI) in a source file.
  *
- * @property startLine 0-based inclusive start line index (the opening `@step` / `region` line).
- * @property endLine 0-based inclusive end line index (the closing `@end` / `endregion` line).
+ * @property startLine 0-based inclusive start line index.
+ * @property endLine 0-based inclusive end line index.
  * @property summary Short one-line summary shown on the collapsed card.
  * @property description Optional multi-line description shown on hover.
  * @property kind Semantic category for styling.
  * @property depth 0-based nesting depth within the file.
+ * @property hasExplicitDescription Whether an explicit comment/doc description was found.
+ * @property annotationTargetLine 0-based line where a new comment should be inserted.
+ * @property commentTemplate Comment prefix to insert for unannotated blocks.
  */
 data class SemanticBlock(
     val startLine: Int,
@@ -40,6 +56,9 @@ data class SemanticBlock(
     val description: String,
     val kind: SemanticBlockKind,
     val depth: Int,
+    val hasExplicitDescription: Boolean = true,
+    val annotationTargetLine: Int = startLine,
+    val commentTemplate: CommentTemplate = CommentTemplate.LINE_COMMENT,
 ) {
     /** Total number of source lines spanned by this block, inclusive. */
     val lineCount: Int
