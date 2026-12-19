@@ -1,8 +1,12 @@
 package com.semanticunderstanding.rustrover.ui
 
+import com.intellij.icons.AllIcons
+import com.intellij.openapi.actionSystem.AnAction
+import com.intellij.openapi.actionSystem.AnActionEvent
 import com.intellij.openapi.editor.CustomFoldRegion
 import com.intellij.openapi.editor.CustomFoldRegionRenderer
 import com.intellij.openapi.editor.colors.EditorFontType
+import com.intellij.openapi.editor.markup.GutterIconRenderer
 import com.intellij.openapi.editor.markup.TextAttributes
 import com.intellij.ui.JBColor
 import com.semanticunderstanding.rustrover.blocks.SemanticBlock
@@ -14,15 +18,22 @@ import java.awt.Point
 import java.awt.RenderingHints
 import java.awt.geom.Rectangle2D
 import java.awt.geom.RoundRectangle2D
+import javax.swing.Icon
 
 /**
  * Renders a collapsed [SemanticBlock] as a color-coded rounded summary card inside the editor.
  *
  * Unannotated blocks also render an interactive `+ Add yourself` action pill.
+ * Because IntelliJ [CustomFoldRegion]s are non-expandable (`shouldNeverExpand = true`),
+ * expanding is performed by removing the region via [onExpand].
  *
  * @property block The parsed semantic block represented by this fold region.
+ * @property onExpand Callback invoked when the user clicks the gutter expand icon.
  */
-class SemanticCardFoldRenderer(val block: SemanticBlock) : CustomFoldRegionRenderer {
+class SemanticCardFoldRenderer(
+    val block: SemanticBlock,
+    private val onExpand: (CustomFoldRegion) -> Unit = {},
+) : CustomFoldRegionRenderer {
 
     @Volatile
     private var lastCardBounds: Rectangle2D? = null
@@ -52,6 +63,26 @@ class SemanticCardFoldRenderer(val block: SemanticBlock) : CustomFoldRegionRende
     fun isAddYourselfHit(point: Point): Boolean {
         val bounds = lastAddButtonBounds ?: return false
         return bounds.contains(point.x.toDouble(), point.y.toDouble())
+    }
+
+    override fun calcGutterIconRenderer(region: CustomFoldRegion): GutterIconRenderer {
+        return object : GutterIconRenderer() {
+            override fun getIcon(): Icon = AllIcons.General.ChevronRight
+
+            override fun getTooltipText(): String = "Expand '${block.summary}'"
+
+            override fun isNavigateAction(): Boolean = true
+
+            override fun getClickAction(): AnAction = object : AnAction("Expand Semantic Block") {
+                override fun actionPerformed(e: AnActionEvent) {
+                    onExpand(region)
+                }
+            }
+
+            override fun equals(other: Any?): Boolean = other === this
+
+            override fun hashCode(): Int = System.identityHashCode(this)
+        }
     }
 
     override fun calcWidthInPixels(region: CustomFoldRegion): Int {

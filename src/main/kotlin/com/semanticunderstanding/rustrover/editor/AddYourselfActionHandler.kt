@@ -8,24 +8,22 @@ import com.semanticunderstanding.rustrover.blocks.CommentTemplate
 import com.semanticunderstanding.rustrover.blocks.SemanticBlock
 
 /**
- * Handles the "Add yourself" action on unannotated semantic blocks by inserting the
- * appropriate comment template and placing the caret for immediate editing.
+ * Handles the "Add yourself" action on unannotated semantic blocks by expanding the card,
+ * inserting the appropriate comment template, and placing the caret for immediate editing.
  */
 object AddYourselfActionHandler {
 
     /**
-     * Expands [region] if collapsed, inserts the comment template for [block] above
-     * [SemanticBlock.annotationTargetLine], and moves the caret to the end of the inserted prefix.
+     * Expands [region] (removing the non-expandable [CustomFoldRegion]), inserts the comment
+     * template for [block] above [SemanticBlock.annotationTargetLine], and focuses the caret.
      */
     fun insertCommentAndFocus(editor: Editor, block: SemanticBlock, region: CustomFoldRegion? = null) {
         val project = editor.project ?: return
         val document = editor.document
         if (block.annotationTargetLine !in 0 until document.lineCount) return
 
-        if (region != null && !region.isExpanded) {
-            editor.foldingModel.runBatchFoldingOperation {
-                region.isExpanded = true
-            }
+        if (region != null && region.isValid) {
+            SemanticFoldingController.expandRegion(editor, region)
         }
 
         val targetOffset = document.getLineStartOffset(block.annotationTargetLine)
@@ -39,6 +37,7 @@ object AddYourselfActionHandler {
             editor.caretModel.moveToOffset(caretOffset)
             editor.scrollingModel.scrollToCaret(ScrollType.CENTER_UP)
         })
+        editor.contentComponent.requestFocusInWindow()
     }
 
     /**

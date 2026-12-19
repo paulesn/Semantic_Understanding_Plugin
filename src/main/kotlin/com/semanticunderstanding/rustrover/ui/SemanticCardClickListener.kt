@@ -7,21 +7,25 @@ import com.intellij.openapi.editor.event.EditorMouseEvent
 import com.intellij.openapi.editor.event.EditorMouseEventArea
 import com.intellij.openapi.editor.event.EditorMouseListener
 import com.semanticunderstanding.rustrover.editor.AddYourselfActionHandler
+import com.semanticunderstanding.rustrover.editor.SemanticFoldingController
+import javax.swing.SwingUtilities
 
 /**
  * Handles mouse presses on collapsed [SemanticCardFoldRenderer] cards, routing clicks on
- * `+ Add yourself` to [AddYourselfActionHandler] and clicks elsewhere on the card to expand.
+ * `+ Add yourself` to [AddYourselfActionHandler] and clicks elsewhere on the card to expand
+ * by removing the [CustomFoldRegion].
  */
 class SemanticCardClickListener(private val editor: Editor) : EditorMouseListener {
 
     override fun mousePressed(e: EditorMouseEvent) {
         if (e.area != EditorMouseEventArea.EDITING_AREA) return
+        if (!SwingUtilities.isLeftMouseButton(e.mouseEvent)) return
         val point = e.mouseEvent.point
 
         val clicked = editor.foldingModel.allFoldRegions
             .asSequence()
             .filterIsInstance<CustomFoldRegion>()
-            .filter { !it.isExpanded }
+            .filter { it.isValid }
             .firstOrNull { region ->
                 val renderer = region.renderer as? SemanticCardFoldRenderer ?: return@firstOrNull false
                 renderer.isCardHit(point)
@@ -37,8 +41,10 @@ class SemanticCardClickListener(private val editor: Editor) : EditorMouseListene
                 }
             }
         } else {
-            editor.foldingModel.runBatchFoldingOperation {
-                clicked.isExpanded = true
+            ApplicationManager.getApplication().invokeLater {
+                if (!editor.isDisposed) {
+                    SemanticFoldingController.expandRegion(editor, clicked)
+                }
             }
         }
     }
