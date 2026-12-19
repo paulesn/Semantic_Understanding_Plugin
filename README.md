@@ -32,7 +32,7 @@ Standard IDE folding collapses code into an opaque `{...}` placeholder, forcing 
 See [docs/FEATURES.md](docs/FEATURES.md) for the full specification:
 - **Phase 3 — AI-Assisted Documentation:** Configure local or cloud LLM connections in Settings (`PasswordSafe`-backed) to enable **Generate** (or **Add model here** when unconfigured) on unannotated blocks.
 - **Phase 4 — Split-View Line Comments:** Height-aligned companion comment pane with independent horizontal scroll and bidirectional editing.
-- **Phase 5 — Comprehension Aids:** Exit-point gutter markers (`?`, `return`, `break`, `continue`) and toggleable **Fade Unrelated Code** mode.
+- **Phase 5 — Comprehension & Editing Aids:** Exit-point gutter markers (`?`, `return`, `break`, `continue`), toggleable **Fade Unrelated Code** mode, and **Drag-and-Drop Block Reordering** via a grip handle on collapsed cards.
 
 ---
 

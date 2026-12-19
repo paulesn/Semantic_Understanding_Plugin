@@ -57,6 +57,10 @@ When a foldable Rust PSI block has no `///` doc comment or `@step` description, 
 - **"Collapse All" button:** Placed at the bottom of the screen/editor (e.g., editor bottom bar or status bar widget) to collapse all semantic blocks (both Virtual Semantic Blocks and Rust PSI blocks) into their description boxes/cards in one click.
 - **"Expand All" button:** Placed alongside "Collapse All" at the bottom of the screen/editor to expand all collapsed semantic blocks back to full code.
 
+### 2.5 Drag-and-Drop Block Reordering *(TODO)*
+- **Drag handle on block cards:** Each folded semantic block card renders a subtle drag-and-drop grip handle (e.g., `⋮⋮` on the left side of the card).
+- **Atomic whole-block move:** Dragging the handle shows a target line insertion indicator and moves the entire block (including its leading `///`/`//` comments, `@step`/`@end` markers, and full body) to the drop location in a single undoable `WriteCommandAction` (adjusting indentation if needed).
+
 ---
 
 ## 3. Split-View Line Comments
@@ -119,6 +123,7 @@ Separates inline commentary from code lines so long comments never push the main
 ### Phase 4: Split-View Line Comments
 - Implement the docked companion editor/pane, trailing `//` comment folding in the main editor, real-time Y-coordinate synchronization (`VisibleAreaListener`, `FoldingModel`, `InlayModel`), and bidirectional `WriteCommandAction` editing.
 
-### Phase 5: Comprehension Aids
+### Phase 5: Comprehension & Editing Aids
 - Implement **Exit-Point Gutter Markers** (`LineMarkerProvider` / gutter renderer for `?`, `return`, `break`, `continue`).
 - Implement **Progressive "Fade Unrelated Code" Mode** (editor highlighter / range dimming driven by Rust PSI reference resolution).
+- Implement **Drag-and-Drop Block Reordering** via a grip handle on collapsed semantic block cards (moving the entire block and its comments atomically via `WriteCommandAction`).
