@@ -76,4 +76,41 @@ class RustPsiBlockExtractorTest {
             AddYourselfActionHandler.buildCommentInsertion("        match x {", CommentTemplate.LINE_COMMENT),
         )
     }
+
+    @Test
+    fun `extracts doc comments that start inside RsFunction range`() {
+        val lines = listOf(
+            "/// Validates incoming request",
+            "/// Checks protocol version and auth token.",
+            "#[inline]",
+            "fn validate() {",
+            "    true",
+            "}",
+        )
+
+        val comments = RustPsiBlockExtractor.extractLeadingCommentsFromLines(lines, 0, 5)
+        val (summary, desc) = RustPsiBlockExtractor.splitSummaryAndDescription(comments)
+        assertEquals("Validates incoming request", summary)
+        assertEquals("Checks protocol version and auth token.", desc)
+    }
+
+    @Test
+    fun `extracts preceding line comments above control-flow expressions`() {
+        val lines = listOf(
+            "fn run() {",
+            "    // Unrelated comment",
+            "",
+            "    // Handle missing credentials",
+            "    // Returns 401 immediately.",
+            "    if !ok {",
+            "        return;",
+            "    }",
+            "}",
+        )
+
+        val comments = RustPsiBlockExtractor.extractLeadingCommentsFromLines(lines, 5, 7)
+        val (summary, desc) = RustPsiBlockExtractor.splitSummaryAndDescription(comments)
+        assertEquals("Handle missing credentials", summary)
+        assertEquals("Returns 401 immediately.", desc)
+    }
 }

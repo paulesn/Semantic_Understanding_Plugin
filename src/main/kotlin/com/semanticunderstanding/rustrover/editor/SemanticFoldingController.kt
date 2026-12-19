@@ -280,7 +280,11 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
         val virtualBlocks = SemanticBlockParser.parse(document.charsSequence)
         val project = editor.project
         val psiFile = if (project != null && !project.isDisposed) {
-            PsiDocumentManager.getInstance(project).getPsiFile(document)
+            val psiDocManager = PsiDocumentManager.getInstance(project)
+            if (psiDocManager.isUncommited(document)) {
+                psiDocManager.commitDocument(document)
+            }
+            psiDocManager.getPsiFile(document)
         } else {
             null
         }

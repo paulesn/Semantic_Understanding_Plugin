@@ -13,7 +13,6 @@ import org.rust.lang.core.psi.RsLambdaExpr
 import org.rust.lang.core.psi.RsLoopExpr
 import org.rust.lang.core.psi.RsMatchExpr
 import org.rust.lang.core.psi.RsWhileExpr
-import org.rust.lang.core.psi.ext.RsDocAndAttributeOwner
 import org.rust.lang.core.psi.ext.block
 
 /**
@@ -168,7 +167,7 @@ object RustPsiBlockExtractor {
         val endLine = document.getLineNumber((range.endOffset - 1).coerceAtLeast(range.startOffset))
         if (endLine <= elementStartLine) return null
 
-        val commentLines = extractLeadingComments(element, document, elementStartLine)
+        val commentLines = extractLeadingComments(document, elementStartLine, endLine)
         val (summary, description) = splitSummaryAndDescription(commentLines)
         val hasExplicit = summary.isNotEmpty()
 
@@ -185,38 +184,81 @@ object RustPsiBlockExtractor {
         )
     }
 
-    private fun extractLeadingComments(
-        element: PsiElement,
+    /**
+     * Extracts leading `///` doc comments (which in Rust PSI live inside [elementStartLine]..[endLine])
+     * as well as contiguous `///` or `//` comments immediately preceding [elementStartLine].
+     */
+    fun extractLeadingComments(
         document: Document,
         elementStartLine: Int,
+        endLine: Int,
     ): List<String> {
-        val docLines = mutableListOf<String>()
-        if (element is RsDocAndAttributeOwner) {
-            // Scan backwards over immediately preceding /// or // lines in the document
-            var line = elementStartLine - 1
-            while (line >= 0) {
-                val text = getLineText(document, line).trim()
-                if (text.startsWith("///")) {
-                    docLines.add(0, text.removePrefix("///").trim())
-                    line--
-                } else if (text.startsWith("#[")) {
-                    // Skip outer attributes between doc comment and item
-                    line--
-                } else {
-                    break
+        val lines = List(document.lineCount) { line -> getLineText(document, line) }
+        return extractLeadingCommentsFromLines(lines, elementStartLine, endLine)
+    }
+
+    /**
+     * Pure line-based comment extractor for unit testing and document scanning.
+     *
+     * Checks:
+     * 1. Leading `///` doc comments starting at [elementStartLine] (Rust PSI includes outer
+     *    doc comments and `#[...]` attributes inside `RsFunction` / `RsImplItem` text ranges).
+     * 2. Contiguous `///` doc comments (skipping `#[...]` attributes) immediately above [elementStartLine].
+     * 3. Contiguous `//` line comments immediately above [elementStartLine] (excluding `// @` markers).
+     */
+    fun extractLeadingCommentsFromLines(
+        lines: List<String>,
+        elementStartLine: Int,
+        endLine: Int,
+    ): List<String> {
+        if (elementStartLine !in lines.indices) return emptyList()
+
+        // 1. Leading /// doc comments inside the element's own range (e.g., RsFunction/RsImplItem)
+        val insideDocLines = mutableListOf<String>()
+        var forwardLine = elementStartLine
+        val maxForward = endLine.coerceAtMost(lines.lastIndex)
+        while (forwardLine <= maxForward) {
+            val text = lines[forwardLine].trim()
+            when {
+                text.startsWith("///") -> {
+                    insideDocLines.add(text.removePrefix("///").trim())
+                    forwardLine++
                 }
+                text.startsWith("#[") -> {
+                    forwardLine++
+                }
+                text.isEmpty() && insideDocLines.isNotEmpty() -> {
+                    forwardLine++
+                }
+                else -> break
             }
         }
-        if (docLines.isNotEmpty()) return docLines
+        if (insideDocLines.isNotEmpty()) return insideDocLines
 
-        // Fallback: contiguous `//` line comments immediately above the element (excluding @step/@end)
+        // 2. Immediately preceding /// doc comments above elementStartLine
+        val aboveDocLines = mutableListOf<String>()
+        var backLine = elementStartLine - 1
+        while (backLine >= 0) {
+            val text = lines[backLine].trim()
+            if (text.startsWith("///")) {
+                aboveDocLines.add(0, text.removePrefix("///").trim())
+                backLine--
+            } else if (text.startsWith("#[")) {
+                backLine--
+            } else {
+                break
+            }
+        }
+        if (aboveDocLines.isNotEmpty()) return aboveDocLines
+
+        // 3. Contiguous `//` line comments immediately above elementStartLine (excluding @step/@end)
         val lineComments = mutableListOf<String>()
-        var line = elementStartLine - 1
-        while (line >= 0) {
-            val text = getLineText(document, line).trim()
+        backLine = elementStartLine - 1
+        while (backLine >= 0) {
+            val text = lines[backLine].trim()
             if (text.startsWith("//") && !text.startsWith("///") && !text.startsWith("// @")) {
                 lineComments.add(0, text.removePrefix("//").trim())
-                line--
+                backLine--
             } else {
                 break
             }
