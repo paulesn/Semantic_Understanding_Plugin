@@ -155,6 +155,14 @@ object RustPsiBlockExtractor {
         }
     }
 
+    /**
+     * Extracted comment text lines together with the 0-based line index of the first comment line.
+     */
+    data class ExtractedComments(
+        val lines: List<String>,
+        val firstCommentLine: Int?,
+    )
+
     private fun buildBlock(
         element: PsiElement,
         document: Document,
@@ -167,12 +175,17 @@ object RustPsiBlockExtractor {
         val endLine = document.getLineNumber((range.endOffset - 1).coerceAtLeast(range.startOffset))
         if (endLine <= elementStartLine) return null
 
-        val commentLines = extractLeadingComments(document, elementStartLine, endLine)
-        val (summary, description) = splitSummaryAndDescription(commentLines)
+        val extracted = extractLeadingComments(document, elementStartLine, endLine)
+        val (summary, description) = splitSummaryAndDescription(extracted.lines)
         val hasExplicit = summary.isNotEmpty()
+        val foldStartLine = if (hasExplicit && extracted.firstCommentLine != null) {
+            minOf(elementStartLine, extracted.firstCommentLine)
+        } else {
+            elementStartLine
+        }
 
         return SemanticBlock(
-            startLine = elementStartLine,
+            startLine = foldStartLine,
             endLine = endLine,
             summary = if (hasExplicit) summary else fallbackSummary,
             description = description,
@@ -192,7 +205,7 @@ object RustPsiBlockExtractor {
         document: Document,
         elementStartLine: Int,
         endLine: Int,
-    ): List<String> {
+    ): ExtractedComments {
         val lines = List(document.lineCount) { line -> getLineText(document, line) }
         return extractLeadingCommentsFromLines(lines, elementStartLine, endLine)
     }
@@ -210,17 +223,19 @@ object RustPsiBlockExtractor {
         lines: List<String>,
         elementStartLine: Int,
         endLine: Int,
-    ): List<String> {
-        if (elementStartLine !in lines.indices) return emptyList()
+    ): ExtractedComments {
+        if (elementStartLine !in lines.indices) return ExtractedComments(emptyList(), null)
 
         // 1. Leading /// doc comments inside the element's own range (e.g., RsFunction/RsImplItem)
         val insideDocLines = mutableListOf<String>()
+        var firstInsideLine: Int? = null
         var forwardLine = elementStartLine
         val maxForward = endLine.coerceAtMost(lines.lastIndex)
         while (forwardLine <= maxForward) {
             val text = lines[forwardLine].trim()
             when {
                 text.startsWith("///") -> {
+                    if (firstInsideLine == null) firstInsideLine = forwardLine
                     insideDocLines.add(text.removePrefix("///").trim())
                     forwardLine++
                 }
@@ -233,14 +248,18 @@ object RustPsiBlockExtractor {
                 else -> break
             }
         }
-        if (insideDocLines.isNotEmpty()) return insideDocLines
+        if (insideDocLines.isNotEmpty()) {
+            return ExtractedComments(insideDocLines, firstInsideLine)
+        }
 
         // 2. Immediately preceding /// doc comments above elementStartLine
         val aboveDocLines = mutableListOf<String>()
+        var firstAboveDocLine: Int? = null
         var backLine = elementStartLine - 1
         while (backLine >= 0) {
             val text = lines[backLine].trim()
             if (text.startsWith("///")) {
+                firstAboveDocLine = backLine
                 aboveDocLines.add(0, text.removePrefix("///").trim())
                 backLine--
             } else if (text.startsWith("#[")) {
@@ -249,21 +268,25 @@ object RustPsiBlockExtractor {
                 break
             }
         }
-        if (aboveDocLines.isNotEmpty()) return aboveDocLines
+        if (aboveDocLines.isNotEmpty()) {
+            return ExtractedComments(aboveDocLines, firstAboveDocLine)
+        }
 
         // 3. Contiguous `//` line comments immediately above elementStartLine (excluding @step/@end)
         val lineComments = mutableListOf<String>()
+        var firstLineComment: Int? = null
         backLine = elementStartLine - 1
         while (backLine >= 0) {
             val text = lines[backLine].trim()
             if (text.startsWith("//") && !text.startsWith("///") && !text.startsWith("// @")) {
+                firstLineComment = backLine
                 lineComments.add(0, text.removePrefix("//").trim())
                 backLine--
             } else {
                 break
             }
         }
-        return lineComments
+        return ExtractedComments(lineComments, firstLineComment)
     }
 
     private fun getLineText(document: Document, line: Int): String {

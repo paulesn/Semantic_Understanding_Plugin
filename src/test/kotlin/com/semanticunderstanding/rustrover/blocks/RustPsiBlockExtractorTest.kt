@@ -88,8 +88,9 @@ class RustPsiBlockExtractorTest {
             "}",
         )
 
-        val comments = RustPsiBlockExtractor.extractLeadingCommentsFromLines(lines, 0, 5)
-        val (summary, desc) = RustPsiBlockExtractor.splitSummaryAndDescription(comments)
+        val extracted = RustPsiBlockExtractor.extractLeadingCommentsFromLines(lines, 0, 5)
+        assertEquals(0, extracted.firstCommentLine)
+        val (summary, desc) = RustPsiBlockExtractor.splitSummaryAndDescription(extracted.lines)
         assertEquals("Validates incoming request", summary)
         assertEquals("Checks protocol version and auth token.", desc)
     }
@@ -108,8 +109,9 @@ class RustPsiBlockExtractorTest {
             "}",
         )
 
-        val comments = RustPsiBlockExtractor.extractLeadingCommentsFromLines(lines, 5, 7)
-        val (summary, desc) = RustPsiBlockExtractor.splitSummaryAndDescription(comments)
+        val extracted = RustPsiBlockExtractor.extractLeadingCommentsFromLines(lines, 5, 7)
+        assertEquals(3, extracted.firstCommentLine)
+        val (summary, desc) = RustPsiBlockExtractor.splitSummaryAndDescription(extracted.lines)
         assertEquals("Handle missing credentials", summary)
         assertEquals("Returns 401 immediately.", desc)
     }
