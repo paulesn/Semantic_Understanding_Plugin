@@ -92,7 +92,7 @@ class SemanticCardFoldRenderer(
         val boldFont = editor.colorsScheme.getFont(EditorFontType.BOLD)
         val metrics = editor.contentComponent.getFontMetrics(boldFont)
         val summaryWidth = metrics.stringWidth(block.summary)
-        val actionWidth = if (!block.hasExplicitDescription) 115 else 0
+        val actionWidth = if (!block.hasExplicitDescription) 34 else 0
         val badgeWidth = metrics.stringWidth(block.kind.label) +
             metrics.stringWidth("${block.lineCount} lines") +
             actionWidth +
@@ -168,12 +168,12 @@ class SemanticCardFoldRenderer(
                 (y + (h + pillMetrics.ascent - pillMetrics.descent) / 2.0).toFloat(),
             )
 
-            // Optional "+ Add yourself" button on unannotated blocks
+            // Optional pencil icon button ("Add yourself") on unannotated blocks
             var rightBoundary = countX - 10.0
             if (!block.hasExplicitDescription) {
-                val btnLabel = "+ Add yourself"
-                val btnW = pillMetrics.stringWidth(btnLabel) + 14.0
+                val editIcon = AllIcons.Actions.Edit
                 val btnH = pillH
+                val btnW = maxOf(btnH + 6.0, editIcon.iconWidth + 8.0)
                 val btnX = rightBoundary - btnW
                 val btnY = pillY
                 val btnBounds = RoundRectangle2D.Double(btnX, btnY, btnW, btnH, 6.0, 6.0)
@@ -181,12 +181,11 @@ class SemanticCardFoldRenderer(
                 g2.fill(btnBounds)
                 g2.color = palette.border
                 g2.draw(btnBounds)
-                g2.color = palette.accent
-                g2.drawString(
-                    btnLabel,
-                    (btnX + 7.0).toFloat(),
-                    (btnY + (btnH + pillMetrics.ascent - pillMetrics.descent) / 2.0).toFloat(),
-                )
+
+                val iconX = (btnX + (btnW - editIcon.iconWidth) / 2.0).toInt()
+                val iconY = (btnY + (btnH - editIcon.iconHeight) / 2.0).toInt()
+                editIcon.paintIcon(editor.contentComponent, g2, iconX, iconY)
+
                 relativeAddButtonBounds = Rectangle2D.Double(
                     btnX - targetRegion.x - 4.0,
                     btnY - targetRegion.y - 2.0,
