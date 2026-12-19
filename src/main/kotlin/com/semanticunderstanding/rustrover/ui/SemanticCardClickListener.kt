@@ -17,24 +17,21 @@ import javax.swing.SwingUtilities
  */
 class SemanticCardClickListener(private val editor: Editor) : EditorMouseListener {
 
+    private var consumeNextRelease = false
+
     override fun mousePressed(e: EditorMouseEvent) {
+        consumeNextRelease = false
         if (e.area != EditorMouseEventArea.EDITING_AREA) return
         if (!SwingUtilities.isLeftMouseButton(e.mouseEvent)) return
         val point = e.mouseEvent.point
 
-        val clicked = editor.foldingModel.allFoldRegions
-            .asSequence()
-            .filterIsInstance<CustomFoldRegion>()
-            .filter { it.isValid }
-            .firstOrNull { region ->
-                val renderer = region.renderer as? SemanticCardFoldRenderer ?: return@firstOrNull false
-                renderer.isCardHit(point)
-            } ?: return
-
+        val clicked = findCardAt(e, point) ?: return
         val renderer = clicked.renderer as? SemanticCardFoldRenderer ?: return
-        e.consume()
 
-        if (renderer.isAddYourselfHit(point)) {
+        e.consume()
+        consumeNextRelease = true
+
+        if (renderer.isAddYourselfHit(clicked, point)) {
             ApplicationManager.getApplication().invokeLater {
                 if (!editor.isDisposed) {
                     AddYourselfActionHandler.insertCommentAndFocus(editor, renderer.block, clicked)
@@ -47,5 +44,33 @@ class SemanticCardClickListener(private val editor: Editor) : EditorMouseListene
                 }
             }
         }
+    }
+
+    override fun mouseReleased(e: EditorMouseEvent) {
+        if (consumeNextRelease) {
+            consumeNextRelease = false
+            e.consume()
+        }
+    }
+
+    override fun mouseClicked(e: EditorMouseEvent) {
+        if (consumeNextRelease) {
+            e.consume()
+        }
+    }
+
+    private fun findCardAt(e: EditorMouseEvent, point: java.awt.Point): CustomFoldRegion? {
+        val direct = e.collapsedFoldRegion as? CustomFoldRegion
+        if (direct != null && direct.isValid && direct.renderer is SemanticCardFoldRenderer) {
+            return direct
+        }
+        return editor.foldingModel.allFoldRegions
+            .asSequence()
+            .filterIsInstance<CustomFoldRegion>()
+            .filter { it.isValid }
+            .firstOrNull { region ->
+                val renderer = region.renderer as? SemanticCardFoldRenderer ?: return@firstOrNull false
+                renderer.isCardHit(region, point)
+            }
     }
 }

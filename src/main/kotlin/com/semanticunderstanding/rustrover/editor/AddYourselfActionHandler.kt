@@ -15,19 +15,26 @@ object AddYourselfActionHandler {
 
     /**
      * Expands [region] (removing the non-expandable [CustomFoldRegion]), inserts the comment
-     * template for [block] above [SemanticBlock.annotationTargetLine], and focuses the caret.
+     * template for [block] above the block's live start line, and focuses the caret.
      */
     fun insertCommentAndFocus(editor: Editor, block: SemanticBlock, region: CustomFoldRegion? = null) {
         val project = editor.project ?: return
         val document = editor.document
-        if (block.annotationTargetLine !in 0 until document.lineCount) return
+        if (document.lineCount == 0) return
+
+        val targetLine = if (region != null && region.isValid) {
+            document.getLineNumber(region.startOffset)
+        } else {
+            block.annotationTargetLine
+        }
+        if (targetLine !in 0 until document.lineCount) return
 
         if (region != null && region.isValid) {
             SemanticFoldingController.expandRegion(editor, region)
         }
 
-        val targetOffset = document.getLineStartOffset(block.annotationTargetLine)
-        val lineEnd = document.getLineEndOffset(block.annotationTargetLine)
+        val targetOffset = document.getLineStartOffset(targetLine)
+        val lineEnd = document.getLineEndOffset(targetLine)
         val lineText = document.charsSequence.subSequence(targetOffset, lineEnd).toString()
         val insertion = buildCommentInsertion(lineText, block.commentTemplate)
         val caretOffset = targetOffset + insertion.length - 1 // just before '\n'

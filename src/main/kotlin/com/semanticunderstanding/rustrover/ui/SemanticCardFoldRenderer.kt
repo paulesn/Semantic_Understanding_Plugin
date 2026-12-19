@@ -36,10 +36,7 @@ class SemanticCardFoldRenderer(
 ) : CustomFoldRegionRenderer {
 
     @Volatile
-    private var lastCardBounds: Rectangle2D? = null
-
-    @Volatile
-    private var lastAddButtonBounds: Rectangle2D? = null
+    private var relativeAddButtonBounds: Rectangle2D? = null
 
     private data class Palette(
         val background: Color,
@@ -50,19 +47,24 @@ class SemanticCardFoldRenderer(
     )
 
     /**
-     * Returns `true` if [point] (in editor content coordinates) hits the rendered card.
+     * Returns `true` if [point] (in editor content coordinates) hits [region]'s rendered card.
      */
-    fun isCardHit(point: Point): Boolean {
-        val bounds = lastCardBounds ?: return false
-        return bounds.contains(point.x.toDouble(), point.y.toDouble())
+    fun isCardHit(region: CustomFoldRegion, point: Point): Boolean {
+        val loc = region.location ?: return false
+        val relX = point.x - loc.x
+        val relY = point.y - loc.y
+        return relX in 0..region.widthInPixels && relY in 0..region.heightInPixels
     }
 
     /**
      * Returns `true` if [point] (in editor content coordinates) hits the `+ Add yourself` pill.
      */
-    fun isAddYourselfHit(point: Point): Boolean {
-        val bounds = lastAddButtonBounds ?: return false
-        return bounds.contains(point.x.toDouble(), point.y.toDouble())
+    fun isAddYourselfHit(region: CustomFoldRegion, point: Point): Boolean {
+        val bounds = relativeAddButtonBounds ?: return false
+        val loc = region.location ?: return false
+        val relX = (point.x - loc.x).toDouble()
+        val relY = (point.y - loc.y).toDouble()
+        return bounds.contains(relX, relY)
     }
 
     override fun calcGutterIconRenderer(region: CustomFoldRegion): GutterIconRenderer {
@@ -123,7 +125,6 @@ class SemanticCardFoldRenderer(
 
             // Card background & border
             val cardShape = RoundRectangle2D.Double(x, y, w, h, 8.0, 8.0)
-            lastCardBounds = Rectangle2D.Double(x, y, w, h)
             g2.color = palette.background
             g2.fill(cardShape)
             g2.color = palette.border
@@ -186,10 +187,15 @@ class SemanticCardFoldRenderer(
                     (btnX + 7.0).toFloat(),
                     (btnY + (btnH + pillMetrics.ascent - pillMetrics.descent) / 2.0).toFloat(),
                 )
-                lastAddButtonBounds = Rectangle2D.Double(btnX, btnY, btnW, btnH)
+                relativeAddButtonBounds = Rectangle2D.Double(
+                    btnX - targetRegion.x - 4.0,
+                    btnY - targetRegion.y - 2.0,
+                    btnW + 8.0,
+                    btnH + 4.0,
+                )
                 rightBoundary = btnX - 10.0
             } else {
-                lastAddButtonBounds = null
+                relativeAddButtonBounds = null
             }
 
             // Summary text
