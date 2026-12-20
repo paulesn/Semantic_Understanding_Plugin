@@ -80,4 +80,19 @@ class SemanticBlockMergerTest {
             AddYourselfActionHandler.buildCommentInsertion("    with open(p) as f:", CommentTemplate.HASH_COMMENT),
         )
     }
+
+    @Test
+    fun `isTwoLineCard is enabled only for structural blocks with headers`() {
+        val fnWithHeader = SemanticBlock(0, 5, "Validates input", "", SemanticBlockKind.FUNCTION, 0, header = "fn validate()")
+        val structWithHeader = SemanticBlock(0, 5, "Holds config", "", SemanticBlockKind.TYPE, 0, header = "struct Config")
+        val implWithHeader = SemanticBlock(0, 5, "Parser impl", "", SemanticBlockKind.IMPL, 0, header = "impl Parser")
+        val fnWithoutHeader = SemanticBlock(0, 5, "fn validate()", "", SemanticBlockKind.FUNCTION, 0, header = null)
+        val flowWithHeader = SemanticBlock(0, 5, "Error check", "", SemanticBlockKind.CONTROL_FLOW, 0, header = "if err")
+
+        org.junit.Assert.assertTrue(fnWithHeader.isTwoLineCard)
+        org.junit.Assert.assertTrue(structWithHeader.isTwoLineCard)
+        org.junit.Assert.assertTrue(implWithHeader.isTwoLineCard)
+        org.junit.Assert.assertFalse(fnWithoutHeader.isTwoLineCard)
+        org.junit.Assert.assertFalse(flowWithHeader.isTwoLineCard)
+    }
 }

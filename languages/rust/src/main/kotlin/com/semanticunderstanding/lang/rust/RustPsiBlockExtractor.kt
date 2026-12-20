@@ -9,6 +9,7 @@ import com.semanticunderstanding.core.blocks.SemanticBlock
 import com.semanticunderstanding.core.blocks.SemanticBlockKind
 import com.semanticunderstanding.core.blocks.SemanticBlockMerger
 import org.rust.lang.core.psi.RsBlockExpr
+import org.rust.lang.core.psi.RsEnumItem
 import org.rust.lang.core.psi.RsForExpr
 import org.rust.lang.core.psi.RsFunction
 import org.rust.lang.core.psi.RsIfExpr
@@ -16,12 +17,14 @@ import org.rust.lang.core.psi.RsImplItem
 import org.rust.lang.core.psi.RsLambdaExpr
 import org.rust.lang.core.psi.RsLoopExpr
 import org.rust.lang.core.psi.RsMatchExpr
+import org.rust.lang.core.psi.RsStructItem
+import org.rust.lang.core.psi.RsTraitItem
 import org.rust.lang.core.psi.RsWhileExpr
 import org.rust.lang.core.psi.ext.block
 
 /**
- * Extracts foldable semantic blocks from Rust PSI nodes (`fn`, `impl`, `match`, `if`,
- * `loop`/`for`/`while`, and multi-line closures).
+ * Extracts foldable semantic blocks from Rust PSI nodes (`fn`, `struct`, `enum`, `trait`, `impl`,
+ * `match`, `if`, `loop`/`for`/`while`, and multi-line closures).
  */
 object RustPsiBlockExtractor {
 
@@ -55,6 +58,43 @@ object RustPsiBlockExtractor {
                     kind = SemanticBlockKind.FUNCTION,
                     fallbackSummary = "fn $name(...)",
                     template = CommentTemplate.DOC_COMMENT,
+                    includeHeader = true,
+                )
+            }
+            is RsStructItem -> {
+                if (element.blockFields == null) return null
+                val name = element.name ?: "<struct>"
+                buildBlock(
+                    element = element,
+                    document = document,
+                    kind = SemanticBlockKind.TYPE,
+                    fallbackSummary = "struct $name",
+                    template = CommentTemplate.DOC_COMMENT,
+                    includeHeader = true,
+                )
+            }
+            is RsEnumItem -> {
+                if (element.enumBody == null) return null
+                val name = element.name ?: "<enum>"
+                buildBlock(
+                    element = element,
+                    document = document,
+                    kind = SemanticBlockKind.TYPE,
+                    fallbackSummary = "enum $name",
+                    template = CommentTemplate.DOC_COMMENT,
+                    includeHeader = true,
+                )
+            }
+            is RsTraitItem -> {
+                if (element.members == null) return null
+                val name = element.name ?: "<trait>"
+                buildBlock(
+                    element = element,
+                    document = document,
+                    kind = SemanticBlockKind.TYPE,
+                    fallbackSummary = "trait $name",
+                    template = CommentTemplate.DOC_COMMENT,
+                    includeHeader = true,
                 )
             }
             is RsImplItem -> {
@@ -68,6 +108,7 @@ object RustPsiBlockExtractor {
                     kind = SemanticBlockKind.IMPL,
                     fallbackSummary = fallback,
                     template = CommentTemplate.DOC_COMMENT,
+                    includeHeader = true,
                 )
             }
             is RsMatchExpr -> {
@@ -149,19 +190,26 @@ object RustPsiBlockExtractor {
         kind: SemanticBlockKind,
         fallbackSummary: String,
         template: CommentTemplate,
+        includeHeader: Boolean = false,
     ): SemanticBlock? {
         val range = element.textRange ?: return null
         val elementStartLine = document.getLineNumber(range.startOffset)
         val endLine = document.getLineNumber((range.endOffset - 1).coerceAtLeast(range.startOffset))
         if (endLine <= elementStartLine) return null
 
-        val extracted = extractLeadingComments(document, elementStartLine, endLine)
+        val lines = List(document.lineCount) { line -> getLineText(document, line) }
+        val extracted = extractLeadingCommentsFromLines(lines, elementStartLine, endLine)
         val (summary, description) = SemanticBlockMerger.splitSummaryAndDescription(extracted.lines)
         val hasExplicit = summary.isNotEmpty()
         val foldStartLine = if (hasExplicit && extracted.firstCommentLine != null) {
             minOf(elementStartLine, extracted.firstCommentLine)
         } else {
             elementStartLine
+        }
+        val header = if (includeHeader) {
+            extractDeclarationHeaderFromLines(lines, elementStartLine, endLine) ?: fallbackSummary
+        } else {
+            null
         }
 
         return SemanticBlock(
@@ -174,7 +222,48 @@ object RustPsiBlockExtractor {
             hasExplicitDescription = hasExplicit,
             annotationTargetLine = elementStartLine,
             commentTemplate = template,
+            header = header,
         )
+    }
+
+    /**
+     * Extracts a clean, single-line declaration header (skipping leading `///` doc comments and
+     * `#[...]` attributes) up to the opening `{` for two-line structural cards.
+     */
+    fun extractDeclarationHeaderFromLines(
+        lines: List<String>,
+        elementStartLine: Int,
+        endLine: Int,
+    ): String? {
+        if (elementStartLine !in lines.indices) return null
+        val maxLine = endLine.coerceAtMost(lines.lastIndex)
+        var line = elementStartLine
+        while (line <= maxLine) {
+            val trimmed = lines[line].trim()
+            if (trimmed.isEmpty() || trimmed.startsWith("///") || trimmed.startsWith("//") || trimmed.startsWith("#[")) {
+                line++
+            } else {
+                break
+            }
+        }
+        if (line > maxLine) return null
+
+        val headerParts = mutableListOf<String>()
+        while (line <= maxLine) {
+            val trimmed = lines[line].trim()
+            val braceIdx = trimmed.indexOf('{')
+            if (braceIdx >= 0) {
+                val beforeBrace = trimmed.substring(0, braceIdx).trim()
+                if (beforeBrace.isNotEmpty()) headerParts.add(beforeBrace)
+                break
+            }
+            if (trimmed.isNotEmpty()) headerParts.add(trimmed)
+            if (headerParts.size >= 4) break
+            line++
+        }
+
+        val joined = headerParts.joinToString(" ").replace(Regex("\\s+"), " ").trim()
+        return joined.ifEmpty { null }
     }
 
     /**

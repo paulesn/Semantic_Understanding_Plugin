@@ -109,18 +109,25 @@ class SemanticCardFoldRenderer(
         val boldFont = editor.colorsScheme.getFont(EditorFontType.BOLD)
         val metrics = editor.contentComponent.getFontMetrics(boldFont)
         val summaryWidth = metrics.stringWidth(block.summary)
+        val headerWidth = block.header?.let { metrics.stringWidth(it) } ?: 0
+        val primaryWidth = maxOf(summaryWidth, headerWidth)
         val actionWidth = if (!block.hasExplicitDescription) 68 else 0
         val badgeWidth = metrics.stringWidth(block.kind.label) +
             metrics.stringWidth("${block.lineCount} lines") +
             actionWidth +
             88
-        val desired = summaryWidth + badgeWidth
+        val desired = primaryWidth + badgeWidth
         val visibleWidth = (editor.scrollingModel.visibleArea.width - 48).coerceAtLeast(420)
         return maxOf(desired, visibleWidth).coerceAtMost(1020)
     }
 
     override fun calcHeightInPixels(region: CustomFoldRegion): Int {
-        return region.editor.lineHeight + 8
+        val lineHeight = region.editor.lineHeight
+        return if (block.isTwoLineCard) {
+            (lineHeight * 2) + 12
+        } else {
+            lineHeight + 8
+        }
     }
 
     override fun paint(
@@ -154,17 +161,22 @@ class SemanticCardFoldRenderer(
 
             val editor = region.editor
             val baseFont = editor.colorsScheme.getFont(EditorFontType.BOLD)
+            val plainFont = editor.colorsScheme.getFont(EditorFontType.PLAIN)
+            val italicFont = editor.colorsScheme.getFont(EditorFontType.ITALIC)
             val pillFont = baseFont.deriveFont(Font.BOLD, (baseFont.size2D - 2f).coerceAtLeast(10f))
-            val summaryFont = baseFont
 
-            // Kind pill
+            val twoLine = block.isTwoLineCard
+            val row1Y = y
+            val row1H = if (twoLine) h / 2.0 else h
+
+            // Kind pill (Row 1 left)
             g2.font = pillFont
             val pillMetrics = g2.fontMetrics
             val kindText = block.kind.label
             val pillW = pillMetrics.stringWidth(kindText) + 12
-            val pillH = (h - 6.0).coerceAtLeast(12.0)
+            val pillH = (row1H - 6.0).coerceAtLeast(12.0)
             val pillX = x + 12.0
-            val pillY = y + (h - pillH) / 2.0
+            val pillY = row1Y + (row1H - pillH) / 2.0
             g2.color = palette.badgeBackground
             g2.fill(RoundRectangle2D.Double(pillX, pillY, pillW.toDouble(), pillH, 6.0, 6.0))
             g2.color = palette.accent
@@ -174,7 +186,7 @@ class SemanticCardFoldRenderer(
                 (pillY + (pillH + pillMetrics.ascent - pillMetrics.descent) / 2.0).toFloat(),
             )
 
-            // Right-aligned line count
+            // Right-aligned line count (Row 1 right)
             val countText = "${block.lineCount} lines"
             val countW = pillMetrics.stringWidth(countText)
             val countX = x + w - countW - 12.0
@@ -182,7 +194,7 @@ class SemanticCardFoldRenderer(
             g2.drawString(
                 countText,
                 countX.toFloat(),
-                (y + (h + pillMetrics.ascent - pillMetrics.descent) / 2.0).toFloat(),
+                (row1Y + (row1H + pillMetrics.ascent - pillMetrics.descent) / 2.0).toFloat(),
             )
 
             // Optional pencil ("Add yourself") and AI generate icon buttons on unannotated blocks
@@ -251,18 +263,67 @@ class SemanticCardFoldRenderer(
                 relativeGenerateButtonBounds = null
             }
 
-            // Summary text
-            g2.font = summaryFont
-            val summaryMetrics = g2.fontMetrics
             val textX = pillX + pillW + 10.0
-            val maxTextW = (rightBoundary - textX).coerceAtLeast(20.0)
-            val summary = clipText(block.summary, summaryMetrics, maxTextW.toInt())
-            g2.color = palette.text
-            g2.drawString(
-                summary,
-                textX.toFloat(),
-                (y + (h + summaryMetrics.ascent - summaryMetrics.descent) / 2.0).toFloat(),
-            )
+            if (twoLine) {
+                // Row 1: Declaration header (bold, so symbol names stand out)
+                g2.font = baseFont
+                val headerMetrics = g2.fontMetrics
+                val maxHeaderW = (rightBoundary - textX).coerceAtLeast(20.0)
+                val headerText = clipText(block.header.orEmpty(), headerMetrics, maxHeaderW.toInt())
+                g2.color = palette.text
+                g2.drawString(
+                    headerText,
+                    textX.toFloat(),
+                    (row1Y + (row1H + headerMetrics.ascent - headerMetrics.descent) / 2.0).toFloat(),
+                )
+
+                // Subtle separator between Row 1 (header) and Row 2 (description)
+                val dividerY = (y + row1H).toInt()
+                g2.color = JBColor(
+                    Color(palette.border.red, palette.border.green, palette.border.blue, 90),
+                    Color(palette.border.red, palette.border.green, palette.border.blue, 90),
+                )
+                g2.drawLine((x + 12.0).toInt(), dividerY, (x + w - 12.0).toInt(), dividerY)
+
+                // Row 2: Semantic summary (or muted placeholder when unannotated)
+                val row2Y = y + row1H
+                val row2H = h - row1H
+                val summaryX = x + 14.0
+                val maxSummaryW = (x + w - summaryX - 12.0).coerceAtLeast(20.0)
+                if (block.hasExplicitDescription) {
+                    g2.font = plainFont
+                    val summaryMetrics = g2.fontMetrics
+                    val summary = clipText(block.summary, summaryMetrics, maxSummaryW.toInt())
+                    g2.color = palette.text
+                    g2.drawString(
+                        summary,
+                        summaryX.toFloat(),
+                        (row2Y + (row2H + summaryMetrics.ascent - summaryMetrics.descent) / 2.0).toFloat(),
+                    )
+                } else {
+                    g2.font = italicFont
+                    val placeholderMetrics = g2.fontMetrics
+                    val placeholder = clipText("No description", placeholderMetrics, maxSummaryW.toInt())
+                    g2.color = JBColor(Color(110, 120, 135), Color(145, 155, 170))
+                    g2.drawString(
+                        placeholder,
+                        summaryX.toFloat(),
+                        (row2Y + (row2H + placeholderMetrics.ascent - placeholderMetrics.descent) / 2.0).toFloat(),
+                    )
+                }
+            } else {
+                // Single-line card: summary text
+                g2.font = baseFont
+                val summaryMetrics = g2.fontMetrics
+                val maxTextW = (rightBoundary - textX).coerceAtLeast(20.0)
+                val summary = clipText(block.summary, summaryMetrics, maxTextW.toInt())
+                g2.color = palette.text
+                g2.drawString(
+                    summary,
+                    textX.toFloat(),
+                    (y + (h + summaryMetrics.ascent - summaryMetrics.descent) / 2.0).toFloat(),
+                )
+            }
         } finally {
             g2.dispose()
         }

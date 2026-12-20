@@ -57,6 +57,8 @@ enum class CommentTemplate(val prefix: String) {
  * @property commentTemplate Comment prefix to insert for unannotated blocks.
  * @property badges Optional compact metadata badges (e.g., dispatcher, hook deps, decorator names).
  * @property annotationIcons Optional icon keys representing annotations/attributes relevant to this block.
+ * @property header Optional declaration header/signature (e.g., `pub fn foo(x: i32) -> bool`, `pub struct Config`)
+ *   rendered on line 1 of two-line structural cards so symbol names remain visible when folded.
  */
 data class SemanticBlock(
     val startLine: Int,
@@ -70,8 +72,23 @@ data class SemanticBlock(
     val commentTemplate: CommentTemplate = CommentTemplate.LINE_COMMENT,
     val badges: List<String> = emptyList(),
     val annotationIcons: List<String> = emptyList(),
+    val header: String? = null,
 ) {
     /** Total number of source lines spanned by this block, inclusive. */
     val lineCount: Int
         get() = (endLine - startLine + 1).coerceAtLeast(1)
+
+    /**
+     * Whether this block renders as a two-line card (line 1: declaration header, line 2: semantic summary).
+     */
+    val isTwoLineCard: Boolean
+        get() = !header.isNullOrBlank() && kind in TWO_LINE_KINDS
+
+    companion object {
+        private val TWO_LINE_KINDS = setOf(
+            SemanticBlockKind.FUNCTION,
+            SemanticBlockKind.IMPL,
+            SemanticBlockKind.TYPE,
+        )
+    }
 }
