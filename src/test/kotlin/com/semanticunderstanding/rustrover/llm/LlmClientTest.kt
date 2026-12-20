@@ -76,4 +76,19 @@ class LlmClientTest {
         assertTrue(geminiBody.contains("\"systemInstruction\""))
         assertTrue(geminiBody.contains("\"contents\""))
     }
+
+    @Test
+    fun `builds OpenCode Go chat and models URIs and parses model catalog`() {
+        val cfg = LlmConfig(
+            LlmProviderType.OPENCODE_GO,
+            "https://opencode.ai/zen/go/v1",
+            "deepseek-v4.1-flash",
+            "oc_sk_key",
+        )
+        assertEquals("https://opencode.ai/zen/go/v1/chat/completions", LlmClient.buildEndpointUri(cfg).toString())
+        assertEquals("https://opencode.ai/zen/go/v1/models", LlmClient.buildModelsUri(cfg).toString())
+
+        val catalogJson = """{"object":"list","data":[{"id":"deepseek-v4.1-flash"},{"id":"glm-5.3"}]}"""
+        assertEquals(listOf("deepseek-v4.1-flash", "glm-5.3"), LlmClient.parseModelsList(catalogJson))
+    }
 }

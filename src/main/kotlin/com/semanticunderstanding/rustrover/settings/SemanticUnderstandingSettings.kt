@@ -15,6 +15,11 @@ enum class LlmProviderType(
     val defaultBaseUrl: String,
     val exampleModel: String,
 ) {
+    OPENCODE_GO(
+        displayName = "OpenCode Go",
+        defaultBaseUrl = "https://opencode.ai/zen/go/v1",
+        exampleModel = "deepseek-v4.1-flash",
+    ),
     OPENAI_COMPATIBLE(
         displayName = "OpenAI-Compatible / Local (Ollama, LM Studio)",
         defaultBaseUrl = "http://localhost:11434/v1",

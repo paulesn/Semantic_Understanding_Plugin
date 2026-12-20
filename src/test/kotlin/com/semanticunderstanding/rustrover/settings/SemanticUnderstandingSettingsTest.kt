@@ -52,4 +52,16 @@ class SemanticUnderstandingSettingsTest {
         assertFalse(SemanticUnderstandingSettings.isModelConfigured("", "gpt-4o-mini", true))
         assertFalse(SemanticUnderstandingSettings.isModelConfigured("http://localhost:11434/v1", "", false))
     }
+
+    @Test
+    fun `parses OpenCode Go API key from auth json formats`() {
+        val goJson = """{"opencode-go":{"type":"api","key":"oc_sk_test_123"}}"""
+        org.junit.Assert.assertEquals("oc_sk_test_123", OpenCodeAuthDetector.parseApiKeyFromAuthJson(goJson))
+
+        val genericJson = """{"opencode":{"apiKey":"oc_sk_generic"}}"""
+        org.junit.Assert.assertEquals("oc_sk_generic", OpenCodeAuthDetector.parseApiKeyFromAuthJson(genericJson))
+
+        val emptyJson = """{"other":{"key":"abc"}}"""
+        org.junit.Assert.assertNull(OpenCodeAuthDetector.parseApiKeyFromAuthJson(emptyJson))
+    }
 }

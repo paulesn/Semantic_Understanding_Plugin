@@ -53,7 +53,9 @@ object LlmClient {
 
         val apiKey = config.apiKey?.trim().orEmpty()
         when (config.providerType) {
-            LlmProviderType.OPENAI_COMPATIBLE -> {
+            LlmProviderType.OPENCODE_GO,
+            LlmProviderType.OPENAI_COMPATIBLE,
+            -> {
                 if (apiKey.isNotEmpty()) {
                     requestBuilder.header("Authorization", "Bearer $apiKey")
                 }
@@ -85,6 +87,33 @@ object LlmClient {
     }
 
     /**
+     * Fetches the available model IDs from an OpenAI-compatible or OpenCode Go `/models` endpoint.
+     */
+    fun fetchModels(config: LlmConfig): Result<List<String>> = runCatching {
+        val uri = buildModelsUri(config)
+        val requestBuilder = HttpRequest.newBuilder(uri)
+            .timeout(Duration.ofSeconds(15))
+            .GET()
+
+        val apiKey = config.apiKey?.trim().orEmpty()
+        if (apiKey.isNotEmpty()) {
+            requestBuilder.header("Authorization", "Bearer $apiKey")
+        }
+
+        val response = httpClient.send(requestBuilder.build(), HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8))
+        if (response.statusCode() !in 200..299) {
+            val snippet = response.body().trim().take(200)
+            error("HTTP ${response.statusCode()}: ${snippet.ifEmpty { "Failed to fetch models" }}")
+        }
+
+        val models = parseModelsList(response.body())
+        if (models.isEmpty()) {
+            error("No models returned by endpoint.")
+        }
+        models
+    }
+
+    /**
      * Runs a minimal prompt to verify endpoint reachability, model ID, and credentials.
      */
     fun testConnection(config: LlmConfig): Result<Unit> =
@@ -102,7 +131,9 @@ object LlmClient {
     fun buildEndpointUri(config: LlmConfig): URI {
         val base = config.baseUrl.trim().trimEnd('/')
         val fullUrl = when (config.providerType) {
-            LlmProviderType.OPENAI_COMPATIBLE -> {
+            LlmProviderType.OPENCODE_GO,
+            LlmProviderType.OPENAI_COMPATIBLE,
+            -> {
                 if (base.endsWith("/chat/completions")) base else "$base/chat/completions"
             }
             LlmProviderType.ANTHROPIC -> {
@@ -125,12 +156,34 @@ object LlmClient {
     }
 
     /**
+     * Builds the `/models` catalog [URI] for OpenCode Go / OpenAI-compatible endpoints.
+     */
+    fun buildModelsUri(config: LlmConfig): URI {
+        val base = config.baseUrl.trim().trimEnd('/').removeSuffix("/chat/completions")
+        val fullUrl = if (base.endsWith("/models")) base else "$base/models"
+        return URI.create(fullUrl)
+    }
+
+    /**
+     * Parses model IDs from a standard OpenAI/OpenCode `{"data": [{"id": "..."}]}` JSON payload.
+     */
+    fun parseModelsList(responseBody: String): List<String> {
+        val json = JsonParser.parseString(responseBody).asJsonObject
+        val data = json.getAsJsonArray("data") ?: return emptyList()
+        return data.mapNotNull { el ->
+            el.asJsonObject?.get("id")?.asString?.trim()?.takeIf { it.isNotEmpty() }
+        }.distinct()
+    }
+
+    /**
      * Builds the provider-specific JSON request payload for [config] and [prompt].
      */
     fun buildRequestBody(config: LlmConfig, prompt: PromptMessages): String {
         val root = JsonObject()
         when (config.providerType) {
-            LlmProviderType.OPENAI_COMPATIBLE -> {
+            LlmProviderType.OPENCODE_GO,
+            LlmProviderType.OPENAI_COMPATIBLE,
+            -> {
                 root.addProperty("model", config.modelName.trim())
                 root.addProperty("temperature", 0.2)
                 root.addProperty("max_tokens", 160)
@@ -203,7 +256,9 @@ object LlmClient {
     fun parseResponseText(providerType: LlmProviderType, responseBody: String): String {
         val json = JsonParser.parseString(responseBody).asJsonObject
         return when (providerType) {
-            LlmProviderType.OPENAI_COMPATIBLE -> {
+            LlmProviderType.OPENCODE_GO,
+            LlmProviderType.OPENAI_COMPATIBLE,
+            -> {
                 json.getAsJsonArray("choices")
                     ?.firstOrNull()
                     ?.asJsonObject
