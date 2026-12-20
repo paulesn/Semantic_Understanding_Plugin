@@ -105,20 +105,27 @@ class SemanticCardFoldRenderer(
     }
 
     override fun calcWidthInPixels(region: CustomFoldRegion): Int {
+        val visibleWidth = editorVisibleCardWidth(region)
+        if (visibleWidth > 0) return visibleWidth
         val editor = region.editor
         val boldFont = editor.colorsScheme.getFont(EditorFontType.BOLD)
         val metrics = editor.contentComponent.getFontMetrics(boldFont)
-        val summaryWidth = metrics.stringWidth(block.summary)
-        val headerWidth = block.header?.let { metrics.stringWidth(it) } ?: 0
-        val primaryWidth = maxOf(summaryWidth, headerWidth)
+        val primaryWidth = maxOf(
+            metrics.stringWidth(block.summary),
+            block.header?.let { metrics.stringWidth(it) } ?: 0,
+        )
         val actionWidth = if (!block.hasExplicitDescription) 68 else 0
         val badgeWidth = metrics.stringWidth(block.kind.label) +
             metrics.stringWidth("${block.lineCount} lines") +
             actionWidth +
             88
-        val desired = primaryWidth + badgeWidth
-        val visibleWidth = (editor.scrollingModel.visibleArea.width - 48).coerceAtLeast(420)
-        return maxOf(desired, visibleWidth).coerceAtMost(1020)
+        return (primaryWidth + badgeWidth).coerceIn(360, 1020)
+    }
+
+    private fun editorVisibleCardWidth(region: CustomFoldRegion): Int {
+        val viewportWidth = region.editor.scrollingModel.visibleArea.width
+        if (viewportWidth <= 0) return 0
+        return (viewportWidth - 48).coerceIn(320, 1020)
     }
 
     override fun calcHeightInPixels(region: CustomFoldRegion): Int {
@@ -197,76 +204,10 @@ class SemanticCardFoldRenderer(
                 (row1Y + (row1H + pillMetrics.ascent - pillMetrics.descent) / 2.0).toFloat(),
             )
 
-            // Optional pencil ("Add yourself") and AI generate icon buttons on unannotated blocks
-            var rightBoundary = countX - 10.0
-            if (!block.hasExplicitDescription) {
-                val editIcon = AllIcons.Actions.Edit
-                val btnH = pillH
-                val editBtnW = maxOf(btnH + 6.0, editIcon.iconWidth + 8.0)
-                val editBtnX = rightBoundary - editBtnW
-                val editBtnY = pillY
-                val editBtnBounds = RoundRectangle2D.Double(editBtnX, editBtnY, editBtnW, btnH, 6.0, 6.0)
-                g2.color = JBColor(Color(255, 255, 255, 210), Color(56, 66, 82))
-                g2.fill(editBtnBounds)
-                g2.color = palette.border
-                g2.draw(editBtnBounds)
-
-                val editIconX = (editBtnX + (editBtnW - editIcon.iconWidth) / 2.0).toInt()
-                val editIconY = (editBtnY + (btnH - editIcon.iconHeight) / 2.0).toInt()
-                editIcon.paintIcon(editor.contentComponent, g2, editIconX, editIconY)
-
-                relativeAddButtonBounds = Rectangle2D.Double(
-                    editBtnX - targetRegion.x - 2.0,
-                    editBtnY - targetRegion.y - 2.0,
-                    editBtnW + 4.0,
-                    btnH + 4.0,
-                )
-                rightBoundary = editBtnX - 6.0
-
-                // Compact AI Generate icon button (always icon-only, regardless of config state)
-                val genIcon = AllIcons.Actions.AiIntentionBulb
-                val genBtnW = if (isGenerating) {
-                    pillMetrics.stringWidth("...") + 14.0
-                } else {
-                    maxOf(btnH + 6.0, genIcon.iconWidth + 8.0)
-                }
-                val genBtnX = rightBoundary - genBtnW
-                val genBtnY = pillY
-                val genBtnBounds = RoundRectangle2D.Double(genBtnX, genBtnY, genBtnW, btnH, 6.0, 6.0)
-                g2.color = JBColor(Color(255, 255, 255, 210), Color(56, 66, 82))
-                g2.fill(genBtnBounds)
-                g2.color = palette.border
-                g2.draw(genBtnBounds)
-
-                if (isGenerating) {
-                    g2.color = palette.accent
-                    g2.drawString(
-                        "...",
-                        (genBtnX + 7.0).toFloat(),
-                        (genBtnY + (btnH + pillMetrics.ascent - pillMetrics.descent) / 2.0).toFloat(),
-                    )
-                } else {
-                    val genIconX = (genBtnX + (genBtnW - genIcon.iconWidth) / 2.0).toInt()
-                    val genIconY = (genBtnY + (btnH - genIcon.iconHeight) / 2.0).toInt()
-                    genIcon.paintIcon(editor.contentComponent, g2, genIconX, genIconY)
-                }
-
-                relativeGenerateButtonBounds = Rectangle2D.Double(
-                    genBtnX - targetRegion.x - 2.0,
-                    genBtnY - targetRegion.y - 2.0,
-                    genBtnW + 4.0,
-                    btnH + 4.0,
-                )
-                rightBoundary = genBtnX - 10.0
-            } else {
-                relativeAddButtonBounds = null
-                relativeGenerateButtonBounds = null
-            }
-
             val textX = pillX + pillW + 10.0
             if (twoLine) {
                 // Row 1: Declaration header with highlighted function/struct/class symbol name
-                val maxHeaderW = (rightBoundary - textX).coerceAtLeast(20.0).toInt()
+                val maxHeaderW = (countX - 10.0 - textX).coerceAtLeast(20.0).toInt()
                 paintHighlightedHeader(
                     g2 = g2,
                     header = block.header.orEmpty(),
@@ -288,11 +229,30 @@ class SemanticCardFoldRenderer(
                 )
                 g2.drawLine((x + 12.0).toInt(), dividerY, (x + w - 12.0).toInt(), dividerY)
 
-                // Row 2: Semantic summary (or muted placeholder when unannotated)
+                // Row 2: Semantic summary (or muted placeholder + AI/Edit action buttons when unannotated)
                 val row2Y = y + row1H
                 val row2H = h - row1H
                 val summaryX = x + 14.0
-                val maxSummaryW = (x + w - summaryX - 12.0).coerceAtLeast(20.0)
+                var row2RightBoundary = x + w - 12.0
+                if (!block.hasExplicitDescription) {
+                    val row2BtnH = (row2H - 6.0).coerceAtLeast(12.0)
+                    val row2BtnY = row2Y + (row2H - row2BtnH) / 2.0
+                    row2RightBoundary = paintActionButtons(
+                        g2 = g2,
+                        editor = editor,
+                        targetRegion = targetRegion,
+                        rightEdge = row2RightBoundary,
+                        btnY = row2BtnY,
+                        btnH = row2BtnH,
+                        pillFont = pillFont,
+                        palette = palette,
+                    )
+                } else {
+                    relativeAddButtonBounds = null
+                    relativeGenerateButtonBounds = null
+                }
+
+                val maxSummaryW = (row2RightBoundary - summaryX).coerceAtLeast(20.0)
                 if (block.hasExplicitDescription) {
                     g2.font = plainFont
                     val summaryMetrics = g2.fontMetrics
@@ -315,7 +275,24 @@ class SemanticCardFoldRenderer(
                     )
                 }
             } else {
-                // Single-line card: summary text
+                // Single-line card: optional action buttons + summary text
+                var rightBoundary = countX - 10.0
+                if (!block.hasExplicitDescription) {
+                    rightBoundary = paintActionButtons(
+                        g2 = g2,
+                        editor = editor,
+                        targetRegion = targetRegion,
+                        rightEdge = rightBoundary,
+                        btnY = pillY,
+                        btnH = pillH,
+                        pillFont = pillFont,
+                        palette = palette,
+                    )
+                } else {
+                    relativeAddButtonBounds = null
+                    relativeGenerateButtonBounds = null
+                }
+
                 g2.font = baseFont
                 val summaryMetrics = g2.fontMetrics
                 val maxTextW = (rightBoundary - textX).coerceAtLeast(20.0)
@@ -330,6 +307,80 @@ class SemanticCardFoldRenderer(
         } finally {
             g2.dispose()
         }
+    }
+
+    /**
+     * Paints the compact pencil ("Add yourself") and AI generate icon buttons right-aligned
+     * ending at [rightEdge], records their hit bounds relative to [targetRegion], and returns
+     * the remaining X boundary to the left of the buttons.
+     */
+    private fun paintActionButtons(
+        g2: Graphics2D,
+        editor: com.intellij.openapi.editor.Editor,
+        targetRegion: Rectangle2D,
+        rightEdge: Double,
+        btnY: Double,
+        btnH: Double,
+        pillFont: Font,
+        palette: Palette,
+    ): Double {
+        g2.font = pillFont
+        val pillMetrics = g2.fontMetrics
+
+        val editIcon = AllIcons.Actions.Edit
+        val editBtnW = maxOf(btnH + 6.0, editIcon.iconWidth + 8.0)
+        val editBtnX = rightEdge - editBtnW
+        val editBtnBounds = RoundRectangle2D.Double(editBtnX, btnY, editBtnW, btnH, 6.0, 6.0)
+        g2.color = JBColor(Color(255, 255, 255, 210), Color(56, 66, 82))
+        g2.fill(editBtnBounds)
+        g2.color = palette.border
+        g2.draw(editBtnBounds)
+
+        val editIconX = (editBtnX + (editBtnW - editIcon.iconWidth) / 2.0).toInt()
+        val editIconY = (btnY + (btnH - editIcon.iconHeight) / 2.0).toInt()
+        editIcon.paintIcon(editor.contentComponent, g2, editIconX, editIconY)
+
+        relativeAddButtonBounds = Rectangle2D.Double(
+            editBtnX - targetRegion.x - 2.0,
+            btnY - targetRegion.y - 2.0,
+            editBtnW + 4.0,
+            btnH + 4.0,
+        )
+
+        val genIcon = AllIcons.Actions.AiIntentionBulb
+        val genBtnW = if (isGenerating) {
+            pillMetrics.stringWidth("...") + 14.0
+        } else {
+            maxOf(btnH + 6.0, genIcon.iconWidth + 8.0)
+        }
+        val genBtnX = editBtnX - 6.0 - genBtnW
+        val genBtnBounds = RoundRectangle2D.Double(genBtnX, btnY, genBtnW, btnH, 6.0, 6.0)
+        g2.color = JBColor(Color(255, 255, 255, 210), Color(56, 66, 82))
+        g2.fill(genBtnBounds)
+        g2.color = palette.border
+        g2.draw(genBtnBounds)
+
+        if (isGenerating) {
+            g2.color = palette.accent
+            g2.drawString(
+                "...",
+                (genBtnX + 7.0).toFloat(),
+                (btnY + (btnH + pillMetrics.ascent - pillMetrics.descent) / 2.0).toFloat(),
+            )
+        } else {
+            val genIconX = (genBtnX + (genBtnW - genIcon.iconWidth) / 2.0).toInt()
+            val genIconY = (btnY + (btnH - genIcon.iconHeight) / 2.0).toInt()
+            genIcon.paintIcon(editor.contentComponent, g2, genIconX, genIconY)
+        }
+
+        relativeGenerateButtonBounds = Rectangle2D.Double(
+            genBtnX - targetRegion.x - 2.0,
+            btnY - targetRegion.y - 2.0,
+            genBtnW + 4.0,
+            btnH + 4.0,
+        )
+
+        return genBtnX - 10.0
     }
 
     private fun paintHighlightedHeader(
