@@ -265,16 +265,19 @@ class SemanticCardFoldRenderer(
 
             val textX = pillX + pillW + 10.0
             if (twoLine) {
-                // Row 1: Declaration header (bold, so symbol names stand out)
-                g2.font = baseFont
-                val headerMetrics = g2.fontMetrics
-                val maxHeaderW = (rightBoundary - textX).coerceAtLeast(20.0)
-                val headerText = clipText(block.header.orEmpty(), headerMetrics, maxHeaderW.toInt())
-                g2.color = palette.text
-                g2.drawString(
-                    headerText,
-                    textX.toFloat(),
-                    (row1Y + (row1H + headerMetrics.ascent - headerMetrics.descent) / 2.0).toFloat(),
+                // Row 1: Declaration header with highlighted function/struct/class symbol name
+                val maxHeaderW = (rightBoundary - textX).coerceAtLeast(20.0).toInt()
+                paintHighlightedHeader(
+                    g2 = g2,
+                    header = block.header.orEmpty(),
+                    symbolName = block.symbolName,
+                    x = textX,
+                    rowY = row1Y,
+                    rowH = row1H,
+                    maxWidth = maxHeaderW,
+                    plainFont = plainFont,
+                    boldFont = baseFont,
+                    palette = palette,
                 )
 
                 // Subtle separator between Row 1 (header) and Row 2 (description)
@@ -326,6 +329,92 @@ class SemanticCardFoldRenderer(
             }
         } finally {
             g2.dispose()
+        }
+    }
+
+    private fun paintHighlightedHeader(
+        g2: Graphics2D,
+        header: String,
+        symbolName: String?,
+        x: Double,
+        rowY: Double,
+        rowH: Double,
+        maxWidth: Int,
+        plainFont: Font,
+        boldFont: Font,
+        palette: Palette,
+    ) {
+        val (prefix, symbol, suffix) = splitHeaderAroundSymbol(header, symbolName)
+        if (symbol.isEmpty()) {
+            g2.font = boldFont
+            val metrics = g2.fontMetrics
+            val clipped = clipText(header, metrics, maxWidth)
+            g2.color = palette.text
+            g2.drawString(
+                clipped,
+                x.toFloat(),
+                (rowY + (rowH + metrics.ascent - metrics.descent) / 2.0).toFloat(),
+            )
+            return
+        }
+
+        val mutedColor = JBColor(
+            Color(palette.text.red, palette.text.green, palette.text.blue, 175),
+            Color(palette.text.red, palette.text.green, palette.text.blue, 175),
+        )
+        var cursorX = x
+        var remainingW = maxWidth
+
+        // 1. Prefix (e.g. "pub fn ")
+        if (prefix.isNotEmpty() && remainingW > 0) {
+            g2.font = plainFont
+            val pm = g2.fontMetrics
+            val text = clipText(prefix, pm, remainingW)
+            g2.color = mutedColor
+            g2.drawString(
+                text,
+                cursorX.toFloat(),
+                (rowY + (rowH + pm.ascent - pm.descent) / 2.0).toFloat(),
+            )
+            val w = pm.stringWidth(text)
+            cursorX += w
+            remainingW -= w
+        }
+
+        // 2. Highlighted symbol name (subtle badge tint + bold accent color)
+        if (remainingW > 12) {
+            g2.font = boldFont
+            val bm = g2.fontMetrics
+            val padX = 4
+            val clippedSymbol = clipText(symbol, bm, (remainingW - padX * 2).coerceAtLeast(10))
+            val symW = bm.stringWidth(clippedSymbol)
+            val boxW = symW + padX * 2
+            val boxH = (rowH - 6.0).coerceAtLeast(12.0)
+            val boxY = rowY + (rowH - boxH) / 2.0
+
+            g2.color = palette.badgeBackground
+            g2.fill(RoundRectangle2D.Double(cursorX, boxY, boxW.toDouble(), boxH, 5.0, 5.0))
+            g2.color = palette.accent
+            g2.drawString(
+                clippedSymbol,
+                (cursorX + padX).toFloat(),
+                (rowY + (rowH + bm.ascent - bm.descent) / 2.0).toFloat(),
+            )
+            cursorX += boxW + 2
+            remainingW -= boxW + 2
+        }
+
+        // 3. Suffix (e.g. "(dir: &Path) -> Vec<PathBuf>")
+        if (suffix.isNotEmpty() && remainingW > 12) {
+            g2.font = plainFont
+            val sm = g2.fontMetrics
+            val text = clipText(suffix, sm, remainingW)
+            g2.color = mutedColor
+            g2.drawString(
+                text,
+                cursorX.toFloat(),
+                (rowY + (rowH + sm.ascent - sm.descent) / 2.0).toFloat(),
+            )
         }
     }
 
@@ -390,5 +479,24 @@ class SemanticCardFoldRenderer(
             badgeBackground = JBColor(Color(224, 228, 235), Color(62, 68, 78)),
             text = JBColor(Color(38, 44, 54), Color(224, 228, 236)),
         )
+    }
+
+    companion object {
+        /**
+         * Splits [header] into `(prefix, symbol, suffix)` around the first identifier-boundary
+         * occurrence of [symbolName], so [symbol] can be highlighted cleanly.
+         */
+        fun splitHeaderAroundSymbol(header: String, symbolName: String?): Triple<String, String, String> {
+            val target = symbolName?.trim()?.takeIf { it.isNotEmpty() } ?: return Triple(header, "", "")
+            val regex = Regex("""(?<![A-Za-z0-9_])${Regex.escape(target)}(?![A-Za-z0-9_])""")
+            val match = regex.find(header) ?: return Triple(header, "", "")
+            val start = match.range.first
+            val endExclusive = match.range.last + 1
+            return Triple(
+                header.substring(0, start),
+                header.substring(start, endExclusive),
+                header.substring(endExclusive),
+            )
+        }
     }
 }

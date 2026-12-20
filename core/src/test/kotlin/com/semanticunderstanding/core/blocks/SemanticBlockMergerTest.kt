@@ -95,4 +95,32 @@ class SemanticBlockMergerTest {
         org.junit.Assert.assertFalse(fnWithoutHeader.isTwoLineCard)
         org.junit.Assert.assertFalse(flowWithHeader.isTwoLineCard)
     }
+
+    @Test
+    fun `splitHeaderAroundSymbol isolates identifier at word boundaries`() {
+        val (p1, s1, suf1) = com.semanticunderstanding.core.ui.SemanticCardFoldRenderer.splitHeaderAroundSymbol(
+            "pub fn find_qasm_files(dir: &Path) -> Vec<PathBuf>",
+            "find_qasm_files",
+        )
+        assertEquals("pub fn ", p1)
+        assertEquals("find_qasm_files", s1)
+        assertEquals("(dir: &Path) -> Vec<PathBuf>", suf1)
+
+        val (p2, s2, suf2) = com.semanticunderstanding.core.ui.SemanticCardFoldRenderer.splitHeaderAroundSymbol(
+            "pub struct CircuitConfig<T>",
+            "CircuitConfig",
+        )
+        assertEquals("pub struct ", p2)
+        assertEquals("CircuitConfig", s2)
+        assertEquals("<T>", suf2)
+
+        // Word-boundary safety: "fn" should not match inside "fn_helper" if target is "helper"
+        val (p3, s3, suf3) = com.semanticunderstanding.core.ui.SemanticCardFoldRenderer.splitHeaderAroundSymbol(
+            "fn fn_helper()",
+            "helper",
+        )
+        assertEquals("fn fn_helper()", p3)
+        assertEquals("", s3)
+        assertEquals("", suf3)
+    }
 }

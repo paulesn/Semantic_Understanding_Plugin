@@ -59,6 +59,7 @@ object RustPsiBlockExtractor {
                     fallbackSummary = "fn $name(...)",
                     template = CommentTemplate.DOC_COMMENT,
                     includeHeader = true,
+                    symbolName = element.name,
                 )
             }
             is RsStructItem -> {
@@ -71,6 +72,7 @@ object RustPsiBlockExtractor {
                     fallbackSummary = "struct $name",
                     template = CommentTemplate.DOC_COMMENT,
                     includeHeader = true,
+                    symbolName = element.name,
                 )
             }
             is RsEnumItem -> {
@@ -83,6 +85,7 @@ object RustPsiBlockExtractor {
                     fallbackSummary = "enum $name",
                     template = CommentTemplate.DOC_COMMENT,
                     includeHeader = true,
+                    symbolName = element.name,
                 )
             }
             is RsTraitItem -> {
@@ -95,6 +98,7 @@ object RustPsiBlockExtractor {
                     fallbackSummary = "trait $name",
                     template = CommentTemplate.DOC_COMMENT,
                     includeHeader = true,
+                    symbolName = element.name,
                 )
             }
             is RsImplItem -> {
@@ -109,6 +113,7 @@ object RustPsiBlockExtractor {
                     fallbackSummary = fallback,
                     template = CommentTemplate.DOC_COMMENT,
                     includeHeader = true,
+                    symbolName = element.typeReference?.text?.trim()?.substringBefore('<'),
                 )
             }
             is RsMatchExpr -> {
@@ -191,6 +196,7 @@ object RustPsiBlockExtractor {
         fallbackSummary: String,
         template: CommentTemplate,
         includeHeader: Boolean = false,
+        symbolName: String? = null,
     ): SemanticBlock? {
         val range = element.textRange ?: return null
         val elementStartLine = document.getLineNumber(range.startOffset)
@@ -223,6 +229,7 @@ object RustPsiBlockExtractor {
             annotationTargetLine = elementStartLine,
             commentTemplate = template,
             header = header,
+            symbolName = symbolName,
         )
     }
 

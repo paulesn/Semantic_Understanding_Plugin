@@ -59,6 +59,7 @@ enum class CommentTemplate(val prefix: String) {
  * @property annotationIcons Optional icon keys representing annotations/attributes relevant to this block.
  * @property header Optional declaration header/signature (e.g., `pub fn foo(x: i32) -> bool`, `pub struct Config`)
  *   rendered on line 1 of two-line structural cards so symbol names remain visible when folded.
+ * @property symbolName Optional identifier name (e.g., `foo`, `Config`) highlighted within [header].
  */
 data class SemanticBlock(
     val startLine: Int,
@@ -73,6 +74,7 @@ data class SemanticBlock(
     val badges: List<String> = emptyList(),
     val annotationIcons: List<String> = emptyList(),
     val header: String? = null,
+    val symbolName: String? = null,
 ) {
     /** Total number of source lines spanned by this block, inclusive. */
     val lineCount: Int
