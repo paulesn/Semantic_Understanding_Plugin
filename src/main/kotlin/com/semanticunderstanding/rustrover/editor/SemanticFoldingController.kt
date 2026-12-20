@@ -272,12 +272,26 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
         managedVirtualFolds.clear()
     }
 
+    /**
+     * Collapses the semantic block matching [startLine]..[endLine] into its summary card.
+     */
+    fun collapseRange(startLine: Int, endLine: Int) {
+        val blocks = extractAllBlocks()
+        val matched = matchBlockForFold(blocks, startLine, endLine) ?: return
+        withBatchUpdate {
+            addCardRegion(matched)
+        }
+    }
+
     private fun extractAllBlocks(): List<SemanticBlock> {
         val document = editor.document
         val lineCount = document.lineCount
         if (lineCount == 0) return emptyList()
 
-        val virtualBlocks = SemanticBlockParser.parse(document.charsSequence)
+        val includeRegions = com.semanticunderstanding.rustrover.settings.SemanticUnderstandingSettings
+            .getInstance()
+            .includeRegions
+        val virtualBlocks = SemanticBlockParser.parse(document.charsSequence, includeRegions = includeRegions)
         val project = editor.project
         val psiFile = if (project != null && !project.isDisposed) {
             val psiDocManager = PsiDocumentManager.getInstance(project)
@@ -401,6 +415,14 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
                     editor.foldingModel.removeFoldRegion(region)
                 }
             }
+        }
+
+        /**
+         * Collapses the semantic block matching [startLine]..[endLine] in [editor] into its card.
+         */
+        fun collapseRange(editor: Editor, startLine: Int, endLine: Int) {
+            val controller = editor.getUserData(CONTROLLER_KEY) ?: return
+            controller.collapseRange(startLine, endLine)
         }
     }
 }

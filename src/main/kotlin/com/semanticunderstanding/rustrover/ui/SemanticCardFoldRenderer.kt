@@ -36,7 +36,13 @@ class SemanticCardFoldRenderer(
 ) : CustomFoldRegionRenderer {
 
     @Volatile
+    var isGenerating: Boolean = false
+
+    @Volatile
     private var relativeAddButtonBounds: Rectangle2D? = null
+
+    @Volatile
+    private var relativeGenerateButtonBounds: Rectangle2D? = null
 
     private data class Palette(
         val background: Color,
@@ -57,10 +63,21 @@ class SemanticCardFoldRenderer(
     }
 
     /**
-     * Returns `true` if [point] (in editor content coordinates) hits the `+ Add yourself` pill.
+     * Returns `true` if [point] (in editor content coordinates) hits the pencil ("Add yourself") icon.
      */
     fun isAddYourselfHit(region: CustomFoldRegion, point: Point): Boolean {
         val bounds = relativeAddButtonBounds ?: return false
+        val loc = region.location ?: return false
+        val relX = (point.x - loc.x).toDouble()
+        val relY = (point.y - loc.y).toDouble()
+        return bounds.contains(relX, relY)
+    }
+
+    /**
+     * Returns `true` if [point] (in editor content coordinates) hits the AI generate icon.
+     */
+    fun isGenerateHit(region: CustomFoldRegion, point: Point): Boolean {
+        val bounds = relativeGenerateButtonBounds ?: return false
         val loc = region.location ?: return false
         val relX = (point.x - loc.x).toDouble()
         val relY = (point.y - loc.y).toDouble()
@@ -92,7 +109,7 @@ class SemanticCardFoldRenderer(
         val boldFont = editor.colorsScheme.getFont(EditorFontType.BOLD)
         val metrics = editor.contentComponent.getFontMetrics(boldFont)
         val summaryWidth = metrics.stringWidth(block.summary)
-        val actionWidth = if (!block.hasExplicitDescription) 34 else 0
+        val actionWidth = if (!block.hasExplicitDescription) 68 else 0
         val badgeWidth = metrics.stringWidth(block.kind.label) +
             metrics.stringWidth("${block.lineCount} lines") +
             actionWidth +
@@ -168,33 +185,70 @@ class SemanticCardFoldRenderer(
                 (y + (h + pillMetrics.ascent - pillMetrics.descent) / 2.0).toFloat(),
             )
 
-            // Optional pencil icon button ("Add yourself") on unannotated blocks
+            // Optional pencil ("Add yourself") and AI generate icon buttons on unannotated blocks
             var rightBoundary = countX - 10.0
             if (!block.hasExplicitDescription) {
                 val editIcon = AllIcons.Actions.Edit
                 val btnH = pillH
-                val btnW = maxOf(btnH + 6.0, editIcon.iconWidth + 8.0)
-                val btnX = rightBoundary - btnW
-                val btnY = pillY
-                val btnBounds = RoundRectangle2D.Double(btnX, btnY, btnW, btnH, 6.0, 6.0)
+                val editBtnW = maxOf(btnH + 6.0, editIcon.iconWidth + 8.0)
+                val editBtnX = rightBoundary - editBtnW
+                val editBtnY = pillY
+                val editBtnBounds = RoundRectangle2D.Double(editBtnX, editBtnY, editBtnW, btnH, 6.0, 6.0)
                 g2.color = JBColor(Color(255, 255, 255, 210), Color(56, 66, 82))
-                g2.fill(btnBounds)
+                g2.fill(editBtnBounds)
                 g2.color = palette.border
-                g2.draw(btnBounds)
+                g2.draw(editBtnBounds)
 
-                val iconX = (btnX + (btnW - editIcon.iconWidth) / 2.0).toInt()
-                val iconY = (btnY + (btnH - editIcon.iconHeight) / 2.0).toInt()
-                editIcon.paintIcon(editor.contentComponent, g2, iconX, iconY)
+                val editIconX = (editBtnX + (editBtnW - editIcon.iconWidth) / 2.0).toInt()
+                val editIconY = (editBtnY + (btnH - editIcon.iconHeight) / 2.0).toInt()
+                editIcon.paintIcon(editor.contentComponent, g2, editIconX, editIconY)
 
                 relativeAddButtonBounds = Rectangle2D.Double(
-                    btnX - targetRegion.x - 4.0,
-                    btnY - targetRegion.y - 2.0,
-                    btnW + 8.0,
+                    editBtnX - targetRegion.x - 2.0,
+                    editBtnY - targetRegion.y - 2.0,
+                    editBtnW + 4.0,
                     btnH + 4.0,
                 )
-                rightBoundary = btnX - 10.0
+                rightBoundary = editBtnX - 6.0
+
+                // Compact AI Generate icon button (always icon-only, regardless of config state)
+                val genIcon = AllIcons.Actions.AiIntentionBulb
+                val genBtnW = if (isGenerating) {
+                    pillMetrics.stringWidth("...") + 14.0
+                } else {
+                    maxOf(btnH + 6.0, genIcon.iconWidth + 8.0)
+                }
+                val genBtnX = rightBoundary - genBtnW
+                val genBtnY = pillY
+                val genBtnBounds = RoundRectangle2D.Double(genBtnX, genBtnY, genBtnW, btnH, 6.0, 6.0)
+                g2.color = JBColor(Color(255, 255, 255, 210), Color(56, 66, 82))
+                g2.fill(genBtnBounds)
+                g2.color = palette.border
+                g2.draw(genBtnBounds)
+
+                if (isGenerating) {
+                    g2.color = palette.accent
+                    g2.drawString(
+                        "...",
+                        (genBtnX + 7.0).toFloat(),
+                        (genBtnY + (btnH + pillMetrics.ascent - pillMetrics.descent) / 2.0).toFloat(),
+                    )
+                } else {
+                    val genIconX = (genBtnX + (genBtnW - genIcon.iconWidth) / 2.0).toInt()
+                    val genIconY = (genBtnY + (btnH - genIcon.iconHeight) / 2.0).toInt()
+                    genIcon.paintIcon(editor.contentComponent, g2, genIconX, genIconY)
+                }
+
+                relativeGenerateButtonBounds = Rectangle2D.Double(
+                    genBtnX - targetRegion.x - 2.0,
+                    genBtnY - targetRegion.y - 2.0,
+                    genBtnW + 4.0,
+                    btnH + 4.0,
+                )
+                rightBoundary = genBtnX - 10.0
             } else {
                 relativeAddButtonBounds = null
+                relativeGenerateButtonBounds = null
             }
 
             // Summary text

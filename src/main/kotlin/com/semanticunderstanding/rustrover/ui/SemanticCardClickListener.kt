@@ -6,14 +6,19 @@ import com.intellij.openapi.editor.Editor
 import com.intellij.openapi.editor.event.EditorMouseEvent
 import com.intellij.openapi.editor.event.EditorMouseEventArea
 import com.intellij.openapi.editor.event.EditorMouseListener
+import com.intellij.openapi.options.ShowSettingsUtil
 import com.semanticunderstanding.rustrover.editor.AddYourselfActionHandler
+import com.semanticunderstanding.rustrover.editor.GenerateDescriptionActionHandler
 import com.semanticunderstanding.rustrover.editor.SemanticFoldingController
+import com.semanticunderstanding.rustrover.settings.SemanticUnderstandingConfigurable
+import com.semanticunderstanding.rustrover.settings.SemanticUnderstandingSettings
 import javax.swing.SwingUtilities
 
 /**
- * Handles mouse presses on collapsed [SemanticCardFoldRenderer] cards, routing clicks on
- * `+ Add yourself` to [AddYourselfActionHandler] and clicks elsewhere on the card to expand
- * by removing the [CustomFoldRegion].
+ * Handles mouse presses on collapsed [SemanticCardFoldRenderer] cards, routing clicks on:
+ * - Pencil icon -> [AddYourselfActionHandler]
+ * - Generate icon -> [GenerateDescriptionActionHandler] (or Settings if no model is configured)
+ * - Card body -> expands by removing the [CustomFoldRegion].
  */
 class SemanticCardClickListener(private val editor: Editor) : EditorMouseListener {
 
@@ -31,16 +36,30 @@ class SemanticCardClickListener(private val editor: Editor) : EditorMouseListene
         e.consume()
         consumeNextRelease = true
 
-        if (renderer.isAddYourselfHit(clicked, point)) {
-            ApplicationManager.getApplication().invokeLater {
-                if (!editor.isDisposed) {
-                    AddYourselfActionHandler.insertCommentAndFocus(editor, renderer.block, clicked)
+        when {
+            renderer.isAddYourselfHit(clicked, point) -> {
+                ApplicationManager.getApplication().invokeLater {
+                    if (!editor.isDisposed) {
+                        AddYourselfActionHandler.insertCommentAndFocus(editor, renderer.block, clicked)
+                    }
                 }
             }
-        } else {
-            ApplicationManager.getApplication().invokeLater {
-                if (!editor.isDisposed) {
-                    SemanticFoldingController.expandRegion(editor, clicked)
+            renderer.isGenerateHit(clicked, point) -> {
+                ApplicationManager.getApplication().invokeLater {
+                    if (editor.isDisposed) return@invokeLater
+                    if (SemanticUnderstandingSettings.getInstance().isModelConfigured()) {
+                        GenerateDescriptionActionHandler.generateAndInsert(editor, renderer.block, clicked)
+                    } else {
+                        ShowSettingsUtil.getInstance()
+                            .showSettingsDialog(editor.project, SemanticUnderstandingConfigurable::class.java)
+                    }
+                }
+            }
+            else -> {
+                ApplicationManager.getApplication().invokeLater {
+                    if (!editor.isDisposed) {
+                        SemanticFoldingController.expandRegion(editor, clicked)
+                    }
                 }
             }
         }

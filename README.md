@@ -47,3 +47,8 @@ Requirements: Java 21+ (or Gradle toolchain auto-provisioning via `./gradlew`).
 # Launch a RustRover sandbox with the plugin installed
 ./gradlew runIde
 ```
+
+## AI Usage
+
+This plugin was developed with intensive use of AI. Depending on the definition it was vibe coded.
+It is intented as a helper for me to better understand the code that an AI, an collegue or myself 2 weeks ago wrote. If this plugin is intended for more, it will be tested more and this paragraph will probably change.

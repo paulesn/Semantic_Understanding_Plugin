@@ -19,5 +19,13 @@
         <statusBarWidgetFactory
             id="com.semanticunderstanding.rustrover.SemanticFoldStatusBarWidget"
             implementation="com.semanticunderstanding.rustrover.ui.SemanticFoldStatusBarWidgetFactory"/>
+        <applicationConfigurable
+            parentId="tools"
+            instance="com.semanticunderstanding.rustrover.settings.SemanticUnderstandingConfigurable"
+            id="com.semanticunderstanding.rustrover.settings"
+            displayName="Semantic Understanding"/>
+        <notificationGroup
+            id="SemanticUnderstanding.Notifications"
+            displayType="BALLOON"/>
     </extensions>
 </idea-plugin>
