@@ -229,28 +229,23 @@ class SemanticCardFoldRenderer(
                 )
                 g2.drawLine((x + 12.0).toInt(), dividerY, (x + w - 12.0).toInt(), dividerY)
 
-                // Row 2: Semantic summary (or muted placeholder + AI/Edit action buttons when unannotated)
+                // Row 2: Semantic summary + Edit button (and AI Generate button when unannotated)
                 val row2Y = y + row1H
                 val row2H = h - row1H
                 val summaryX = x + 14.0
-                var row2RightBoundary = x + w - 12.0
-                if (!block.hasExplicitDescription) {
-                    val row2BtnH = (row2H - 6.0).coerceAtLeast(12.0)
-                    val row2BtnY = row2Y + (row2H - row2BtnH) / 2.0
-                    row2RightBoundary = paintActionButtons(
-                        g2 = g2,
-                        editor = editor,
-                        targetRegion = targetRegion,
-                        rightEdge = row2RightBoundary,
-                        btnY = row2BtnY,
-                        btnH = row2BtnH,
-                        pillFont = pillFont,
-                        palette = palette,
-                    )
-                } else {
-                    relativeAddButtonBounds = null
-                    relativeGenerateButtonBounds = null
-                }
+                val row2BtnH = (row2H - 6.0).coerceAtLeast(12.0)
+                val row2BtnY = row2Y + (row2H - row2BtnH) / 2.0
+                val row2RightBoundary = paintActionButtons(
+                    g2 = g2,
+                    editor = editor,
+                    targetRegion = targetRegion,
+                    rightEdge = x + w - 12.0,
+                    btnY = row2BtnY,
+                    btnH = row2BtnH,
+                    pillFont = pillFont,
+                    palette = palette,
+                    showGenerate = !block.hasExplicitDescription,
+                )
 
                 val maxSummaryW = (row2RightBoundary - summaryX).coerceAtLeast(20.0)
                 if (block.hasExplicitDescription) {
@@ -275,23 +270,18 @@ class SemanticCardFoldRenderer(
                     )
                 }
             } else {
-                // Single-line card: optional action buttons + summary text
-                var rightBoundary = countX - 10.0
-                if (!block.hasExplicitDescription) {
-                    rightBoundary = paintActionButtons(
-                        g2 = g2,
-                        editor = editor,
-                        targetRegion = targetRegion,
-                        rightEdge = rightBoundary,
-                        btnY = pillY,
-                        btnH = pillH,
-                        pillFont = pillFont,
-                        palette = palette,
-                    )
-                } else {
-                    relativeAddButtonBounds = null
-                    relativeGenerateButtonBounds = null
-                }
+                // Single-line card: Edit button (+ AI Generate when unannotated) + summary text
+                val rightBoundary = paintActionButtons(
+                    g2 = g2,
+                    editor = editor,
+                    targetRegion = targetRegion,
+                    rightEdge = countX - 10.0,
+                    btnY = pillY,
+                    btnH = pillH,
+                    pillFont = pillFont,
+                    palette = palette,
+                    showGenerate = !block.hasExplicitDescription,
+                )
 
                 g2.font = baseFont
                 val summaryMetrics = g2.fontMetrics
@@ -310,9 +300,9 @@ class SemanticCardFoldRenderer(
     }
 
     /**
-     * Paints the compact pencil ("Add yourself") and AI generate icon buttons right-aligned
-     * ending at [rightEdge], records their hit bounds relative to [targetRegion], and returns
-     * the remaining X boundary to the left of the buttons.
+     * Paints the compact pencil (Edit / "Add yourself") button and, when [showGenerate] is true,
+     * the AI generate icon button right-aligned ending at [rightEdge]. Records their hit bounds
+     * relative to [targetRegion] and returns the remaining X boundary to the left of the buttons.
      */
     private fun paintActionButtons(
         g2: Graphics2D,
@@ -323,6 +313,7 @@ class SemanticCardFoldRenderer(
         btnH: Double,
         pillFont: Font,
         palette: Palette,
+        showGenerate: Boolean,
     ): Double {
         g2.font = pillFont
         val pillMetrics = g2.fontMetrics
@@ -346,6 +337,11 @@ class SemanticCardFoldRenderer(
             editBtnW + 4.0,
             btnH + 4.0,
         )
+
+        if (!showGenerate) {
+            relativeGenerateButtonBounds = null
+            return editBtnX - 10.0
+        }
 
         val genIcon = AllIcons.Actions.AiIntentionBulb
         val genBtnW = if (isGenerating) {

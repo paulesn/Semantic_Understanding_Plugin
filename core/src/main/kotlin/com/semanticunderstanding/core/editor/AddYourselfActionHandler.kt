@@ -14,8 +14,10 @@ import com.semanticunderstanding.core.blocks.SemanticBlock
 object AddYourselfActionHandler {
 
     /**
-     * Expands [region] (removing the non-expandable [CustomFoldRegion]), inserts the comment
-     * template for [block] above the block's live start line, and focuses the caret.
+     * Expands [region] (removing the non-expandable [CustomFoldRegion]).
+     *
+     * If [block] already has a description, moves the caret to the end of its existing comment line
+     * for immediate editing; otherwise inserts a new indented comment template above the block.
      */
     fun insertCommentAndFocus(editor: Editor, block: SemanticBlock, region: CustomFoldRegion? = null) {
         val project = editor.project ?: return
@@ -31,6 +33,14 @@ object AddYourselfActionHandler {
 
         if (region != null && region.isValid) {
             SemanticFoldingController.expandRegion(editor, region)
+        }
+
+        if (block.hasExplicitDescription) {
+            val lineEndOffset = document.getLineEndOffset(targetLine)
+            editor.caretModel.moveToOffset(lineEndOffset)
+            editor.scrollingModel.scrollToCaret(ScrollType.CENTER_UP)
+            editor.contentComponent.requestFocusInWindow()
+            return
         }
 
         val targetOffset = document.getLineStartOffset(targetLine)
