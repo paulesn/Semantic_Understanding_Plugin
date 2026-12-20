@@ -1,0 +1,7 @@
+<idea-plugin>
+    <!-- Register KotlinSemanticLanguageSupport once implemented:
+    <extensions defaultExtensionNs="com.semanticunderstanding">
+        <languageSupport implementation="com.semanticunderstanding.lang.kotlin.KotlinSemanticLanguageSupport"/>
+    </extensions>
+    -->
+</idea-plugin>

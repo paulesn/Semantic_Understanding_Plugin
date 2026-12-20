@@ -1,0 +1,7 @@
+<idea-plugin>
+    <!-- Register PythonSemanticLanguageSupport once implemented:
+    <extensions defaultExtensionNs="com.semanticunderstanding">
+        <languageSupport implementation="com.semanticunderstanding.lang.python.PythonSemanticLanguageSupport"/>
+    </extensions>
+    -->
+</idea-plugin>

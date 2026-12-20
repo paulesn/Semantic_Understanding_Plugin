@@ -1,0 +1,7 @@
+<idea-plugin>
+    <!-- Register TsJsSemanticLanguageSupport once implemented:
+    <extensions defaultExtensionNs="com.semanticunderstanding">
+        <languageSupport implementation="com.semanticunderstanding.lang.tsjs.TsJsSemanticLanguageSupport"/>
+    </extensions>
+    -->
+</idea-plugin>
