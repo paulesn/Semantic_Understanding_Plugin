@@ -135,6 +135,8 @@ class SemanticUnderstandingConfigurable : SearchableConfigurable {
         testButton.isEnabled = false
         testStatusLabel.foreground = JBColor.GRAY
         testStatusLabel.text = "Testing connection..."
+        testStatusLabel.toolTipText = null
+        val modalityState = com.intellij.openapi.application.ModalityState.stateForComponent(testButton)
 
         ApplicationManager.getApplication().executeOnPooledThread {
             val result = LlmClient.testConnection(
@@ -145,19 +147,22 @@ class SemanticUnderstandingConfigurable : SearchableConfigurable {
                     apiKey = apiKey,
                 )
             )
-            ApplicationManager.getApplication().invokeLater {
+            ApplicationManager.getApplication().invokeLater({
                 testButton.isEnabled = true
                 result.fold(
                     onSuccess = {
                         testStatusLabel.foreground = JBColor(0x1E7E34, 0x62C462)
                         testStatusLabel.text = "Connected successfully."
+                        testStatusLabel.toolTipText = null
                     },
                     onFailure = { err ->
+                        val msg = err.message ?: err.javaClass.simpleName
                         testStatusLabel.foreground = JBColor.RED
-                        testStatusLabel.text = err.message?.take(100) ?: "Connection failed."
+                        testStatusLabel.text = msg.take(100)
+                        testStatusLabel.toolTipText = msg
                     },
                 )
-            }
+            }, modalityState)
         }
     }
 

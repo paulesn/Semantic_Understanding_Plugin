@@ -31,18 +31,23 @@ object LlmClient {
 
     private val gson = Gson()
     private val httpClient: HttpClient = HttpClient.newBuilder()
+        .version(HttpClient.Version.HTTP_1_1)
         .connectTimeout(Duration.ofSeconds(10))
         .build()
 
     /**
      * Calls the configured LLM endpoint with [prompt] and returns the raw generated text.
      */
-    fun generate(config: LlmConfig, prompt: PromptMessages): Result<String> = runCatching {
+    fun generate(
+        config: LlmConfig,
+        prompt: PromptMessages,
+        timeoutSeconds: Long = 60,
+    ): Result<String> = runCatching {
         val uri = buildEndpointUri(config)
         val body = buildRequestBody(config, prompt)
 
         val requestBuilder = HttpRequest.newBuilder(uri)
-            .timeout(Duration.ofSeconds(30))
+            .timeout(Duration.ofSeconds(timeoutSeconds))
             .header("Content-Type", "application/json")
             .POST(HttpRequest.BodyPublishers.ofString(body, StandardCharsets.UTF_8))
 
