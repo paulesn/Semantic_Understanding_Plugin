@@ -35,4 +35,26 @@
             id="SemanticUnderstanding.Notifications"
             displayType="BALLOON"/>
     </extensions>
+
+    <actions>
+        <action
+            id="com.semanticunderstanding.core.editor.CollectAsSemanticBlockAction"
+            class="com.semanticunderstanding.core.editor.CollectAsSemanticBlockAction"
+            text="Collect as Semantic Block"
+            description="Wrap highlighted code in a virtual semantic block (@step / @end)"
+            icon="AllIcons.Actions.Edit">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </action>
+        <action
+            id="com.semanticunderstanding.core.editor.CollectAsSemanticBlockWithAiAction"
+            class="com.semanticunderstanding.core.editor.CollectAsSemanticBlockWithAiAction"
+            text="Collect as Semantic Block with AI"
+            description="Wrap highlighted code in a virtual semantic block with an AI-generated summary"
+            icon="AllIcons.Actions.AiIntentionBulb">
+            <add-to-group
+                group-id="EditorPopupMenu"
+                anchor="after"
+                relative-to-action="com.semanticunderstanding.core.editor.CollectAsSemanticBlockAction"/>
+        </action>
+    </actions>
 </idea-plugin>
