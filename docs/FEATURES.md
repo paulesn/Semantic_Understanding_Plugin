@@ -127,3 +127,10 @@ Separates inline commentary from code lines so long comments never push the main
 - Implement **Exit-Point Gutter Markers** (`LineMarkerProvider` / gutter renderer for `?`, `return`, `break`, `continue`).
 - Implement **Progressive "Fade Unrelated Code" Mode** (editor highlighter / range dimming driven by Rust PSI reference resolution).
 - Implement **Drag-and-Drop Block Reordering** via a grip handle on collapsed semantic block cards (moving the entire block and its comments atomically via `WriteCommandAction`).
+
+---
+
+## 7. Future / Backlog TODOs
+- **Two-Line Header Cards:** Render structural blocks such as functions, structs/classes, and `impl` blocks as 2-line-high cards showing both the declaration header/signature and the semantic summary.
+- **Provider Setup Wizards:** Add guided setup wizards in Settings for the most common local and cloud LLM providers (e.g., Ollama, LM Studio, OpenAI, Anthropic, Google Gemini) with automatic model discovery.
+- **Multi-Language & Cross-IDE Expansion:** Expand support to additional languages (Java, Kotlin, C++, TypeScript) across JetBrains IDEs, and explore plugin variants for other IDEs such as VS Code.
