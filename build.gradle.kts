@@ -1,20 +1,30 @@
-import org.jetbrains.intellij.platform.gradle.TestFrameworkType
-
 plugins {
     id("java")
     id("org.jetbrains.kotlin.jvm") version "2.3.21"
     id("org.jetbrains.intellij.platform") version "2.20.1"
 }
 
-group = providers.gradleProperty("pluginGroup").get()
-version = providers.gradleProperty("pluginVersion").get()
+val activeLanguages = providers.gradleProperty("includeLanguages")
+    .orElse("rust")
+    .get()
+    .split(",")
+    .map { it.trim() }
+    .filter { it.isNotEmpty() }
+
+allprojects {
+    group = providers.gradleProperty("pluginGroup").get()
+    version = providers.gradleProperty("pluginVersion").get()
+
+    repositories {
+        mavenCentral()
+    }
+}
 
 kotlin {
     jvmToolchain(21)
 }
 
 repositories {
-    mavenCentral()
     intellijPlatform {
         defaultRepositories()
     }
@@ -27,13 +37,11 @@ dependencies {
             providers.gradleProperty("platformVersion").get(),
         )
 
-        // RustRover bundles the JetBrains Rust language plugin
-        bundledPlugin("com.jetbrains.rust")
-
-        testFramework(TestFrameworkType.Platform)
+        pluginComposedModule(implementation(project(":core")))
+        activeLanguages.forEach { lang ->
+            pluginComposedModule(implementation(project(":languages:$lang")))
+        }
     }
-
-    testImplementation("junit:junit:4.13.2")
 }
 
 intellijPlatform {
@@ -53,9 +61,5 @@ tasks {
     withType<JavaCompile> {
         sourceCompatibility = "21"
         targetCompatibility = "21"
-    }
-
-    test {
-        useJUnit()
     }
 }

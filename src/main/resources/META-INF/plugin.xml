@@ -1,28 +1,35 @@
 <idea-plugin>
-    <id>com.semanticunderstanding.rustrover</id>
+    <id>com.semanticunderstanding</id>
     <name>Semantic Understanding</name>
     <vendor>Semantic Understanding</vendor>
 
     <description><![CDATA[
-        Understanding-first developer tools for RustRover: semantic block folding,
-        comment-delimited virtual blocks, and code comprehension aids.
+        Understanding-first developer tools for JetBrains IDEs: semantic block folding,
+        comment-delimited virtual blocks, AI-assisted summaries, and code comprehension aids.
     ]]></description>
 
     <depends>com.intellij.modules.platform</depends>
-    <depends>com.jetbrains.rust</depends>
+    <depends optional="true" config-file="semantic-understanding-rust.xml">com.jetbrains.rust</depends>
+
+    <extensionPoints>
+        <extensionPoint
+            qualifiedName="com.semanticunderstanding.languageSupport"
+            interface="com.semanticunderstanding.core.lang.SemanticLanguageSupport"
+            dynamic="true"/>
+    </extensionPoints>
 
     <extensions defaultExtensionNs="com.intellij">
         <projectService
-            serviceImplementation="com.semanticunderstanding.rustrover.SemanticUnderstandingService"/>
+            serviceImplementation="com.semanticunderstanding.core.SemanticUnderstandingService"/>
         <postStartupActivity
-            implementation="com.semanticunderstanding.rustrover.editor.SemanticUnderstandingStartupActivity"/>
+            implementation="com.semanticunderstanding.core.editor.SemanticUnderstandingStartupActivity"/>
         <statusBarWidgetFactory
-            id="com.semanticunderstanding.rustrover.SemanticFoldStatusBarWidget"
-            implementation="com.semanticunderstanding.rustrover.ui.SemanticFoldStatusBarWidgetFactory"/>
+            id="com.semanticunderstanding.SemanticFoldStatusBarWidget"
+            implementation="com.semanticunderstanding.core.ui.SemanticFoldStatusBarWidgetFactory"/>
         <applicationConfigurable
             parentId="tools"
-            instance="com.semanticunderstanding.rustrover.settings.SemanticUnderstandingConfigurable"
-            id="com.semanticunderstanding.rustrover.settings"
+            instance="com.semanticunderstanding.core.settings.SemanticUnderstandingConfigurable"
+            id="com.semanticunderstanding.settings"
             displayName="Semantic Understanding"/>
         <notificationGroup
             id="SemanticUnderstanding.Notifications"

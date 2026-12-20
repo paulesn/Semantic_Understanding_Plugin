@@ -1,0 +1,5 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.semanticunderstanding">
+        <languageSupport implementation="com.semanticunderstanding.lang.rust.RustSemanticLanguageSupport"/>
+    </extensions>
+</idea-plugin>

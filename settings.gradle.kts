@@ -3,3 +3,16 @@ plugins {
 }
 
 rootProject.name = "semantic-understanding-plugin"
+
+include(":core")
+
+val activeLanguages = providers.gradleProperty("includeLanguages")
+    .orElse("rust")
+    .get()
+    .split(",")
+    .map { it.trim() }
+    .filter { it.isNotEmpty() }
+
+activeLanguages.forEach { lang ->
+    include(":languages:$lang")
+}
