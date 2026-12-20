@@ -21,19 +21,55 @@ data class LlmConfig(
     val baseUrl: String,
     val modelName: String,
     val apiKey: String?,
+    val sessionId: String? = null,
 )
 
 /**
- * Lightweight HTTP client supporting OpenAI-compatible (including Ollama/LM Studio),
+ * Lightweight HTTP client supporting OpenCode Go, OpenAI-compatible (including Ollama/LM Studio),
  * Anthropic, and Google Gemini chat/generation endpoints using Java 21's [HttpClient].
  */
 object LlmClient {
 
     private val gson = Gson()
+    private val defaultSessionId: String = "ses_${java.util.UUID.randomUUID().toString().replace("-", "")}"
     private val httpClient: HttpClient = HttpClient.newBuilder()
         .version(HttpClient.Version.HTTP_1_1)
         .connectTimeout(Duration.ofSeconds(10))
         .build()
+
+    /**
+     * Builds the HTTP headers required for [config], including `x-opencode-session` for OpenCode Go.
+     */
+    fun buildHeaders(config: LlmConfig): Map<String, String> {
+        val headers = linkedMapOf("Content-Type" to "application/json")
+        val apiKey = config.apiKey?.trim().orEmpty()
+        when (config.providerType) {
+            LlmProviderType.OPENCODE_GO,
+            LlmProviderType.OPENAI_COMPATIBLE,
+            -> {
+                if (apiKey.isNotEmpty()) {
+                    headers["Authorization"] = "Bearer $apiKey"
+                }
+            }
+            LlmProviderType.ANTHROPIC -> {
+                if (apiKey.isNotEmpty()) {
+                    headers["x-api-key"] = apiKey
+                }
+                headers["anthropic-version"] = "2023-06-01"
+            }
+            LlmProviderType.GEMINI -> {
+                if (apiKey.isNotEmpty()) {
+                    headers["x-goog-api-key"] = apiKey
+                }
+            }
+        }
+        if (config.providerType == LlmProviderType.OPENCODE_GO ||
+            config.baseUrl.contains("opencode.ai", ignoreCase = true)
+        ) {
+            headers["x-opencode-session"] = config.sessionId?.trim()?.takeIf { it.isNotEmpty() } ?: defaultSessionId
+        }
+        return headers
+    }
 
     /**
      * Calls the configured LLM endpoint with [prompt] and returns the raw generated text.
@@ -48,29 +84,10 @@ object LlmClient {
 
         val requestBuilder = HttpRequest.newBuilder(uri)
             .timeout(Duration.ofSeconds(timeoutSeconds))
-            .header("Content-Type", "application/json")
             .POST(HttpRequest.BodyPublishers.ofString(body, StandardCharsets.UTF_8))
 
-        val apiKey = config.apiKey?.trim().orEmpty()
-        when (config.providerType) {
-            LlmProviderType.OPENCODE_GO,
-            LlmProviderType.OPENAI_COMPATIBLE,
-            -> {
-                if (apiKey.isNotEmpty()) {
-                    requestBuilder.header("Authorization", "Bearer $apiKey")
-                }
-            }
-            LlmProviderType.ANTHROPIC -> {
-                if (apiKey.isNotEmpty()) {
-                    requestBuilder.header("x-api-key", apiKey)
-                }
-                requestBuilder.header("anthropic-version", "2023-06-01")
-            }
-            LlmProviderType.GEMINI -> {
-                if (apiKey.isNotEmpty()) {
-                    requestBuilder.header("x-goog-api-key", apiKey)
-                }
-            }
+        buildHeaders(config).forEach { (name, value) ->
+            requestBuilder.header(name, value)
         }
 
         val response = httpClient.send(requestBuilder.build(), HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8))

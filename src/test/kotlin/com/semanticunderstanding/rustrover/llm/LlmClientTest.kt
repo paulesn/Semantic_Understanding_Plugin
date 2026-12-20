@@ -78,7 +78,7 @@ class LlmClientTest {
     }
 
     @Test
-    fun `builds OpenCode Go chat and models URIs and parses model catalog`() {
+    fun `builds OpenCode Go chat and models URIs, headers, and parses model catalog`() {
         val cfg = LlmConfig(
             LlmProviderType.OPENCODE_GO,
             "https://opencode.ai/zen/go/v1",
@@ -87,6 +87,10 @@ class LlmClientTest {
         )
         assertEquals("https://opencode.ai/zen/go/v1/chat/completions", LlmClient.buildEndpointUri(cfg).toString())
         assertEquals("https://opencode.ai/zen/go/v1/models", LlmClient.buildModelsUri(cfg).toString())
+
+        val headers = LlmClient.buildHeaders(cfg)
+        assertEquals("Bearer oc_sk_key", headers["Authorization"])
+        assertTrue(headers["x-opencode-session"].orEmpty().startsWith("ses_"))
 
         val catalogJson = """{"object":"list","data":[{"id":"deepseek-v4.1-flash"},{"id":"glm-5.3"}]}"""
         assertEquals(listOf("deepseek-v4.1-flash", "glm-5.3"), LlmClient.parseModelsList(catalogJson))
