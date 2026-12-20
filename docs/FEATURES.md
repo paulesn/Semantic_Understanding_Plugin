@@ -132,5 +132,44 @@ Separates inline commentary from code lines so long comments never push the main
 
 ## 7. Future / Backlog TODOs
 - **Two-Line Header Cards:** Render structural blocks such as functions, structs/classes, and `impl` blocks as 2-line-high cards showing both the declaration header/signature and the semantic summary.
+- **Annotation Icons on Block Cards:** Display compact icons on folded semantic block cards representing annotations/decorators/attributes relevant to that block (e.g., `@Transactional`, `@Async`, `@lru_cache`, `@Composable`, `#[test]`, or side-effect markers) so behavioral metadata stays visible without cluttering the card text.
 - **Provider Setup Wizards:** Add guided setup wizards in Settings for the most common local and cloud LLM providers (e.g., Ollama, LM Studio, OpenAI, Anthropic, Google Gemini) with automatic model discovery.
-- **Multi-Language & Cross-IDE Expansion:** Expand support to additional languages (Java, Kotlin, C++, TypeScript) across JetBrains IDEs, and explore plugin variants for other IDEs such as VS Code.
+- **Multi-Language & Cross-IDE Expansion:** Expand support to additional languages across JetBrains IDEs (CLion, IntelliJ IDEA, PyCharm, WebStorm), and explore plugin variants for other IDEs such as VS Code.
+  - **Core Generalizations:**
+    - Generalize `CommentTemplate` and `SemanticBlockParser` for language-aware comment syntax (`//`, `#`, `/** ... */`, `{/* ... */}`, and inside-body insertion for Python docstrings).
+    - Add optional metadata `badges: List<String>` on `SemanticBlock` to surface annotations, dispatchers, or dependency arrays without exploding `SemanticBlockKind`.
+    - Add new `SemanticBlockKind` values: `ASYNC`, `RESOURCE` (RAII / `with` / `try-with-resources`), `TYPE` (`class` / `interface` / `type`), `PREPROCESSOR`, and `DSL`.
+    - Introduce an IntelliJ `LanguageExtension` SPI registered via `<depends optional="true" config-file="...">` in `plugin.xml` to replace direct `RustPsiBlockExtractor` calls.
+  - **C++:**
+    - Recognize intentional bare RAII/lock-guard `{ ... }` blocks as `RESOURCE` / `SCOPE` cards (alongside scope-free `// @step` / `// @end`).
+    - Resolve Doxygen comments (`///`, `/** */`) from header files (`.h`/`.hpp`) onto `.cpp` definitions.
+    - Fold preprocessor branches (`#ifdef` / `#if` / `#else` / `#endif`) into labeled `PREPROCESSOR` cards.
+    - Absorb/summarize multi-line `template <...> requires (...)` and SFINAE headers.
+    - Exit-point gutter markers for `throw`, `co_return`, `co_await`, `goto`, and early-return macros (e.g., `RETURN_IF_ERROR(...)`).
+  - **Kotlin:**
+    - Fold multi-line scope functions (`let`, `apply`, `run`, `also`, `with`, `runCatching`) and trailing-lambda DSLs (Compose, Ktor, Gradle) into `DSL` / `FLOW` cards.
+    - Surface coroutine builders and context switches (`launch`, `async`, `coroutineScope`, `flow { ... }`, `withContext(Dispatchers.IO)`) as `ASYNC` / `IO` cards with dispatcher/scope badges.
+    - Exit-point gutter markers for Elvis early exits (`?: return`, `?: throw`) and labeled jumps (`return@forEach`, `break@outer`).
+    - Dedicated cards for `init` blocks, `companion object`, and multi-line `by lazy { ... }` delegates.
+    - KDoc (`/** ... */`) absorption and hover rendering for `@param`, `@return`, `@throws`.
+  - **Java:**
+    - Absorb annotation stacks (`@Transactional`, `@PreAuthorize`, `@Async`, `@Cacheable`) into cards with badges/icons, and place inserted Javadoc **above** the annotation stack.
+    - Fold multi-line `.stream()...collect(...)` pipelines and anonymous inner classes as `TRANSFORM` / `CLOSURE` cards.
+    - Treat `try-with-resources` and multi-catch blocks as `RESOURCE` / `ERROR` cards with managed resource summaries on hover.
+    - Cards for `static { ... }` initializers and pattern-matching `switch` expressions (`FLOW`).
+    - Exit-point gutter markers for `throw` (checked vs. unchecked), `return`, labeled `break`/`continue`, and `finally` blocks.
+  - **Python:**
+    - Read inner docstrings (`"""..."""`) from the first statement inside `def`/`class`/module, and insert generated/`+ Add yourself` docstrings inside the body below the signature.
+    - Indentation-aware `# @step` / `# @end` blocks and drag-and-drop normalization.
+    - Treat `with` / `async with` context managers as `RESOURCE` / `SCOPE` cards.
+    - Surface decorators (`@dataclass`, `@lru_cache`, `@app.route`, `@pytest.fixture`) as badges/icons on folded cards.
+    - Distinct exit/suspension gutter markers for `yield` / `yield from` alongside `return`, `raise`, and `await`.
+    - Explicit labels for `try ... except ... else ... finally` (`else (no exception)`) and `for ... else` (`else (no break)`).
+    - Fold multi-line list/dict/set comprehensions as `TRANSFORM` cards.
+  - **TypeScript / JavaScript:**
+    - Classify named arrow functions assigned to `const`/`let` as `FUNCTION` (not `CLOSURE`) and attach JSDoc from above the declaration.
+    - React/JSX/TSX support: fold `useEffect`/`useMemo`/`useCallback` with dependency-array badges, use `{/* @step: ... */}` / `{/* @end */}` inside JSX, and fold conditional JSX blocks as `FLOW` cards.
+    - Fold `.then().catch().finally()` chains and `Promise.all([...])` blocks as `ASYNC` / `TRANSFORM` cards; gutter markers for `await`, `throw`, and `Promise.reject`.
+    - Allow folding large multi-line object literals/configs/schemas (Redux slices, Zod schemas, route tables).
+    - Fold complex `type`, `interface`, conditional, and mapped types as `TYPE` cards with JSDoc summaries.
+
