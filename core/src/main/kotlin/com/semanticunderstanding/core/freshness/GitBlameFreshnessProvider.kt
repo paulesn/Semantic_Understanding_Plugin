@@ -25,29 +25,43 @@ object GitBlameFreshnessProvider {
     private val headerLineRegex = Regex("""^([0-9a-f]{40})\s+\d+\s+(\d+)(?:\s+\d+)?$""")
 
     /**
+     * Result of a non-blocking git blame lookup.
+     *
+     * @property isLoaded `true` once the background `git blame` attempt has finished (even if the
+     *   file is untracked or outside a git repository, in which case [lineTimestamps] is `null`).
+     * @property lineTimestamps 1-based line number to epoch-second commit timestamp map, or `null`.
+     */
+    data class BlameLookupResult(
+        val isLoaded: Boolean,
+        val lineTimestamps: Map<Int, Long>?,
+    )
+
+    /**
      * Returns cached 1-based line timestamps for [absoluteFilePath] at [modificationStamp], or
-     * triggers an asynchronous background `git blame` and invokes [onReady] on EDT once complete.
+     * triggers an asynchronous background `git blame --contents -` on [documentText] and invokes
+     * [onReady] on EDT once complete.
      */
     fun getCachedOrLoadAsync(
         project: Project,
         absoluteFilePath: String,
         modificationStamp: Long,
+        documentText: String,
         onReady: () -> Unit,
-    ): Map<Int, Long>? {
+    ): BlameLookupResult {
         val key = CacheKey(absoluteFilePath, modificationStamp)
-        cache[key]?.let { return it.lineTimestamps }
+        cache[key]?.let { return BlameLookupResult(isLoaded = true, lineTimestamps = it.lineTimestamps) }
 
         if (inFlight.add(key)) {
             val basePath = project.basePath
             ApplicationManager.getApplication().executeOnPooledThread {
                 try {
                     val result = if (basePath != null) {
-                        runGitBlame(Path.of(basePath), Path.of(absoluteFilePath))
+                        runGitBlame(Path.of(basePath), Path.of(absoluteFilePath), documentText)
                     } else {
                         null
                     }
                     cache[key] = CacheEntry(result)
-                    if (result != null && !project.isDisposed) {
+                    if (!project.isDisposed) {
                         ApplicationManager.getApplication().invokeLater {
                             if (!project.isDisposed) onReady()
                         }
@@ -57,7 +71,7 @@ object GitBlameFreshnessProvider {
                 }
             }
         }
-        return null
+        return BlameLookupResult(isLoaded = false, lineTimestamps = null)
     }
 
     /**
@@ -112,18 +126,29 @@ object GitBlameFreshnessProvider {
         return result
     }
 
-    private fun runGitBlame(repoDir: Path, filePath: Path): Map<Int, Long>? {
+    private fun runGitBlame(repoDir: Path, filePath: Path, documentText: String): Map<Int, Long>? {
         return runCatching {
+            val targetPath = runCatching {
+                repoDir.relativize(filePath).toString().replace('\\', '/')
+            }.getOrDefault(filePath.toString())
+
             val process = ProcessBuilder(
                 "git",
                 "blame",
                 "--line-porcelain",
+                "--contents",
+                "-",
                 "--",
-                filePath.toString(),
+                targetPath,
             )
                 .directory(repoDir.toFile())
                 .redirectErrorStream(false)
                 .start()
+
+            process.outputStream.use { out ->
+                out.write(documentText.toByteArray(StandardCharsets.UTF_8))
+                out.flush()
+            }
 
             val stdout = process.inputStream.readBytes().toString(StandardCharsets.UTF_8)
             val finished = process.waitFor(8, TimeUnit.SECONDS)

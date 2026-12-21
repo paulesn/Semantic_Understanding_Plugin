@@ -37,8 +37,7 @@ object SemanticFreshnessEvaluator {
         val keys = BlockContentHasher.computeIdentityKeys(relativePath, blocks)
         val store = SemanticHashStore.getInstance(project)
 
-        var blameTimestamps: Map<Int, Long>? = null
-        var blameChecked = false
+        var blameResult: GitBlameFreshnessProvider.BlameLookupResult? = null
 
         return blocks.mapIndexed { index, block ->
             if (!block.hasExplicitDescription) {
@@ -53,20 +52,31 @@ object SemanticFreshnessEvaluator {
             val status = if (storedHash != null) {
                 if (storedHash == currentBodyHash) FreshnessStatus.FRESH else FreshnessStatus.STALE
             } else {
-                if (!blameChecked) {
-                    blameChecked = true
-                    blameTimestamps = GitBlameFreshnessProvider.getCachedOrLoadAsync(
+                if (blameResult == null) {
+                    blameResult = GitBlameFreshnessProvider.getCachedOrLoadAsync(
                         project = project,
                         absoluteFilePath = file.path,
                         modificationStamp = editor.document.modificationStamp,
+                        documentText = editor.document.text,
                         onReady = onAsyncBlameReady,
                     )
                 }
-                val timestamps = blameTimestamps
-                if (timestamps != null) {
-                    GitBlameFreshnessProvider.evaluateFreshness(timestamps, commentRange, bodyRange)
-                } else {
+                val lookup = blameResult!!
+                if (!lookup.isLoaded) {
                     FreshnessStatus.FRESH
+                } else {
+                    val timestamps = lookup.lineTimestamps
+                    val evaluated = if (timestamps != null) {
+                        GitBlameFreshnessProvider.evaluateFreshness(timestamps, commentRange, bodyRange)
+                    } else {
+                        FreshnessStatus.FRESH
+                    }
+                    // Record baseline hash for hand-written comments that are currently fresh
+                    // so subsequent edits to the code body immediately flag them as stale.
+                    if (evaluated == FreshnessStatus.FRESH) {
+                        store.markFresh(key, currentBodyHash)
+                    }
+                    evaluated
                 }
             }
 

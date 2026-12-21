@@ -74,4 +74,21 @@ class BlockContentHasherTest {
         assertEquals(1, keys[1].occurrenceIndex)
         assertNotEquals(keys[0].toStorageKey(), keys[1].toStorageKey())
     }
+
+    @Test
+    fun `splits multi-line JavaDoc and KDoc blocks from body lines`() {
+        val lines = listOf(
+            "/**",
+            " * Validates request payload.",
+            " */",
+            "fun validate(): Boolean {",
+            "    return true",
+            "}",
+        )
+        val block = SemanticBlock(0, 5, "Validates request payload.", "", SemanticBlockKind.FUNCTION, 0)
+
+        val (commentRange, bodyRange) = BlockContentHasher.splitCommentAndBodyLines(block, lines, CommentSyntax.C_STYLE)
+        assertEquals(0..2, commentRange)
+        assertEquals(3..5, bodyRange)
+    }
 }

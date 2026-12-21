@@ -29,16 +29,35 @@ object BlockContentHasher {
 
         var lastCommentLine = start - 1
         var line = start
+        var inBlockDoc = false
         while (line <= end) {
             val trimmed = lines[line].trim()
-            val isComment = commentSyntax.extractCommentBody(trimmed) != null
-            if (isComment) {
+            if (inBlockDoc) {
                 lastCommentLine = line
+                if (trimmed.contains("*/")) {
+                    inBlockDoc = false
+                }
                 line++
-            } else if (trimmed.isEmpty() && lastCommentLine >= start) {
-                line++
-            } else {
-                break
+                continue
+            }
+            val isLineComment = commentSyntax.extractCommentBody(trimmed) != null
+            val isBlockDocStart = trimmed.startsWith("/**")
+            when {
+                isLineComment -> {
+                    lastCommentLine = line
+                    line++
+                }
+                isBlockDocStart -> {
+                    lastCommentLine = line
+                    if (!trimmed.contains("*/")) {
+                        inBlockDoc = true
+                    }
+                    line++
+                }
+                trimmed.isEmpty() && lastCommentLine >= start -> {
+                    line++
+                }
+                else -> break
             }
         }
 
@@ -58,10 +77,19 @@ object BlockContentHasher {
     ): String {
         if (bodyRange.isEmpty() || lines.isEmpty()) return sha256Prefix12("")
         val normalized = buildString {
+            var inBlockComment = false
             for (idx in bodyRange) {
                 if (idx !in lines.indices) continue
                 val trimmed = lines[idx].trim()
                 if (trimmed.isEmpty()) continue
+                if (inBlockComment) {
+                    if (trimmed.contains("*/")) inBlockComment = false
+                    continue
+                }
+                if (trimmed.startsWith("/*")) {
+                    if (!trimmed.contains("*/")) inBlockComment = true
+                    continue
+                }
                 val commentBody = commentSyntax.extractCommentBody(trimmed)
                 if (commentBody != null) {
                     if (endMarkerRegex.matches(commentBody)) continue
