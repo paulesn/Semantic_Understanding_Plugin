@@ -18,23 +18,45 @@ import java.awt.Point
  * the mouse over a collapsed [SemanticCardFoldRenderer] card, or the full raw annotations
  * anchored directly to an annotation icon chip when hovering over an icon.
  */
-class SemanticBlockHoverListener(private val editor: Editor) : EditorMouseMotionListener {
+class SemanticBlockHoverListener(
+    private val editor: Editor,
+    private val dragHandler: SemanticCardDragHandler? = null,
+) : EditorMouseMotionListener {
 
     private var lastHoveredRegion: CustomFoldRegion? = null
     private var lastHoveredBadgeAnnotations: List<String>? = null
     private var activeBalloon: Balloon? = null
 
+    override fun mouseDragged(e: EditorMouseEvent) {
+        if (dragHandler?.isDragging == true) {
+            hideActiveBalloon()
+            dragHandler.onMouseDragged(e)
+        }
+    }
+
     override fun mouseMoved(e: EditorMouseEvent) {
+        if (dragHandler?.isDragging == true) {
+            hideActiveBalloon()
+            return
+        }
+
         val point = e.mouseEvent.point
         val hovered = findCardAt(e, point)
+        val renderer = hovered?.renderer as? SemanticCardFoldRenderer
+        val overDragHandle = hovered != null && renderer != null && renderer.isDragHandleHit(hovered, point)
 
-        if (hovered != null) {
+        if (overDragHandle) {
+            editor.contentComponent.cursor = Cursor.getPredefinedCursor(Cursor.MOVE_CURSOR)
+            lastHoveredRegion = hovered
+            lastHoveredBadgeAnnotations = null
+            hideActiveBalloon()
+            return
+        } else if (hovered != null) {
             editor.contentComponent.cursor = Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)
         } else if (lastHoveredRegion != null) {
             editor.contentComponent.cursor = Cursor.getDefaultCursor()
         }
 
-        val renderer = hovered?.renderer as? SemanticCardFoldRenderer
         val badgeInfo = if (hovered != null && renderer != null) {
             renderer.findHoveredBadgeInfo(hovered, point)
         } else {

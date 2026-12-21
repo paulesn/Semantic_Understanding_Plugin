@@ -23,6 +23,7 @@ import com.semanticunderstanding.core.settings.SemanticUnderstandingSettings
 import com.semanticunderstanding.core.split.SplitCommentController
 import com.semanticunderstanding.core.ui.SemanticBlockHoverListener
 import com.semanticunderstanding.core.ui.SemanticCardClickListener
+import com.semanticunderstanding.core.ui.SemanticCardDragHandler
 import com.semanticunderstanding.core.ui.SemanticCardFoldRenderer
 
 /**
@@ -40,10 +41,12 @@ import com.semanticunderstanding.core.ui.SemanticCardFoldRenderer
 class SemanticFoldingController(private val editor: Editor) : Disposable {
 
     private val alarm = Alarm(Alarm.ThreadToUse.SWING_THREAD, this)
-    private val hoverListener = SemanticBlockHoverListener(editor)
-    private val clickListener = SemanticCardClickListener(editor)
+    private val dragHandler = SemanticCardDragHandler(editor)
+    private val hoverListener = SemanticBlockHoverListener(editor, dragHandler)
+    private val clickListener = SemanticCardClickListener(editor, dragHandler)
 
     private var isUpdating = false
+    private var hasRestoredPersistedFolds = false
     private val pendingCollapsedRegions = mutableListOf<FoldRegion>()
     private val managedVirtualFolds = mutableSetOf<FoldRegion>()
 
@@ -75,7 +78,8 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
     }
 
     /**
-     * Attaches listeners to [editor] and synchronizes virtual fold handles (all expanded by default).
+     * Attaches listeners to [editor] and synchronizes virtual fold handles (restoring any
+     * previously persisted collapsed semantic cards for this file).
      */
     fun install() {
         editor.addEditorMouseMotionListener(hoverListener, this)
@@ -95,8 +99,8 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
     }
 
     /**
-     * Refreshes virtual fold handles (keeping everything expanded unless already collapsed
-     * into a semantic card) and updates any currently collapsed cards after edits.
+     * Refreshes virtual fold handles (restoring persisted collapsed cards on first sync)
+     * and updates any currently collapsed cards after edits.
      */
     fun syncFolding() {
         val blocks = extractAllBlocks()
@@ -110,6 +114,14 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
             val collapsedRanges = activeCards.mapTo(mutableSetOf()) { region ->
                 val b = (region.renderer as SemanticCardFoldRenderer).block
                 b.startLine to b.endLine
+            }
+
+            if (!hasRestoredPersistedFolds && blocks.isNotEmpty()) {
+                hasRestoredPersistedFolds = true
+                val restored = loadPersistedCollapsedRanges(blocks)
+                if (restored.isNotEmpty()) {
+                    collapsedRanges.addAll(restored)
+                }
             }
 
             // Refresh currently collapsed cards so edited summaries/descriptions update live
@@ -130,6 +142,7 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
     fun collapseAll() {
         val blocks = extractAllBlocks()
         val foldingModel = editor.foldingModel
+        hasRestoredPersistedFolds = true
 
         withBatchUpdate {
             // Clear existing custom cards and virtual fold handles
@@ -153,6 +166,7 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
                 addCardRegion(block)
             }
         }
+        persistCurrentCollapsedState(blocks)
     }
 
     /**
@@ -161,6 +175,7 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
     fun expandAll() {
         val blocks = extractAllBlocks()
         val foldingModel = editor.foldingModel
+        hasRestoredPersistedFolds = true
 
         withBatchUpdate {
             foldingModel.allFoldRegions
@@ -178,6 +193,7 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
 
             syncVirtualFoldHandles(blocks, collapsedRanges = emptySet())
         }
+        persistCollapsedRanges(blocks, emptySet())
     }
 
     /**
@@ -192,6 +208,7 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
                 addVirtualFoldHandle(block)
             }
         }
+        persistCurrentCollapsedState()
     }
 
     private fun convertCollapsedFoldsToCards(regions: List<FoldRegion>) {
@@ -200,6 +217,7 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
         val blocks = extractAllBlocks()
         if (blocks.isEmpty()) return
 
+        var convertedAny = false
         withBatchUpdate {
             for (stdRegion in regions) {
                 if (!stdRegion.isValid || stdRegion.isExpanded) continue
@@ -224,7 +242,11 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
                 }
 
                 addCardRegion(matched)
+                convertedAny = true
             }
+        }
+        if (convertedAny) {
+            persistCurrentCollapsedState(blocks)
         }
     }
 
@@ -311,6 +333,7 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
         withBatchUpdate {
             addCardRegion(effectiveBlock)
         }
+        persistCurrentCollapsedState(blocks)
     }
 
     /**
@@ -404,7 +427,65 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
         else -> false
     }
 
+    /**
+     * Re-extracts blocks after a drag-and-drop reorder and collapses all blocks matching
+     * [collapsedRanges] while refreshing virtual fold handles.
+     */
+    fun applyCollapsedRanges(collapsedRanges: Set<Pair<Int, Int>>) {
+        val blocks = extractAllBlocks()
+        val foldingModel = editor.foldingModel
+        hasRestoredPersistedFolds = true
+
+        withBatchUpdate {
+            foldingModel.allFoldRegions
+                .filterIsInstance<CustomFoldRegion>()
+                .filter { it.renderer is SemanticCardFoldRenderer }
+                .forEach { foldingModel.removeFoldRegion(it) }
+
+            for (block in blocks) {
+                if ((block.startLine to block.endLine) in collapsedRanges) {
+                    addCardRegion(block)
+                }
+            }
+            syncVirtualFoldHandles(blocks, collapsedRanges)
+        }
+        persistCurrentCollapsedState(blocks)
+    }
+
+    private fun loadPersistedCollapsedRanges(blocks: List<SemanticBlock>): Set<Pair<Int, Int>> {
+        val project = editor.project ?: return emptySet()
+        if (project.isDisposed) return emptySet()
+        val fileKey = FoldStatePersistenceService.resolveFileKey(project, editor) ?: return emptySet()
+        val savedKeys = FoldStatePersistenceService.getInstance(project).getCollapsedKeys(fileKey)
+        return FoldStatePersistenceService.resolveCollapsedRanges(fileKey, blocks, savedKeys)
+    }
+
+    private fun persistCurrentCollapsedState(preExtractedBlocks: List<SemanticBlock>? = null) {
+        if (editor.isDisposed) return
+        val blocks = preExtractedBlocks ?: extractAllBlocks()
+        val collapsedRanges = editor.foldingModel.allFoldRegions
+            .filterIsInstance<CustomFoldRegion>()
+            .filter { it.isValid && it.renderer is SemanticCardFoldRenderer }
+            .mapTo(mutableSetOf()) { region ->
+                val b = (region.renderer as SemanticCardFoldRenderer).block
+                b.startLine to b.endLine
+            }
+        persistCollapsedRanges(blocks, collapsedRanges)
+    }
+
+    private fun persistCollapsedRanges(
+        blocks: List<SemanticBlock>,
+        collapsedRanges: Set<Pair<Int, Int>>,
+    ) {
+        val project = editor.project ?: return
+        if (project.isDisposed) return
+        val fileKey = FoldStatePersistenceService.resolveFileKey(project, editor) ?: return
+        val keys = FoldStatePersistenceService.computeCollapsedKeys(fileKey, blocks, collapsedRanges)
+        FoldStatePersistenceService.getInstance(project).setCollapsedKeys(fileKey, keys)
+    }
+
     override fun dispose() {
+        Disposer.dispose(dragHandler)
         Disposer.dispose(alarm)
     }
 
@@ -497,6 +578,14 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
         fun markBlockAccurate(editor: Editor, region: CustomFoldRegion) {
             val controller = editor.getUserData(CONTROLLER_KEY) ?: return
             controller.markBlockAccurate(region)
+        }
+
+        /**
+         * Re-collapses semantic cards matching [collapsedRanges] in [editor] after a block reorder.
+         */
+        fun applyCollapsedRanges(editor: Editor, collapsedRanges: Set<Pair<Int, Int>>) {
+            val controller = editor.getUserData(CONTROLLER_KEY) ?: return
+            controller.applyCollapsedRanges(collapsedRanges)
         }
     }
 }

@@ -20,7 +20,10 @@ import javax.swing.SwingUtilities
  * - Generate icon -> [GenerateDescriptionActionHandler] (or Settings if no model is configured)
  * - Card body -> expands by removing the [CustomFoldRegion].
  */
-class SemanticCardClickListener(private val editor: Editor) : EditorMouseListener {
+class SemanticCardClickListener(
+    private val editor: Editor,
+    private val dragHandler: SemanticCardDragHandler? = null,
+) : EditorMouseListener {
 
     private var consumeNextRelease = false
 
@@ -37,6 +40,9 @@ class SemanticCardClickListener(private val editor: Editor) : EditorMouseListene
         consumeNextRelease = true
 
         when {
+            dragHandler != null && renderer.isDragHandleHit(clicked, point) -> {
+                dragHandler.tryStartDrag(clicked, point)
+            }
             renderer.isFreshnessDotHit(clicked, point) -> {
                 ApplicationManager.getApplication().invokeLater {
                     if (!editor.isDisposed && clicked.isValid) {
@@ -73,6 +79,11 @@ class SemanticCardClickListener(private val editor: Editor) : EditorMouseListene
     }
 
     override fun mouseReleased(e: EditorMouseEvent) {
+        if (dragHandler?.isDragging == true) {
+            consumeNextRelease = false
+            dragHandler.onMouseReleased(e)
+            return
+        }
         if (consumeNextRelease) {
             consumeNextRelease = false
             e.consume()

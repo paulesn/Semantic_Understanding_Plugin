@@ -39,6 +39,9 @@ class SemanticCardFoldRenderer(
     var isGenerating: Boolean = false
 
     @Volatile
+    var isDragging: Boolean = false
+
+    @Volatile
     var freshnessOverride: com.semanticunderstanding.core.freshness.FreshnessStatus? = null
 
     /** Effective freshness status displayed on the left status dot. */
@@ -53,6 +56,9 @@ class SemanticCardFoldRenderer(
 
     @Volatile
     private var relativeFreshnessDotBounds: Rectangle2D? = null
+
+    @Volatile
+    private var relativeDragHandleBounds: Rectangle2D? = null
 
     private data class BadgeIconHitTarget(
         val bounds: Rectangle2D,
@@ -107,6 +113,17 @@ class SemanticCardFoldRenderer(
      */
     fun isFreshnessDotHit(region: CustomFoldRegion, point: Point): Boolean {
         val bounds = relativeFreshnessDotBounds ?: return false
+        val loc = region.location ?: return false
+        val relX = (point.x - loc.x).toDouble()
+        val relY = (point.y - loc.y).toDouble()
+        return bounds.contains(relX, relY)
+    }
+
+    /**
+     * Returns `true` if [point] (in editor content coordinates) hits the left-side drag grip handle (`⋮⋮`).
+     */
+    fun isDragHandleHit(region: CustomFoldRegion, point: Point): Boolean {
+        val bounds = relativeDragHandleBounds ?: return false
         val loc = region.location ?: return false
         val relX = (point.x - loc.x).toDouble()
         val relY = (point.y - loc.y).toDouble()
@@ -209,6 +226,9 @@ class SemanticCardFoldRenderer(
         try {
             g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON)
             g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON)
+            if (isDragging) {
+                g2.composite = java.awt.AlphaComposite.getInstance(java.awt.AlphaComposite.SRC_OVER, 0.55f)
+            }
 
             val palette = paletteFor(block.kind)
             val x = targetRegion.x + 2.0
@@ -238,8 +258,30 @@ class SemanticCardFoldRenderer(
             val row1Y = y
             val row1H = if (twoLine) h / 2.0 else h
 
+            // Compact 6-dot drag grip handle (⋮⋮) on the far left of Row 1
+            var leftCursorX = x + 10.0
+            val gripW = 8.0
+            val gripH = 11.0
+            val gripX = leftCursorX
+            val gripY = row1Y + (row1H - gripH) / 2.0
+            g2.color = JBColor(Color(135, 145, 160, 175), Color(130, 140, 158, 175))
+            val dotSize = 2.0
+            for (col in 0..1) {
+                for (row in 0..2) {
+                    val dx = gripX + col * 4.0
+                    val dy = gripY + row * 4.0
+                    g2.fill(java.awt.geom.Ellipse2D.Double(dx, dy, dotSize, dotSize))
+                }
+            }
+            relativeDragHandleBounds = Rectangle2D.Double(
+                gripX - targetRegion.x - 4.0,
+                row1Y - targetRegion.y,
+                gripW + 8.0,
+                row1H,
+            )
+            leftCursorX += gripW + 6.0
+
             // Optional left-side freshness status dot (amber = stale, green = fresh/verified)
-            var leftCursorX = x + 12.0
             val freshness = effectiveFreshness
             if (block.hasExplicitDescription && freshness != com.semanticunderstanding.core.freshness.FreshnessStatus.UNKNOWN) {
                 val dotDiameter = 8.0
