@@ -16,6 +16,7 @@ import org.rust.lang.core.psi.RsIfExpr
 import org.rust.lang.core.psi.RsImplItem
 import org.rust.lang.core.psi.RsLambdaExpr
 import org.rust.lang.core.psi.RsLoopExpr
+import org.rust.lang.core.psi.RsMatchArm
 import org.rust.lang.core.psi.RsMatchExpr
 import org.rust.lang.core.psi.RsStructItem
 import org.rust.lang.core.psi.RsTraitItem
@@ -24,7 +25,7 @@ import org.rust.lang.core.psi.ext.block
 
 /**
  * Extracts foldable semantic blocks from Rust PSI nodes (`fn`, `struct`, `enum`, `trait`, `impl`,
- * `match`, `if`, `loop`/`for`/`while`, and multi-line closures).
+ * `match` and its multi-line arms, `if`, `loop`/`for`/`while`, and multi-line closures).
  */
 object RustPsiBlockExtractor {
 
@@ -123,6 +124,18 @@ object RustPsiBlockExtractor {
                     document = document,
                     kind = SemanticBlockKind.CONTROL_FLOW,
                     fallbackSummary = "match $scrutinee",
+                    template = CommentTemplate.LINE_COMMENT,
+                )
+            }
+            is RsMatchArm -> {
+                val pat = element.pat.text.trim().replace(Regex("\\s+"), " ").take(40)
+                val guard = element.matchArmGuard?.text?.trim()?.replace(Regex("\\s+"), " ")?.take(24)
+                val label = if (guard != null) "$pat $guard => ..." else "$pat => ..."
+                buildBlock(
+                    element = element,
+                    document = document,
+                    kind = SemanticBlockKind.CONTROL_FLOW,
+                    fallbackSummary = label,
                     template = CommentTemplate.LINE_COMMENT,
                 )
             }

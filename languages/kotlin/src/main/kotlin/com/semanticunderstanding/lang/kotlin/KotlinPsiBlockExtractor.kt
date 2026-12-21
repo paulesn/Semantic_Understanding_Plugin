@@ -18,13 +18,14 @@ import org.jetbrains.kotlin.psi.KtNamedFunction
 import org.jetbrains.kotlin.psi.KtObjectDeclaration
 import org.jetbrains.kotlin.psi.KtSecondaryConstructor
 import org.jetbrains.kotlin.psi.KtTryExpression
+import org.jetbrains.kotlin.psi.KtWhenEntry
 import org.jetbrains.kotlin.psi.KtWhenExpression
 import org.jetbrains.kotlin.psi.KtWhileExpression
 
 /**
  * Extracts foldable semantic blocks from Kotlin PSI nodes (`fun`, constructors, `class`,
- * `interface`, `object` / `companion object`, `when`, `if`, `try`, `for`/`while`/`do-while`,
- * and multi-line lambdas).
+ * `interface`, `object` / `companion object`, `when` and its multi-line branches, `if`, `try`,
+ * `for`/`while`/`do-while`, and multi-line lambdas).
  */
 object KotlinPsiBlockExtractor {
 
@@ -132,6 +133,24 @@ object KotlinPsiBlockExtractor {
                     lines = lines,
                     kind = SemanticBlockKind.CONTROL_FLOW,
                     fallbackSummary = fallback,
+                    template = CommentTemplate.LINE_COMMENT,
+                )
+            }
+            is KtWhenEntry -> {
+                val label = if (element.isElse) {
+                    "else -> ..."
+                } else {
+                    val conds = element.conditions
+                        .joinToString(", ") { it.text.trim().replace(Regex("\\s+"), " ") }
+                        .take(40)
+                    "$conds -> ..."
+                }
+                buildBlock(
+                    element = element,
+                    document = document,
+                    lines = lines,
+                    kind = SemanticBlockKind.CONTROL_FLOW,
+                    fallbackSummary = label,
                     template = CommentTemplate.LINE_COMMENT,
                 )
             }

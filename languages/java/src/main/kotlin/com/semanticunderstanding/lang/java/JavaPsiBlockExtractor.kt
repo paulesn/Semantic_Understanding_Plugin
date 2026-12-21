@@ -13,6 +13,7 @@ import com.intellij.psi.PsiIfStatement
 import com.intellij.psi.PsiLambdaExpression
 import com.intellij.psi.PsiMethod
 import com.intellij.psi.PsiSwitchExpression
+import com.intellij.psi.PsiSwitchLabeledRuleStatement
 import com.intellij.psi.PsiSwitchStatement
 import com.intellij.psi.PsiSynchronizedStatement
 import com.intellij.psi.PsiTryStatement
@@ -27,8 +28,8 @@ import com.semanticunderstanding.core.lang.BlockDocCommentHelper
 
 /**
  * Extracts foldable semantic blocks from Java PSI nodes (classes, interfaces, enums, records,
- * methods, constructors, `if`, `switch`, `try`/`catch`, `for`/`while`/`do-while`,
- * `synchronized`, and multi-line lambdas).
+ * methods, constructors, `if`, `switch` and its multi-line arrow rules, `try`/`catch`,
+ * `for`/`while`/`do-while`, `synchronized`, and multi-line lambdas).
  */
 object JavaPsiBlockExtractor {
 
@@ -126,6 +127,22 @@ object JavaPsiBlockExtractor {
                     lines = lines,
                     kind = SemanticBlockKind.CONTROL_FLOW,
                     fallbackSummary = "switch ($expr)",
+                    template = CommentTemplate.LINE_COMMENT,
+                )
+            }
+            is PsiSwitchLabeledRuleStatement -> {
+                val label = if (element.isDefaultCase) {
+                    "default -> ..."
+                } else {
+                    val values = element.caseLabelElementList?.text?.trim()?.replace(Regex("\\s+"), " ")?.take(36) ?: "..."
+                    "case $values -> ..."
+                }
+                buildBlock(
+                    element = element,
+                    document = document,
+                    lines = lines,
+                    kind = SemanticBlockKind.CONTROL_FLOW,
+                    fallbackSummary = label,
                     template = CommentTemplate.LINE_COMMENT,
                 )
             }
