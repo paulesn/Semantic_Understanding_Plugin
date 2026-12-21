@@ -48,6 +48,25 @@ enum class LlmProviderType(
 }
 
 /**
+ * Controls how annotations/attributes (`#[...]`, `@...`) are displayed on collapsed semantic cards.
+ */
+enum class AnnotationDisplayMode(val displayName: String) {
+    ICONS("Icons"),
+    TEXT_BADGES("Text badges"),
+    HIDDEN("Hidden");
+
+    override fun toString(): String = displayName
+
+    companion object {
+        /**
+         * Resolves an [AnnotationDisplayMode] from its persisted enum name, defaulting to [ICONS].
+         */
+        fun fromName(name: String?): AnnotationDisplayMode =
+            entries.firstOrNull { it.name == name } ?: ICONS
+    }
+}
+
+/**
  * Application-level persisted settings for the Semantic Understanding plugin.
  *
  * Non-secret configuration is stored in `semantic-understanding.xml`; API keys are stored
@@ -72,6 +91,7 @@ class SemanticUnderstandingSettings : PersistentStateComponent<SemanticUnderstan
         var contextLinesAfter: Int = 10,
         var splitViewIncludeStandaloneComments: Boolean = false,
         var splitViewShowCommentIcon: Boolean = true,
+        var annotationDisplayModeName: String = AnnotationDisplayMode.ICONS.name,
     )
 
     private var myState = State()
@@ -128,6 +148,12 @@ class SemanticUnderstandingSettings : PersistentStateComponent<SemanticUnderstan
         get() = myState.splitViewShowCommentIcon
         set(value) {
             myState.splitViewShowCommentIcon = value
+        }
+
+    var annotationDisplayMode: AnnotationDisplayMode
+        get() = AnnotationDisplayMode.fromName(myState.annotationDisplayModeName)
+        set(value) {
+            myState.annotationDisplayModeName = value.name
         }
 
     /**

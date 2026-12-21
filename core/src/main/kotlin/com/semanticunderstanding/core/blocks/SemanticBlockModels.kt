@@ -73,6 +73,7 @@ data class SemanticBlock(
     val annotationTargetLine: Int = startLine,
     val commentTemplate: CommentTemplate = CommentTemplate.LINE_COMMENT,
     val badges: List<String> = emptyList(),
+    val rawAnnotations: List<String> = emptyList(),
     val annotationIcons: List<String> = emptyList(),
     val header: String? = null,
     val symbolName: String? = null,

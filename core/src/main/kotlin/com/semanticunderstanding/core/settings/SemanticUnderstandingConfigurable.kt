@@ -44,6 +44,7 @@ class SemanticUnderstandingConfigurable : SearchableConfigurable {
     }
     private val openCodeQuickRow = JPanel(FlowLayout(FlowLayout.LEFT, 8, 0))
     private val includeRegionsCheckbox = JBCheckBox("Recognize region / endregion comments as virtual semantic blocks")
+    private val annotationDisplayCombo = JComboBox(AnnotationDisplayMode.entries.toTypedArray())
     private val splitIncludeStandaloneCheckbox = JBCheckBox("Include standalone // comment lines in Split-View Comment Pane")
     private val splitShowIconCheckbox = JBCheckBox("Show subtle 💬 indicator on folded comments in main editor (uncheck to hide completely)")
     private val testButton = JButton("Test Connection")
@@ -100,6 +101,7 @@ class SemanticUnderstandingConfigurable : SearchableConfigurable {
             .addComponentToRightColumn(apiHint)
             .addComponentToRightColumn(testRow)
             .addSeparator(12)
+            .addLabeledComponent("Card annotations:", annotationDisplayCombo)
             .addComponent(includeRegionsCheckbox)
             .addSeparator(12)
             .addComponent(splitShowIconCheckbox)
@@ -117,12 +119,14 @@ class SemanticUnderstandingConfigurable : SearchableConfigurable {
     override fun isModified(): Boolean {
         val settings = SemanticUnderstandingSettings.getInstance()
         val selectedProvider = providerCombo.selectedItem as? LlmProviderType ?: LlmProviderType.OPENAI_COMPATIBLE
+        val selectedAnnotationMode = annotationDisplayCombo.selectedItem as? AnnotationDisplayMode ?: AnnotationDisplayMode.ICONS
         val currentKey = String(apiKeyField.password).trim()
         return selectedProvider != settings.providerType ||
             baseUrlField.text.trim() != settings.baseUrl ||
             currentModelText() != settings.modelName ||
             currentKey != lastLoadedApiKey ||
             includeRegionsCheckbox.isSelected != settings.includeRegions ||
+            selectedAnnotationMode != settings.annotationDisplayMode ||
             splitIncludeStandaloneCheckbox.isSelected != settings.splitViewIncludeStandaloneComments ||
             splitShowIconCheckbox.isSelected != settings.splitViewShowCommentIcon
     }
@@ -133,6 +137,8 @@ class SemanticUnderstandingConfigurable : SearchableConfigurable {
         settings.baseUrl = baseUrlField.text.trim()
         settings.modelName = currentModelText()
         settings.includeRegions = includeRegionsCheckbox.isSelected
+        settings.annotationDisplayMode =
+            annotationDisplayCombo.selectedItem as? AnnotationDisplayMode ?: AnnotationDisplayMode.ICONS
         settings.splitViewIncludeStandaloneComments = splitIncludeStandaloneCheckbox.isSelected
         settings.splitViewShowCommentIcon = splitShowIconCheckbox.isSelected
 
@@ -142,6 +148,9 @@ class SemanticUnderstandingConfigurable : SearchableConfigurable {
 
         EditorFactory.getInstance().allEditors.forEach { editor ->
             SplitCommentController.refreshIfActive(editor)
+            if (!editor.isDisposed) {
+                editor.contentComponent.repaint()
+            }
         }
     }
 
@@ -151,6 +160,7 @@ class SemanticUnderstandingConfigurable : SearchableConfigurable {
         baseUrlField.text = settings.baseUrl.ifBlank { settings.providerType.defaultBaseUrl }
         setModelText(settings.modelName)
         includeRegionsCheckbox.isSelected = settings.includeRegions
+        annotationDisplayCombo.selectedItem = settings.annotationDisplayMode
         splitIncludeStandaloneCheckbox.isSelected = settings.splitViewIncludeStandaloneComments
         splitShowIconCheckbox.isSelected = settings.splitViewShowCommentIcon
 

@@ -1,22 +1,28 @@
 package com.semanticunderstanding.core.ui
 
-import com.intellij.codeInsight.hint.HintManager
+import com.intellij.codeInsight.hint.HintUtil
 import com.intellij.openapi.editor.CustomFoldRegion
 import com.intellij.openapi.editor.Editor
 import com.intellij.openapi.editor.event.EditorMouseEvent
 import com.intellij.openapi.editor.event.EditorMouseMotionListener
+import com.intellij.openapi.ui.popup.Balloon
+import com.intellij.openapi.ui.popup.JBPopupFactory
 import com.intellij.openapi.util.text.StringUtil
+import com.intellij.ui.awt.RelativePoint
 import com.semanticunderstanding.core.blocks.SemanticBlock
 import java.awt.Cursor
+import java.awt.Point
 
 /**
  * Displays a hover tooltip with the full multi-line description when the user moves
- * the mouse over a collapsed [SemanticCardFoldRenderer] card, and updates the mouse
- * cursor over interactive card targets.
+ * the mouse over a collapsed [SemanticCardFoldRenderer] card, or the full raw annotations
+ * anchored directly to an annotation icon chip when hovering over an icon.
  */
 class SemanticBlockHoverListener(private val editor: Editor) : EditorMouseMotionListener {
 
     private var lastHoveredRegion: CustomFoldRegion? = null
+    private var lastHoveredBadgeAnnotations: List<String>? = null
+    private var activeBalloon: Balloon? = null
 
     override fun mouseMoved(e: EditorMouseEvent) {
         val point = e.mouseEvent.point
@@ -28,13 +34,59 @@ class SemanticBlockHoverListener(private val editor: Editor) : EditorMouseMotion
             editor.contentComponent.cursor = Cursor.getDefaultCursor()
         }
 
-        if (hovered == lastHoveredRegion) return
-        lastHoveredRegion = hovered
+        val renderer = hovered?.renderer as? SemanticCardFoldRenderer
+        val badgeInfo = if (hovered != null && renderer != null) {
+            renderer.findHoveredBadgeInfo(hovered, point)
+        } else {
+            null
+        }
+        val badgeAnnotations = badgeInfo?.annotations
 
-        if (hovered == null) return
-        val renderer = hovered.renderer as? SemanticCardFoldRenderer ?: return
-        val html = buildTooltipHtml(renderer.block, renderer)
-        HintManager.getInstance().showInformationHint(editor, html)
+        if (hovered == lastHoveredRegion && badgeAnnotations == lastHoveredBadgeAnnotations) return
+        lastHoveredRegion = hovered
+        lastHoveredBadgeAnnotations = badgeAnnotations
+
+        hideActiveBalloon()
+        if (hovered == null || renderer == null) return
+
+        val html: String
+        val anchorPoint: Point
+        if (badgeInfo != null) {
+            html = buildBadgeTooltipHtml(badgeInfo.annotations)
+            anchorPoint = badgeInfo.anchorPoint
+        } else {
+            html = buildTooltipHtml(renderer.block, renderer)
+            val cardLoc = hovered.location
+            anchorPoint = if (cardLoc != null) {
+                Point(point.x, cardLoc.y + 2)
+            } else {
+                point
+            }
+        }
+
+        val balloon = JBPopupFactory.getInstance()
+            .createHtmlTextBalloonBuilder(html, null, HintUtil.getInformationColor(), null)
+            .setHideOnClickOutside(true)
+            .setHideOnKeyOutside(true)
+            .setHideOnAction(true)
+            .setHideOnFrameResize(true)
+            .setBlockClicksThroughBalloon(false)
+            .setFadeoutTime(0)
+            .createBalloon()
+        activeBalloon = balloon
+        balloon.show(RelativePoint(editor.contentComponent, anchorPoint), Balloon.Position.above)
+    }
+
+    private fun hideActiveBalloon() {
+        activeBalloon?.hide()
+        activeBalloon = null
+    }
+
+    private fun buildBadgeTooltipHtml(annotations: List<String>): String {
+        val lines = annotations.joinToString("<br/>") {
+            "<code>${StringUtil.escapeXmlEntities(it)}</code>"
+        }
+        return "<html>$lines</html>"
     }
 
     private fun findCardAt(e: EditorMouseEvent, point: java.awt.Point): CustomFoldRegion? {
@@ -67,11 +119,18 @@ class SemanticBlockHoverListener(private val editor: Editor) : EditorMouseMotion
                 }
             else -> ""
         }
+        val displayedAnnotations = block.rawAnnotations.ifEmpty { block.badges }
+        val badgesNote = if (displayedAnnotations.isNotEmpty()) {
+            val escapedBadges = displayedAnnotations.joinToString("  ") { StringUtil.escapeXmlEntities(it) }
+            "<br/><span style='color:#6B8EC4;'><code>$escapedBadges</code></span>"
+        } else {
+            ""
+        }
         val body = if (block.description.isNotBlank()) {
             "<br/><br/>" + StringUtil.escapeXmlEntities(block.description).replace("\n", "<br/>")
         } else {
             ""
         }
-        return "<html><b>[$kind] $title</b><br/><span style='color:gray;'>$lines</span>$freshnessNote$body</html>"
+        return "<html><b>[$kind] $title</b><br/><span style='color:gray;'>$lines</span>$badgesNote$freshnessNote$body</html>"
     }
 }

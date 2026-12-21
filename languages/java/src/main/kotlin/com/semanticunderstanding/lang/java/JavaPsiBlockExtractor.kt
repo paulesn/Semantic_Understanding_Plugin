@@ -242,6 +242,12 @@ object JavaPsiBlockExtractor {
         } else {
             null
         }
+        val extractedAnnotations = if (includeHeader) {
+            com.semanticunderstanding.core.lang.AnnotationBadgeHelper
+                .extractAtAnnotationsDetailed(lines, elementStartLine, endLine)
+        } else {
+            emptyList()
+        }
 
         return SemanticBlock(
             startLine = foldStartLine,
@@ -253,6 +259,8 @@ object JavaPsiBlockExtractor {
             hasExplicitDescription = hasExplicit,
             annotationTargetLine = elementStartLine,
             commentTemplate = template,
+            badges = extractedAnnotations.map { it.compact },
+            rawAnnotations = extractedAnnotations.map { it.full },
             header = header,
             symbolName = symbolName,
         )

@@ -54,6 +54,14 @@ class SemanticCardFoldRenderer(
     @Volatile
     private var relativeFreshnessDotBounds: Rectangle2D? = null
 
+    private data class BadgeIconHitTarget(
+        val bounds: Rectangle2D,
+        val annotations: List<String>,
+    )
+
+    @Volatile
+    private var relativeBadgeIconTargets: List<BadgeIconHitTarget> = emptyList()
+
     private data class Palette(
         val background: Color,
         val border: Color,
@@ -104,6 +112,39 @@ class SemanticCardFoldRenderer(
         val relY = (point.y - loc.y).toDouble()
         return bounds.contains(relX, relY)
     }
+
+    /**
+     * Full annotations and editor-content-space top-center anchor point for a hovered badge icon chip.
+     */
+    data class HoveredBadgeInfo(
+        val annotations: List<String>,
+        val anchorPoint: Point,
+    )
+
+    /**
+     * Returns the full source annotations and exact top-center anchor point for the annotation
+     * icon chip under [point] (in editor content coordinates), or `null` if not over any chip.
+     */
+    fun findHoveredBadgeInfo(region: CustomFoldRegion, point: Point): HoveredBadgeInfo? {
+        val targets = relativeBadgeIconTargets
+        if (targets.isEmpty()) return null
+        val loc = region.location ?: return null
+        val relX = (point.x - loc.x).toDouble()
+        val relY = (point.y - loc.y).toDouble()
+        val hit = targets.firstOrNull { it.bounds.contains(relX, relY) } ?: return null
+        val anchor = Point(
+            loc.x + hit.bounds.centerX.toInt(),
+            loc.y + (hit.bounds.y + 2.0).toInt(),
+        )
+        return HoveredBadgeInfo(annotations = hit.annotations, anchorPoint = anchor)
+    }
+
+    /**
+     * Returns the full source annotations associated with the annotation icon chip under [point]
+     * (in editor content coordinates), or `null` if [point] is not over any icon chip.
+     */
+    fun findHoveredBadgeAnnotations(region: CustomFoldRegion, point: Point): List<String>? =
+        findHoveredBadgeInfo(region, point)?.annotations
 
     override fun calcGutterIconRenderer(region: CustomFoldRegion): GutterIconRenderer {
         return object : GutterIconRenderer() {
@@ -263,8 +304,22 @@ class SemanticCardFoldRenderer(
 
             val textX = pillX + pillW + 10.0
             if (twoLine) {
+                // Row 1: Annotation/attribute icons or text badges right-aligned before line count
+                val badgeLeftBoundary = paintAnnotationBadges(
+                    g2 = g2,
+                    editor = editor,
+                    targetRegion = targetRegion,
+                    badges = block.badges,
+                    rawAnnotations = block.rawAnnotations,
+                    rightEdge = countX - 10.0,
+                    minLeftX = textX + 160.0,
+                    badgeY = pillY,
+                    badgeH = pillH,
+                    pillFont = pillFont,
+                )
+
                 // Row 1: Declaration header with highlighted function/struct/class symbol name
-                val maxHeaderW = (countX - 10.0 - textX).coerceAtLeast(20.0).toInt()
+                val maxHeaderW = (badgeLeftBoundary - textX).coerceAtLeast(20.0).toInt()
                 paintHighlightedHeader(
                     g2 = g2,
                     header = block.header.orEmpty(),
@@ -327,8 +382,8 @@ class SemanticCardFoldRenderer(
                     )
                 }
             } else {
-                // Single-line card: Edit button (+ AI Generate when unannotated) + summary text
-                val rightBoundary = paintActionButtons(
+                // Single-line card: Edit button (+ AI Generate when unannotated) + optional badges + summary text
+                val buttonsLeftBoundary = paintActionButtons(
                     g2 = g2,
                     editor = editor,
                     targetRegion = targetRegion,
@@ -338,6 +393,18 @@ class SemanticCardFoldRenderer(
                     pillFont = pillFont,
                     palette = palette,
                     showGenerate = !block.hasExplicitDescription,
+                )
+                val rightBoundary = paintAnnotationBadges(
+                    g2 = g2,
+                    editor = editor,
+                    targetRegion = targetRegion,
+                    badges = block.badges,
+                    rawAnnotations = block.rawAnnotations,
+                    rightEdge = buttonsLeftBoundary,
+                    minLeftX = textX + 160.0,
+                    badgeY = pillY,
+                    badgeH = pillH,
+                    pillFont = pillFont,
                 )
 
                 g2.font = baseFont
@@ -354,6 +421,238 @@ class SemanticCardFoldRenderer(
         } finally {
             g2.dispose()
         }
+    }
+
+    /**
+     * Paints annotation/attribute indicators right-aligned ending at [rightEdge] according to
+     * [com.semanticunderstanding.core.settings.AnnotationDisplayMode] (custom SVG icons by default,
+     * text pills, or hidden), stopping if available width drops below [minLeftX].
+     * Returns the remaining X boundary to the left of the painted indicators.
+     */
+    private fun paintAnnotationBadges(
+        g2: Graphics2D,
+        editor: com.intellij.openapi.editor.Editor,
+        targetRegion: Rectangle2D,
+        badges: List<String>,
+        rawAnnotations: List<String>,
+        rightEdge: Double,
+        minLeftX: Double,
+        badgeY: Double,
+        badgeH: Double,
+        pillFont: Font,
+    ): Double {
+        if (badges.isEmpty() || rightEdge <= minLeftX) {
+            relativeBadgeIconTargets = emptyList()
+            return rightEdge
+        }
+
+        val mode = runCatching {
+            com.semanticunderstanding.core.settings.SemanticUnderstandingSettings.getInstance().annotationDisplayMode
+        }.getOrDefault(com.semanticunderstanding.core.settings.AnnotationDisplayMode.ICONS)
+
+        return when (mode) {
+            com.semanticunderstanding.core.settings.AnnotationDisplayMode.HIDDEN -> {
+                relativeBadgeIconTargets = emptyList()
+                rightEdge
+            }
+            com.semanticunderstanding.core.settings.AnnotationDisplayMode.ICONS ->
+                paintAnnotationIconChips(
+                    g2,
+                    editor,
+                    targetRegion,
+                    badges,
+                    rawAnnotations,
+                    rightEdge,
+                    minLeftX,
+                    badgeY,
+                    badgeH,
+                    pillFont,
+                )
+            com.semanticunderstanding.core.settings.AnnotationDisplayMode.TEXT_BADGES -> {
+                relativeBadgeIconTargets = emptyList()
+                paintAnnotationTextPills(g2, badges, rightEdge, minLeftX, badgeY, badgeH, pillFont)
+            }
+        }
+    }
+
+    private fun paintAnnotationIconChips(
+        g2: Graphics2D,
+        editor: com.intellij.openapi.editor.Editor,
+        targetRegion: Rectangle2D,
+        badges: List<String>,
+        rawAnnotations: List<String>,
+        rightEdge: Double,
+        minLeftX: Double,
+        badgeY: Double,
+        badgeH: Double,
+        pillFont: Font,
+    ): Double {
+        val grouped = LinkedHashMap<com.semanticunderstanding.core.lang.AnnotationBadgeHelper.BadgeCategory, MutableList<String>>()
+        badges.forEachIndexed { idx, compact ->
+            val category = com.semanticunderstanding.core.lang.AnnotationBadgeHelper.classifyCategory(compact)
+            val fullText = rawAnnotations.getOrElse(idx) { compact }
+            grouped.getOrPut(category) { mutableListOf() }.add(fullText)
+        }
+        val categories = grouped.keys.toList()
+        if (categories.isEmpty()) {
+            relativeBadgeIconTargets = emptyList()
+            return rightEdge
+        }
+
+        val maxVisible = 5
+        val visible = categories.take(maxVisible)
+        val overflowCategories = categories.drop(maxVisible)
+        val overflowCount = overflowCategories.size
+        val hitTargets = mutableListOf<BadgeIconHitTarget>()
+
+        g2.font = pillFont
+        val metrics = g2.fontMetrics
+        var cursorRight = rightEdge
+        val gap = 4.0
+
+        if (overflowCount > 0) {
+            val label = "+$overflowCount"
+            val pillW = metrics.stringWidth(label) + 8.0
+            val pillX = cursorRight - pillW
+            if (pillX >= minLeftX) {
+                val (bg, border, fg) = badgeColors(com.semanticunderstanding.core.lang.AnnotationBadgeHelper.BadgeTone.DEFAULT)
+                val shape = RoundRectangle2D.Double(pillX, badgeY, pillW, badgeH, 6.0, 6.0)
+                g2.color = bg
+                g2.fill(shape)
+                g2.color = border
+                g2.draw(shape)
+                g2.color = fg
+                g2.drawString(
+                    label,
+                    (pillX + 4.0).toFloat(),
+                    (badgeY + (badgeH + metrics.ascent - metrics.descent) / 2.0).toFloat(),
+                )
+                val overflowAnnotations = overflowCategories.flatMap { grouped[it].orEmpty() }
+                hitTargets.add(
+                    BadgeIconHitTarget(
+                        bounds = Rectangle2D.Double(
+                            pillX - targetRegion.x - 2.0,
+                            badgeY - targetRegion.y - 2.0,
+                            pillW + 4.0,
+                            badgeH + 4.0,
+                        ),
+                        annotations = overflowAnnotations,
+                    )
+                )
+                cursorRight = pillX - gap
+            }
+        }
+
+        val chipBg = JBColor(Color(240, 243, 248, 220), Color(46, 52, 64, 220))
+        val chipBorder = JBColor(Color(196, 204, 218), Color(78, 88, 106))
+
+        for (category in visible.asReversed()) {
+            val icon = AnnotationBadgeIcons.forCategory(category)
+            val chipW = maxOf(badgeH + 2.0, icon.iconWidth + 6.0)
+            val chipX = cursorRight - chipW
+            if (chipX < minLeftX) break
+
+            val shape = RoundRectangle2D.Double(chipX, badgeY, chipW, badgeH, 6.0, 6.0)
+            g2.color = chipBg
+            g2.fill(shape)
+            g2.color = chipBorder
+            g2.draw(shape)
+
+            val iconX = (chipX + (chipW - icon.iconWidth) / 2.0).toInt()
+            val iconY = (badgeY + (badgeH - icon.iconHeight) / 2.0).toInt()
+            icon.paintIcon(editor.contentComponent, g2, iconX, iconY)
+            hitTargets.add(
+                BadgeIconHitTarget(
+                    bounds = Rectangle2D.Double(
+                        chipX - targetRegion.x - 2.0,
+                        badgeY - targetRegion.y - 2.0,
+                        chipW + 4.0,
+                        badgeH + 4.0,
+                    ),
+                    annotations = grouped[category].orEmpty(),
+                )
+            )
+            cursorRight = chipX - gap
+        }
+
+        relativeBadgeIconTargets = hitTargets
+        return if (cursorRight < rightEdge) cursorRight - 4.0 else rightEdge
+    }
+
+    private fun paintAnnotationTextPills(
+        g2: Graphics2D,
+        badges: List<String>,
+        rightEdge: Double,
+        minLeftX: Double,
+        badgeY: Double,
+        badgeH: Double,
+        pillFont: Font,
+    ): Double {
+        g2.font = pillFont
+        val metrics = g2.fontMetrics
+        val maxVisible = 3
+        val visible = badges.take(maxVisible)
+        val overflowCount = (badges.size - visible.size).coerceAtLeast(0)
+        val displayItems = buildList {
+            visible.forEach { add(it to com.semanticunderstanding.core.lang.AnnotationBadgeHelper.classifyTone(it)) }
+            if (overflowCount > 0) {
+                add("+$overflowCount" to com.semanticunderstanding.core.lang.AnnotationBadgeHelper.BadgeTone.DEFAULT)
+            }
+        }
+
+        var cursorRight = rightEdge
+        val gap = 5.0
+        for ((label, tone) in displayItems.asReversed()) {
+            val pillW = metrics.stringWidth(label) + 10.0
+            val pillX = cursorRight - pillW
+            if (pillX < minLeftX) break
+
+            val (bg, border, fg) = badgeColors(tone)
+            val shape = RoundRectangle2D.Double(pillX, badgeY, pillW, badgeH, 6.0, 6.0)
+            g2.color = bg
+            g2.fill(shape)
+            g2.color = border
+            g2.draw(shape)
+            g2.color = fg
+            g2.drawString(
+                label,
+                (pillX + 5.0).toFloat(),
+                (badgeY + (badgeH + metrics.ascent - metrics.descent) / 2.0).toFloat(),
+            )
+            cursorRight = pillX - gap
+        }
+
+        return if (cursorRight < rightEdge) cursorRight - 4.0 else rightEdge
+    }
+
+    private fun badgeColors(
+        tone: com.semanticunderstanding.core.lang.AnnotationBadgeHelper.BadgeTone,
+    ): Triple<Color, Color, Color> = when (tone) {
+        com.semanticunderstanding.core.lang.AnnotationBadgeHelper.BadgeTone.TEST -> Triple(
+            JBColor(Color(223, 245, 229), Color(35, 62, 44)),
+            JBColor(Color(112, 189, 134), Color(74, 138, 92)),
+            JBColor(Color(28, 110, 52), Color(138, 224, 158)),
+        )
+        com.semanticunderstanding.core.lang.AnnotationBadgeHelper.BadgeTone.DEPRECATED -> Triple(
+            JBColor(Color(252, 232, 232), Color(68, 36, 38)),
+            JBColor(Color(214, 120, 120), Color(156, 78, 82)),
+            JBColor(Color(168, 42, 42), Color(242, 150, 150)),
+        )
+        com.semanticunderstanding.core.lang.AnnotationBadgeHelper.BadgeTone.ASYNC -> Triple(
+            JBColor(Color(238, 230, 252), Color(52, 40, 74)),
+            JBColor(Color(154, 126, 212), Color(118, 92, 168)),
+            JBColor(Color(92, 54, 168), Color(196, 174, 245)),
+        )
+        com.semanticunderstanding.core.lang.AnnotationBadgeHelper.BadgeTone.TRANSACTION -> Triple(
+            JBColor(Color(254, 242, 220), Color(68, 52, 28)),
+            JBColor(Color(214, 162, 82), Color(158, 118, 56)),
+            JBColor(Color(152, 92, 16), Color(245, 198, 118)),
+        )
+        com.semanticunderstanding.core.lang.AnnotationBadgeHelper.BadgeTone.DEFAULT -> Triple(
+            JBColor(Color(234, 238, 245), Color(52, 58, 70)),
+            JBColor(Color(178, 188, 204), Color(86, 96, 114)),
+            JBColor(Color(68, 78, 96), Color(188, 198, 214)),
+        )
     }
 
     /**
