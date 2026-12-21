@@ -3,6 +3,7 @@ package com.semanticunderstanding.core.settings
 import com.intellij.ide.BrowserUtil
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.application.ModalityState
+import com.intellij.openapi.editor.EditorFactory
 import com.intellij.openapi.options.SearchableConfigurable
 import com.intellij.ui.JBColor
 import com.intellij.ui.components.ActionLink
@@ -14,6 +15,7 @@ import com.intellij.util.ui.FormBuilder
 import com.intellij.util.ui.JBUI
 import com.semanticunderstanding.core.llm.LlmClient
 import com.semanticunderstanding.core.llm.LlmConfig
+import com.semanticunderstanding.core.split.SplitCommentController
 import java.awt.BorderLayout
 import java.awt.FlowLayout
 import javax.swing.DefaultComboBoxModel
@@ -42,6 +44,8 @@ class SemanticUnderstandingConfigurable : SearchableConfigurable {
     }
     private val openCodeQuickRow = JPanel(FlowLayout(FlowLayout.LEFT, 8, 0))
     private val includeRegionsCheckbox = JBCheckBox("Recognize region / endregion comments as virtual semantic blocks")
+    private val splitIncludeStandaloneCheckbox = JBCheckBox("Include standalone // comment lines in Split-View Comment Pane")
+    private val splitShowIconCheckbox = JBCheckBox("Show subtle 💬 indicator on folded comments in main editor (uncheck to hide completely)")
     private val testButton = JButton("Test Connection")
     private val testStatusLabel = JBLabel("")
 
@@ -97,6 +101,9 @@ class SemanticUnderstandingConfigurable : SearchableConfigurable {
             .addComponentToRightColumn(testRow)
             .addSeparator(12)
             .addComponent(includeRegionsCheckbox)
+            .addSeparator(12)
+            .addComponent(splitShowIconCheckbox)
+            .addComponent(splitIncludeStandaloneCheckbox)
             .addComponentFillVertically(JPanel(), 0)
             .panel
 
@@ -115,7 +122,9 @@ class SemanticUnderstandingConfigurable : SearchableConfigurable {
             baseUrlField.text.trim() != settings.baseUrl ||
             currentModelText() != settings.modelName ||
             currentKey != lastLoadedApiKey ||
-            includeRegionsCheckbox.isSelected != settings.includeRegions
+            includeRegionsCheckbox.isSelected != settings.includeRegions ||
+            splitIncludeStandaloneCheckbox.isSelected != settings.splitViewIncludeStandaloneComments ||
+            splitShowIconCheckbox.isSelected != settings.splitViewShowCommentIcon
     }
 
     override fun apply() {
@@ -124,10 +133,16 @@ class SemanticUnderstandingConfigurable : SearchableConfigurable {
         settings.baseUrl = baseUrlField.text.trim()
         settings.modelName = currentModelText()
         settings.includeRegions = includeRegionsCheckbox.isSelected
+        settings.splitViewIncludeStandaloneComments = splitIncludeStandaloneCheckbox.isSelected
+        settings.splitViewShowCommentIcon = splitShowIconCheckbox.isSelected
 
         val newKey = String(apiKeyField.password).trim()
         LlmCredentialStore.saveApiKey(newKey)
         lastLoadedApiKey = newKey
+
+        EditorFactory.getInstance().allEditors.forEach { editor ->
+            SplitCommentController.refreshIfActive(editor)
+        }
     }
 
     override fun reset() {
@@ -136,6 +151,8 @@ class SemanticUnderstandingConfigurable : SearchableConfigurable {
         baseUrlField.text = settings.baseUrl.ifBlank { settings.providerType.defaultBaseUrl }
         setModelText(settings.modelName)
         includeRegionsCheckbox.isSelected = settings.includeRegions
+        splitIncludeStandaloneCheckbox.isSelected = settings.splitViewIncludeStandaloneComments
+        splitShowIconCheckbox.isSelected = settings.splitViewShowCommentIcon
 
         lastLoadedApiKey = LlmCredentialStore.getApiKey().orEmpty()
         apiKeyField.text = lastLoadedApiKey

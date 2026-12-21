@@ -70,6 +70,8 @@ class SemanticUnderstandingSettings : PersistentStateComponent<SemanticUnderstan
         var includeRegions: Boolean = true,
         var contextLinesBefore: Int = 25,
         var contextLinesAfter: Int = 10,
+        var splitViewIncludeStandaloneComments: Boolean = false,
+        var splitViewShowCommentIcon: Boolean = true,
     )
 
     private var myState = State()
@@ -115,6 +117,24 @@ class SemanticUnderstandingSettings : PersistentStateComponent<SemanticUnderstan
         set(value) {
             myState.contextLinesAfter = value.coerceIn(0, 200)
         }
+
+    var splitViewIncludeStandaloneComments: Boolean
+        get() = myState.splitViewIncludeStandaloneComments
+        set(value) {
+            myState.splitViewIncludeStandaloneComments = value
+        }
+
+    var splitViewShowCommentIcon: Boolean
+        get() = myState.splitViewShowCommentIcon
+        set(value) {
+            myState.splitViewShowCommentIcon = value
+        }
+
+    /**
+     * Returns the fold placeholder shown in the main editor for comments extracted
+     * into the Split-View Comment Pane (`" 💬"` by default, or `""` when hidden).
+     */
+    fun splitViewFoldPlaceholder(): String = if (splitViewShowCommentIcon) " 💬" else ""
 
     /**
      * Returns `true` when enough connection settings are configured to call an LLM.

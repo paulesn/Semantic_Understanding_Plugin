@@ -9,13 +9,14 @@ import com.intellij.openapi.wm.StatusBarWidgetFactory
 import com.intellij.ui.components.ActionLink
 import com.intellij.util.ui.JBUI
 import com.semanticunderstanding.core.editor.SemanticFoldingController
+import com.semanticunderstanding.core.split.SplitCommentController
 import java.awt.FlowLayout
 import javax.swing.JComponent
 import javax.swing.JPanel
 
 /**
- * Registers the bottom status bar widget providing "Collapse All" and "Expand All"
- * actions for semantic blocks in the active editor.
+ * Registers the bottom status bar widget providing "Collapse All", "Expand All",
+ * and "Split Comments" actions for semantic blocks in the active editor.
  */
 class SemanticFoldStatusBarWidgetFactory : StatusBarWidgetFactory {
 
@@ -46,8 +47,15 @@ private class SemanticFoldStatusBarWidget(private val project: Project) : Custom
             SemanticFoldingController.expandAll(editor)
         }
 
+        val splitCommentsLink = ActionLink("Split Comments") {
+            val editor = FileEditorManager.getInstance(project).selectedTextEditor ?: return@ActionLink
+            if (!SemanticFoldingController.isSupportedEditor(editor)) return@ActionLink
+            SplitCommentController.toggle(editor)
+        }
+
         add(collapseAllLink)
         add(expandAllLink)
+        add(splitCommentsLink)
     }
 
     override fun ID(): String = SemanticFoldStatusBarWidgetFactory.WIDGET_ID

@@ -20,6 +20,7 @@ import com.semanticunderstanding.core.blocks.SemanticBlockParser
 import com.semanticunderstanding.core.lang.CommentSyntax
 import com.semanticunderstanding.core.lang.SemanticLanguageRegistry
 import com.semanticunderstanding.core.settings.SemanticUnderstandingSettings
+import com.semanticunderstanding.core.split.SplitCommentController
 import com.semanticunderstanding.core.ui.SemanticBlockHoverListener
 import com.semanticunderstanding.core.ui.SemanticCardClickListener
 import com.semanticunderstanding.core.ui.SemanticCardFoldRenderer
@@ -55,6 +56,7 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
     private val foldingListener = object : FoldingListener {
         override fun onFoldRegionStateChange(region: FoldRegion) {
             if (isUpdating) return
+            if (region.getUserData(SplitCommentController.SPLIT_COMMENT_FOLD_KEY) == true) return
             if (region !is CustomFoldRegion && region.isValid && !region.isExpanded) {
                 pendingCollapsedRegions.add(region)
             }
@@ -140,7 +142,11 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
 
             // Expand underlying standard folds so they don't stay collapsed when cards are later expanded
             foldingModel.allFoldRegions
-                .filter { it !is CustomFoldRegion && !it.isExpanded }
+                .filter {
+                    it !is CustomFoldRegion &&
+                        !it.isExpanded &&
+                        it.getUserData(SplitCommentController.SPLIT_COMMENT_FOLD_KEY) != true
+                }
                 .forEach { it.isExpanded = true }
 
             for (block in blocks) {
@@ -163,7 +169,11 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
                 .forEach { foldingModel.removeFoldRegion(it) }
 
             foldingModel.allFoldRegions
-                .filter { it !is CustomFoldRegion && !it.isExpanded }
+                .filter {
+                    it !is CustomFoldRegion &&
+                        !it.isExpanded &&
+                        it.getUserData(SplitCommentController.SPLIT_COMMENT_FOLD_KEY) != true
+                }
                 .forEach { it.isExpanded = true }
 
             syncVirtualFoldHandles(blocks, collapsedRanges = emptySet())
