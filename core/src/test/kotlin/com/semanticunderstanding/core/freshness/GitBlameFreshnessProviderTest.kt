@@ -1,0 +1,61 @@
+package com.semanticunderstanding.core.freshness
+
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+/**
+ * Unit tests for [GitBlameFreshnessProvider] porcelain parsing and freshness evaluation.
+ */
+class GitBlameFreshnessProviderTest {
+
+    @Test
+    fun `parses committed and uncommitted porcelain timestamps`() {
+        val porcelain = """
+            1111111111111111111111111111111111111111 1 1 1
+            author Alice
+            author-time 1700000000
+            	/// Old doc comment
+            2222222222222222222222222222222222222222 2 2 1
+            author Bob
+            author-time 1700005000
+            	fn foo() {
+            0000000000000000000000000000000000000000 3 3 1
+            author Not Committed Yet
+            author-time 1700009000
+            	    let x = 2;
+        """.trimIndent()
+
+        val timestamps = GitBlameFreshnessProvider.parsePorcelainTimestamps(porcelain)
+        assertEquals(1700000000L, timestamps[1])
+        assertEquals(1700005000L, timestamps[2])
+        assertEquals(Long.MAX_VALUE, timestamps[3])
+    }
+
+    @Test
+    fun `marks block stale when body timestamp is newer than comment timestamp`() {
+        val timestamps = mapOf(
+            1 to 1700000000L, // comment line (0-based 0)
+            2 to 1700000000L, // fn header (0-based 1)
+            3 to 1700005000L, // edited body line (0-based 2)
+        )
+
+        assertEquals(
+            FreshnessStatus.STALE,
+            GitBlameFreshnessProvider.evaluateFreshness(timestamps, commentRange = 0..0, bodyRange = 1..2),
+        )
+    }
+
+    @Test
+    fun `marks block fresh when comment is at least as new as body`() {
+        val timestamps = mapOf(
+            1 to 1700005000L, // updated comment
+            2 to 1700005000L, // body
+            3 to 1700001000L, // older body line
+        )
+
+        assertEquals(
+            FreshnessStatus.FRESH,
+            GitBlameFreshnessProvider.evaluateFreshness(timestamps, commentRange = 0..0, bodyRange = 1..2),
+        )
+    }
+}

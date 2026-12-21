@@ -37,6 +37,13 @@ class SemanticCardClickListener(private val editor: Editor) : EditorMouseListene
         consumeNextRelease = true
 
         when {
+            renderer.isFreshnessDotHit(clicked, point) -> {
+                ApplicationManager.getApplication().invokeLater {
+                    if (!editor.isDisposed && clicked.isValid) {
+                        SemanticFoldingController.markBlockAccurate(editor, clicked)
+                    }
+                }
+            }
             renderer.isAddYourselfHit(clicked, point) -> {
                 ApplicationManager.getApplication().invokeLater {
                     if (!editor.isDisposed) {

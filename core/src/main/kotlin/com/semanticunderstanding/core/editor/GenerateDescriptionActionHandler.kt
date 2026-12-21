@@ -130,11 +130,12 @@ object GenerateDescriptionActionHandler {
                                     },
                                 )
 
-                                // Re-collapse immediately in place with the newly generated summary
+                                // Re-collapse immediately in place with the newly generated summary (marked fresh)
                                 SemanticFoldingController.collapseRange(
                                     editor = editor,
                                     startLine = currentStartLine,
                                     endLine = currentEndLine + insertedLines,
+                                    markFresh = true,
                                 )
                             },
                             onFailure = { error ->

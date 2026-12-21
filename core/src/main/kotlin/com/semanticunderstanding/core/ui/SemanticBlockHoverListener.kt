@@ -33,7 +33,7 @@ class SemanticBlockHoverListener(private val editor: Editor) : EditorMouseMotion
 
         if (hovered == null) return
         val renderer = hovered.renderer as? SemanticCardFoldRenderer ?: return
-        val html = buildTooltipHtml(renderer.block)
+        val html = buildTooltipHtml(renderer.block, renderer)
         HintManager.getInstance().showInformationHint(editor, html)
     }
 
@@ -52,15 +52,26 @@ class SemanticBlockHoverListener(private val editor: Editor) : EditorMouseMotion
             }
     }
 
-    private fun buildTooltipHtml(block: SemanticBlock): String {
+    private fun buildTooltipHtml(block: SemanticBlock, renderer: SemanticCardFoldRenderer): String {
         val title = StringUtil.escapeXmlEntities(block.summary)
         val kind = StringUtil.escapeXmlEntities(block.kind.label)
         val lines = "Lines ${block.startLine + 1}–${block.endLine + 1} (${block.lineCount} lines)"
+        val freshnessNote = when (renderer.effectiveFreshness) {
+            com.semanticunderstanding.core.freshness.FreshnessStatus.STALE ->
+                "<br/><span style='color:#E08B12;'><b>Potentially outdated</b> — click the amber dot to mark as accurate</span>"
+            com.semanticunderstanding.core.freshness.FreshnessStatus.FRESH ->
+                if (block.hasExplicitDescription) {
+                    "<br/><span style='color:#2EA043;'>Description up to date</span>"
+                } else {
+                    ""
+                }
+            else -> ""
+        }
         val body = if (block.description.isNotBlank()) {
             "<br/><br/>" + StringUtil.escapeXmlEntities(block.description).replace("\n", "<br/>")
         } else {
             ""
         }
-        return "<html><b>[$kind] $title</b><br/><span style='color:gray;'>$lines</span>$body</html>"
+        return "<html><b>[$kind] $title</b><br/><span style='color:gray;'>$lines</span>$freshnessNote$body</html>"
     }
 }

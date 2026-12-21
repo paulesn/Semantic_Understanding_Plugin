@@ -39,10 +39,20 @@ class SemanticCardFoldRenderer(
     var isGenerating: Boolean = false
 
     @Volatile
+    var freshnessOverride: com.semanticunderstanding.core.freshness.FreshnessStatus? = null
+
+    /** Effective freshness status displayed on the left status dot. */
+    val effectiveFreshness: com.semanticunderstanding.core.freshness.FreshnessStatus
+        get() = freshnessOverride ?: block.freshness
+
+    @Volatile
     private var relativeAddButtonBounds: Rectangle2D? = null
 
     @Volatile
     private var relativeGenerateButtonBounds: Rectangle2D? = null
+
+    @Volatile
+    private var relativeFreshnessDotBounds: Rectangle2D? = null
 
     private data class Palette(
         val background: Color,
@@ -78,6 +88,17 @@ class SemanticCardFoldRenderer(
      */
     fun isGenerateHit(region: CustomFoldRegion, point: Point): Boolean {
         val bounds = relativeGenerateButtonBounds ?: return false
+        val loc = region.location ?: return false
+        val relX = (point.x - loc.x).toDouble()
+        val relY = (point.y - loc.y).toDouble()
+        return bounds.contains(relX, relY)
+    }
+
+    /**
+     * Returns `true` if [point] (in editor content coordinates) hits the left-side freshness status dot.
+     */
+    fun isFreshnessDotHit(region: CustomFoldRegion, point: Point): Boolean {
+        val bounds = relativeFreshnessDotBounds ?: return false
         val loc = region.location ?: return false
         val relX = (point.x - loc.x).toDouble()
         val relY = (point.y - loc.y).toDouble()
@@ -176,13 +197,49 @@ class SemanticCardFoldRenderer(
             val row1Y = y
             val row1H = if (twoLine) h / 2.0 else h
 
+            // Optional left-side freshness status dot (amber = stale, green = fresh/verified)
+            var leftCursorX = x + 12.0
+            val freshness = effectiveFreshness
+            if (block.hasExplicitDescription && freshness != com.semanticunderstanding.core.freshness.FreshnessStatus.UNKNOWN) {
+                val dotDiameter = 8.0
+                val dotX = leftCursorX
+                val dotY = row1Y + (row1H - dotDiameter) / 2.0
+                val dotShape = java.awt.geom.Ellipse2D.Double(dotX, dotY, dotDiameter, dotDiameter)
+                val dotFill = when (freshness) {
+                    com.semanticunderstanding.core.freshness.FreshnessStatus.STALE ->
+                        JBColor(Color(224, 139, 18), Color(245, 166, 35))
+                    else ->
+                        JBColor(Color(46, 160, 67), Color(76, 195, 102))
+                }
+                val dotBorder = when (freshness) {
+                    com.semanticunderstanding.core.freshness.FreshnessStatus.STALE ->
+                        JBColor(Color(170, 98, 8), Color(255, 200, 96))
+                    else ->
+                        JBColor(Color(30, 120, 48), Color(120, 224, 140))
+                }
+                g2.color = dotFill
+                g2.fill(dotShape)
+                g2.color = dotBorder
+                g2.draw(dotShape)
+
+                relativeFreshnessDotBounds = Rectangle2D.Double(
+                    dotX - targetRegion.x - 4.0,
+                    dotY - targetRegion.y - 4.0,
+                    dotDiameter + 8.0,
+                    dotDiameter + 8.0,
+                )
+                leftCursorX += dotDiameter + 8.0
+            } else {
+                relativeFreshnessDotBounds = null
+            }
+
             // Kind pill (Row 1 left)
             g2.font = pillFont
             val pillMetrics = g2.fontMetrics
             val kindText = block.kind.label
             val pillW = pillMetrics.stringWidth(kindText) + 12
             val pillH = (row1H - 6.0).coerceAtLeast(12.0)
-            val pillX = x + 12.0
+            val pillX = leftCursorX
             val pillY = row1Y + (row1H - pillH) / 2.0
             g2.color = palette.badgeBackground
             g2.fill(RoundRectangle2D.Double(pillX, pillY, pillW.toDouble(), pillH, 6.0, 6.0))

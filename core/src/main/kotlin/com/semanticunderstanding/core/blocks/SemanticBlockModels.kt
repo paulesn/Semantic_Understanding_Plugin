@@ -60,6 +60,7 @@ enum class CommentTemplate(val prefix: String) {
  * @property header Optional declaration header/signature (e.g., `pub fn foo(x: i32) -> bool`, `pub struct Config`)
  *   rendered on line 1 of two-line structural cards so symbol names remain visible when folded.
  * @property symbolName Optional identifier name (e.g., `foo`, `Config`) highlighted within [header].
+ * @property freshness Whether the block's description matches its current implementation.
  */
 data class SemanticBlock(
     val startLine: Int,
@@ -75,6 +76,8 @@ data class SemanticBlock(
     val annotationIcons: List<String> = emptyList(),
     val header: String? = null,
     val symbolName: String? = null,
+    val freshness: com.semanticunderstanding.core.freshness.FreshnessStatus =
+        com.semanticunderstanding.core.freshness.FreshnessStatus.UNKNOWN,
 ) {
     /** Total number of source lines spanned by this block, inclusive. */
     val lineCount: Int

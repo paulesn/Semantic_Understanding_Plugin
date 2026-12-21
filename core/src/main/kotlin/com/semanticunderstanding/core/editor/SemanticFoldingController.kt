@@ -276,13 +276,54 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
 
     /**
      * Collapses the semantic block matching [startLine]..[endLine] into its summary card.
+     * When [markFresh] is `true`, records the current normalized body hash as verified in
+     * [com.semanticunderstanding.core.freshness.SemanticHashStore].
      */
-    fun collapseRange(startLine: Int, endLine: Int) {
+    fun collapseRange(startLine: Int, endLine: Int, markFresh: Boolean = false) {
         val blocks = extractAllBlocks()
         val matched = matchBlockForFold(blocks, startLine, endLine) ?: return
-        withBatchUpdate {
-            addCardRegion(matched)
+        val effectiveBlock = if (markFresh && matched.hasExplicitDescription) {
+            val project = editor.project
+            val commentSyntax = SemanticLanguageRegistry.forEditor(editor)?.commentSyntax ?: CommentSyntax.C_STYLE
+            if (project != null && !project.isDisposed) {
+                com.semanticunderstanding.core.freshness.SemanticFreshnessEvaluator.markBlockFresh(
+                    project = project,
+                    editor = editor,
+                    targetBlock = matched,
+                    allBlocks = blocks,
+                    commentSyntax = commentSyntax,
+                )
+            }
+            matched.copy(freshness = com.semanticunderstanding.core.freshness.FreshnessStatus.FRESH)
+        } else {
+            matched
         }
+        withBatchUpdate {
+            addCardRegion(effectiveBlock)
+        }
+    }
+
+    /**
+     * Marks the collapsed card [region] as accurate in [com.semanticunderstanding.core.freshness.SemanticHashStore]
+     * and immediately switches its left status dot to green without expanding the card.
+     */
+    fun markBlockAccurate(region: CustomFoldRegion) {
+        if (!region.isValid) return
+        val renderer = region.renderer as? SemanticCardFoldRenderer ?: return
+        val project = editor.project ?: return
+        if (project.isDisposed) return
+
+        val blocks = extractAllBlocks()
+        val commentSyntax = SemanticLanguageRegistry.forEditor(editor)?.commentSyntax ?: CommentSyntax.C_STYLE
+        com.semanticunderstanding.core.freshness.SemanticFreshnessEvaluator.markBlockFresh(
+            project = project,
+            editor = editor,
+            targetBlock = renderer.block,
+            allBlocks = blocks,
+            commentSyntax = commentSyntax,
+        )
+        renderer.freshnessOverride = com.semanticunderstanding.core.freshness.FreshnessStatus.FRESH
+        region.repaint()
     }
 
     private fun extractAllBlocks(): List<SemanticBlock> {
@@ -315,8 +356,20 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
             emptyList()
         }
 
-        return SemanticBlockMerger.mergeBlocks(virtualBlocks, psiBlocks)
+        val merged = SemanticBlockMerger.mergeBlocks(virtualBlocks, psiBlocks)
             .filter { it.startLine in 0 until lineCount && it.endLine in (it.startLine + 1) until lineCount }
+
+        return com.semanticunderstanding.core.freshness.SemanticFreshnessEvaluator.annotateBlocks(
+            project = project,
+            editor = editor,
+            blocks = merged,
+            commentSyntax = commentSyntax,
+            onAsyncBlameReady = {
+                if (!editor.isDisposed) {
+                    syncFolding()
+                }
+            },
+        )
     }
 
     private inline fun withBatchUpdate(crossinline action: () -> Unit) {
@@ -423,9 +476,17 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
         /**
          * Collapses the semantic block matching [startLine]..[endLine] in [editor] into its card.
          */
-        fun collapseRange(editor: Editor, startLine: Int, endLine: Int) {
+        fun collapseRange(editor: Editor, startLine: Int, endLine: Int, markFresh: Boolean = false) {
             val controller = editor.getUserData(CONTROLLER_KEY) ?: return
-            controller.collapseRange(startLine, endLine)
+            controller.collapseRange(startLine, endLine, markFresh = markFresh)
+        }
+
+        /**
+         * Marks a collapsed semantic card [region] as accurate and turns its status dot green.
+         */
+        fun markBlockAccurate(editor: Editor, region: CustomFoldRegion) {
+            val controller = editor.getUserData(CONTROLLER_KEY) ?: return
+            controller.markBlockAccurate(region)
         }
     }
 }
