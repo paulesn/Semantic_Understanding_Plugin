@@ -1,3 +1,4 @@
+import org.jetbrains.intellij.platform.gradle.IntelliJPlatformType
 import org.jetbrains.intellij.platform.gradle.TestFrameworkType
 
 plugins {
@@ -21,7 +22,7 @@ dependencies {
     testImplementation(project(":core"))
 
     intellijPlatform {
-        create("IC", providers.gradleProperty("platformVersion").get())
+        create(IntelliJPlatformType.IntellijIdea, providers.gradleProperty("platformVersion").get())
         bundledPlugin("org.jetbrains.kotlin")
         testFramework(TestFrameworkType.Platform)
     }

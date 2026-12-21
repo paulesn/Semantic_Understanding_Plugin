@@ -10,6 +10,8 @@
 
     <depends>com.intellij.modules.platform</depends>
     <depends optional="true" config-file="semantic-understanding-rust.xml">com.jetbrains.rust</depends>
+    <depends optional="true" config-file="semantic-understanding-java.xml">com.intellij.modules.java</depends>
+    <depends optional="true" config-file="semantic-understanding-kotlin.xml">org.jetbrains.kotlin</depends>
 
     <extensionPoints>
         <extensionPoint
@@ -56,5 +58,11 @@
                 anchor="after"
                 relative-to-action="com.semanticunderstanding.core.editor.CollectAsSemanticBlockAction"/>
         </action>
+        <action
+            id="com.semanticunderstanding.core.split.ToggleSplitCommentsAction"
+            class="com.semanticunderstanding.core.split.ToggleSplitCommentsAction"
+            text="Toggle Split-View Line Comments"
+            description="Show or hide the height-aligned Split-View Line Comments pane"
+            icon="AllIcons.Actions.SplitVertically"/>
     </actions>
 </idea-plugin>

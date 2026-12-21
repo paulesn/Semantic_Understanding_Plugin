@@ -47,7 +47,7 @@ object AddYourselfActionHandler {
         val lineEnd = document.getLineEndOffset(targetLine)
         val lineText = document.charsSequence.subSequence(targetOffset, lineEnd).toString()
         val insertion = buildCommentInsertion(lineText, block.commentTemplate)
-        val caretOffset = targetOffset + insertion.length - 1 // just before '\n'
+        val caretOffset = targetOffset + computeCaretOffsetInInsertion(lineText, block.commentTemplate, insertion)
 
         WriteCommandAction.runWriteCommandAction(project, "Add Semantic Description", null, {
             document.insertString(targetOffset, insertion)
@@ -58,10 +58,28 @@ object AddYourselfActionHandler {
     }
 
     /**
-     * Builds the indented comment line (including trailing newline) to insert before [lineText].
+     * Builds the indented comment line or block (including trailing newline) to insert before [lineText].
      */
     fun buildCommentInsertion(lineText: String, template: CommentTemplate): String {
         val indent = lineText.takeWhile { it == ' ' || it == '\t' }
+        if (template == CommentTemplate.BLOCK_DOC_LINE) {
+            return "$indent/**\n$indent${template.prefix}\n$indent */\n"
+        }
         return "$indent${template.prefix}\n"
+    }
+
+    /**
+     * Computes the relative caret offset within the string returned by [buildCommentInsertion].
+     */
+    fun computeCaretOffsetInInsertion(
+        lineText: String,
+        template: CommentTemplate,
+        insertion: String,
+    ): Int {
+        if (template == CommentTemplate.BLOCK_DOC_LINE) {
+            val indent = lineText.takeWhile { it == ' ' || it == '\t' }
+            return indent.length + "/**\n".length + indent.length + template.prefix.length
+        }
+        return (insertion.length - 1).coerceAtLeast(0)
     }
 }

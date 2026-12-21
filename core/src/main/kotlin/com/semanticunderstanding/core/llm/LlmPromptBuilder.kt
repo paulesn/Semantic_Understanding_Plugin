@@ -93,6 +93,10 @@ object LlmPromptBuilder {
             .take(MAX_COMMENT_LINES)
 
         if (cleanedLines.isEmpty()) return ""
+        if (template == CommentTemplate.BLOCK_DOC_LINE) {
+            val body = cleanedLines.joinToString("\n") { line -> "$indent${template.prefix}$line" }
+            return "$indent/**\n$body\n$indent */\n"
+        }
         return cleanedLines.joinToString(separator = "\n", postfix = "\n") { line ->
             "$indent${template.prefix}$line"
         }

@@ -1,7 +1,5 @@
 <idea-plugin>
-    <!-- Register JavaSemanticLanguageSupport once implemented:
     <extensions defaultExtensionNs="com.semanticunderstanding">
         <languageSupport implementation="com.semanticunderstanding.lang.java.JavaSemanticLanguageSupport"/>
     </extensions>
-    -->
 </idea-plugin>

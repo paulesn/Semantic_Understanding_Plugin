@@ -1,3 +1,5 @@
+import org.jetbrains.intellij.platform.gradle.IntelliJPlatformType
+
 plugins {
     id("java")
     id("org.jetbrains.kotlin.jvm") version "2.3.21"
@@ -53,6 +55,15 @@ intellijPlatform {
         ideaVersion {
             sinceBuild = providers.gradleProperty("pluginSinceBuild")
             untilBuild = providers.gradleProperty("pluginUntilBuild")
+        }
+    }
+}
+
+intellijPlatformTesting {
+    runIde {
+        register("runIntelliJ") {
+            type = IntelliJPlatformType.IntellijIdea
+            version = providers.gradleProperty("platformVersion")
         }
     }
 }
