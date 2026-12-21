@@ -33,6 +33,10 @@ Standard IDE folding collapses code into an opaque `{...}` placeholder, forcing 
   - Unannotated cards show a compact AI Generate icon that calls your configured model in the background, writes the generated comments directly into the source file (undoable with `Ctrl+Z`), and refreshes the collapsed card in place (or opens Settings if no model is configured).
   - Supports **OpenCode Go** (auto-filled endpoint, one-click CLI/env key import, console link, `x-opencode-session` routing, and live **Fetch Models**), **OpenAI-Compatible / Local** (Ollama, LM Studio, OpenAI), **Anthropic**, and **Google Gemini**.
   - API keys are stored securely via IntelliJ's `PasswordSafe`.
+- **Hybrid Stale-Description Detection:**
+  - Tracks normalized code hashes in `<project>/.idea/semantic-hashes.json` (keyed by file, symbol/kind, and description hash so adding imports or moving blocks never invalidates hashes, and formatting/whitespace changes are ignored).
+  - Falls back to async `git blame` when no hash is recorded yet, flagging blocks whose code changed more recently than their comment.
+  - Annotated cards display a left-side status dot (**amber** = potentially outdated, **green** = accurate); clicking an amber dot marks the description as accurate and turns it green without expanding the card.
 - **Global Fold Controls:** **Collapse All** and **Expand All** buttons in the bottom status bar.
 
 ### Roadmap (Phases 4–5 & Backlog)
@@ -43,11 +47,11 @@ See [docs/FEATURES.md](docs/FEATURES.md) for the full specification:
 
 ---
 
-## Development
+## Development & Contributing
 
 Requirements: Java 21+ (or Gradle toolchain auto-provisioning via `./gradlew`).
 
-The project is split into `:core` (language-agnostic UI, folding, settings, and LLM client) and pluggable `:languages:<lang>` modules (currently `:languages:rust` is active by default).
+The project is split into `:core` (language-agnostic UI, folding, freshness tracking, settings, and LLM client) and pluggable `:languages:<lang>` modules (currently `:languages:rust` is active by default).
 
 ```bash
 # Run unit tests across core and active language modules
@@ -56,6 +60,8 @@ The project is split into `:core` (language-agnostic UI, folding, settings, and 
 # Launch a RustRover sandbox with the plugin installed
 ./gradlew runIde
 ```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for architecture details and how to add a new language module, and [AGENTS.md](AGENTS.md) for AI agent guidelines and IntelliJ Platform implementation notes.
 
 ## AI Usage
 
