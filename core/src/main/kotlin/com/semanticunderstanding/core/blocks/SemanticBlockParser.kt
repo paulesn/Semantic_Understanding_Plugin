@@ -50,6 +50,7 @@ object SemanticBlockParser {
 
             if (commentBody != null) {
                 val stepMatch = stepBodyRegex.matchEntire(commentBody)
+                // Push a new step block onto the stack when a step comment opening marker is matched. Blank tags fall back to a default kind, empty summaries default to "Semantic Step", and any open block stops collecting description lines.
                 if (stepMatch != null) {
                     stack.lastOrNull()?.collectingDescription = false
                     val kind = SemanticBlockKind.fromTag(stepMatch.groupValues[1].ifBlank { null })
@@ -66,6 +67,7 @@ object SemanticBlockParser {
                     continue
                 }
 
+                // Close the matching non-region step block and record it as a completed SemanticBlock. Blocks are skipped if no open step matches or if the closing marker sits on the same line as the opener.
                 if (endStepBodyRegex.matches(commentBody)) {
                     val open = popMatching(stack, isRegion = false) ?: continue
                     if (lineIndex > open.startLine) {
@@ -83,6 +85,8 @@ object SemanticBlockParser {
                     continue
                 }
 
+                // Tracks region marker comments as nested semantic blocks when regions are enabled.
+                // Opening markers push a REGION block and stop parent description collection; closing markers pop it and record completed regions, skipping same-line opens.
                 if (includeRegions) {
                     val regionMatch = regionStartBodyRegex.matchEntire(commentBody)
                     if (regionMatch != null) {
@@ -121,6 +125,8 @@ object SemanticBlockParser {
             }
 
             val top = stack.lastOrNull()
+            // Collect description lines into the top open semantic block while its description flag is active.
+            // Strips desc-tag prefixes from comment bodies and appends non-empty content; a non-comment line disables collection.
             if (top != null && top.collectingDescription) {
                 if (commentBody != null) {
                     val descMatch = descTagBodyRegex.matchEntire(commentBody)
@@ -141,6 +147,10 @@ object SemanticBlockParser {
         return completed.sortedBy { it.startLine }
     }
 
+    /**
+     * Pop the matching opener for a closing tag, unwinding mismatched nesting.
+     * If the stack's last element matches the requested kind (region vs. regular), it is removed directly; otherwise the stack is trimmed down to the nearest matching opener. Returns null when no matching opener exists.
+     */
     private fun popMatching(stack: ArrayDeque<OpenBlock>, isRegion: Boolean): OpenBlock? {
         if (stack.isEmpty()) return null
         if (stack.last().isRegion == isRegion) {
