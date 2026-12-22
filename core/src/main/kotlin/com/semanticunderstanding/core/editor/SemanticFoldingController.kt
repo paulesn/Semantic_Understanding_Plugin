@@ -204,7 +204,7 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
         val block = (region.renderer as? SemanticCardFoldRenderer)?.block
         withBatchUpdate {
             editor.foldingModel.removeFoldRegion(region)
-            if (block != null && isVirtualKind(block.kind)) {
+            if (block != null && (isVirtualKind(block.kind) || !hasExistingFoldHandleFor(block))) {
                 addVirtualFoldHandle(block)
             }
         }
@@ -276,9 +276,22 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
     private fun syncVirtualFoldHandles(blocks: List<SemanticBlock>, collapsedRanges: Set<Pair<Int, Int>>) {
         clearVirtualFoldHandles()
         for (block in blocks) {
-            if (isVirtualKind(block.kind) && (block.startLine to block.endLine) !in collapsedRanges) {
+            if ((block.startLine to block.endLine) in collapsedRanges) continue
+            if (isVirtualKind(block.kind) || !hasExistingFoldHandleFor(block)) {
                 addVirtualFoldHandle(block)
             }
+        }
+    }
+
+    private fun hasExistingFoldHandleFor(block: SemanticBlock): Boolean {
+        val document = editor.document
+        if (document.lineCount == 0) return false
+        return editor.foldingModel.allFoldRegions.any { region ->
+            if (!region.isValid || region is CustomFoldRegion) return@any false
+            if (region.getUserData(SplitCommentController.SPLIT_COMMENT_FOLD_KEY) == true) return@any false
+            val rStart = document.getLineNumber(region.startOffset)
+            val rEnd = document.getLineNumber((region.endOffset - 1).coerceAtLeast(region.startOffset))
+            rEnd == block.endLine && rStart in block.startLine..block.endLine
         }
     }
 
@@ -586,6 +599,16 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
         fun applyCollapsedRanges(editor: Editor, collapsedRanges: Set<Pair<Int, Int>>) {
             val controller = editor.getUserData(CONTROLLER_KEY) ?: return
             controller.applyCollapsedRanges(collapsedRanges)
+        }
+
+        /**
+         * Refreshes currently collapsed semantic cards in [editor] (recalculating heights and
+         * visuals after a settings change such as max card comment lines).
+         */
+        fun refreshCollapsedCards(editor: Editor) {
+            if (editor.isDisposed) return
+            val controller = editor.getUserData(CONTROLLER_KEY) ?: return
+            controller.syncFolding()
         }
     }
 }
