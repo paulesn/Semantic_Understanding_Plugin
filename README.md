@@ -78,11 +78,13 @@ Open **Settings / Preferences → Tools → Semantic Understanding** to connect 
 ## Detailed Feature List & Language Support
 
 ### Highlights
-- **Semantic Folding Cards:** Single-line cards for control flow, loops, closures, and `@step` blocks; two-line cards with highlighted symbol names for functions, methods, classes, structs, enums, traits, interfaces, and `impl` blocks.
+- **Semantic Folding Cards:** Single-line cards for control flow (including multi-line `match` arms, `when` branches, and `switch` arrow rules), loops, closures, and `@step` blocks; two-line cards with highlighted symbol names for functions, methods, classes, structs, enums, traits, interfaces, and `impl` blocks.
+- **Custom Annotation & Attribute Icons:** Displays 21 custom vector SVG icons on folded cards for common Rust `#[...]` attributes (`#[test]`, `#[derive]`, `#[cfg]`, `#[tokio::main]`, `#[inline]`, `#[repr]`, etc.) and Java/Kotlin `@...` annotations (`@Override`, `@Transactional`, `@PreAuthorize`, `@Service`, `@Cacheable`, `@Composable`, `@NotNull`, etc.). Hover any icon to see the full un-truncated annotation, or switch between **Icons**, **Text badges**, and **Hidden** in Settings.
+- **Drag-and-Drop Block Reordering:** Grab the `⋮⋮` grip handle on any collapsed card to drag and reorder the entire block (together with its comments and `@step`/`@end` markers) in a single undoable `Ctrl+Z` step, with live drop-line snapping, auto-scroll, and automatic indentation adjustment.
 - **Hover Details & Quick Edit:** Hover any collapsed card to read its full multi-line description. Click the pencil icon on any card to jump directly to its comment (or insert a `///` / `/** ... */` / `//` template if none exists yet).
 - **Right-Click Collect Actions:** Highlight any lines → **Collect as Semantic Block** (inserts `@step:` / `@end` and focuses the cursor) or **Collect as Semantic Block with AI**.
 - **Global Controls:** Bottom status bar provides **Collapse All**, **Expand All**, and **Split Comments** toggles.
-- **Per-File Persistence:** Split-View state and pane width are remembered per file across IDE restarts.
+- **Per-File Persistence:** Both folded/unfolded block states (surviving line shifts across sessions) and Split-View state/pane width are remembered per file across IDE restarts.
 
 ### Feature Matrix
 
@@ -92,7 +94,10 @@ Legend: **✅** Supported · **❌** Not applicable / not intended · **TBA** Pl
 | --- | :---: | :---: | :---: | :---: | :---: | :---: |
 | Structural PSI cards (functions, classes/structs, interfaces/traits) | ✅ | ✅ | ✅ | TBA | TBA | TBA |
 | Two-line cards with highlighted symbol names | ✅ | ✅ | ✅ | TBA | TBA | TBA |
-| Control-flow, loop & lambda/closure folding | ✅ | ✅ | ✅ | TBA | TBA | TBA |
+| Control-flow, `match`/`when`/`switch` cases, loop & closure folding | ✅ | ✅ | ✅ | TBA | TBA | TBA |
+| Custom SVG annotation / attribute icons & hover tooltips | ✅ | ✅ | ✅ | TBA | TBA | TBA |
+| Drag-and-drop block reordering (`⋮⋮` grip handle + auto-indent) | ✅ | ✅ | ✅ | TBA | TBA | TBA |
+| Persistent fold/unfold state across IDE restarts | ✅ | ✅ | ✅ | TBA | TBA | TBA |
 | Virtual semantic blocks (`@step` / `@end`, `region` / `endregion`) | ✅ | ✅ | ✅ | TBA | TBA | TBA |
 | Right-click **Collect as Semantic Block** (Manual & AI) | ✅ | ✅ | ✅ | TBA | TBA | TBA |
 | Native doc-comment integration (`///`, JavaDoc, KDoc, docstrings) | ✅ | ✅ | ✅ | TBA | TBA | TBA |
@@ -103,7 +108,6 @@ Legend: **✅** Supported · **❌** Not applicable / not intended · **TBA** Pl
 | C/C++ preprocessor (`#ifdef` / `#region`) semantic blocks | ❌ | ❌ | ❌ | TBA | ❌ | ❌ |
 | Exit-point gutter markers (`?`, `return`, `break`, `continue`) | TBA | TBA | TBA | TBA | TBA | TBA |
 | Fade Unrelated Code focus mode | TBA | TBA | TBA | TBA | TBA | TBA |
-| Drag-and-drop block reordering handle on cards | TBA | TBA | TBA | TBA | TBA | TBA |
 
 See [docs/FEATURES.md](docs/FEATURES.md) for the full design specification and roadmap.
 
