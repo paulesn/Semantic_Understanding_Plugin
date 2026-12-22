@@ -1,7 +1,4 @@
 <idea-plugin>
-    <extensions defaultExtensionNs="org.jetbrains.kotlin">
-        <supportsKotlinPluginMode supportsK2="true"/>
-    </extensions>
     <extensions defaultExtensionNs="com.semanticunderstanding">
         <languageSupport implementation="com.semanticunderstanding.lang.kotlin.KotlinSemanticLanguageSupport"/>
     </extensions>
