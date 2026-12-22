@@ -35,6 +35,13 @@ object AnnotationBadgeHelper {
         FFI("/icons/badges/ffi.svg"),
         TRACING("/icons/badges/tracing.svg"),
         WEB("/icons/badges/web.svg"),
+        OVERRIDE("/icons/badges/override.svg"),
+        DATABASE("/icons/badges/database.svg"),
+        SECURITY("/icons/badges/security.svg"),
+        DI("/icons/badges/di.svg"),
+        CACHE("/icons/badges/cache.svg"),
+        UI("/icons/badges/ui.svg"),
+        VALIDATION("/icons/badges/validation.svg"),
         GENERIC("/icons/badges/generic.svg"),
     }
 
@@ -186,7 +193,7 @@ object AnnotationBadgeHelper {
     }
 
     /**
-     * Maps a formatted [badge] (e.g., `#[tokio::test]`, `#[derive(...)]`, `@Deprecated`)
+     * Maps a formatted [badge] (e.g., `#[tokio::test]`, `#[derive(...)]`, `@Transactional`)
      * to its corresponding [BadgeCategory] for custom SVG icon rendering.
      */
     fun classifyCategory(badge: String): BadgeCategory {
@@ -201,32 +208,89 @@ object AnnotationBadgeHelper {
         return when {
             normalized == "ignore" || normalized == "disabled" -> BadgeCategory.TEST_IGNORED
             normalized == "should_panic" -> BadgeCategory.SHOULD_PANIC
-            normalized == "deprecated" -> BadgeCategory.DEPRECATED
+            normalized == "deprecated" || normalized == "deprecatedsincekotlin" -> BadgeCategory.DEPRECATED
             normalized == "test" || normalized.endsWith("::test") || normalized == "rstest" ||
-                normalized == "bench" || normalized == "parameterizedtest" -> BadgeCategory.TEST
-            normalized == "async_trait" || normalized.endsWith("::main") || normalized == "async" ||
-                normalized == "scheduled" -> BadgeCategory.ASYNC
+                normalized == "bench" || normalized in TEST_ANNOTATIONS -> BadgeCategory.TEST
+            normalized == "async_trait" || normalized.endsWith("::main") ||
+                normalized in ASYNC_ANNOTATIONS -> BadgeCategory.ASYNC
             normalized == "derive" || normalized == "serde" || normalized.startsWith("proc_macro") ||
-                normalized == "serializable" || normalized == "builder" || normalized == "data" -> BadgeCategory.DERIVE
+                normalized.startsWith("json") || normalized in DERIVE_ANNOTATIONS -> BadgeCategory.DERIVE
             normalized == "cfg" || normalized == "cfg_attr" || normalized.startsWith("conditional") ||
-                normalized == "profile" -> BadgeCategory.CFG
+                normalized in CFG_ANNOTATIONS -> BadgeCategory.CFG
             normalized == "allow" || normalized == "warn" || normalized == "deny" || normalized == "forbid" ||
-                normalized.startsWith("clippy::") || normalized == "suppress" || normalized == "suppresswarnings" ->
-                BadgeCategory.LINT
+                normalized.startsWith("clippy::") || normalized in LINT_ANNOTATIONS -> BadgeCategory.LINT
             normalized == "must_use" || normalized == "checkreturnvalue" -> BadgeCategory.MUST_USE
             normalized == "inline" || normalized == "cold" -> BadgeCategory.PERF
             normalized == "repr" || normalized == "no_mangle" || normalized == "export_name" ||
-                normalized == "link" || normalized == "jvmstatic" || normalized == "jvmoverloads" ||
-                normalized == "native" -> BadgeCategory.FFI
-            normalized == "tracing::instrument" || normalized == "instrument" || normalized == "observed" ->
-                BadgeCategory.TRACING
-            normalized in setOf(
-                "get", "post", "put", "delete", "patch", "head",
-                "getmapping", "postmapping", "putmapping", "deletemapping", "requestmapping", "restcontroller",
-            ) -> BadgeCategory.WEB
+                normalized == "link" || normalized.startsWith("jvm") ||
+                normalized in FFI_ANNOTATIONS -> BadgeCategory.FFI
+            normalized == "tracing::instrument" || normalized == "instrument" ||
+                normalized in TRACING_ANNOTATIONS -> BadgeCategory.TRACING
+            normalized in WEB_ANNOTATIONS -> BadgeCategory.WEB
+            normalized in OVERRIDE_ANNOTATIONS -> BadgeCategory.OVERRIDE
+            normalized in DATABASE_ANNOTATIONS -> BadgeCategory.DATABASE
+            normalized in SECURITY_ANNOTATIONS -> BadgeCategory.SECURITY
+            normalized in DI_ANNOTATIONS -> BadgeCategory.DI
+            normalized in CACHE_ANNOTATIONS -> BadgeCategory.CACHE
+            normalized in UI_ANNOTATIONS -> BadgeCategory.UI
+            normalized in VALIDATION_ANNOTATIONS -> BadgeCategory.VALIDATION
             else -> BadgeCategory.GENERIC
         }
     }
+
+    private val TEST_ANNOTATIONS = setOf(
+        "parameterizedtest", "repeatedtest", "testfactory",
+        "beforeeach", "aftereach", "beforeall", "afterall",
+        "springboottest", "webmvctest", "datajpatest",
+    )
+
+    private val ASYNC_ANNOTATIONS = setOf("async", "scheduled", "eventlistener", "transactionaleventlistener")
+
+    private val DERIVE_ANNOTATIONS = setOf(
+        "data", "builder", "value", "getter", "setter",
+        "noargsconstructor", "allargsconstructor", "requiredargsconstructor",
+        "equalsandhashcode", "tostring", "serializable", "parcelize",
+    )
+
+    private val CFG_ANNOTATIONS = setOf("profile", "optin", "requiresoptin")
+
+    private val LINT_ANNOTATIONS = setOf("suppress", "suppresswarnings", "safevarargs")
+
+    private val FFI_ANNOTATIONS = setOf("throws", "native")
+
+    private val TRACING_ANNOTATIONS = setOf("observed", "timed", "counted", "slf4j", "log4j2")
+
+    private val WEB_ANNOTATIONS = setOf(
+        "get", "post", "put", "delete", "patch", "head", "path",
+        "getmapping", "postmapping", "putmapping", "deletemapping", "patchmapping",
+        "requestmapping", "restcontroller", "controller", "responsebody", "crossorigin",
+    )
+
+    private val OVERRIDE_ANNOTATIONS = setOf("override", "functionalinterface")
+
+    private val DATABASE_ANNOTATIONS = setOf(
+        "transactional", "entity", "table", "repository", "query", "modifying",
+        "id", "column", "onetomany", "manytoone", "onetoone", "manytomany",
+    )
+
+    private val SECURITY_ANNOTATIONS = setOf(
+        "preauthorize", "postauthorize", "secured", "rolesallowed",
+        "permitall", "denyall", "withmockuser",
+    )
+
+    private val DI_ANNOTATIONS = setOf(
+        "service", "component", "bean", "configuration", "autowired",
+        "inject", "singleton", "qualifier", "provides", "module",
+    )
+
+    private val CACHE_ANNOTATIONS = setOf("cacheable", "cacheevict", "cacheput", "enablecaching")
+
+    private val UI_ANNOTATIONS = setOf("composable", "preview")
+
+    private val VALIDATION_ANNOTATIONS = setOf(
+        "valid", "validated", "notnull", "nullable", "nonnull",
+        "notblank", "notempty", "size", "min", "max", "pattern",
+    )
 
     private fun collectRustAttrsFromLine(trimmedLine: String, out: MutableList<ExtractedAnnotation>) {
         for (match in rustAttrRegex.findAll(trimmedLine)) {

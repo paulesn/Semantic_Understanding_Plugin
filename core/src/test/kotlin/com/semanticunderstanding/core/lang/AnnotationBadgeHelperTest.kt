@@ -85,7 +85,14 @@ class AnnotationBadgeHelperTest {
         assertEquals(AnnotationBadgeHelper.BadgeCategory.FFI, AnnotationBadgeHelper.classifyCategory("#[repr(C)]"))
         assertEquals(AnnotationBadgeHelper.BadgeCategory.TRACING, AnnotationBadgeHelper.classifyCategory("#[tracing::instrument]"))
         assertEquals(AnnotationBadgeHelper.BadgeCategory.WEB, AnnotationBadgeHelper.classifyCategory("#[get(\"/api\")]"))
-        assertEquals(AnnotationBadgeHelper.BadgeCategory.GENERIC, AnnotationBadgeHelper.classifyCategory("@Override"))
+        assertEquals(AnnotationBadgeHelper.BadgeCategory.OVERRIDE, AnnotationBadgeHelper.classifyCategory("@Override"))
+        assertEquals(AnnotationBadgeHelper.BadgeCategory.DATABASE, AnnotationBadgeHelper.classifyCategory("@Transactional"))
+        assertEquals(AnnotationBadgeHelper.BadgeCategory.SECURITY, AnnotationBadgeHelper.classifyCategory("@PreAuthorize"))
+        assertEquals(AnnotationBadgeHelper.BadgeCategory.DI, AnnotationBadgeHelper.classifyCategory("@Service"))
+        assertEquals(AnnotationBadgeHelper.BadgeCategory.CACHE, AnnotationBadgeHelper.classifyCategory("@Cacheable"))
+        assertEquals(AnnotationBadgeHelper.BadgeCategory.UI, AnnotationBadgeHelper.classifyCategory("@Composable"))
+        assertEquals(AnnotationBadgeHelper.BadgeCategory.VALIDATION, AnnotationBadgeHelper.classifyCategory("@NotNull"))
+        assertEquals(AnnotationBadgeHelper.BadgeCategory.GENERIC, AnnotationBadgeHelper.classifyCategory("@CustomMarker"))
 
         // Verify every category's custom SVG icon exists in resources
         for (category in AnnotationBadgeHelper.BadgeCategory.entries) {
