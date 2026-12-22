@@ -92,6 +92,7 @@ class SemanticUnderstandingSettings : PersistentStateComponent<SemanticUnderstan
         var splitViewIncludeStandaloneComments: Boolean = false,
         var splitViewShowCommentIcon: Boolean = true,
         var annotationDisplayModeName: String = AnnotationDisplayMode.ICONS.name,
+        var maxCardSummaryLines: Int = 1,
     )
 
     private var myState = State()
@@ -154,6 +155,16 @@ class SemanticUnderstandingSettings : PersistentStateComponent<SemanticUnderstan
         get() = AnnotationDisplayMode.fromName(myState.annotationDisplayModeName)
         set(value) {
             myState.annotationDisplayModeName = value.name
+        }
+
+    /**
+     * Maximum number of comment lines displayed inside a collapsed semantic card (default `1`).
+     * Structural header cards add `+1` line on top of this maximum for the declaration header.
+     */
+    var maxCardSummaryLines: Int
+        get() = myState.maxCardSummaryLines.coerceIn(1, 10)
+        set(value) {
+            myState.maxCardSummaryLines = value.coerceIn(1, 10)
         }
 
     /**

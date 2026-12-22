@@ -13,6 +13,7 @@ import com.intellij.ui.components.JBPasswordField
 import com.intellij.ui.components.JBTextField
 import com.intellij.util.ui.FormBuilder
 import com.intellij.util.ui.JBUI
+import com.semanticunderstanding.core.editor.SemanticFoldingController
 import com.semanticunderstanding.core.llm.LlmClient
 import com.semanticunderstanding.core.llm.LlmConfig
 import com.semanticunderstanding.core.split.SplitCommentController
@@ -23,6 +24,8 @@ import javax.swing.JButton
 import javax.swing.JComboBox
 import javax.swing.JComponent
 import javax.swing.JPanel
+import javax.swing.JSpinner
+import javax.swing.SpinnerNumberModel
 
 /**
  * Settings UI registered under `Settings | Tools | Semantic Understanding`.
@@ -45,6 +48,7 @@ class SemanticUnderstandingConfigurable : SearchableConfigurable {
     private val openCodeQuickRow = JPanel(FlowLayout(FlowLayout.LEFT, 8, 0))
     private val includeRegionsCheckbox = JBCheckBox("Recognize region / endregion comments as virtual semantic blocks")
     private val annotationDisplayCombo = JComboBox(AnnotationDisplayMode.entries.toTypedArray())
+    private val maxCardLinesSpinner = JSpinner(SpinnerNumberModel(1, 1, 10, 1))
     private val splitIncludeStandaloneCheckbox = JBCheckBox("Include standalone // comment lines in Split-View Comment Pane")
     private val splitShowIconCheckbox = JBCheckBox("Show subtle 💬 indicator on folded comments in main editor (uncheck to hide completely)")
     private val testButton = JButton("Test Connection")
@@ -92,6 +96,16 @@ class SemanticUnderstandingConfigurable : SearchableConfigurable {
             font = JBUI.Fonts.smallFont()
         }
 
+        val maxLinesRow = JPanel(FlowLayout(FlowLayout.LEFT, 8, 0)).apply {
+            add(maxCardLinesSpinner)
+            add(
+                JBLabel("Header cards (functions, classes, structs) add +1 line for the declaration header.").apply {
+                    foreground = JBColor.GRAY
+                    font = JBUI.Fonts.smallFont()
+                }
+            )
+        }
+
         val form = FormBuilder.createFormBuilder()
             .addLabeledComponent("Provider:", providerCombo)
             .addComponentToRightColumn(openCodeQuickRow)
@@ -102,6 +116,7 @@ class SemanticUnderstandingConfigurable : SearchableConfigurable {
             .addComponentToRightColumn(testRow)
             .addSeparator(12)
             .addLabeledComponent("Card annotations:", annotationDisplayCombo)
+            .addLabeledComponent("Max card comment lines:", maxLinesRow)
             .addComponent(includeRegionsCheckbox)
             .addSeparator(12)
             .addComponent(splitShowIconCheckbox)
@@ -120,6 +135,7 @@ class SemanticUnderstandingConfigurable : SearchableConfigurable {
         val settings = SemanticUnderstandingSettings.getInstance()
         val selectedProvider = providerCombo.selectedItem as? LlmProviderType ?: LlmProviderType.OPENAI_COMPATIBLE
         val selectedAnnotationMode = annotationDisplayCombo.selectedItem as? AnnotationDisplayMode ?: AnnotationDisplayMode.ICONS
+        val selectedMaxLines = (maxCardLinesSpinner.value as? Number)?.toInt() ?: 1
         val currentKey = String(apiKeyField.password).trim()
         return selectedProvider != settings.providerType ||
             baseUrlField.text.trim() != settings.baseUrl ||
@@ -127,6 +143,7 @@ class SemanticUnderstandingConfigurable : SearchableConfigurable {
             currentKey != lastLoadedApiKey ||
             includeRegionsCheckbox.isSelected != settings.includeRegions ||
             selectedAnnotationMode != settings.annotationDisplayMode ||
+            selectedMaxLines != settings.maxCardSummaryLines ||
             splitIncludeStandaloneCheckbox.isSelected != settings.splitViewIncludeStandaloneComments ||
             splitShowIconCheckbox.isSelected != settings.splitViewShowCommentIcon
     }
@@ -139,6 +156,7 @@ class SemanticUnderstandingConfigurable : SearchableConfigurable {
         settings.includeRegions = includeRegionsCheckbox.isSelected
         settings.annotationDisplayMode =
             annotationDisplayCombo.selectedItem as? AnnotationDisplayMode ?: AnnotationDisplayMode.ICONS
+        settings.maxCardSummaryLines = (maxCardLinesSpinner.value as? Number)?.toInt() ?: 1
         settings.splitViewIncludeStandaloneComments = splitIncludeStandaloneCheckbox.isSelected
         settings.splitViewShowCommentIcon = splitShowIconCheckbox.isSelected
 
@@ -148,6 +166,7 @@ class SemanticUnderstandingConfigurable : SearchableConfigurable {
 
         EditorFactory.getInstance().allEditors.forEach { editor ->
             SplitCommentController.refreshIfActive(editor)
+            SemanticFoldingController.refreshCollapsedCards(editor)
             if (!editor.isDisposed) {
                 editor.contentComponent.repaint()
             }
@@ -161,6 +180,7 @@ class SemanticUnderstandingConfigurable : SearchableConfigurable {
         setModelText(settings.modelName)
         includeRegionsCheckbox.isSelected = settings.includeRegions
         annotationDisplayCombo.selectedItem = settings.annotationDisplayMode
+        maxCardLinesSpinner.value = settings.maxCardSummaryLines
         splitIncludeStandaloneCheckbox.isSelected = settings.splitViewIncludeStandaloneComments
         splitShowIconCheckbox.isSelected = settings.splitViewShowCommentIcon
 

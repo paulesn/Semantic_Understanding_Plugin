@@ -68,6 +68,9 @@ class SemanticCardFoldRenderer(
     @Volatile
     private var relativeBadgeIconTargets: List<BadgeIconHitTarget> = emptyList()
 
+    @Volatile
+    private var renderedIndentPx: Double = 0.0
+
     private data class Palette(
         val background: Color,
         val border: Color,
@@ -77,13 +80,14 @@ class SemanticCardFoldRenderer(
     )
 
     /**
-     * Returns `true` if [point] (in editor content coordinates) hits [region]'s rendered card.
+     * Returns `true` if [point] (in editor content coordinates) hits [region]'s rendered card
+     * (excluding empty leading indentation space to the left of indented cards).
      */
     fun isCardHit(region: CustomFoldRegion, point: Point): Boolean {
         val loc = region.location ?: return false
         val relX = point.x - loc.x
         val relY = point.y - loc.y
-        return relX in 0..region.widthInPixels && relY in 0..region.heightInPixels
+        return relX in renderedIndentPx.toInt()..region.widthInPixels && relY in 0..region.heightInPixels
     }
 
     /**
@@ -208,11 +212,19 @@ class SemanticCardFoldRenderer(
     }
 
     override fun calcHeightInPixels(region: CustomFoldRegion): Int {
-        val lineHeight = region.editor.lineHeight
+        val editor = region.editor
+        val lineHeight = editor.lineHeight
+        val maxCommentLines = configuredMaxCommentLines()
+        val commentLines = computeDisplayCommentLines(
+            editor = editor,
+            totalCardWidth = calcWidthInPixels(region).toDouble(),
+            maxCommentLines = maxCommentLines,
+        )
+        val commentRows = commentLines.size.coerceIn(1, maxCommentLines)
         return if (block.isTwoLineCard) {
-            (lineHeight * 2) + 12
+            (lineHeight * (1 + commentRows)) + 12
         } else {
-            lineHeight + 8
+            (lineHeight * commentRows) + 8
         }
     }
 
@@ -230,10 +242,19 @@ class SemanticCardFoldRenderer(
                 g2.composite = java.awt.AlphaComposite.getInstance(java.awt.AlphaComposite.SRC_OVER, 0.55f)
             }
 
+            val editor = region.editor
+            val baseFont = editor.colorsScheme.getFont(EditorFontType.BOLD)
+            val plainFont = editor.colorsScheme.getFont(EditorFontType.PLAIN)
+            val italicFont = editor.colorsScheme.getFont(EditorFontType.ITALIC)
+            val pillFont = baseFont.deriveFont(Font.BOLD, (baseFont.size2D - 2f).coerceAtLeast(10f))
+
+            val indentPx = computeBlockIndentPx(editor, plainFont, targetRegion.width)
+            renderedIndentPx = indentPx
+
             val palette = paletteFor(block.kind)
-            val x = targetRegion.x + 2.0
+            val x = targetRegion.x + indentPx + 2.0
             val y = targetRegion.y + 2.0
-            val w = (targetRegion.width - 4.0).coerceAtLeast(40.0)
+            val w = (targetRegion.width - indentPx - 4.0).coerceAtLeast(40.0)
             val h = (targetRegion.height - 4.0).coerceAtLeast(16.0)
 
             // Card background & border
@@ -248,15 +269,11 @@ class SemanticCardFoldRenderer(
             g2.color = palette.accent
             g2.fill(accentShape)
 
-            val editor = region.editor
-            val baseFont = editor.colorsScheme.getFont(EditorFontType.BOLD)
-            val plainFont = editor.colorsScheme.getFont(EditorFontType.PLAIN)
-            val italicFont = editor.colorsScheme.getFont(EditorFontType.ITALIC)
-            val pillFont = baseFont.deriveFont(Font.BOLD, (baseFont.size2D - 2f).coerceAtLeast(10f))
-
             val twoLine = block.isTwoLineCard
+            val maxCommentLines = configuredMaxCommentLines()
+            val singleRowH = (editor.lineHeight + 4.0).coerceAtMost(h)
             val row1Y = y
-            val row1H = if (twoLine) h / 2.0 else h
+            val row1H = if (twoLine || h > singleRowH + 2.0) singleRowH else h
 
             // Compact 6-dot drag grip handle (⋮⋮) on the far left of Row 1
             var leftCursorX = x + 10.0
@@ -383,12 +400,12 @@ class SemanticCardFoldRenderer(
                 )
                 g2.drawLine((x + 12.0).toInt(), dividerY, (x + w - 12.0).toInt(), dividerY)
 
-                // Row 2: Semantic summary + Edit button (and AI Generate button when unannotated)
+                // Row 2+: Semantic summary/description + Edit button (and AI Generate button when unannotated)
                 val row2Y = y + row1H
                 val row2H = h - row1H
                 val summaryX = x + 14.0
-                val row2BtnH = (row2H - 6.0).coerceAtLeast(12.0)
-                val row2BtnY = row2Y + (row2H - row2BtnH) / 2.0
+                val row2BtnH = (singleRowH - 6.0).coerceAtLeast(12.0)
+                val row2BtnY = row2Y + (singleRowH - row2BtnH) / 2.0
                 val row2RightBoundary = paintActionButtons(
                     g2 = g2,
                     editor = editor,
@@ -401,21 +418,39 @@ class SemanticCardFoldRenderer(
                     showGenerate = !block.hasExplicitDescription,
                 )
 
-                val maxSummaryW = (row2RightBoundary - summaryX).coerceAtLeast(20.0)
+                val maxSummaryW = (row2RightBoundary - summaryX).coerceAtLeast(20.0).toInt()
                 if (block.hasExplicitDescription) {
                     g2.font = plainFont
                     val summaryMetrics = g2.fontMetrics
-                    val summary = clipText(block.summary, summaryMetrics, maxSummaryW.toInt())
-                    g2.color = palette.text
-                    g2.drawString(
-                        summary,
-                        summaryX.toFloat(),
-                        (row2Y + (row2H + summaryMetrics.ascent - summaryMetrics.descent) / 2.0).toFloat(),
+                    val wrappedLines = wrapCommentLines(
+                        summary = block.summary,
+                        description = block.description,
+                        hasExplicitDescription = true,
+                        maxLines = maxCommentLines,
+                        maxWidthPx = maxSummaryW,
+                        measureWidth = { summaryMetrics.stringWidth(it) },
                     )
+                    g2.color = palette.text
+                    if (wrappedLines.size <= 1) {
+                        val lineText = wrappedLines.firstOrNull().orEmpty()
+                        g2.drawString(
+                            lineText,
+                            summaryX.toFloat(),
+                            (row2Y + (row2H + summaryMetrics.ascent - summaryMetrics.descent) / 2.0).toFloat(),
+                        )
+                    } else {
+                        val lineStep = editor.lineHeight.toDouble()
+                        val topPad = ((row2H - wrappedLines.size * lineStep) / 2.0).coerceAtLeast(2.0)
+                        wrappedLines.forEachIndexed { idx, lineText ->
+                            val lineTop = row2Y + topPad + idx * lineStep
+                            val baseline = lineTop + (lineStep + summaryMetrics.ascent - summaryMetrics.descent) / 2.0
+                            g2.drawString(lineText, summaryX.toFloat(), baseline.toFloat())
+                        }
+                    }
                 } else {
                     g2.font = italicFont
                     val placeholderMetrics = g2.fontMetrics
-                    val placeholder = clipText("No description", placeholderMetrics, maxSummaryW.toInt())
+                    val placeholder = clipText("No description", placeholderMetrics, maxSummaryW)
                     g2.color = JBColor(Color(110, 120, 135), Color(145, 155, 170))
                     g2.drawString(
                         placeholder,
@@ -424,7 +459,7 @@ class SemanticCardFoldRenderer(
                     )
                 }
             } else {
-                // Single-line card: Edit button (+ AI Generate when unannotated) + optional badges + summary text
+                // Non-header card: Edit button (+ AI Generate when unannotated) + optional badges + 1..N comment lines
                 val buttonsLeftBoundary = paintActionButtons(
                     g2 = g2,
                     editor = editor,
@@ -451,14 +486,40 @@ class SemanticCardFoldRenderer(
 
                 g2.font = baseFont
                 val summaryMetrics = g2.fontMetrics
-                val maxTextW = (rightBoundary - textX).coerceAtLeast(20.0)
-                val summary = clipText(block.summary, summaryMetrics, maxTextW.toInt())
-                g2.color = palette.text
-                g2.drawString(
-                    summary,
-                    textX.toFloat(),
-                    (y + (h + summaryMetrics.ascent - summaryMetrics.descent) / 2.0).toFloat(),
+                val maxTextW = (rightBoundary - textX).coerceAtLeast(20.0).toInt()
+                val wrappedLines = wrapCommentLines(
+                    summary = block.summary,
+                    description = block.description,
+                    hasExplicitDescription = block.hasExplicitDescription,
+                    maxLines = maxCommentLines,
+                    maxWidthPx = maxTextW,
+                    measureWidth = { summaryMetrics.stringWidth(it) },
                 )
+                g2.color = palette.text
+                if (wrappedLines.size <= 1) {
+                    val lineText = wrappedLines.firstOrNull().orEmpty()
+                    g2.drawString(
+                        lineText,
+                        textX.toFloat(),
+                        (row1Y + (row1H + summaryMetrics.ascent - summaryMetrics.descent) / 2.0).toFloat(),
+                    )
+                } else {
+                    // Line 1 (bold summary) aligned with Row 1 controls
+                    g2.drawString(
+                        wrappedLines[0],
+                        textX.toFloat(),
+                        (row1Y + (row1H + summaryMetrics.ascent - summaryMetrics.descent) / 2.0).toFloat(),
+                    )
+                    // Continuation lines (plain font) stacked directly below Row 1
+                    g2.font = plainFont
+                    val contMetrics = g2.fontMetrics
+                    val lineStep = editor.lineHeight.toDouble()
+                    for (idx in 1 until wrappedLines.size) {
+                        val lineTop = row1Y + row1H + (idx - 1) * lineStep
+                        val baseline = lineTop + (lineStep + contMetrics.ascent - contMetrics.descent) / 2.0
+                        g2.drawString(wrappedLines[idx], textX.toFloat(), baseline.toFloat())
+                    }
+                }
             }
         } finally {
             g2.dispose()
@@ -926,7 +987,179 @@ class SemanticCardFoldRenderer(
         )
     }
 
+    private fun computeBlockIndentPx(
+        editor: com.intellij.openapi.editor.Editor,
+        plainFont: Font,
+        totalWidth: Double,
+    ): Double {
+        val document = editor.document
+        if (document.lineCount == 0) return 0.0
+        val candidateLines = listOf(block.startLine, block.annotationTargetLine)
+        val lineText = candidateLines
+            .filter { it in 0 until document.lineCount }
+            .map { line ->
+                document.charsSequence.subSequence(
+                    document.getLineStartOffset(line),
+                    document.getLineEndOffset(line),
+                ).toString()
+            }
+            .firstOrNull { it.isNotBlank() }
+            ?: return 0.0
+
+        val tabSize = runCatching { editor.settings.getTabSize(editor.project) }.getOrDefault(4).coerceAtLeast(1)
+        val columns = computeIndentColumns(lineText, tabSize)
+        if (columns <= 0) return 0.0
+
+        val spaceWidth = editor.contentComponent.getFontMetrics(plainFont).charWidth(' ').coerceAtLeast(4)
+        val rawIndentPx = (columns * spaceWidth).toDouble()
+        val maxIndentPx = (totalWidth - 260.0).coerceAtLeast(0.0)
+        return rawIndentPx.coerceAtMost(maxIndentPx)
+    }
+
+    private fun configuredMaxCommentLines(): Int = runCatching {
+        com.semanticunderstanding.core.settings.SemanticUnderstandingSettings.getInstance().maxCardSummaryLines
+    }.getOrDefault(1).coerceIn(1, 10)
+
+    private fun computeDisplayCommentLines(
+        editor: com.intellij.openapi.editor.Editor,
+        totalCardWidth: Double,
+        maxCommentLines: Int,
+    ): List<String> {
+        if (maxCommentLines <= 1) return listOf(block.summary)
+        val font = editor.colorsScheme.getFont(
+            if (block.isTwoLineCard) EditorFontType.PLAIN else EditorFontType.BOLD,
+        )
+        val plainFont = editor.colorsScheme.getFont(EditorFontType.PLAIN)
+        val metrics = editor.contentComponent.getFontMetrics(font)
+        val indentPx = computeBlockIndentPx(editor, plainFont, totalCardWidth)
+        val cardW = (totalCardWidth - indentPx - 4.0).coerceAtLeast(80.0)
+        // Conservative horizontal allowance matching paint() controls (grip, dot, kind pill, buttons, line count)
+        val reservedChrome = if (block.isTwoLineCard) 96.0 else 210.0
+        val availableW = (cardW - reservedChrome).coerceAtLeast(80.0).toInt()
+        return wrapCommentLines(
+            summary = block.summary,
+            description = block.description,
+            hasExplicitDescription = block.hasExplicitDescription,
+            maxLines = maxCommentLines,
+            maxWidthPx = availableW,
+            measureWidth = { metrics.stringWidth(it) },
+        )
+    }
+
     companion object {
+        /**
+         * Wraps [summary] (and optional multi-line [description] when [maxLines] > 1 and
+         * [hasExplicitDescription] is `true`) into at most [maxLines] display lines fitting
+         * within [maxWidthPx], clipping the final line with `…` if additional content remains.
+         */
+        fun wrapCommentLines(
+            summary: String,
+            description: String,
+            hasExplicitDescription: Boolean,
+            maxLines: Int,
+            maxWidthPx: Int,
+            measureWidth: (String) -> Int,
+        ): List<String> {
+            val limit = maxLines.coerceAtLeast(1)
+            val width = maxWidthPx.coerceAtLeast(20)
+            if (limit == 1 || !hasExplicitDescription) {
+                return listOf(clipToWidth(summary, width, measureWidth))
+            }
+
+            val paragraphs = buildList {
+                if (summary.isNotBlank()) add(summary.trim())
+                if (description.isNotBlank()) {
+                    description.lines()
+                        .map { it.trim() }
+                        .filter { it.isNotEmpty() }
+                        .forEach { add(it) }
+                }
+            }
+            if (paragraphs.isEmpty()) return listOf("")
+
+            val wrapped = mutableListOf<String>()
+            var truncated = false
+
+            outer@ for (paraIdx in paragraphs.indices) {
+                val words = paragraphs[paraIdx].split(Regex("\\s+")).filter { it.isNotEmpty() }
+                if (words.isEmpty()) continue
+                var current = ""
+
+                for (wordIdx in words.indices) {
+                    val word = words[wordIdx]
+                    val candidate = if (current.isEmpty()) word else "$current $word"
+                    if (measureWidth(candidate) <= width) {
+                        current = candidate
+                    } else if (current.isEmpty()) {
+                        // Single long word exceeds width
+                        if (wrapped.size + 1 >= limit) {
+                            wrapped.add(clipToWidth(word, width, measureWidth))
+                            truncated = true
+                            break@outer
+                        }
+                        wrapped.add(clipToWidth(word, width, measureWidth))
+                    } else {
+                        if (wrapped.size + 1 >= limit) {
+                            wrapped.add(clipToWidth("$current $word", width, measureWidth))
+                            truncated = true
+                            break@outer
+                        }
+                        wrapped.add(current)
+                        current = word
+                    }
+                }
+
+                if (current.isNotEmpty()) {
+                    if (wrapped.size + 1 >= limit) {
+                        val hasMoreParagraphs = paraIdx < paragraphs.lastIndex
+                        val finalLine = if (hasMoreParagraphs) {
+                            clipToWidth("$current …", width, measureWidth)
+                        } else {
+                            clipToWidth(current, width, measureWidth)
+                        }
+                        wrapped.add(finalLine)
+                        if (hasMoreParagraphs) truncated = true
+                        break@outer
+                    }
+                    wrapped.add(current)
+                }
+            }
+
+            if (wrapped.isEmpty()) return listOf(clipToWidth(summary, width, measureWidth))
+            if (truncated && !wrapped.last().endsWith("…")) {
+                wrapped[wrapped.lastIndex] = clipToWidth("${wrapped.last()}…", width, measureWidth)
+            }
+            return wrapped.take(limit)
+        }
+
+        private fun clipToWidth(text: String, maxWidthPx: Int, measureWidth: (String) -> Int): String {
+            if (measureWidth(text) <= maxWidthPx) return text
+            val ellipsis = "…"
+            val ellipsisW = measureWidth(ellipsis)
+            if (ellipsisW >= maxWidthPx) return ellipsis
+            var end = text.length
+            while (end > 0 && measureWidth(text.substring(0, end)) + ellipsisW > maxWidthPx) {
+                end--
+            }
+            return text.substring(0, end).trimEnd() + ellipsis
+        }
+
+        /**
+         * Computes the visual indentation column count for [lineText], expanding tabs by [tabSize].
+         */
+        fun computeIndentColumns(lineText: String, tabSize: Int = 4): Int {
+            var cols = 0
+            val effectiveTab = tabSize.coerceAtLeast(1)
+            for (c in lineText) {
+                when (c) {
+                    ' ' -> cols++
+                    '\t' -> cols += effectiveTab
+                    else -> break
+                }
+            }
+            return cols
+        }
+
         /**
          * Splits [header] into `(prefix, symbol, suffix)` around the first identifier-boundary
          * occurrence of [symbolName], so [symbol] can be highlighted cleanly.

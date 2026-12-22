@@ -98,7 +98,8 @@ class SemanticCardClickListener(
 
     private fun findCardAt(e: EditorMouseEvent, point: java.awt.Point): CustomFoldRegion? {
         val direct = e.collapsedFoldRegion as? CustomFoldRegion
-        if (direct != null && direct.isValid && direct.renderer is SemanticCardFoldRenderer) {
+        val directRenderer = direct?.renderer as? SemanticCardFoldRenderer
+        if (direct != null && direct.isValid && directRenderer != null && directRenderer.isCardHit(direct, point)) {
             return direct
         }
         return editor.foldingModel.allFoldRegions
