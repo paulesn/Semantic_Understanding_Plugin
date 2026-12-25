@@ -70,6 +70,8 @@ Content hashes and identity keys must stay identical in both variants: `.idea/se
 4. **No file access on the UI thread.**
    - `extractPsiBlocks` runs on the EDT, where the platform reports file access as an error to the user ("Slow operations are prohibited on EDT"). Read other files in `SemanticLanguageSupport.prepare`, which runs in a background read action.
    - Headless tests do not detect violations; check `idea.log` after `runIde`.
+   - Other versions of a file are analyzed as `BlockExtraction.Copy` in a background read action. So `extractPsiBlocks` must neither rely on the UI thread nor on the file being part of the project.
+   - Menus and views read the blocks of the latest analysis from `AnalyzedBlocks`, which works on any thread. They never analyze the text themselves.
 5. **Listener registration.**
    - `EditorFactoryListener` is **not** a `plugin.xml` `<extensions>` point. Register it programmatically in `SemanticUnderstandingStartupActivity` (`<postStartupActivity>`).
 6. **PSI & uncommitted documents.**
@@ -100,7 +102,7 @@ Content hashes and identity keys must stay identical in both variants: `.idea/se
 - OpenCode Go endpoints (`opencode.ai`) require the `x-opencode-session` header.
 - JetBrains: keep `HttpClient.Version.HTTP_1_1` in `LlmClient` to avoid `h2c` upgrade stalls on local servers (Ollama, LM Studio).
 - **Never** persist API keys in settings, JSON, logs, or repo files. JetBrains uses `LlmCredentialStore` (`PasswordSafe`), VS Code uses `SecretStorage`.
-- No `git` subprocess in untrusted projects or workspaces, nor for files outside of them: `git` runs commands from the repository's own configuration. VS Code: no LLM requests in untrusted workspaces either.
+- No `git` subprocess in untrusted projects or workspaces, nor for files outside of them: `git` runs commands from the repository's own configuration. Start it only through `GitProcess` / `runGit.ts`, for the paths that `gitPathsOf` / `gitPaths` allow. Read former versions of files with `GitObjects` / `objects.ts`: `--filters` and `--textconv` would execute programs. VS Code: no LLM requests in untrusted workspaces either.
 - API keys belong to an origin (scheme, host, port). Never send a key anywhere else, not even after the user has edited the Base URL.
 - Text from a model ends up in source files. Pass it through `DescriptionCommentFormatter` / `descriptionComments.ts`, which keep it from leaving the comment.
 

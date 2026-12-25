@@ -46,6 +46,7 @@ npm run package         # installable .vsix
 │   │   ├── editor/          Folding, reordering, inserting descriptions
 │   │   ├── exits/, fade/    Exit-point markers, Fade Unrelated Code
 │   │   ├── freshness/       Content hashes, git blame fallback
+│   │   ├── git/             Running git, reading former versions of files
 │   │   ├── llm/, settings/  Model clients, setup wizard, settings page
 │   │   ├── split/           Split-view comment pane
 │   │   └── ui/              Card rendering and mouse handling
@@ -69,7 +70,7 @@ A language is added to both variants, starting with JetBrains because its PSI is
 1. **Fixtures:** Add realistic source files to `testdata/parity/<lang>/` that cover documented and undocumented blocks, annotations, `@step` blocks, comments inside string literals, and all exit points. File names must differ in more than their extension.
 2. **JetBrains module:** Implement [`SemanticLanguageSupport`](jetbrains/core/src/main/kotlin/com/semanticunderstanding/core/lang/SemanticLanguageSupport.kt) in `jetbrains/languages/<lang>/`.
    - Build blocks with `SemanticBlockFactory`; set `header` and `symbolName` on `FUNCTION`, `TYPE`, and `IMPL` blocks to get two-line cards.
-   - `extractPsiBlocks` runs on the UI thread and must not read files; do that in `prepare`.
+   - `extractPsiBlocks` runs on the UI thread, and in background read actions for copies of a file with other text. It must not read files; do that in `prepare`.
    - Register the class in `src/main/resources/META-INF/semantic-understanding-<lang>.xml`, add the optional `<depends>` to `jetbrains/src/main/resources/META-INF/plugin.xml`, and the module to `includeLanguages` in `gradle.properties`.
    - Copy a `*ParityTest` from another module, run it with `PARITY_UPDATE=1`, and **review the generated `*.expected.json` by hand**.
 3. **VS Code:** Implement [`LanguageSupport`](vscode/src/core/lang/languageSupport.ts) in `vscode/src/languages/<lang>.ts`, register it in `registry.ts`, add its grammar to `scripts/build.mjs` and the grammar's copyright to `THIRD_PARTY_NOTICES.md`, and its activation event to `package.json`. `npm test` compares it with the golden files.
