@@ -146,5 +146,19 @@
             description="Mark early exits (return, throw, break, ?, await, ...) in the editor gutter">
             <add-to-group group-id="EditorToggleActions" anchor="last"/>
         </action>
+        <group id="com.semanticunderstanding.core.editor.CardsActions">
+            <separator/>
+            <action
+                id="com.semanticunderstanding.core.editor.CollapseAllBlocksAction"
+                class="com.semanticunderstanding.core.editor.CollapseAllBlocksAction"
+                text="Collapse All Blocks into Cards"
+                description="Show each semantic block as a card with its summary"/>
+            <action
+                id="com.semanticunderstanding.core.editor.ExpandAllBlocksAction"
+                class="com.semanticunderstanding.core.editor.ExpandAllBlocksAction"
+                text="Expand All Cards"
+                description="Show the code of all semantic blocks"/>
+            <add-to-group group-id="FoldingGroup" anchor="last"/>
+        </group>
     </actions>
 </idea-plugin>

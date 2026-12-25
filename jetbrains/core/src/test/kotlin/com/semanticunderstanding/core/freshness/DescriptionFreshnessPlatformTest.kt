@@ -15,6 +15,8 @@ import com.intellij.openapi.vfs.VfsUtil
 import com.intellij.testFramework.HeavyPlatformTestCase
 import com.intellij.testFramework.PlatformTestUtil
 import com.semanticunderstanding.core.blocks.SemanticBlock
+import com.semanticunderstanding.core.editor.AnalyzedBlocks
+import com.semanticunderstanding.core.editor.BlocksListener
 import com.semanticunderstanding.core.editor.GenerateDescriptionActionHandler
 import com.semanticunderstanding.core.editor.SemanticFoldingController
 import com.semanticunderstanding.core.lang.CommentSyntax
@@ -106,9 +108,16 @@ class DescriptionFreshnessPlatformTest : HeavyPlatformTestCase() {
         assertEquals(List(2) { FreshnessStatus.UNKNOWN }, editors.map(::statusOf))
         editors.forEach { waitForStatus(FreshnessStatus.STALE, it) }
 
+        fun listed() = editors.map { editor -> AnalyzedBlocks.of(editor).map { it.block.freshness } }
+        assertEquals(List(2) { listOf(FreshnessStatus.STALE) }, listed())
+        val announced = mutableSetOf<Editor>()
+        project.messageBus.connect(testRootDisposable).subscribe(BlocksListener.TOPIC, BlocksListener(announced::add))
+
         controllerOf(editors[0]).markBlockAccurate(cardOf(editors[0]))
         assertEquals(FreshnessStatus.FRESH, statusOf(editors[0]))
         waitForStatus(FreshnessStatus.FRESH, editors[1])
+        waitUntil("both lists of blocks to be announced") { announced == editors.toSet() }
+        assertEquals(List(2) { listOf(FreshnessStatus.FRESH) }, listed())
     }
 
     fun testEntriesOfOthersSurvive() {

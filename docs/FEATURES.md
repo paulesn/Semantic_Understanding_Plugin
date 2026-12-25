@@ -67,6 +67,7 @@ Where no comment is possible (inside of a string or behind a line-continuation b
 ### 2.4 Global Fold Controls (Bottom Toolbar / Status Bar)
 - **"Collapse All" button:** Placed at the bottom of the screen/editor (e.g., editor bottom bar or status bar widget) to collapse all semantic blocks (both Virtual Semantic Blocks and Rust PSI blocks) into their description boxes/cards in one click.
 - **"Expand All" button:** Placed alongside "Collapse All" at the bottom of the screen/editor to expand all collapsed semantic blocks back to full code.
+- **Commands:** Both are also available as commands, which can be given shortcuts: in the *Folding* menu and *Find Action* (JetBrains), and in the command palette (VS Code).
 
 ### 2.5 Drag-and-Drop Block Reordering
 - **Drag handle on block cards:** Each folded semantic block card renders a subtle drag-and-drop grip handle (e.g., `⋮⋮` on the left side of the card).

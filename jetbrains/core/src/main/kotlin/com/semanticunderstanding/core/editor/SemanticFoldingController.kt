@@ -73,6 +73,9 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
     private val managedVirtualFolds = mutableSetOf<FoldRegion>()
     private val memory = CardMemory(editor.document)
 
+    /** Those found by the last [syncFolding]. */
+    internal val analyzedBlocks = AnalyzedBlocks(editor)
+
     /** Whether a card leaves out a line of its block because the user is writing there. */
     private var hasIncompleteCards = false
 
@@ -257,6 +260,7 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
             // Edits change the keys blocks are persisted under, so keep the stored ones up to date
             if (hadCards || collapsedHandles.isNotEmpty()) persistCards()
         }
+        analyzedBlocks.update(blocks, identityKeys(blocks), extracted::isCommentDelimited)
     }
 
     /**
@@ -696,6 +700,7 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
     override fun dispose() {
         Disposer.dispose(dragHandler)
         Disposer.dispose(alarm)
+        Disposer.dispose(analyzedBlocks)
     }
 
     companion object {

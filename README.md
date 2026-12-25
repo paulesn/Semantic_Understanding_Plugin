@@ -103,7 +103,7 @@ Run the setup wizard: **Tools → Set Up AI Provider...** in JetBrains IDEs, or 
 - **Drag-and-Drop Block Reordering:** Move an entire block, together with its comments and `@step`/`@end` markers, in a single undoable step with automatic indentation adjustment. In JetBrains IDEs, drag the `⋮⋮` grip of a collapsed card; in VS Code, drag blocks in the *Semantic Blocks* view or use **Move Block Up/Down**.
 - **Hover Details & Quick Edit:** Hover a collapsed card to read its full description, documented parameters, managed resources, or caught exceptions. Jump directly to its comment, or insert one in the right form (`///`, `/** ... */`, docstring, `#`, `{/* */}`).
 - **Right-Click Collect Actions:** Highlight any lines → **Collect as Semantic Block** (inserts `@step:` / `@end` and focuses the cursor) or **Collect as Semantic Block with AI**.
-- **Global Controls:** The status bar provides **Collapse All**, **Expand All**, and toggles for split comments, exit points, and fading.
+- **Global Controls:** The status bar provides **Collapse All**, **Expand All**, and toggles for split comments, exit points, and fading. In JetBrains IDEs, *Collapse All* and *Expand All* are in the *Folding* menu as well.
 - **Per-File Persistence:** Folded blocks (surviving line shifts across sessions) and the split-view state are remembered per file across restarts.
 - **Customizable:** Accent colors per block category, number of comment lines on cards, context sent to the model, and fade strength.
 
