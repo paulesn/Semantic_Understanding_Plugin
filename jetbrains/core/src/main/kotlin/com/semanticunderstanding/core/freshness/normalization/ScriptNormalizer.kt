@@ -124,6 +124,16 @@ internal class JavaScriptNormalizer(tokens: List<CodeToken>) : ScriptNormalizer(
     /** Whether nothing precedes the `|` or `&` at [index], which is how Prettier wraps `type A = B | C`. */
     private fun isLeadingOperator(index: Int): Boolean = at(index - 1).let { it in OPERAND_STARTS || it in OPERATORS }
 
+    /**
+     * The braces of a comment between JSX tags. In front of text, they are not redundant because they could be anything there,
+     * but nothing else is on their lines.
+     */
+    override fun belongsToComment(index: Int): Boolean {
+        val pair = tokens[index].pair?.takeIf { it.bracket == "{" && it.close == it.open + 1 } ?: return false
+        val next = pair.open + 2
+        return tokens[pair.open + 1].isBehindComment && startsLine(pair.open) && (next >= tokens.size || startsLine(next))
+    }
+
     override fun isRedundantPair(pair: BracketPair, close: Int): Boolean = when (pair.bracket) {
         "(" -> close > pair.open + 1 && isRedundantParenthesis(pair, close)
         "{" -> isJsxSpace(pair, close)

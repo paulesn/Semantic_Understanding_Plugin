@@ -2,7 +2,7 @@ import type { SemanticBlock } from '../blocks/models.ts';
 import type { CommentSyntax } from '../lang/commentSyntax.ts';
 import { trim } from '../text.ts';
 import { descriptionTime, freshnessFromBlame, type LineTimestamps } from './blame.ts';
-import { blockBodyHash, codeKeyOf, splitCommentAndBody } from './hasher.ts';
+import { blockBodyHash, codeKeyOf, codeLineFinder, commentLinesOf } from './hasher.ts';
 import type { HiddenDescription } from './hidden.ts';
 import { DescriptionHistory } from './history.ts';
 import type { FreshnessStatus } from './models.ts';
@@ -84,7 +84,7 @@ export function evaluateFreshness(input: FreshnessInput): FreshnessResult {
         if (!block.hasExplicitDescription) {
             return [];
         }
-        const { comment } = splitCommentAndBody(block, lines, syntax);
+        const comment = commentLinesOf(block, lines, syntax);
         const text = comment === undefined ? '' : lines.slice(comment.start, comment.end + 1).map(trim).join('\n');
         return [{ block, key: keys[index] ?? '', bodyHash: blockBodyHash(block, lines, syntax), text }];
     });
@@ -99,6 +99,7 @@ export function evaluateFreshness(input: FreshnessInput): FreshnessResult {
     const hashes: HashChanges = new Map([...storedHashes, ...unsavedHashes, ...verified]);
     const known = new Map<string, KnownDescription>();
     let needsBlame = false;
+    const codeLinesOf = codeLineFinder(lines, syntax);
 
     const statusOf = (description: Description): FreshnessStatus => {
         const { block, key, bodyHash, text } = description;
@@ -122,9 +123,9 @@ export function evaluateFreshness(input: FreshnessInput): FreshnessResult {
             needsBlame = true;
             return outdatedTime === undefined ? (history.previousOf(description)?.status ?? 'UNKNOWN') : 'STALE';
         }
-        const parts = splitCommentAndBody(block, lines, syntax);
-        const time = descriptionTime(blame, parts) ?? Infinity;
-        if (freshnessFromBlame(blame, parts) === 'STALE') {
+        const comment = commentLinesOf(block, lines, syntax);
+        const time = descriptionTime(blame, comment) ?? Infinity;
+        if (freshnessFromBlame(blame, comment, codeLinesOf(block)) === 'STALE') {
             remember({ time: outdatedTime ?? time });
             return 'STALE';
         }

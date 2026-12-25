@@ -3,27 +3,20 @@ import type { LineRange, SemanticBlock } from '../blocks/models.ts';
 import { blockCommentAt } from '../lang/commentScanner.ts';
 import { type CommentSyntax, extractCommentBody } from '../lang/commentSyntax.ts';
 import { collapseWhitespace, trim } from '../text.ts';
-import { normalizeCode } from './normalization/normalizeCode.ts';
-
-/** Description and code of a block. A missing range is empty. */
-export interface BlockParts {
-    readonly comment?: LineRange;
-    readonly body?: LineRange;
-}
+import { codeLines, normalizeCode } from './normalization/normalizeCode.ts';
 
 /**
- * Separates the lines of `block` into its description and its code.
- *
- * For blocks documented from the inside (`docLines`) the body spans the whole block and *contains* the description.
+ * Returns the lines of the description of `block`, or `undefined` if there are none. Those of a block documented from the
+ * inside (`docLines`) are in the middle of its code.
  */
-export function splitCommentAndBody(block: SemanticBlock, lines: readonly string[], syntax: CommentSyntax): BlockParts {
+export function commentLinesOf(block: SemanticBlock, lines: readonly string[], syntax: CommentSyntax): LineRange | undefined {
     if (lines.length === 0) {
-        return {};
+        return undefined;
     }
     const start = Math.min(Math.max(block.startLine, 0), lines.length - 1);
     const end = Math.min(Math.max(block.endLine, start), lines.length - 1);
     if (block.docLines !== undefined) {
-        return { comment: block.docLines, body: { start, end } };
+        return block.docLines;
     }
 
     let lastCommentLine = start - 1;
@@ -39,8 +32,25 @@ export function splitCommentAndBody(block: SemanticBlock, lines: readonly string
             break;
         }
     }
-    const body = { start: Math.min(lastCommentLine + 1, end), end };
-    return lastCommentLine < start ? { body } : { comment: { start, end: lastCommentLine }, body };
+    return lastCommentLine < start ? undefined : { start, end: lastCommentLine };
+}
+
+/**
+ * Returns a function finding the lines of a block that contain code, in a file consisting of `lines`.
+ *
+ * Like the body hash, this only looks at the lines of the block, so that it does not matter if something elsewhere in the
+ * file is mistaken for a comment, such as `image/` and `*` in JSX text. Only Python needs the rest of the file, to tell
+ * whether a string on a line of its own is a docstring or an argument.
+ */
+export function codeLineFinder(lines: readonly string[], syntax: CommentSyntax): (block: SemanticBlock) => number[] {
+    if (syntax.indentationBased) {
+        let codeInFile: readonly number[] | undefined;
+        return ({ startLine, endLine }) => {
+            codeInFile ??= [...codeLines(lines, syntax)];
+            return codeInFile.filter((line) => line >= startLine && line <= endLine);
+        };
+    }
+    return ({ startLine, endLine }) => [...codeLines(lines.slice(startLine, endLine + 1), syntax)].map((line) => startLine + line);
 }
 
 /** Hash of the code of `block`, ignoring its description wherever it is located. */

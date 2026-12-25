@@ -29,11 +29,11 @@ class SiblingFreshnessTest {
             val name = if (code.endsWith('-')) "FUNCTION" else "new"
             val counter = counters.merge(name, 1, Int::plus)!! - 1
             val block = SemanticBlock(line, line + 1, "Creates it.", "", SemanticBlockKind.FUNCTION, 0, symbolName = name)
-            BlockDescription(block, "a.txt::$name::1#$counter", code, "// Creates it.", line..line, line + 1..line + 1)
+            BlockDescription(block, "a.txt::$name::1#$counter", code, "// Creates it.", line..line, lazyOf(setOf(line + 1)))
         }
         val timestamps = descriptions.flatMap { description ->
             val (comment, code) = ages?.invoke(description.bodyHash) ?: return@flatMap emptyList()
-            listOf(description.commentLines.first + 1 to comment, description.bodyLines.first + 1 to code)
+            listOf(description.commentLines.first + 1 to comment, description.codeLines.value.first() + 1 to code)
         }
         val lines = codes.split(' ').flatMap { listOf("    // Creates it.", "    $it") }
         val evaluation = SemanticFreshnessEvaluator.evaluate(

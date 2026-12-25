@@ -10,10 +10,16 @@ import com.semanticunderstanding.core.lang.CommentSyntax
 internal open class CodeNormalizer(protected val tokens: List<CodeToken>) {
 
     private val result = StringBuilder()
+    private val codeLines = mutableSetOf<Int>()
 
     /** Returns the normalized code. May be called once. */
     fun normalize(): String {
-        tokens.forEachIndexed(::visit)
+        for ((index, token) in tokens.withIndex()) {
+            val length = result.length
+            visit(index, token)
+            val isCode = result.length > length && !isRedundant(index, token) && !belongsToComment(index)
+            if (isCode) codeLines += token.line..token.lastLine
+        }
         return result.toString()
     }
 
@@ -27,6 +33,9 @@ internal open class CodeNormalizer(protected val tokens: List<CodeToken>) {
     }
 
     protected open fun visitLiteral(index: Int, text: String) = append(text)
+
+    /** Whether the token at [index], although part of the result, is on its line only because of a comment. */
+    protected open fun belongsToComment(index: Int): Boolean = false
 
     /** Adds [text] to the result, by default as a token of its own. */
     protected fun append(text: String, isSeparate: Boolean = true) {
@@ -77,16 +86,24 @@ internal open class CodeNormalizer(protected val tokens: List<CodeToken>) {
          * Returns what [lines] of code mean to the program, so that two versions which differ only in formatting or
          * comments give the same result. The result is not meant to be read or compiled.
          */
-        fun normalize(lines: List<String>, syntax: CommentSyntax): String {
+        fun normalize(lines: List<String>, syntax: CommentSyntax): String = normalizerFor(lines, syntax).normalize()
+
+        /**
+         * Returns the positions of those [lines] that contain code. All others are blank or contain nothing but comments, or
+         * punctuation added by a formatter.
+         */
+        fun codeLines(lines: List<String>, syntax: CommentSyntax): Set<Int> =
+            normalizerFor(lines, syntax).apply { normalize() }.codeLines
+
+        private fun normalizerFor(lines: List<String>, syntax: CommentSyntax): CodeNormalizer {
             val tokens = CodeTokenizer.tokenize(lines, syntax)
-            val normalizer = when {
+            return when {
                 syntax.docInsertionMode == CommentInsertionMode.INSIDE_BODY_FIRST_LINE -> PythonNormalizer(tokens)
                 syntax.singleQuotedStrings -> JavaScriptNormalizer(tokens)
                 syntax.unicodeEscapes -> JavaNormalizer(tokens)
                 syntax.multiLineStringDelimiters.isNotEmpty() -> KotlinNormalizer(tokens)
                 else -> NativeNormalizer(tokens)
             }
-            return normalizer.normalize()
         }
 
         /** Creates a set of the tokens in [text], which are separated by spaces. */

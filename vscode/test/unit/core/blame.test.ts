@@ -7,7 +7,9 @@ import { test, type TestContext } from 'node:test';
 import { freshnessFromBlame, parsePorcelainTimestamps } from '../../../src/core/freshness/blame.ts';
 import { blameLines } from '../../../src/core/freshness/gitBlame.ts';
 
-const COMMENT_AND_BODY = { comment: { start: 0, end: 0 }, body: { start: 1, end: 2 } };
+/** Status of a description on the first line of a block with the given code. */
+const statusOf = (timestamps: ReadonlyMap<number, number>, codeLines: readonly number[] = [1, 2]): string =>
+    freshnessFromBlame(timestamps, { start: 0, end: 0 }, codeLines);
 
 test('blame: parses committed and uncommitted porcelain timestamps', () => {
     const porcelain = [
@@ -33,19 +35,20 @@ test('blame: git describes every commit only once, and repositories may use long
 
 test('blame: a block is stale when its body is newer than its comment', () => {
     // Comment, unchanged declaration, edited body line
-    assert.equal(freshnessFromBlame(new Map([[1, 100], [2, 100], [3, 500]]), COMMENT_AND_BODY), 'STALE');
+    assert.equal(statusOf(new Map([[1, 100], [2, 100], [3, 500]])), 'STALE');
 });
 
 test('blame: a block is fresh when its comment is at least as new as its body', () => {
-    assert.equal(freshnessFromBlame(new Map([[1, 500], [2, 500], [3, 100]]), COMMENT_AND_BODY), 'FRESH');
-    assert.equal(freshnessFromBlame(new Map([[1, Infinity], [2, 500], [3, Infinity]]), COMMENT_AND_BODY), 'FRESH');
-    assert.equal(freshnessFromBlame(new Map(), COMMENT_AND_BODY), 'FRESH');
+    assert.equal(statusOf(new Map([[1, 500], [2, 500], [3, 100]])), 'FRESH');
+    assert.equal(statusOf(new Map([[1, Infinity], [2, 500], [3, Infinity]])), 'FRESH');
+    assert.equal(statusOf(new Map()), 'FRESH');
 });
 
-test('blame: the lines of a docstring are not code', () => {
-    const parts = { comment: { start: 1, end: 1 }, body: { start: 0, end: 2 } };
-    assert.equal(freshnessFromBlame(new Map([[1, 100], [2, 500], [3, 100]]), parts), 'FRESH');
-    assert.equal(freshnessFromBlame(new Map([[1, 100], [2, 100], [3, 500]]), parts), 'STALE');
+test('blame: only lines of code can make a description stale', () => {
+    // Another comment, or the end of a docstring sharing its line with code
+    assert.equal(statusOf(new Map([[1, 100], [2, 500], [3, 100]]), [2]), 'FRESH');
+    assert.equal(statusOf(new Map([[1, 100], [2, 100], [3, 100]]), [0, 1, 2]), 'FRESH');
+    assert.equal(freshnessFromBlame(new Map([[1, 100], [2, 500]]), undefined, [0, 1]), 'FRESH', 'no description');
 });
 
 type Git = (date: number, ...args: readonly string[]) => void;

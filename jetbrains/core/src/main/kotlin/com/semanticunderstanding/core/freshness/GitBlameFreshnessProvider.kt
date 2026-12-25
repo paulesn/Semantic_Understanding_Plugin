@@ -3,29 +3,32 @@ package com.semanticunderstanding.core.freshness
 /**
  * Judges blocks that do not yet have an entry in [SemanticHashStore] by the output of [GitBlameProcess].
  *
- * Compares the newest `author-time` among body lines against the newest `author-time` among
- * comment lines (treating uncommitted local edits `00000000...` as newer than any commit).
+ * Compares the newest `author-time` among the lines of code against the newest `author-time` among the lines of the
+ * description (treating uncommitted local edits `00000000...` as newer than any commit).
  */
 object GitBlameFreshnessProvider {
 
     private val headerLineRegex = Regex("""^([0-9a-f]{40,})\s+\d+\s+(\d+)(?:\s+\d+)?$""")
 
     /**
-     * Evaluates freshness from 1-based [lineTimestamps] for 0-based [commentRange] and [bodyRange].
+     * Evaluates freshness from 1-based [lineTimestamps] for the 0-based lines of a description and the code it describes.
      *
-     * Returns [FreshnessStatus.STALE] when the newest body line timestamp is strictly greater
-     * than the newest comment line timestamp; otherwise [FreshnessStatus.FRESH].
+     * Returns [FreshnessStatus.STALE] when the newest timestamp of the [codeLines] is strictly greater than that of the
+     * [commentRange]; otherwise [FreshnessStatus.FRESH].
+     *
+     * @param codeLines See [BlockContentHasher.codeLineFinder]. Comments on parts of the code must not be among them, as
+     *   adding one says nothing about the description.
      */
     fun evaluateFreshness(
         lineTimestamps: Map<Int, Long>,
         commentRange: IntRange,
-        bodyRange: IntRange,
+        codeLines: Iterable<Int>,
     ): FreshnessStatus {
         val maxCommentTime = newestTime(lineTimestamps, commentRange) ?: return FreshnessStatus.FRESH
-        // Docstrings live inside the body range, so their own lines must not count as code changes.
-        val maxBodyTime = newestTime(lineTimestamps, bodyRange - commentRange) ?: return FreshnessStatus.FRESH
+        // Lines of the description may contain code, too, but whoever changed one has seen the other
+        val maxCodeTime = newestTime(lineTimestamps, codeLines - commentRange) ?: return FreshnessStatus.FRESH
 
-        return if (maxBodyTime > maxCommentTime) FreshnessStatus.STALE else FreshnessStatus.FRESH
+        return if (maxCodeTime > maxCommentTime) FreshnessStatus.STALE else FreshnessStatus.FRESH
     }
 
     /** When the 0-based [lines] were last changed, `null` if they have no history. */

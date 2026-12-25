@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { newBlock } from '../../../src/core/blocks/models.ts';
 import { evaluateFreshness, type FreshnessInput } from '../../../src/core/freshness/evaluate.ts';
 import { blockBodyHash, codeKeyOf } from '../../../src/core/freshness/hasher.ts';
-import { C_STYLE } from '../../../src/core/lang/commentSyntax.ts';
+import { C_STYLE, HASH_STYLE } from '../../../src/core/lang/commentSyntax.ts';
 
 const lines = ['// Adds.', 'fn add() {', '    a + b', '}'];
 const block = newBlock({ startLine: 0, endLine: 3, summary: 'Adds.', kind: 'FUNCTION' });
@@ -41,6 +41,25 @@ test('evaluate: the age of the lines decides about descriptions that were never 
     assert.deepEqual(evaluate({ blame: stale }), { status: 'STALE', baselines: [], needsBlame: false, known: { time: 10, text: '// Adds.' } });
     // Files without a history
     assert.deepEqual(evaluate({ blame: new Map() }), trusted);
+});
+
+test('evaluate: newer comments inside of a block do not make its description stale', () => {
+    const annotated = ['// Adds.', 'fn add() {', '    // @step: Sum', '    a + b', '    /* The end of', '       the step */', '    // @end', '}'];
+    const evaluateAt = (codeTime: number) =>
+        evaluate({
+            blocks: [{ ...block, endLine: 7 }],
+            lines: annotated,
+            blame: new Map([[1, 10], [2, 10], [3, 30], [4, codeTime], [5, 30], [6, 30], [7, Infinity], [8, 10]]),
+        });
+    assert.deepEqual(evaluateAt(10), { status: 'FRESH', baselines: [[KEY, hash]], needsBlame: false, known: { text: '// Adds.', verifiedHash: hash } });
+    assert.equal(evaluateAt(20).status, 'STALE');
+});
+
+test('evaluate: changed strings inside of brackets make a description stale', () => {
+    const list = ['cursor.execute(', '    # @step: Select the open orders', '    "SELECT id FROM orders "', '    "WHERE open"', '    # @end', ')'];
+    const step = newBlock({ startLine: 1, endLine: 4, summary: 'Select the open orders', kind: 'STEP' });
+    const blame = new Map([[1, 10], [2, 10], [3, 10], [4, 20], [5, 10], [6, 10]]);
+    assert.equal(evaluate({ blocks: [step], lines: list, syntax: HASH_STYLE, blame }).status, 'STALE');
 });
 
 test('evaluate: moving or indenting a block does not verify its description', () => {

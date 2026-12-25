@@ -137,6 +137,19 @@ export class JavaScriptNormalizer extends ScriptNormalizer {
         return ['=', ':', '(', '<', ',', '[', '{', '=>', '?'].includes(before) || OPERATORS.has(before);
     }
 
+    /**
+     * The braces of a comment between JSX tags. In front of text, they are not redundant because they could be anything there,
+     * but nothing else is on their lines.
+     */
+    protected override belongsToComment(index: number): boolean {
+        const pair = this.tokens[index]?.pair;
+        if (pair?.bracket !== '{' || pair.close !== pair.open + 1 || this.tokens[pair.close]?.isBehindComment !== true) {
+            return false;
+        }
+        const next = pair.close + 1;
+        return this.startsLine(pair.open) && (next >= this.tokens.length || this.startsLine(next));
+    }
+
     protected override isRedundantPair(pair: BracketPair, close: number): boolean {
         switch (pair.bracket) {
             case '(':

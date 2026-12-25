@@ -2,6 +2,7 @@ package com.semanticunderstanding.core.freshness
 
 import com.semanticunderstanding.core.blocks.SemanticBlock
 import com.semanticunderstanding.core.freshness.normalization.CodeNormalizer
+import com.semanticunderstanding.core.lang.CommentInsertionMode
 import com.semanticunderstanding.core.lang.CommentScanner
 import com.semanticunderstanding.core.lang.CommentSyntax
 import java.nio.charset.StandardCharsets
@@ -18,20 +19,18 @@ object BlockContentHasher {
     private val whitespaceRegex = Regex("\\s+")
 
     /**
-     * Separates [block]'s 0-based line span into `(commentRange, bodyRange)`.
-     *
-     * For blocks documented from the inside ([SemanticBlock.docLineRange]) the body range spans the whole
-     * block and *contains* the comment range.
+     * Returns the 0-based lines of the description of [block]. Those of a block documented from the inside
+     * ([SemanticBlock.docLineRange]) are in the middle of its code.
      */
-    fun splitCommentAndBodyLines(
+    fun commentLinesOf(
         block: SemanticBlock,
         lines: List<String>,
         commentSyntax: CommentSyntax = CommentSyntax.C_STYLE,
-    ): Pair<IntRange, IntRange> {
-        if (lines.isEmpty()) return IntRange.EMPTY to IntRange.EMPTY
+    ): IntRange {
+        if (lines.isEmpty()) return IntRange.EMPTY
         val start = block.startLine.coerceIn(0, lines.lastIndex)
         val end = block.endLine.coerceIn(start, lines.lastIndex)
-        block.docLineRange?.let { return it to start..end }
+        block.docLineRange?.let { return it }
 
         var lastCommentLine = start - 1
         var line = start
@@ -57,10 +56,25 @@ object BlockContentHasher {
             }
         }
 
-        val commentRange = if (lastCommentLine >= start) start..lastCommentLine else IntRange.EMPTY
-        val bodyStart = (lastCommentLine + 1).coerceAtMost(end)
-        val bodyRange = if (bodyStart <= end) bodyStart..end else IntRange.EMPTY
-        return commentRange to bodyRange
+        return if (lastCommentLine >= start) start..lastCommentLine else IntRange.EMPTY
+    }
+
+    /**
+     * Returns a function finding the 0-based lines of a block that contain code, in a file consisting of [lines].
+     *
+     * Like the body hash, this only looks at the lines of the block, so that it does not matter if something elsewhere in the
+     * file is mistaken for a comment, such as `image/` and `*` in JSX text. Only Python needs the rest of the file, to tell
+     * whether a string on a line of its own is a docstring or an argument.
+     */
+    fun codeLineFinder(lines: List<String>, commentSyntax: CommentSyntax): (SemanticBlock) -> Set<Int> {
+        if (commentSyntax.docInsertionMode == CommentInsertionMode.INSIDE_BODY_FIRST_LINE) {
+            val codeInFile by lazy { CodeNormalizer.codeLines(lines, commentSyntax) }
+            return { block -> codeInFile.filterTo(mutableSetOf()) { it in block.startLine..block.endLine } }
+        }
+        return { block ->
+            val range = (block.startLine..block.endLine).filter { it in lines.indices }
+            CodeNormalizer.codeLines(range.map(lines::get), commentSyntax).mapTo(mutableSetOf(), range::get)
+        }
     }
 
     /**

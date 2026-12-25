@@ -4,24 +4,37 @@ import { type BracketPair, type CodeToken, LITERAL } from './codeTokens.ts';
 /** What a trailing comma may precede. `;` ends the constants of an enum, and `->` the conditions of a `when` branch. */
 const LIST_ENDS: ReadonlySet<string> = new Set([')', ']', '}', '>', ';', '->']);
 
+/** Outcome of `CodeNormalizer.normalize`. */
+export interface NormalizedCode {
+    readonly text: string;
+    readonly codeLines: ReadonlySet<number>;
+}
+
 /**
  * Reduces code to what matters to the program: its tokens, one per line. White space, line breaks, and comments are left
  * out, and so is the punctuation that formatters add or remove when they wrap code, which depends on the language.
  */
 export class CodeNormalizer {
     protected readonly tokens: readonly CodeToken[];
+    readonly #codeLines = new Set<number>();
     #result = '';
 
     constructor(tokens: readonly CodeToken[]) {
         this.tokens = tokens;
     }
 
-    /** Returns the normalized code. May be called once. */
-    normalize(): string {
+    /** Returns the normalized code, and the positions of the lines containing code. May be called once. */
+    normalize(): NormalizedCode {
         for (const [index, token] of this.tokens.entries()) {
+            const { length } = this.#result;
             this.visit(index, token);
+            if (this.#result.length > length && !this.isRedundant(index, token) && !this.belongsToComment(index)) {
+                for (let line = token.line; line <= token.lastLine; line++) {
+                    this.#codeLines.add(line);
+                }
+            }
         }
-        return this.#result;
+        return { text: this.#result, codeLines: this.#codeLines };
     }
 
     /** Adds what the `token` at `index` contributes to the result. */
@@ -35,6 +48,11 @@ export class CodeNormalizer {
 
     protected visitLiteral(_index: number, text: string): void {
         this.append(text);
+    }
+
+    /** Whether the token at `index`, although part of the result, is on its line only because of a comment. */
+    protected belongsToComment(_index: number): boolean {
+        return false;
     }
 
     /** Adds `text` to the result, by default as a token of its own. */

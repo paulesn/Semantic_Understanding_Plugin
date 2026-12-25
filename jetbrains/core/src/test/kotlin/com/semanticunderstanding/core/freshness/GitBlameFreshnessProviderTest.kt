@@ -58,8 +58,19 @@ class GitBlameFreshnessProviderTest {
 
         assertEquals(
             FreshnessStatus.STALE,
-            GitBlameFreshnessProvider.evaluateFreshness(timestamps, commentRange = 0..0, bodyRange = 1..2),
+            GitBlameFreshnessProvider.evaluateFreshness(timestamps, commentRange = 0..0, codeLines = 1..2),
         )
+    }
+
+    @Test
+    fun `only lines of code can make a description stale`() {
+        fun statusOf(timestamps: Map<Int, Long>, codeLines: Set<Int>) =
+            GitBlameFreshnessProvider.evaluateFreshness(timestamps, commentRange = 0..0, codeLines = codeLines)
+        // Another comment, or the end of a docstring sharing its line with code
+        assertEquals(FreshnessStatus.FRESH, statusOf(mapOf(1 to 100, 2 to 500, 3 to 100), setOf(2)))
+        assertEquals(FreshnessStatus.FRESH, statusOf(mapOf(1 to 100, 2 to 100, 3 to 100), setOf(0, 1, 2)))
+        val noDescription = GitBlameFreshnessProvider.evaluateFreshness(mapOf(1 to 100, 2 to 500), IntRange.EMPTY, setOf(0, 1))
+        assertEquals(FreshnessStatus.FRESH, noDescription)
     }
 
     @Test
@@ -72,7 +83,7 @@ class GitBlameFreshnessProviderTest {
 
         assertEquals(
             FreshnessStatus.FRESH,
-            GitBlameFreshnessProvider.evaluateFreshness(timestamps, commentRange = 0..0, bodyRange = 1..2),
+            GitBlameFreshnessProvider.evaluateFreshness(timestamps, commentRange = 0..0, codeLines = 1..2),
         )
     }
 }

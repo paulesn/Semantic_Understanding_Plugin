@@ -86,7 +86,7 @@ class SemanticFreshnessService(private val project: Project) : Disposable {
         fun rename(from: String, to: String) {
             fun newKeyOf(key: String) = BlockIdentityKey.renameFile(key, from, to)
             descriptions = descriptions.map {
-                BlockDescription(it.block, newKeyOf(it.key), it.bodyHash, it.commentText, it.commentLines, it.bodyLines)
+                BlockDescription(it.block, newKeyOf(it.key), it.bodyHash, it.commentText, it.commentLines, it.codeLines)
             }
             judgements = judgements.mapKeys { newKeyOf(it.key) }
             val renamedHashes = unsavedHashes.mapKeys { newKeyOf(it.key) }
@@ -207,12 +207,13 @@ class SemanticFreshnessService(private val project: Project) : Disposable {
         val state = states.getOrPut(document, ::DocumentState)
         state.stamp = document.modificationStamp
         state.lines = lines
+        val codeLinesOf = BlockContentHasher.codeLineFinder(lines, commentSyntax)
         val described = blocks.zip(keys).filter { (block, _) -> block.hasExplicitDescription }
         state.descriptions = described.map { (block, key) ->
-            val (commentLines, bodyLines) = BlockContentHasher.splitCommentAndBodyLines(block, lines, commentSyntax)
+            val commentLines = BlockContentHasher.commentLinesOf(block, lines, commentSyntax)
             val bodyHash = BlockContentHasher.computeBlockBodyHash(block, lines, commentSyntax)
             val commentText = commentLines.filter { it in lines.indices }.joinToString("\n") { lines[it].trim() }
-            BlockDescription(block, key, bodyHash, commentText, commentLines, bodyLines)
+            BlockDescription(block, key, bodyHash, commentText, commentLines, lazy { codeLinesOf(block) })
         }
         // What is about to be stored may first have to be assigned to the current descriptions
         val isStoring = state.isStoring

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { normalizeCode } from '../../../src/core/freshness/normalization/normalizeCode.ts';
+import { codeLines, normalizeCode } from '../../../src/core/freshness/normalization/normalizeCode.ts';
 import {
     C_STYLE,
     type CommentSyntax,
@@ -266,4 +266,34 @@ test('normalizeCode: huge literals and lists', () => {
     assertFast(() => normalizeCode([lists], C_STYLE));
     const textBlock = ['a = """', ...Array<string>(200_000).fill('  b'), '  """;'];
     assert.equal(normalizeCode(textBlock, JAVA_STYLE).length, 'a\n=\n"""'.length + 200_000 * 2 + '\n"""\n;'.length);
+});
+
+test('codeLines: leaves out comments and docstrings', () => {
+    const linesOf = (code: string, syntax: CommentSyntax) => {
+        const lines = code.split('\n');
+        return [...codeLines(lines, syntax)].map((line) => lines[line]);
+    };
+    const rust = '/// Runs.\nfn run() {\n    // @step: Greet\n\n    greet(); // Hi\n    /* outer /* inner */\n       still a comment */\n    // @end\n}';
+    assert.deepEqual(linesOf(rust, RUST_STYLE), ['fn run() {', '    greet(); // Hi', '}']);
+    assert.deepEqual(linesOf('let text = "\n// no comment\n\n";', RUST_STYLE), ['let text = "', '// no comment', '', '";']);
+
+    const python = 'class A:\n    """Doc."""\n    def f(self):\n        \'\'\'More\n        than one line.\'\'\'\n        # Note\n        return """\ntext"""';
+    assert.deepEqual(linesOf(python, HASH_STYLE), ['class A:', '    def f(self):', '        return """', 'text"""']);
+    const strings = 'run(\n    # @step: Select the fruit\n    "apple",\n    "pear"\n    # @end\n)';
+    assert.deepEqual(linesOf(strings, HASH_STYLE), ['run(', '    "apple",', '    "pear"', ')'], 'arguments are no docstrings');
+});
+
+test('codeLines: braces that rustfmt removes are no code, wherever the match arm is', () => {
+    const lines = ['match a {', '    A => {', '        b()', '    }', '    B => {', '        c()', '    }', '    C => {', '        d();', '        e()', '    }', '}'];
+    assert.deepEqual([...codeLines(lines, RUST_STYLE)], [0, 1, 2, 4, 5, 7, 8, 9, 10, 11]);
+});
+
+test('codeLines: leaves out comments between JSX tags, whatever is next to them', () => {
+    const linesOf = (...lines: readonly string[]) => [...codeLines(['<p>', ...lines, '</p>'], JS_STYLE)].slice(1, -1).map((line) => lines[line - 1]);
+    assert.deepEqual(linesOf('{/* @step: Name */}', '<b>{`a', '${b}', '`}</b>', '{/* @end */}'), ['<b>{`a', '${b}', '`}</b>']);
+    assert.deepEqual(linesOf('{/* May be empty */}', 'Hello {name}', '{/* @end */}'), ['Hello {name}']);
+    assert.deepEqual(linesOf('Hello', '{/* More than', '    one line */}', '{name}'), ['Hello', '{name}']);
+    assert.deepEqual(linesOf('Hello', '{', '    // Another kind', '}', '{name}'), ['Hello', '{name}']);
+    // Next to code, or without a comment
+    assert.deepEqual(linesOf('Hello {/* you */}', '{/* and */} me', '{}', 'you'), ['Hello {/* you */}', '{/* and */} me', '{}', 'you']);
 });

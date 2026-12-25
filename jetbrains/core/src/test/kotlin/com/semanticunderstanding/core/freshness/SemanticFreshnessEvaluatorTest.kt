@@ -2,6 +2,8 @@ package com.semanticunderstanding.core.freshness
 
 import com.semanticunderstanding.core.blocks.SemanticBlock
 import com.semanticunderstanding.core.blocks.SemanticBlockKind
+import com.semanticunderstanding.core.freshness.normalization.CodeNormalizer
+import com.semanticunderstanding.core.lang.CommentSyntax
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -21,7 +23,7 @@ class SemanticFreshnessEvaluatorTest {
         bodyHash = "hash",
         commentText = "// Adds.",
         commentLines = 0..0,
-        bodyLines = 1..3,
+        codeLines = lazyOf(setOf(1, 2, 3)),
     )
 
     private data class Result(
@@ -63,6 +65,28 @@ class SemanticFreshnessEvaluatorTest {
         val stale = Result(FreshnessStatus.STALE, known = OUTDATED)
         assertEquals(stale, evaluate(lineTimestamps = mapOf(1 to 10L, 2 to 10L, 3 to 20L, 4 to 10L)))
         assertEquals("Files without a history", fresh, evaluate(lineTimestamps = emptyMap()))
+    }
+
+    @Test
+    fun `newer comments inside of a block do not make its description stale`() {
+        val lines = listOf(
+            "// Adds.", "fn add() {", "    // @step: Sum", "    a + b", "    /* The end of", "       the step */", "    // @end", "}",
+        )
+        val block = description.block.copy(endLine = 7)
+        val annotated = BlockDescription(
+            block, KEY, "hash", "// Adds.", 0..0, lazy { CodeNormalizer.codeLines(lines, CommentSyntax.C_STYLE) },
+        )
+        fun evaluateAt(codeTime: Long): FreshnessEvaluation {
+            val times = listOf(10, 10, 30, codeTime, 30, 30, Long.MAX_VALUE, 10)
+            val timestamps = times.withIndex().associate { (line, time) -> line + 1 to time }
+            return SemanticFreshnessEvaluator.evaluate(
+                listOf(annotated), lines, emptyMap(), emptyMap(), timestamps, { null }, emptyMap(),
+            )
+        }
+        val fresh = evaluateAt(10)
+        assertEquals(FreshnessStatus.FRESH, fresh.judgements[KEY]?.status)
+        assertEquals(mapOf(KEY to "hash"), fresh.verified)
+        assertEquals(FreshnessStatus.STALE, evaluateAt(20).judgements[KEY]?.status)
     }
 
     @Test

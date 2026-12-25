@@ -285,6 +285,57 @@ class CodeNormalizerTest {
         js.different("f({ /* nothing */ })", "f()")
     }
 
+    private fun codeLinesOf(syntax: CommentSyntax, vararg lines: String): List<String> =
+        CodeNormalizer.codeLines(lines.asList(), syntax).sorted().map(lines::get)
+
+    @Test
+    fun `comments and docstrings are not among the lines of code`() {
+        val rust = codeLinesOf(
+            CommentSyntax.RUST_STYLE,
+            "/// Runs.", "fn run() {", "    // @step: Greet", "", "    greet(); // Hi",
+            "    /* outer /* inner */", "       still a comment */", "    // @end", "}",
+        )
+        assertEquals(listOf("fn run() {", "    greet(); // Hi", "}"), rust)
+        val text = arrayOf("let text = \"", "// no comment", "", "\";")
+        assertEquals(text.asList(), codeLinesOf(CommentSyntax.RUST_STYLE, *text))
+
+        val python = codeLinesOf(
+            CommentSyntax.HASH_STYLE,
+            "class A:", "    \"\"\"Doc.\"\"\"", "    def f(self):", "        '''More", "        than one line.'''",
+            "        # Note", "        return \"\"\"", "text\"\"\"",
+        )
+        assertEquals(listOf("class A:", "    def f(self):", "        return \"\"\"", "text\"\"\""), python)
+        val strings = codeLinesOf(
+            CommentSyntax.HASH_STYLE,
+            "run(", "    # @step: Select the fruit", "    \"apple\",", "    \"pear\"", "    # @end", ")",
+        )
+        assertEquals("Arguments are no docstrings", listOf("run(", "    \"apple\",", "    \"pear\"", ")"), strings)
+    }
+
+    @Test
+    fun `braces that rustfmt removes are no code, wherever the match arm is`() {
+        val lines = listOf(
+            "match a {", "    A => {", "        b()", "    }", "    B => {", "        c()", "    }",
+            "    C => {", "        d();", "        e()", "    }", "}",
+        )
+        val codeLines = CodeNormalizer.codeLines(lines, CommentSyntax.RUST_STYLE)
+        assertEquals(setOf(0, 1, 2, 4, 5, 7, 8, 9, 10, 11), codeLines)
+    }
+
+    @Test
+    fun `comments between JSX tags are no lines of code, whatever is next to them`() {
+        fun linesOf(vararg lines: String) =
+            codeLinesOf(CommentSyntax.JS_STYLE, "<p>", *lines, "</p>").drop(1).dropLast(1)
+        val tag = listOf("<b>{`a", "\${b}", "`}</b>")
+        assertEquals(tag, linesOf("{/* @step: Name */}", *tag.toTypedArray(), "{/* @end */}"))
+        assertEquals(listOf("Hello {name}"), linesOf("{/* May be empty */}", "Hello {name}", "{/* @end */}"))
+        assertEquals(listOf("Hello", "{name}"), linesOf("Hello", "{/* More than", "    one line */}", "{name}"))
+        assertEquals(listOf("Hello", "{name}"), linesOf("Hello", "{", "    // Another kind", "}", "{name}"))
+        // Next to code, or without a comment
+        val code = arrayOf("Hello {/* you */}", "{/* and */} me", "{}", "you")
+        assertEquals(code.asList(), linesOf(*code))
+    }
+
     @Test(timeout = 30_000)
     fun `huge literals and lists`() {
         val lists = "{".repeat(50_000) + "}, {}".repeat(50_000)

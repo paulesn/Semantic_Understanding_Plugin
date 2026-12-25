@@ -16,6 +16,8 @@ internal const val LITERAL = "\""
  * @property indentation Width of the indentation in front of the first token of a line, unless the line continues the
  *   previous one.
  * @property isSpaced Whether white space or a comment precedes the token.
+ * @property isBehindComment Whether there is a comment between the previous token and this one.
+ * @property line Position of the line the token starts on.
  */
 internal class CodeToken(
     val code: String,
@@ -23,7 +25,12 @@ internal class CodeToken(
     val literal: StringBuilder?,
     val indentation: Int?,
     val isSpaced: Boolean,
+    val isBehindComment: Boolean,
+    val line: Int,
 ) {
+    /** Position of the line the token ends on, which only differs for string literals. */
+    var lastLine: Int = line
+
     /** Innermost brackets around the token. For a bracket, these are the ones around the pair it belongs to. */
     var parent: BracketPair? = null
 
@@ -56,9 +63,11 @@ internal object CodeTokenizer {
     fun tokenize(lines: List<String>, syntax: CommentSyntax): List<CodeToken> {
         val tokens = mutableListOf<CodeToken>()
         var isContinued = false
+        var isBehindComment = false
         // The braces of a JSX comment may as well be those of an empty function, so they count as code
         val scanned = CommentScanner.scan(lines, syntax) { _, _ -> syntax }
-        for ((line, scannedLine) in lines.zip(scanned)) {
+        for ((lineIndex, line) in lines.withIndex()) {
+            val scannedLine = scanned[lineIndex]
             val kinds = scannedLine.kinds
             var indentation = if (isContinued) null else widthOfIndentation(line)
             var isSpaced = true
@@ -68,7 +77,12 @@ internal object CodeTokenizer {
                 val text = "\n" + line.substring(0, column)
                 val literal = tokens.last().literal
                 // Behind interpolated code, the rest of the literal is a token of its own
-                if (literal != null) literal.append(text) else tokens += literalToken(text, null, isSpaced = false)
+                if (literal != null) {
+                    literal.append(text)
+                } else {
+                    tokens += CodeToken(LITERAL, false, StringBuilder(text), null, isSpaced = false, isBehindComment = false, lineIndex)
+                }
+                tokens.last().lastLine = lineIndex
                 indentation = null
                 isSpaced = false
             }
@@ -80,23 +94,22 @@ internal object CodeTokenizer {
                 column += text.length
                 if (kind == ScannedLine.COMMENT || (kind == ScannedLine.CODE && text.isBlank())) {
                     isSpaced = true
+                    isBehindComment = isBehindComment || kind == ScannedLine.COMMENT
                     continue
                 }
                 tokens += if (kind == ScannedLine.LITERAL) {
-                    literalToken(text, indentation, isSpaced)
+                    CodeToken(LITERAL, false, StringBuilder(text), indentation, isSpaced, isBehindComment, lineIndex)
                 } else {
-                    CodeToken(text, isWordPart(text[0]), null, indentation, isSpaced)
+                    CodeToken(text, isWordPart(text[0]), null, indentation, isSpaced, isBehindComment, lineIndex)
                 }
                 indentation = null
                 isSpaced = false
+                isBehindComment = false
             }
         }
         matchBrackets(tokens)
         return tokens
     }
-
-    private fun literalToken(text: String, indentation: Int?, isSpaced: Boolean) =
-        CodeToken(LITERAL, isWord = false, StringBuilder(text), indentation, isSpaced)
 
     /** Whether [char] belongs to a word. Characters beyond 16 bits, such as emoji in JSX, must not be torn apart. */
     private fun isWordPart(char: Char): Boolean =

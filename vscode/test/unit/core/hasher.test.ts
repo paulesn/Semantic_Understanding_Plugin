@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { newBlock } from '../../../src/core/blocks/models.ts';
 import { freshnessFromBlame } from '../../../src/core/freshness/blame.ts';
-import { blockBodyHash, identityKeys, linesHash, shortHash, splitCommentAndBody } from '../../../src/core/freshness/hasher.ts';
+import { blockBodyHash, codeLineFinder, commentLinesOf, identityKeys, linesHash, shortHash } from '../../../src/core/freshness/hasher.ts';
+import { codeLines } from '../../../src/core/freshness/normalization/normalizeCode.ts';
 import { C_STYLE, type CommentSyntax, HASH_STYLE, JS_STYLE, RUST_STYLE } from '../../../src/core/lang/commentSyntax.ts';
 
 const block = (startLine: number, endLine: number, summary = 'Validates request', kind: 'FUNCTION' | 'STEP' = 'FUNCTION') =>
@@ -24,27 +25,39 @@ test('hasher: the body hash changes when code changes', () => {
 
 test('hasher: splits leading comments and body lines', () => {
     const lines = ['/// Validates request', '/// Checks auth token.', 'pub fn validate() {', '    true', '}'];
-    assert.deepEqual(splitCommentAndBody(block(0, 4), lines, C_STYLE), { comment: { start: 0, end: 1 }, body: { start: 2, end: 4 } });
-    assert.deepEqual(splitCommentAndBody(block(2, 4), lines, C_STYLE), { body: { start: 2, end: 4 } });
+    assert.deepEqual(commentLinesOf(block(0, 4), lines, C_STYLE), { start: 0, end: 1 });
+    assert.equal(commentLinesOf(block(2, 4), lines, C_STYLE), undefined);
+    assert.deepEqual([...codeLines(lines, C_STYLE)], [2, 3, 4]);
 });
 
 test('hasher: every kind of leading block comment is the comment range', () => {
     for (const opening of ['/**', '/*!', '/*']) {
         const lines = [opening, ' * Fades out.', ' */', 'void fade() {', '    peak = 0;', '}'];
-        const parts = splitCommentAndBody(block(0, 5), lines, C_STYLE);
-        assert.deepEqual(parts, { comment: { start: 0, end: 2 }, body: { start: 3, end: 5 } }, opening);
+        const [comment, code] = [commentLinesOf(block(0, 5), lines, C_STYLE), [...codeLines(lines, C_STYLE)]];
+        assert.deepEqual([comment, code], [{ start: 0, end: 2 }, [3, 4, 5]], opening);
         // Edited code below an old comment
         const timestamps = new Map([[1, 10], [2, 10], [3, 10], [4, 10], [5, 20], [6, 10]]);
-        assert.equal(freshnessFromBlame(timestamps, parts), 'STALE', opening);
+        assert.equal(freshnessFromBlame(timestamps, comment, code), 'STALE', opening);
     }
     const oneLine = ['/* Fades out. */', 'void fade() {', '}'];
-    assert.deepEqual(splitCommentAndBody(block(0, 2), oneLine, C_STYLE), { comment: { start: 0, end: 0 }, body: { start: 1, end: 2 } });
+    assert.deepEqual(commentLinesOf(block(0, 2), oneLine, C_STYLE), { start: 0, end: 0 });
+    assert.deepEqual([...codeLines(oneLine, C_STYLE)], [1, 2]);
 });
 
 test('hasher: the comment range includes nested comments', () => {
     const lines = ['/** Runs /* the', ' * body */', ' */', 'fn run() {', '}'];
-    assert.deepEqual(splitCommentAndBody(block(0, 4), lines, RUST_STYLE).comment, { start: 0, end: 2 });
-    assert.deepEqual(splitCommentAndBody(block(0, 2), lines, RUST_STYLE).comment, { start: 0, end: 2 });
+    assert.deepEqual(commentLinesOf(block(0, 4), lines, RUST_STYLE), { start: 0, end: 2 });
+    assert.deepEqual(commentLinesOf(block(0, 2), lines, RUST_STYLE), { start: 0, end: 2 });
+});
+
+test('hasher: text elsewhere in the file does not affect which lines of a block are code', () => {
+    const help = ['function Help() {', '    return <p>Only image/* or `x is accepted.</p>;', '}'];
+    const load = ['// Loads it', 'function load() {', '    // From the server', '    return a();', '}'];
+    const lines = [...help, ...load, '/** Saves it. */', 'function save() {}'];
+    assert.deepEqual(codeLineFinder(lines, JS_STYLE)(block(3, 7)), [4, 6, 7]);
+    // Whether a string is an argument can only be seen from the code around it
+    const python = ['run(', '    # @step: Select the fruit', '    "apple",', '    "pear"', '    # @end', ')'];
+    assert.deepEqual(codeLineFinder(python, HASH_STYLE)(block(1, 4)), [2, 3]);
 });
 
 test('hasher: a description inside of the body does not count as code', () => {

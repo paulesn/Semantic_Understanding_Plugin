@@ -9,7 +9,7 @@ import com.semanticunderstanding.core.blocks.SemanticBlock
  * @property bodyHash Hash of the code described.
  * @property commentText Lines of the description without indentation.
  * @property commentLines 0-based lines of the description.
- * @property bodyLines 0-based lines of the code, which contain [commentLines] in case of docstrings.
+ * @property codeLines 0-based lines of the block that contain code. Only needed for descriptions that were never verified.
  */
 class BlockDescription(
     val block: SemanticBlock,
@@ -17,7 +17,7 @@ class BlockDescription(
     val bodyHash: String,
     val commentText: String,
     val commentLines: IntRange,
-    val bodyLines: IntRange,
+    val codeLines: Lazy<Set<Int>>,
 ) {
     /** See [BlockIdentityKey.codeKeyOf]. */
     val code: String get() = BlockIdentityKey.codeKeyOf(key, bodyHash)
@@ -114,7 +114,7 @@ object SemanticFreshnessEvaluator {
             val status = GitBlameFreshnessProvider.evaluateFreshness(
                 lineTimestamps,
                 description.commentLines,
-                description.bodyLines,
+                description.codeLines.value,
             )
             val time = GitBlameFreshnessProvider.newestTime(lineTimestamps, description.commentLines) ?: Long.MAX_VALUE
             if (status == FreshnessStatus.STALE) {

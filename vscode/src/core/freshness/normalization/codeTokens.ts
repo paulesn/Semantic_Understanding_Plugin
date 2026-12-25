@@ -16,6 +16,12 @@ export interface CodeToken {
     readonly indentation: number | undefined;
     /** Whether white space or a comment precedes the token. */
     readonly isSpaced: boolean;
+    /** Whether there is a comment between the previous token and this one. */
+    readonly isBehindComment: boolean;
+    /** Position of the line the token starts on. */
+    readonly line: number;
+    /** Position of the line the token ends on, which only differs for string literals. */
+    lastLine: number;
     /** Innermost brackets around the token. For a bracket, these are the ones around the pair it belongs to. */
     parent: BracketPair | undefined;
     /** The pair a bracket belongs to. */
@@ -43,6 +49,7 @@ const CLOSING_BRACKETS: ReadonlySet<string> = new Set([')', ']', '}']);
 export function tokenize(lines: readonly string[], syntax: CommentSyntax): CodeToken[] {
     const tokens: CodeToken[] = [];
     let isContinued = false;
+    let isBehindComment = false;
     // The braces of a JSX comment may as well be those of an empty function, so they count as code
     for (const [index, { start, kinds }] of scanLines(lines, syntax, () => syntax).entries()) {
         const line = lines[index] ?? '';
@@ -57,9 +64,10 @@ export function tokenize(lines: readonly string[], syntax: CommentSyntax): CodeT
             const text = `\n${line.slice(0, column)}`;
             if (last.code === LITERAL) {
                 last.literal += text;
+                last.lastLine = index;
             } else {
                 // Behind interpolated code, the rest of the literal is a token of its own
-                tokens.push(newToken({ code: LITERAL, literal: text }));
+                tokens.push(newToken(index, { code: LITERAL, literal: text }));
             }
             indentation = undefined;
             isSpaced = false;
@@ -72,20 +80,23 @@ export function tokenize(lines: readonly string[], syntax: CommentSyntax): CodeT
             column += text.length;
             if (kind === ColumnKind.COMMENT || (kind === ColumnKind.CODE && isBlank(text))) {
                 isSpaced = true;
+                isBehindComment ||= kind === ColumnKind.COMMENT;
                 continue;
             }
             const content = kind === ColumnKind.LITERAL ? { code: LITERAL, literal: text } : { code: text, isWord: isWordPart(text.charAt(0)) };
-            tokens.push(newToken({ ...content, indentation, isSpaced }));
+            tokens.push(newToken(index, { ...content, indentation, isSpaced, isBehindComment }));
             indentation = undefined;
             isSpaced = false;
+            isBehindComment = false;
         }
     }
     matchBrackets(tokens);
     return tokens;
 }
 
-function newToken(token: Pick<CodeToken, 'code'> & Partial<CodeToken>): CodeToken {
-    return { isWord: false, literal: '', indentation: undefined, isSpaced: false, parent: undefined, pair: undefined, ...token };
+function newToken(line: number, token: Pick<CodeToken, 'code'> & Partial<CodeToken>): CodeToken {
+    const defaults = { isWord: false, literal: '', indentation: undefined, isSpaced: false, isBehindComment: false };
+    return { ...defaults, line, lastLine: line, parent: undefined, pair: undefined, ...token };
 }
 
 /** Whether `char` belongs to a word. Characters beyond 16 bits, such as emoji in JSX, must not be torn apart. */

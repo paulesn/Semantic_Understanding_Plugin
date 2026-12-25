@@ -76,6 +76,30 @@ class DescriptionFreshnessPlatformTest : HeavyPlatformTestCase() {
         }
     }
 
+    fun testCommentsAddedToTheCodeDoNotOutdateItsDescription() {
+        val file = directory.resolve("divided.txt")
+        git("init", "-q")
+        val versions = listOf("    go()\n    wait()", "    // @step: Leave\n    go()\n    // @end\n    wait()")
+        versions.forEachIndexed { index, body ->
+            file.writeText(described("Starts the engine", body))
+            git("add", file.fileName.toString(), date = 1700000000L + index)
+            git("commit", "-q", "-m", "Change", date = 1700000000L + index)
+        }
+        // Not committed yet
+        file.writeText(file.readText().replace("    wait", "    // Until the light is green\n    wait"))
+        waitForStatuses(open(file), "FRESH FRESH")
+    }
+
+    fun testChangedCodeNextToNewCommentsIsNoticed() {
+        val file = directory.resolve("divided.txt")
+        git("init", "-q")
+        file.writeText(described("Starts the engine", "    // @step: Leave\n    go()\n    // @end\n    wait()"))
+        git("add", file.fileName.toString())
+        git("commit", "-q", "-m", "Add")
+        file.writeText(file.readText().replace("    wait", "    // Until the light is green\n    // or not\n    keepWait"))
+        waitForStatuses(open(file), "STALE FRESH")
+    }
+
     fun testAllEditorsOfAFileLearnTheResult() {
         val file = commitOutdated()
         val editors = List(2) { open(file) }

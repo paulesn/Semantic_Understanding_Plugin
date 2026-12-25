@@ -11,7 +11,15 @@ import { JavaScriptNormalizer, KotlinNormalizer } from './scriptNormalizer.ts';
  * the same result. The result is not meant to be read or compiled.
  */
 export function normalizeCode(lines: readonly string[], syntax: CommentSyntax): string {
-    return normalizerFor(syntax, tokenize(lines, syntax)).normalize();
+    return normalizerFor(syntax, tokenize(lines, syntax)).normalize().text;
+}
+
+/**
+ * Returns the positions of those `lines` that contain code. All others are blank or contain nothing but comments, or
+ * punctuation added by a formatter.
+ */
+export function codeLines(lines: readonly string[], syntax: CommentSyntax): ReadonlySet<number> {
+    return normalizerFor(syntax, tokenize(lines, syntax)).normalize().codeLines;
 }
 
 function normalizerFor(syntax: CommentSyntax, tokens: readonly CodeToken[]): CodeNormalizer {

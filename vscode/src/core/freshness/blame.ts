@@ -1,6 +1,5 @@
 import { containsLine, type LineRange } from '../blocks/models.ts';
 import type { FreshnessStatus } from './models.ts';
-import type { BlockParts } from './hasher.ts';
 
 /** Seconds since the epoch at which each 1-based line was last changed; `Infinity` for uncommitted lines. */
 export type LineTimestamps = ReadonlyMap<number, number>;
@@ -34,25 +33,33 @@ export function parsePorcelainTimestamps(porcelain: string): LineTimestamps {
 /**
  * Judges a description by the age of its lines: it is stale when code was changed after it. Without enough
  * information, descriptions are trusted.
+ *
+ * @param comment Lines of the description.
+ * @param codeLines Lines of the code, see `codeLineFinder`. Comments on parts of it must not be among them, as adding one
+ *   says nothing about the description.
  */
-export function freshnessFromBlame(timestamps: LineTimestamps, parts: BlockParts): FreshnessStatus {
-    const { comment, body } = parts;
-    const commentTime = descriptionTime(timestamps, parts);
-    // Docstrings live inside of the body, so their own lines must not count as code changes
-    const bodyTime = body && newest(timestamps, body, comment);
-    return commentTime !== undefined && bodyTime !== undefined && bodyTime > commentTime ? 'STALE' : 'FRESH';
+export function freshnessFromBlame(
+    timestamps: LineTimestamps,
+    comment: LineRange | undefined,
+    codeLines: readonly number[],
+): FreshnessStatus {
+    const commentTime = descriptionTime(timestamps, comment);
+    // Lines of the description may contain code, too, but whoever changed one has seen the other
+    const codeTime = newest(timestamps, codeLines.filter((line) => comment === undefined || !containsLine(comment, line)));
+    return commentTime !== undefined && codeTime !== undefined && codeTime > commentTime ? 'STALE' : 'FRESH';
 }
 
 /** When the lines of the description were last changed, if they have a history. */
-export function descriptionTime(timestamps: LineTimestamps, { comment }: BlockParts): number | undefined {
-    return comment && newest(timestamps, comment);
+export function descriptionTime(timestamps: LineTimestamps, comment: LineRange | undefined): number | undefined {
+    const { start, end } = comment ?? { start: 0, end: -1 };
+    return newest(timestamps, Array.from({ length: Math.max(end - start + 1, 0) }, (_, index) => start + index));
 }
 
-function newest(timestamps: LineTimestamps, range: LineRange, excluded?: LineRange): number | undefined {
+function newest(timestamps: LineTimestamps, lines: readonly number[]): number | undefined {
     let result: number | undefined;
-    for (let line = range.start; line <= range.end; line++) {
+    for (const line of lines) {
         const time = timestamps.get(line + 1);
-        if (time !== undefined && !(excluded !== undefined && containsLine(excluded, line))) {
+        if (time !== undefined) {
             result = Math.max(result ?? time, time);
         }
     }
