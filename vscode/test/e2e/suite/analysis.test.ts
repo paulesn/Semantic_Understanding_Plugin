@@ -5,6 +5,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import * as vscode from 'vscode';
 import type { SemanticBlock } from '../../../src/core/blocks/models.ts';
+import { readGitObjects } from '../../../src/core/git/objects.ts';
+import { decodeFromGit } from '../../../src/editor/gitText.ts';
 import type { AnalysisService, Services } from '../../../src/services.ts';
 import { delay, open, test, until } from './harness.ts';
 
@@ -259,6 +261,8 @@ test('analysis: what is known about files follows them when they are renamed', a
     await rename('renames/src', 'renames/lib');
     await rename('renames/lib/first.rs', 'renames/second.rs');
     const document = await until(() => openDocument('renames/second.rs'), 'the renamed file to be open');
+    const paths = ['renames/second.rs', 'renames/lib/first.rs', 'renames/src/first.rs', 'renames/src/steps.rs'];
+    assert.deepEqual((await analysisService()).gitPaths(document.uri), paths.map((path) => workspacePath(path)));
     await untilFreshness(document, 'Old', 'STALE');
     await untilFreshness(document, 'Current', 'FRESH');
     // Longer than it takes to write the file
@@ -402,6 +406,10 @@ test('analysis: judges files in other encodings', async () => {
         await vscode.window.showTextDocument(document);
         await untilFreshness(document, encoding === 'windows1252' ? 'Größe' : 'Old', 'STALE');
         await untilFreshness(document, 'Current', 'FRESH');
+
+        const [former] = (await readGitObjects(directory, ['HEAD^:./steps.rs'])).contents;
+        assert.ok(former);
+        assert.equal(await decodeFromGit(former, document), document.getText().replace('x = 2', 'x = 1'));
     }
 });
 
@@ -456,6 +464,7 @@ test('analysis: does not run git in repositories outside of the workspace', asyn
         const document = await vscode.workspace.openTextDocument(vscode.Uri.file(join(directory, 'steps.rs')));
         await vscode.window.showTextDocument(document, vscode.ViewColumn.One);
         await analysis.get(document);
+        assert.equal(analysis.gitPaths(document.uri), undefined);
         // Within the workspace, git answers in a fraction of that
         await delay(1500);
         assert.deepEqual(analysis.peek(document)?.blocks.map(({ summary, freshness }) => `${summary}: ${freshness}`), ['Old: UNKNOWN', 'Current: UNKNOWN']);

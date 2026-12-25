@@ -38,6 +38,13 @@ export interface AnalysisService {
      * block cannot be found because the code is incomplete for the moment. Recorded as soon as there is such a block.
      */
     expectDescription(document: vscode.TextDocument, comment: string, bodyHash: string): void;
+    /**
+     * Paths under which git may know the file at `uri`: its current one, followed by those it had before it was renamed.
+     *
+     * `undefined` if git must not be asked about it. Git executes what is configured in the repository, and trusting the
+     * workspace says nothing about repositories elsewhere.
+     */
+    gitPaths(uri: vscode.Uri): readonly [current: string, ...former: string[]] | undefined;
 }
 
 /** Collapsed state of semantic blocks and their rendering as cards. */

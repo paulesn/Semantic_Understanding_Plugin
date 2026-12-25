@@ -498,7 +498,7 @@
   "capabilities": {
     "untrustedWorkspaces": {
       "supported": "limited",
-      "description": "In untrusted workspaces, code is never sent to a language model and `git blame` is not executed."
+      "description": "In untrusted workspaces, code is never sent to a language model and `git` is not executed."
     },
     "virtualWorkspaces": {
       "supported": "limited",

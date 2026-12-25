@@ -1,9 +1,7 @@
-import { spawn } from 'node:child_process';
-import { existsSync, statSync } from 'node:fs';
-import { dirname, join, relative } from 'node:path';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { locateForGit, parentsOf, runGit } from '../git/runGit.ts';
 import { type LineTimestamps, parsePorcelainTimestamps } from './blame.ts';
-
-const TIMEOUT_MS = 8000;
 
 /**
  * Errors for files outside of repositories, untracked ones, and those in repositories without a commit. All others, such as
@@ -43,46 +41,20 @@ function countCommitted(timestamps: LineTimestamps): number {
 }
 
 /** Compares `content` with the history of the file at `path`, which does not have to exist anymore. */
-function blamePath(path: string, content: string | Uint8Array, signal: AbortSignal): Promise<LineTimestamps | undefined> {
-    const directory = parentsOf(path).find(isDirectory) ?? dirname(path);
-    return new Promise((resolve) => {
-        const git = spawn('git', ['blame', '--porcelain', '--contents', '-', '--', relative(directory, path)], {
-            cwd: directory,
-            // Keeps the errors in English
-            env: { ...process.env, GIT_TERMINAL_PROMPT: '0', LC_ALL: 'C' },
-            signal,
-            stdio: 'pipe',
-            timeout: TIMEOUT_MS,
-            windowsHide: true,
-        });
-        const output: Buffer[] = [];
-        const errors: Buffer[] = [];
-        git.stdout.on('data', (chunk: Buffer) => output.push(chunk));
-        git.stderr.on('data', (chunk: Buffer) => errors.push(chunk));
-        // Commands started by git may keep it open
-        git.on('exit', (exitCode) => exitCode === 0 && git.stderr.destroy());
-        // Git does not read its input if it fails early, e.g. outside of a repository
-        git.stdin.on('error', () => undefined);
-        git.stdin.end(content);
-        git.on('error', () => resolve(signal.aborted || parentsOf(path).some(isRepository) ? undefined : new Map()));
-        git.on('close', (exitCode) => {
-            if (exitCode === 0) {
-                resolve(parsePorcelainTimestamps(Buffer.concat(output).toString('utf8')));
-            } else {
-                resolve(NO_HISTORY.test(Buffer.concat(errors).toString('utf8')) ? new Map() : undefined);
-            }
-        });
-    });
-}
-
-/** The directories containing `path`, the innermost first. */
-function parentsOf(path: string): string[] {
-    const parent = dirname(path);
-    return parent === path ? [] : [parent, ...parentsOf(parent)];
-}
-
-function isDirectory(path: string): boolean {
-    return existsSync(path) && statSync(path).isDirectory();
+async function blamePath(path: string, content: string | Uint8Array, signal: AbortSignal): Promise<LineTimestamps | undefined> {
+    const { directory, relativePath } = locateForGit(path);
+    const args = ['blame', '--porcelain', '--contents', '-', '--', relativePath];
+    const result = await runGit(directory, args, { input: content, signal });
+    if (result.status === 'notFound') {
+        return parentsOf(path).some(isRepository) ? undefined : new Map();
+    }
+    if (result.status !== 'finished') {
+        return undefined;
+    }
+    if (result.exitCode === 0) {
+        return parsePorcelainTimestamps(result.output.toString('utf8'));
+    }
+    return NO_HISTORY.test(result.errors) ? new Map() : undefined;
 }
 
 /** Whether `directory` is the root of a repository, for which worktrees and submodules only have a file. */

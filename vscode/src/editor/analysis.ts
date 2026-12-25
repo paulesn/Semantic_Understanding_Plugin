@@ -22,6 +22,7 @@ import { extensionOf, resolveLanguage } from '../languages/registry.ts';
 import { GrammarLoader } from '../languages/treeSitter.ts';
 import type { AnalysisService, DocumentAnalysis } from '../services.ts';
 import { affectsSettings, readSettings } from '../settings/config.ts';
+import { encodeForGit } from './gitText.ts';
 
 const EDIT_DELAY_MS = 250;
 
@@ -179,6 +180,15 @@ class DocumentAnalyzer implements AnalysisService, vscode.Disposable {
             const known = { text: comment.split('\n').map(trim).join('\n').trim(), verifiedHash: bodyHash };
             state.hidden = [...state.hidden, { known, count: Infinity }];
         }
+    }
+
+    gitPaths(uri: vscode.Uri): readonly [current: string, ...former: string[]] | undefined {
+        const isInWorkspace = (path: vscode.Uri): boolean => vscode.workspace.getWorkspaceFolder(path) !== undefined;
+        if (!vscode.workspace.isTrusted || uri.scheme !== 'file' || !isInWorkspace(uri)) {
+            return undefined;
+        }
+        const formerPaths = this.#renames.formerPaths(uri.fsPath).filter((path) => isInWorkspace(vscode.Uri.file(path)));
+        return [uri.fsPath, ...formerPaths];
     }
 
     /** Starts keeping track of `document` if it is supported. */
@@ -469,25 +479,22 @@ class DocumentAnalyzer implements AnalysisService, vscode.Disposable {
 
     /**
      * Asks git for the age of the current lines, unless it was already asked about this version. Files that extensions open
-     * in the background can be many, so only visible ones are worth a process. Git executes what is configured in the
-     * repository, and trusting the workspace says nothing about repositories elsewhere.
+     * in the background can be many, so only visible ones are worth a process.
      */
     async #startBlame(state: DocumentState): Promise<void> {
         const { document } = state;
         const { version, uri } = document;
         const isVisible = vscode.window.visibleTextEditors.some((editor) => editor.document === document);
-        const isTrusted = vscode.workspace.isTrusted && vscode.workspace.getWorkspaceFolder(uri) !== undefined;
-        if (state.blame?.version === version || uri.scheme !== 'file' || !isVisible || !isTrusted) {
+        const paths = this.gitPaths(uri);
+        if (state.blame?.version === version || !isVisible || paths === undefined) {
             return;
         }
         state.blame?.abortion.abort();
         const blame: Blame = { version, abortion: new AbortController() };
         state.blame = blame;
-        // Git compares bytes, so that all lines with special characters would count as changed in another encoding
-        const content = await vscode.workspace.encode(document.getText(), { encoding: document.encoding });
-        const isInWorkspace = (path: string): boolean => vscode.workspace.getWorkspaceFolder(vscode.Uri.file(path)) !== undefined;
-        const formerPaths = this.#renames.formerPaths(uri.fsPath).filter(isInWorkspace);
-        const timestamps = await blameLines(uri.fsPath, content, blame.abortion.signal, formerPaths);
+        const content = await encodeForGit(document);
+        const [path, ...formerPaths] = paths;
+        const timestamps = await blameLines(path, content, blame.abortion.signal, formerPaths);
         if (timestamps !== undefined && state.blame === blame) {
             blame.timestamps = timestamps;
             this.#refreshFreshness(state);

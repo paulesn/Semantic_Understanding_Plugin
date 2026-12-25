@@ -15,7 +15,6 @@ import com.intellij.openapi.roots.ProjectFileIndex
 import com.intellij.openapi.roots.ProjectRootManager
 import com.intellij.openapi.util.Disposer
 import com.intellij.openapi.util.io.FileUtil
-import com.intellij.openapi.util.text.StringUtil
 import com.intellij.openapi.vfs.LocalFileSystem
 import com.intellij.openapi.vfs.VirtualFile
 import com.intellij.openapi.vfs.VirtualFileManager
@@ -31,6 +30,7 @@ import com.intellij.util.Alarm
 import com.intellij.util.concurrency.AppExecutorUtil
 import com.semanticunderstanding.core.blocks.SemanticBlock
 import com.semanticunderstanding.core.editor.FoldStatePersistenceService
+import com.semanticunderstanding.core.git.GitText
 import com.semanticunderstanding.core.lang.CommentSyntax
 import com.semanticunderstanding.core.lang.SemanticBlockFactory
 import com.semanticunderstanding.core.split.SplitViewStateService
@@ -365,20 +365,18 @@ class SemanticFreshnessService(private val project: Project) : Disposable {
 
     /**
      * Asks git for the age of the current lines, unless it was already asked about this version or nobody is interested
-     * anymore. Git executes what is configured in the repository, so the user must have trusted it by trusting the
-     * project.
+     * anymore.
      */
     private fun startBlame(document: Document, file: VirtualFile, state: DocumentState) {
         val stamp = document.modificationStamp
         if (state.blame?.stamp == stamp || state.subscribers.isEmpty()) return
-        if (!TrustedProjects.isProjectTrusted(project)) return
+        val paths = gitPathsOf(file) ?: return
         state.blame?.process?.abort()
-        val formerPaths = renames.formerPaths(file.path).filter(::isInProject).map(Path::of)
-        val blame = Blame(stamp, GitBlameProcess(file.toNioPath(), formerPaths))
+        val blame = Blame(stamp, GitBlameProcess(paths.first(), paths.drop(1)))
         state.blame = blame
         val text = document.immutableCharSequence
         blameExecutor.execute {
-            val timestamps = blame.process.run(contentOf(file, text)) ?: return@execute
+            val timestamps = blame.process.run(GitText.encode(text, file)) ?: return@execute
             // What others have verified in the meantime takes precedence over the result
             val isStoreChanged = store?.refresh() == true
             onUiThread {
@@ -388,10 +386,15 @@ class SemanticFreshnessService(private val project: Project) : Disposable {
         }
     }
 
-    /** What [text] would be saved as, which is what git compares with the history of [file]. */
-    private fun contentOf(file: VirtualFile, text: CharSequence): ByteArray {
-        val content = StringUtil.convertLineSeparators(text.toString(), file.detectedLineSeparator ?: "\n")
-        return (file.bom ?: ByteArray(0)) + content.toByteArray(file.charset)
+    /**
+     * Paths under which git may know [file]: its current one, followed by those it had before it was renamed.
+     *
+     * `null` if git must not be asked about it. Git executes what is configured in the repository, so the user must have
+     * trusted it by trusting the project, which says nothing about repositories elsewhere.
+     */
+    fun gitPathsOf(file: VirtualFile): List<Path>? {
+        if (!TrustedProjects.isProjectTrusted(project) || storeOf(file) == null) return null
+        return listOf(file.toNioPath()) + renames.formerPaths(file.path).filter(::isInProject).map(Path::of)
     }
 
     /** Notifies later, as subscribers may be in the middle of using the results. */
