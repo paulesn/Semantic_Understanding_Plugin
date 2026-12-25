@@ -17,6 +17,9 @@ class PythonParityTest : BasePlatformTestCase() {
         }
     }
 
+    fun testCopiesAreAnalyzedInTheBackground() =
+        ParityFixtures.assertCopiesMatch("python", PythonSemanticLanguageSupport(), myFixture::configureByText)
+
     fun testInsertedDescriptionsAreFoundAgain() =
         InsertedDescriptions(PythonSemanticLanguageSupport(), myFixture::configureByText).assertFoundAgain("python")
 

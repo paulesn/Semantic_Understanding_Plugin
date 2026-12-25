@@ -17,6 +17,9 @@ class TsJsParityTest : BasePlatformTestCase() {
         }
     }
 
+    fun testCopiesAreAnalyzedInTheBackground() =
+        ParityFixtures.assertCopiesMatch("tsjs", TsJsSemanticLanguageSupport(), myFixture::configureByText)
+
     fun testInsertedDescriptionsAreFoundAgain() =
         InsertedDescriptions(TsJsSemanticLanguageSupport(), myFixture::configureByText).assertFoundAgain("tsjs")
 

@@ -5,10 +5,14 @@ import com.google.gson.JsonArray
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
+import com.intellij.openapi.application.ApplicationManager
+import com.intellij.openapi.application.ReadAction
 import com.intellij.openapi.editor.Document
+import com.intellij.openapi.util.text.StringUtil
 import com.intellij.psi.PsiFile
 import com.semanticunderstanding.core.blocks.SemanticBlockMerger
 import com.semanticunderstanding.core.blocks.SemanticBlockParser
+import com.semanticunderstanding.core.editor.BlockExtraction
 import com.semanticunderstanding.core.freshness.BlockContentHasher
 import com.semanticunderstanding.core.lang.SemanticBlockFactory
 import com.semanticunderstanding.core.lang.SemanticLanguageSupport
@@ -18,6 +22,8 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import java.nio.file.Files
 import java.nio.file.Path
+import java.util.concurrent.Callable
+import java.util.concurrent.TimeUnit
 
 /**
  * Golden-file harness shared by the JetBrains plugin and the VS Code extension.
@@ -57,6 +63,38 @@ object ParityFixtures {
         assertTrue("Missing golden file $path (run with PARITY_UPDATE=1)", Files.isRegularFile(path))
         val expected: JsonElement = JsonParser.parseString(Files.readString(path))
         assertEquals("Parity mismatch for $name", gson.toJson(expected), gson.toJson(actual))
+    }
+
+    /**
+     * Asserts that [BlockExtraction.Copy] finds the blocks recorded for all samples of [language] on a background thread,
+     * although only the copies have the text of the samples.
+     *
+     * @param configure Opens a file with the given name and text in the project of the test.
+     */
+    fun assertCopiesMatch(language: String, support: SemanticLanguageSupport, configure: (String, String) -> PsiFile) {
+        for (source in sources(language)) {
+            assertCopyMatches(source, support, configure(source.fileName.toString(), ""))
+        }
+    }
+
+    private fun assertCopyMatches(source: Path, support: SemanticLanguageSupport, psiFile: PsiFile) {
+        val golden = source.resolveSibling(source.fileName.toString().substringBeforeLast('.') + ".expected.json")
+        val expected = JsonParser.parseString(Files.readString(golden)).asJsonObject.getAsJsonArray("blocks")
+            .map { it.asJsonObject }
+            .joinToString("\n") { "${it["startLine"]}-${it["endLine"]} ${it["kind"].asString} ${it["bodyHash"].asString}" }
+        val text = Files.readString(source)
+        val task = Callable {
+            ReadAction.nonBlocking<String> {
+                val lines = StringUtil.convertLineSeparators(text).split("\n")
+                val copy = checkNotNull(BlockExtraction.Copy.of(psiFile, support, text))
+                copy.extract().blocks.joinToString("\n") {
+                    val hash = BlockContentHasher.computeBlockBodyHash(it, lines, support.commentSyntax)
+                    "${it.startLine}-${it.endLine} ${it.kind} $hash"
+                }
+            }.executeSynchronously()
+        }
+        val actual = ApplicationManager.getApplication().executeOnPooledThread(task).get(1, TimeUnit.MINUTES)
+        assertEquals("Blocks in a copy of ${source.fileName}", expected, actual)
     }
 
     /** Serializes everything both IDE variants must agree on for one file. */

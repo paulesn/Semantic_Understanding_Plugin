@@ -17,6 +17,9 @@ class JavaParityTest : BasePlatformTestCase() {
         }
     }
 
+    fun testCopiesAreAnalyzedInTheBackground() =
+        ParityFixtures.assertCopiesMatch("java", JavaSemanticLanguageSupport(), myFixture::configureByText)
+
     fun testInsertedDescriptionsAreFoundAgain() =
         InsertedDescriptions(JavaSemanticLanguageSupport(), myFixture::configureByText).assertFoundAgain("java")
 

@@ -17,6 +17,9 @@ class RustParityTest : BasePlatformTestCase() {
         }
     }
 
+    fun testCopiesAreAnalyzedInTheBackground() =
+        ParityFixtures.assertCopiesMatch("rust", RustSemanticLanguageSupport(), myFixture::configureByText)
+
     fun testInsertedDescriptionsAreFoundAgain() =
         InsertedDescriptions(RustSemanticLanguageSupport(), myFixture::configureByText).assertFoundAgain("rust")
 

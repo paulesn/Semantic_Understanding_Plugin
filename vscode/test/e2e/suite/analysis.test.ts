@@ -114,6 +114,27 @@ test('analysis: only covers editable files of supported languages', async () => 
     }
 });
 
+test('analysis: finds the blocks of other versions of a file', async () => {
+    const analysis = await analysisService();
+    const { document } = await open('sample.rs');
+    const current = await analysis.get(document);
+    const text = '// @step: Before\r\nfn before() {\r\n    a();\r\n}\r\n// @end\r\n';
+    const [other, broken, huge] = await Promise.all([
+        analysis.analyzeOther(document, text),
+        analysis.analyzeOther(document, 'fn ('),
+        analysis.analyzeOther(document, 'x'.repeat(2_000_000)),
+    ]);
+    assert.deepEqual(other?.blocks.map(({ startLine, endLine, summary }) => `${startLine}-${endLine} ${summary}`), ['0-4 Before', '1-3 fn before(...)']);
+    assert.equal(other.lines[1], 'fn before() {');
+    assert.deepEqual(broken, { lines: ['fn ('], blocks: [] }, 'syntax errors are no obstacle');
+    assert.equal(huge, undefined);
+    // Below the limit, but not if both characters of each line break counted
+    const large = await analysis.analyzeOther(document, `${'// 5678901234567890123'}\r\n`.repeat(63_000));
+    assert.equal(large?.lines.length, 63_001);
+    assert.equal(analysis.peek(document), current, 'the analysis of the editor is not affected');
+    assert.equal(current?.source.root.type, 'source_file');
+});
+
 test('analysis: skips huge files', async () => {
     const analysis = await analysisService();
     writeFileSync(workspacePath('huge.rs'), '// @step: Huge\nlet x = 1;\n// @end\n'.repeat(50_000));

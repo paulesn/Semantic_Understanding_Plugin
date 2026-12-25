@@ -15,6 +15,14 @@ export interface DocumentAnalysis {
     readonly exitPoints: readonly ExitPoint[];
 }
 
+/** Blocks of a text that is not in an editor. */
+export interface OtherVersion {
+    /** Lines without line breaks. */
+    readonly lines: readonly string[];
+    /** Like those of a `DocumentAnalysis`, but without descriptions from other files, such as the header of a C++ file. */
+    readonly blocks: readonly SemanticBlock[];
+}
+
 /** Keeps an up-to-date analysis for every open, supported document. */
 export interface AnalysisService {
     /** Fires after a document was (re)analyzed or the freshness of its blocks changed. */
@@ -38,6 +46,11 @@ export interface AnalysisService {
      * block cannot be found because the code is incomplete for the moment. Recorded as soon as there is such a block.
      */
     expectDescription(document: vscode.TextDocument, comment: string, bodyHash: string): void;
+    /**
+     * Finds the blocks of `text`, another version of the file in `document`, e.g. a former one. Resolves to `undefined` if the
+     * text is too large or cannot be parsed.
+     */
+    analyzeOther(document: vscode.TextDocument, text: string): Promise<OtherVersion | undefined>;
     /**
      * Paths under which git may know the file at `uri`: its current one, followed by those it had before it was renamed.
      *

@@ -25,6 +25,9 @@ class KotlinParityTest : BasePlatformTestCase() {
         }
     }
 
+    fun testCopiesAreAnalyzedInTheBackground() =
+        ParityFixtures.assertCopiesMatch("kotlin", KotlinSemanticLanguageSupport(), ::parse)
+
     fun testInsertedDescriptionsAreFoundAgain() =
         InsertedDescriptions(KotlinSemanticLanguageSupport(), ::parse).assertFoundAgain("kotlin")
 

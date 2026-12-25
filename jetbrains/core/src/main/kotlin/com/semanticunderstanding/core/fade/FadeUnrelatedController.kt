@@ -31,8 +31,7 @@ import com.intellij.psi.PsiDocumentManager
 import com.intellij.psi.PsiFile
 import com.intellij.util.Alarm
 import com.intellij.util.concurrency.AppExecutorUtil
-import com.semanticunderstanding.core.blocks.SemanticBlockMerger
-import com.semanticunderstanding.core.blocks.SemanticBlockParser
+import com.semanticunderstanding.core.editor.BlockExtraction
 import com.semanticunderstanding.core.exits.ComprehensionAidsListener
 import com.semanticunderstanding.core.lang.CommentSyntax
 import com.semanticunderstanding.core.lang.SemanticLanguageRegistry
@@ -225,14 +224,8 @@ class FadeUnrelatedController(
         val stamp = document.modificationStamp
         cachedSource?.takeIf { it.documentStamp == stamp && it.includeRegions == includeRegions }?.let { return it.source }
 
-        val text = document.immutableCharSequence
-        val syntax = support?.commentSyntax ?: CommentSyntax.C_STYLE
-        val blocks = SemanticBlockMerger.mergeBlocks(
-            virtualBlocks = SemanticBlockParser.parse(text, includeRegions, syntax),
-            psiBlocks = if (psiFile != null && support != null) support.extractPsiBlocks(psiFile, document) else emptyList(),
-        ).filter { it.startLine >= 0 && it.endLine in it.startLine until document.lineCount }
-
-        return FadeSource(text, blocks, syntax, support?.id)
+        val blocks = BlockExtraction.extract(document, psiFile, support, includeRegions).blocks
+        return FadeSource(document.immutableCharSequence, blocks, support?.commentSyntax ?: CommentSyntax.C_STYLE, support?.id)
             .also { cachedSource = CachedSource(stamp, includeRegions, it) }
     }
 

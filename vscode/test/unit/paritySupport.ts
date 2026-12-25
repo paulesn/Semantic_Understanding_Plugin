@@ -1,8 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { mergeBlocks } from '../../src/core/blocks/merger.ts';
+import { extractBlocks, type Extraction } from '../../src/core/blocks/extraction.ts';
 import type { SemanticBlock } from '../../src/core/blocks/models.ts';
-import { parseVirtualBlocks } from '../../src/core/blocks/parser.ts';
 import { compareExitPoints } from '../../src/core/exits/grouping.ts';
 import { blockBodyHash, identityKeys } from '../../src/core/freshness/hasher.ts';
 import type { ExtractionContext, LanguageSupport } from '../../src/core/lang/languageSupport.ts';
@@ -68,11 +67,32 @@ export function readFixtures(languageId: string): Fixture[] {
 export async function parseSource(language: LanguageSupport, fileName: string, text: string): Promise<ParsedSource> {
     const normalized = text.replace(/\r\n?/g, '\n');
     const grammar = language.grammarFor(extensionOf(fileName));
-    if (grammar !== undefined && !existsSync(GRAMMARS)) {
-        throw new Error('The tree-sitter grammars are missing. Run `npm run build` first.');
+    if (grammar !== undefined) {
+        requireGrammars();
     }
     const grammarText = language.toGrammarText?.(normalized) ?? normalized;
     return new ParsedSource(normalized, grammar && (await grammarLoader.parse(grammar, grammarText)));
+}
+
+/** Finds the blocks of `text` like the extension does. Fails if the language does not cope with it. */
+export async function extractLikeEditor(language: LanguageSupport, fileName: string, text: string): Promise<Extraction> {
+    requireGrammars();
+    return extractBlocks(text, {
+        language,
+        grammar: language.grammarFor(extensionOf(fileName)),
+        context: extractionContext(language, fileName),
+        recognizeRegions: true,
+        parse: (grammar, grammarText) => grammarLoader.parse(grammar, grammarText),
+        onError: (step, error) => {
+            throw new Error(`${step} of ${fileName} failed`, { cause: error });
+        },
+    });
+}
+
+function requireGrammars(): void {
+    if (!existsSync(GRAMMARS)) {
+        throw new Error('The tree-sitter grammars are missing. Run `npm run build` first.');
+    }
 }
 
 /** Gives an extractor access to the files next to a golden source. */
@@ -96,9 +116,8 @@ export function syntaxResolver(language: LanguageSupport, source: ParsedSource):
  * JetBrains plugin is `ParityFixtures.describe`.
  */
 export async function describeForParity(language: LanguageSupport, fileName: string, text: string): Promise<GoldenFile> {
-    const source = await parseSource(language, fileName, text);
+    const { source, blocks } = await extractLikeEditor(language, fileName, text);
     const syntax = language.commentSyntax;
-    const blocks = mergeBlocks(parseVirtualBlocks(source, syntax), language.extractBlocks(source, extractionContext(language, fileName)));
     const keys = identityKeys(fileName, blocks);
     return {
         language: language.id,

@@ -29,15 +29,12 @@ import com.intellij.psi.util.PsiTreeUtil
 import com.intellij.util.Alarm
 import com.intellij.util.concurrency.AppExecutorUtil
 import com.semanticunderstanding.core.blocks.SemanticBlock
-import com.semanticunderstanding.core.blocks.SemanticBlockMerger
-import com.semanticunderstanding.core.blocks.SemanticBlockParser
 import com.semanticunderstanding.core.freshness.BlockContentHasher
 import com.semanticunderstanding.core.freshness.FreshnessStatus
 import com.semanticunderstanding.core.freshness.SemanticFreshnessService
 import com.semanticunderstanding.core.lang.CommentSyntax
 import com.semanticunderstanding.core.lang.SemanticBlockFactory
 import com.semanticunderstanding.core.lang.SemanticLanguageRegistry
-import com.semanticunderstanding.core.settings.SemanticUnderstandingSettings
 import com.semanticunderstanding.core.split.SplitCommentController
 import com.semanticunderstanding.core.ui.ModelAvailability
 import com.semanticunderstanding.core.ui.SemanticBlockHoverListener
@@ -593,60 +590,25 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
         region.repaint()
     }
 
-    /**
-     * All blocks of the file.
-     *
-     * @property virtualRanges `(startLine, endLine)` of the comment-delimited ones. Their kind does not tell: a
-     *   `try` statement and a `@step(error)` are both of kind ERROR.
-     */
-    private class ExtractedBlocks(
-        val blocks: List<SemanticBlock>,
-        val virtualRanges: Set<Pair<Int, Int>>,
-    ) {
-        /** Lines of the header of [block], which is the marker in case of a comment-delimited one. */
-        fun headerLines(block: SemanticBlock, bodies: BlockBodyIndex): List<Int> =
-            if ((block.startLine to block.endLine) in virtualRanges) listOf(block.startLine) else bodies.headerLines(block)
-    }
+    /** Lines of the header of [block], which is the marker in case of a comment-delimited one. */
+    private fun ExtractedBlocks.headerLines(block: SemanticBlock, bodies: BlockBodyIndex): List<Int> =
+        if (isCommentDelimited(block)) listOf(block.startLine) else bodies.headerLines(block)
 
+    /** Analyzes the current text. Blocks on a single line are left out, as there is nothing to collapse. */
     private fun extractAllBlocks(): ExtractedBlocks {
         val document = editor.document
-        val lineCount = document.lineCount
-        if (lineCount == 0) return ExtractedBlocks(emptyList(), emptySet())
+        if (document.lineCount == 0) return ExtractedBlocks(emptyList(), emptySet())
 
-        val languageSupport = SemanticLanguageRegistry.forEditor(editor)
-        val commentSyntax = languageSupport?.commentSyntax ?: CommentSyntax.C_STYLE
-        val includeRegions = SemanticUnderstandingSettings.getInstance().includeRegions
-        val virtualBlocks = SemanticBlockParser.parse(
-            text = document.charsSequence,
-            includeRegions = includeRegions,
-            commentSyntax = commentSyntax,
-        )
-
-        val project = editor.project
-        val psiFile = if (project != null && !project.isDisposed) {
-            val psiDocManager = PsiDocumentManager.getInstance(project)
-            if (psiDocManager.isUncommited(document)) {
-                psiDocManager.commitDocument(document)
-            }
-            psiDocManager.getPsiFile(document)
-        } else {
-            null
+        val project = editor.project?.takeUnless { it.isDisposed }
+        val psiFile = project?.let(PsiDocumentManager::getInstance)?.run {
+            if (isUncommited(document)) commitDocument(document)
+            getPsiFile(document)
         }
-        val psiBlocks = if (psiFile != null && languageSupport != null) {
-            languageSupport.extractPsiBlocks(psiFile, document)
-        } else {
-            emptyList()
-        }
-
-        val merged = SemanticBlockMerger.mergeBlocks(virtualBlocks, psiBlocks)
-            .filter { it.startLine in 0 until lineCount && it.endLine in (it.startLine + 1) until lineCount }
-
-        val annotated = if (project != null && !project.isDisposed) {
-            SemanticFreshnessService.getInstance(project).annotate(document, merged, commentSyntax)
-        } else {
-            merged
-        }
-        return ExtractedBlocks(annotated, virtualBlocks.mapTo(mutableSetOf()) { it.startLine to it.endLine })
+        val extracted = BlockExtraction.extract(document, psiFile, SemanticLanguageRegistry.forEditor(editor))
+        val blocks = extracted.blocks.filter { it.startLine < it.endLine }
+        val annotated =
+            project?.let { SemanticFreshnessService.getInstance(it).annotate(document, blocks, commentSyntax()) } ?: blocks
+        return ExtractedBlocks(annotated, extracted.virtualRanges)
     }
 
     private inline fun withBatchUpdate(crossinline action: () -> Unit) {

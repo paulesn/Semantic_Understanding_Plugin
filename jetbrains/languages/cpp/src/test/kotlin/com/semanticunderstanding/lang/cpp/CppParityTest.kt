@@ -20,6 +20,9 @@ class CppParityTest : BasePlatformTestCase() {
         }
     }
 
+    fun testCopiesAreAnalyzedInTheBackground() =
+        ParityFixtures.assertCopiesMatch("cpp", CppSemanticLanguageSupport(), myFixture::configureByText)
+
     fun testInsertedDescriptionsAreFoundAgain() =
         InsertedDescriptions(CppSemanticLanguageSupport(), myFixture::configureByText).assertFoundAgain("cpp")
 

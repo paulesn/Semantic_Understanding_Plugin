@@ -2,9 +2,8 @@ import { readFileSync, statSync } from 'node:fs';
 import { basename, dirname, join, relative } from 'node:path';
 import * as vscode from 'vscode';
 import type { Tree } from 'web-tree-sitter';
-import { mergeBlocks } from '../core/blocks/merger.ts';
+import { extractBlocks, type Extraction } from '../core/blocks/extraction.ts';
 import type { SemanticBlock } from '../core/blocks/models.ts';
-import { parseVirtualBlocks } from '../core/blocks/parser.ts';
 import { compareExitPoints } from '../core/exits/grouping.ts';
 import type { LineTimestamps } from '../core/freshness/blame.ts';
 import { evaluateFreshness, type Judgement, type KnownDescription } from '../core/freshness/evaluate.ts';
@@ -16,11 +15,10 @@ import type { HiddenDescription } from '../core/freshness/hidden.ts';
 import { FileRenames, isWithin, renamedPath } from '../core/freshness/renames.ts';
 import type { HashChanges } from '../core/freshness/siblings.ts';
 import type { ExtractionContext, GrammarName, LanguageSupport } from '../core/lang/languageSupport.ts';
-import { ParsedSource } from '../core/source.ts';
 import { trim } from '../core/text.ts';
 import { extensionOf, resolveLanguage } from '../languages/registry.ts';
 import { GrammarLoader } from '../languages/treeSitter.ts';
-import type { AnalysisService, DocumentAnalysis } from '../services.ts';
+import type { AnalysisService, DocumentAnalysis, OtherVersion } from '../services.ts';
 import { affectsSettings, readSettings } from '../settings/config.ts';
 import { encodeForGit } from './gitText.ts';
 
@@ -180,6 +178,14 @@ class DocumentAnalyzer implements AnalysisService, vscode.Disposable {
             const known = { text: comment.split('\n').map(trim).join('\n').trim(), verifiedHash: bodyHash };
             state.hidden = [...state.hidden, { known, count: Infinity }];
         }
+    }
+
+    async analyzeOther(document: vscode.TextDocument, text: string): Promise<OtherVersion | undefined> {
+        const language = languageOf(document);
+        const context = { fileName: basename(document.uri.path), readRelative: () => undefined };
+        const extraction = language && (await this.#extractBlocks(document, language, text, context));
+        extraction?.source.tree?.delete();
+        return extraction?.isComplete === true ? { lines: extraction.source.lines, blocks: extraction.blocks } : undefined;
     }
 
     gitPaths(uri: vscode.Uri): readonly [current: string, ...former: string[]] | undefined {
@@ -362,38 +368,47 @@ class DocumentAnalyzer implements AnalysisService, vscode.Disposable {
     async #extract(state: DocumentState): Promise<DocumentAnalysis | undefined> {
         const { document, language } = state;
         const { version } = document;
-        const text = document.getText().replace(/\r\n?/g, '\n');
-        if (text.length > MAX_FILE_LENGTH) {
+        const extraction = await this.#extractBlocks(document, language, document.getText(), this.#extractionContext(state));
+        if (extraction === undefined) {
             this.#log.info(`${document.uri.fsPath} is too large to be analyzed.`);
             return undefined;
         }
-        const { recognizeRegions } = readSettings(document.uri);
-        const grammar = language.grammarFor(grammarExtensionOf(document, language));
-        const parsing = grammar && this.#parse(language, grammar, text);
-        const tree = await parsing?.catch((error: unknown) => this.#report(language, 'parsing', error));
-        const source = new ParsedSource(text, tree);
-        const canExtract = grammar === undefined || tree !== undefined;
-
-        let blocks: readonly SemanticBlock[] = parseVirtualBlocks(source, language.commentSyntax, recognizeRegions);
+        const { source, blocks, isComplete } = extraction;
         let exitPoints: DocumentAnalysis['exitPoints'] = [];
         try {
-            if (canExtract) {
-                blocks = mergeBlocks(blocks, language.extractBlocks(source, this.#extractionContext(state)));
+            if (isComplete) {
                 exitPoints = language.findExitPoints(source).sort(compareExitPoints);
             }
         } catch (error) {
             this.#report(language, 'analysis', error);
         }
-        const isInFile = (block: SemanticBlock): boolean =>
-            block.startLine >= 0 && block.endLine >= block.startLine && block.endLine < source.lines.length;
-        return { version, language, source, blocks: blocks.filter(isInFile), exitPoints };
+        return { version, language, source, blocks, exitPoints };
     }
 
-    async #parse(language: LanguageSupport, grammar: GrammarName, text: string): Promise<Tree> {
-        return this.#grammars.parse(grammar, language.toGrammarText?.(text) ?? text);
+    /** Finds the blocks in `rawText`, a version of `document`. Resolves to `undefined` if it is too large. */
+    async #extractBlocks(
+        document: vscode.TextDocument,
+        language: LanguageSupport,
+        rawText: string,
+        context: ExtractionContext,
+    ): Promise<Extraction | undefined> {
+        // The kind of line breaks must not decide on whether a file is too large
+        const text = rawText.replace(/\r\n?/g, '\n');
+        if (text.length > MAX_FILE_LENGTH) {
+            return undefined;
+        }
+        const { recognizeRegions } = readSettings(document.uri);
+        return extractBlocks(text, {
+            language,
+            grammar: grammarOf(document, language),
+            context,
+            recognizeRegions,
+            parse: (grammar, grammarText) => this.#grammars.parse(grammar, grammarText),
+            onError: (step, error) => this.#report(language, step, error),
+        });
     }
 
-    #report(language: LanguageSupport, step: string, error: unknown): undefined {
+    #report(language: LanguageSupport, step: string, error: unknown): void {
         this.#log.error(`${language.displayName}: ${step} failed.`, error);
     }
 
@@ -561,10 +576,10 @@ function languageOf({ uri, languageId }: vscode.TextDocument): LanguageSupport |
     return isEditable ? resolveLanguage(uri.path, languageId) : undefined;
 }
 
-/** Extension deciding on the grammar. Unusual ones say nothing, but VS Code may know that the file is TypeScript. */
-function grammarExtensionOf({ uri, languageId }: vscode.TextDocument, language: LanguageSupport): string {
+/** Grammar of `document`. Unusual extensions say nothing, but VS Code may know that the file is TypeScript. */
+function grammarOf({ uri, languageId }: vscode.TextDocument, language: LanguageSupport): GrammarName | undefined {
     const extension = extensionOf(uri.path);
-    return languageId === 'typescript' && !language.fileExtensions.includes(extension) ? 'ts' : extension;
+    return language.grammarFor(languageId === 'typescript' && !language.fileExtensions.includes(extension) ? 'ts' : extension);
 }
 
 /** Path of the file at `uri` as used in identity keys: relative to its workspace folder if it has one, with forward slashes. */

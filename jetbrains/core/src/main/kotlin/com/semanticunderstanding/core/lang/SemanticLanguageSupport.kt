@@ -48,7 +48,9 @@ interface SemanticLanguageSupport {
      * Extracts foldable language-specific PSI [SemanticBlock]s from [psiFile] using line offsets
      * from [document].
      *
-     * Runs on the UI thread, where file access is prohibited: read files in [prepare].
+     * Runs on the UI thread, where file access is prohibited: read files in [prepare]. Also runs in background read actions,
+     * for [psiFile]s that are copies of a file with other text, see
+     * [BlockExtraction.Copy][com.semanticunderstanding.core.editor.BlockExtraction.Copy].
      */
     fun extractPsiBlocks(psiFile: PsiFile, document: Document): List<SemanticBlock>
 
