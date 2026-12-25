@@ -1,0 +1,109 @@
+{
+  "language": "tsjs",
+  "blocks": [
+    {
+      "startLine": 2,
+      "endLine": 38,
+      "kind": "DSL",
+      "summary": "describe('cart')",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "cart.test.ts::DSL::fd64a1bb6820#0",
+      "bodyHash": "e6001822f7ad"
+    },
+    {
+      "startLine": 5,
+      "endLine": 7,
+      "kind": "DSL",
+      "summary": "beforeEach(...)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "cart.test.ts::DSL::25b7ab9f1eb0#0",
+      "bodyHash": "ea2cab061314"
+    },
+    {
+      "startLine": 11,
+      "endLine": 15,
+      "kind": "DSL",
+      "summary": "Regression test for #42.",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "cart.test.ts::DSL::4a7cd6825374#0",
+      "bodyHash": "3a5bc46e49ef"
+    },
+    {
+      "startLine": 17,
+      "endLine": 19,
+      "kind": "DSL",
+      "summary": "it.skip(`handles ${quantity} items at once`)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "cart.test.ts::DSL::0e8c69596aa0#0",
+      "bodyHash": "13d505ebe399"
+    },
+    {
+      "startLine": 21,
+      "endLine": 26,
+      "kind": "DSL",
+      "summary": "it.each(...)('adds %i and %i')",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "cart.test.ts::DSL::bcc1eb18103f#0",
+      "bodyHash": "4f5e7a5735e1"
+    },
+    {
+      "startLine": 28,
+      "endLine": 33,
+      "kind": "DSL",
+      "summary": "test.each(...)('taxes $price')",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "cart.test.ts::DSL::79df6047e5ab#0",
+      "bodyHash": "5d29f2074c04"
+    },
+    {
+      "startLine": 35,
+      "endLine": 37,
+      "kind": "CLOSURE",
+      "summary": "() => { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "cart.test.ts::CLOSURE::7a705373f253#0",
+      "bodyHash": "145485f30a2e"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 6,
+      "kind": "AWAIT",
+      "label": "await createCart()"
+    },
+    {
+      "line": 18,
+      "kind": "AWAIT",
+      "label": "await cart.addMany(quantity)"
+    }
+  ],
+  "inlineComments": []
+}

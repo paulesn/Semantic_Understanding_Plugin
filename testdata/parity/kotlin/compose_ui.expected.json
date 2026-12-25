@@ -1,0 +1,144 @@
+{
+  "language": "kotlin",
+  "blocks": [
+    {
+      "startLine": 2,
+      "endLine": 47,
+      "kind": "FUNCTION",
+      "summary": "Shows a user with an edit button.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun UserCard(user: User, modifier: Modifier = Modifier, footer: @Composable () -> Unit = {}, onEdit: (User) -> Unit)",
+      "symbolName": "UserCard",
+      "annotations": [
+        "@Composable",
+        "@Preview(showBackground = true, widthDp = 320)"
+      ],
+      "details": [
+        "Parameter onEdit: called when the button is clicked"
+      ],
+      "identityKey": "compose_ui.kt::UserCard::82d3a1abfbc8#0",
+      "bodyHash": "e031da7331b7"
+    },
+    {
+      "startLine": 15,
+      "endLine": 17,
+      "kind": "FUNCTION",
+      "summary": "initials by remember { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "header": "val initials by remember(user)",
+      "symbolName": "initials",
+      "annotations": [],
+      "details": [],
+      "identityKey": "compose_ui.kt::initials::c707796267e9#0",
+      "bodyHash": "3d9d1233eb6d"
+    },
+    {
+      "startLine": 19,
+      "endLine": 22,
+      "kind": "DSL",
+      "summary": "Load the avatar once per user.",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "compose_ui.kt::DSL::7a74b6c71c21#0",
+      "bodyHash": "73c2494a589b"
+    },
+    {
+      "startLine": 24,
+      "endLine": 46,
+      "kind": "DSL",
+      "summary": "Column(...) { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "compose_ui.kt::DSL::5c275f26da93#0",
+      "bodyHash": "a406a67ee6aa"
+    },
+    {
+      "startLine": 29,
+      "endLine": 39,
+      "kind": "DSL",
+      "summary": "Row(...) { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "compose_ui.kt::DSL::1745c8dbc6d8#0",
+      "bodyHash": "2bb69126b22b"
+    },
+    {
+      "startLine": 31,
+      "endLine": 38,
+      "kind": "DSL",
+      "summary": "Button(...) { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "compose_ui.kt::DSL::ea94268751c9#0",
+      "bodyHash": "85fdeedb73ab"
+    },
+    {
+      "startLine": 32,
+      "endLine": 35,
+      "kind": "CLOSURE",
+      "summary": "onClick = { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "compose_ui.kt::CLOSURE::cd2ed4f8e423#0",
+      "bodyHash": "de2692a68f5b"
+    },
+    {
+      "startLine": 40,
+      "endLine": 42,
+      "kind": "CLOSURE",
+      "summary": "user.tags.forEach { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "compose_ui.kt::CLOSURE::674d4aeedb68#0",
+      "bodyHash": "6ceae079fe32"
+    },
+    {
+      "startLine": 43,
+      "endLine": 45,
+      "kind": "DSL",
+      "summary": "AndroidView.Holder { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "compose_ui.kt::DSL::ab7164ed9303#0",
+      "bodyHash": "01d8d8c151d6"
+    }
+  ],
+  "exitPoints": [],
+  "inlineComments": [
+    {
+      "line": 19,
+      "text": "Load the avatar once per user.",
+      "standalone": true
+    },
+    {
+      "line": 28,
+      "text": "fallback while loading",
+      "standalone": false
+    }
+  ]
+}

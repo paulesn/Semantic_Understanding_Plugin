@@ -1,0 +1,282 @@
+{
+  "language": "cpp",
+  "blocks": [
+    {
+      "startLine": 1,
+      "endLine": 17,
+      "kind": "FUNCTION",
+      "summary": "Loads a file and",
+      "description": "parses it.",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "File load(const Path& path)",
+      "symbolName": "load",
+      "annotations": [],
+      "details": [],
+      "identityKey": "banners.cpp::load::728f76abedb3#0",
+      "bodyHash": "c2d2a7b6930c"
+    },
+    {
+      "startLine": 5,
+      "endLine": 16,
+      "kind": "ERROR",
+      "summary": "try / catch",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [
+        "Catches: Error | ..."
+      ],
+      "identityKey": "banners.cpp::ERROR::0025f8739282#0",
+      "bodyHash": "5d963bb65d5b"
+    },
+    {
+      "startLine": 7,
+      "endLine": 12,
+      "kind": "ERROR",
+      "summary": "Falls back to an empty file",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "insertionLine": 8,
+      "docLines": [
+        8,
+        11
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "banners.cpp::ERROR::cfdf9fc63de7#0",
+      "bodyHash": "7d6700312669"
+    },
+    {
+      "startLine": 13,
+      "endLine": 16,
+      "kind": "ERROR",
+      "summary": "catch (...)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 14,
+      "annotations": [],
+      "details": [],
+      "identityKey": "banners.cpp::ERROR::ff694afabc35#0",
+      "bodyHash": "14ce87842c8f"
+    },
+    {
+      "startLine": 20,
+      "endLine": 39,
+      "kind": "FUNCTION",
+      "summary": "undocumented(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "void undocumented(std::span<Row> rows)",
+      "symbolName": "undocumented",
+      "annotations": [],
+      "details": [],
+      "identityKey": "banners.cpp::undocumented::436d5c6e6c89#0",
+      "bodyHash": "ee271456adad"
+    },
+    {
+      "startLine": 21,
+      "endLine": 22,
+      "kind": "CLOSURE",
+      "summary": "[](Row& row) { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "banners.cpp::CLOSURE::2d0b23e3a6da#0",
+      "bodyHash": "daa2cba2d41f"
+    },
+    {
+      "startLine": 23,
+      "endLine": 28,
+      "kind": "CLOSURE",
+      "summary": "Sends the row",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "insertionLine": 24,
+      "docLines": [
+        24,
+        26
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "banners.cpp::CLOSURE::3d1a5714134b#0",
+      "bodyHash": "3a5b4a07a1d1"
+    },
+    {
+      "startLine": 29,
+      "endLine": 38,
+      "kind": "PREPROCESSOR",
+      "summary": "#ifdef ARCHIVE",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "banners.cpp::PREPROCESSOR::157cb4757703#0",
+      "bodyHash": "e52246d1f7f4"
+    },
+    {
+      "startLine": 33,
+      "endLine": 37,
+      "kind": "PREPROCESSOR",
+      "summary": "Forgets the rows",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "insertionLine": 34,
+      "docLines": [
+        34,
+        36
+      ],
+      "annotations": [],
+      "details": [
+        "Alternative to: #ifdef ARCHIVE"
+      ],
+      "identityKey": "banners.cpp::PREPROCESSOR::6b11d2852235#0",
+      "bodyHash": "e64428d3f196"
+    },
+    {
+      "startLine": 41,
+      "endLine": 49,
+      "kind": "FUNCTION",
+      "summary": "Counts the rows.",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "int count(std::span<const Row> rows)",
+      "symbolName": "count",
+      "annotations": [],
+      "details": [
+        "Returns the number of rows"
+      ],
+      "identityKey": "banners.cpp::count::a7f97f0053fa#0",
+      "bodyHash": "74186335e9a4"
+    },
+    {
+      "startLine": 52,
+      "endLine": 54,
+      "kind": "FUNCTION",
+      "summary": "ruled(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "void ruled()",
+      "symbolName": "ruled",
+      "annotations": [],
+      "details": [],
+      "identityKey": "banners.cpp::ruled::4f5c13de3030#0",
+      "bodyHash": "b34b6542092b"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 6,
+      "kind": "RETURN",
+      "label": "return parse(read(path))"
+    },
+    {
+      "line": 15,
+      "kind": "THROW",
+      "label": "throw"
+    },
+    {
+      "line": 48,
+      "kind": "RETURN",
+      "label": "return rows.size()"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 0,
+      "text": "------------------------------------------------",
+      "standalone": true
+    },
+    {
+      "line": 1,
+      "text": "Loads a file and",
+      "standalone": true
+    },
+    {
+      "line": 2,
+      "text": "parses it.",
+      "standalone": true
+    },
+    {
+      "line": 3,
+      "text": "------------------------------------------------",
+      "standalone": true
+    },
+    {
+      "line": 8,
+      "text": "--------------------",
+      "standalone": true
+    },
+    {
+      "line": 9,
+      "text": "Falls back to an empty file",
+      "standalone": true
+    },
+    {
+      "line": 11,
+      "text": "--------------------",
+      "standalone": true
+    },
+    {
+      "line": 14,
+      "text": "====================",
+      "standalone": true
+    },
+    {
+      "line": 19,
+      "text": "================================================",
+      "standalone": true
+    },
+    {
+      "line": 24,
+      "text": "----",
+      "standalone": true
+    },
+    {
+      "line": 25,
+      "text": "Sends the row",
+      "standalone": true
+    },
+    {
+      "line": 26,
+      "text": "----",
+      "standalone": true
+    },
+    {
+      "line": 30,
+      "text": "----",
+      "standalone": true
+    },
+    {
+      "line": 31,
+      "text": "Keeps a copy",
+      "standalone": true
+    },
+    {
+      "line": 34,
+      "text": "----",
+      "standalone": true
+    },
+    {
+      "line": 35,
+      "text": "Forgets the rows",
+      "standalone": true
+    },
+    {
+      "line": 36,
+      "text": "----",
+      "standalone": true
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "language": "python",
+  "blocks": [
+    {
+      "startLine": 4,
+      "endLine": 9,
+      "kind": "FUNCTION",
+      "summary": "Lists the options of a group.",
+      "description": "",
+      "explicit": true,
+      "template": "DOCSTRING",
+      "header": "def options(group)",
+      "symbolName": "options",
+      "insertionLine": 5,
+      "docLines": [
+        5,
+        5
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "legacy.py::options::db8c73b5ea0e#0",
+      "bodyHash": "a81bb919e77a"
+    },
+    {
+      "startLine": 6,
+      "endLine": 9,
+      "kind": "LOOP",
+      "summary": "for option in group.options",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "legacy.py::LOOP::eceb3fb72023#0",
+      "bodyHash": "b80b0be0900a"
+    },
+    {
+      "startLine": 7,
+      "endLine": 8,
+      "kind": "CONTROL_FLOW",
+      "summary": "if option.hidden",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "legacy.py::CONTROL_FLOW::576f0f681470#0",
+      "bodyHash": "0df0d1d12809"
+    },
+    {
+      "startLine": 12,
+      "endLine": 23,
+      "kind": "FUNCTION",
+      "summary": "def copy(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "def copy(source, target)",
+      "symbolName": "copy",
+      "insertionLine": 13,
+      "annotations": [],
+      "details": [],
+      "identityKey": "legacy.py::copy::30ce03b42273#0",
+      "bodyHash": "ac2a3dc07982"
+    },
+    {
+      "startLine": 13,
+      "endLine": 14,
+      "kind": "RESOURCE",
+      "summary": "with open(source) if isinstance(source, str) else source as reade",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [
+        "Manages: reader"
+      ],
+      "identityKey": "legacy.py::RESOURCE::bcdd2cb34721#0",
+      "bodyHash": "fd063df417a5"
+    },
+    {
+      "startLine": 15,
+      "endLine": 18,
+      "kind": "RESOURCE",
+      "summary": "with open(target, \"wb\") if isinstance(target, str) else target as",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [
+        "Manages: writer"
+      ],
+      "identityKey": "legacy.py::RESOURCE::5d71e04abe5b#0",
+      "bodyHash": "c9e5bb7b4ee1"
+    },
+    {
+      "startLine": 19,
+      "endLine": 20,
+      "kind": "RESOURCE",
+      "summary": "with open(source) or sys.stdin as first, open(target) if target e",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [
+        "Manages: first, open(target) if target else sys.stdout"
+      ],
+      "identityKey": "legacy.py::RESOURCE::aec010143c61#0",
+      "bodyHash": "134e180b7770"
+    },
+    {
+      "startLine": 21,
+      "endLine": 22,
+      "kind": "CONTROL_FLOW",
+      "summary": "if not data",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "legacy.py::CONTROL_FLOW::ec12cc762bdc#0",
+      "bodyHash": "35b20f463425"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 8,
+      "kind": "CONTINUE",
+      "label": "continue"
+    },
+    {
+      "line": 9,
+      "kind": "YIELD",
+      "label": "yield option"
+    },
+    {
+      "line": 22,
+      "kind": "THROW",
+      "label": "raise ValueError(\"nothing in \" + source)"
+    },
+    {
+      "line": 23,
+      "kind": "RETURN",
+      "label": "return True"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 22,
+      "text": "empty",
+      "standalone": false
+    }
+  ]
+}

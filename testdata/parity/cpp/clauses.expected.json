@@ -1,0 +1,606 @@
+{
+  "language": "cpp",
+  "blocks": [
+    {
+      "startLine": 2,
+      "endLine": 24,
+      "kind": "PREPROCESSOR",
+      "summary": "#ifdef USE_SOCKETS",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.cpp::PREPROCESSOR::d0722d6fb593#0",
+      "bodyHash": "1c56522ba7c8"
+    },
+    {
+      "startLine": 3,
+      "endLine": 6,
+      "kind": "FUNCTION",
+      "summary": "Opens a socket",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "int connect(const Address& address)",
+      "symbolName": "connect",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.cpp::connect::0d32e2d49fd2#0",
+      "bodyHash": "c805dfba6300"
+    },
+    {
+      "startLine": 7,
+      "endLine": 11,
+      "kind": "PREPROCESSOR",
+      "summary": "#elif defined(USE_PIPES)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 8,
+      "annotations": [],
+      "details": [
+        "Alternative to: #ifdef USE_SOCKETS"
+      ],
+      "identityKey": "clauses.cpp::PREPROCESSOR::f6591dd942eb#0",
+      "bodyHash": "312f705398ea"
+    },
+    {
+      "startLine": 8,
+      "endLine": 11,
+      "kind": "FUNCTION",
+      "summary": "Pipes only work on the same machine",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "int connect(const Address& address)",
+      "symbolName": "connect",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.cpp::connect::84c22e14c78f#0",
+      "bodyHash": "6f187d188afe"
+    },
+    {
+      "startLine": 12,
+      "endLine": 17,
+      "kind": "PREPROCESSOR",
+      "summary": "For tests only",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "insertionLine": 13,
+      "docLines": [
+        13,
+        13
+      ],
+      "annotations": [],
+      "details": [
+        "Alternative to: #ifdef USE_SOCKETS"
+      ],
+      "identityKey": "clauses.cpp::PREPROCESSOR::aba0e905ffdd#0",
+      "bodyHash": "4f4bc5b863a4"
+    },
+    {
+      "startLine": 15,
+      "endLine": 17,
+      "kind": "FUNCTION",
+      "summary": "connect(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "int connect(const Address& address)",
+      "symbolName": "connect",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.cpp::connect::b58a72542291#0",
+      "bodyHash": "591f5edc07fe"
+    },
+    {
+      "startLine": 18,
+      "endLine": 23,
+      "kind": "PREPROCESSOR",
+      "summary": "#else",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 19,
+      "annotations": [],
+      "details": [
+        "Alternative to: #ifdef USE_SOCKETS"
+      ],
+      "identityKey": "clauses.cpp::PREPROCESSOR::cd3172750255#0",
+      "bodyHash": "5d2f67973aa1"
+    },
+    {
+      "startLine": 19,
+      "endLine": 23,
+      "kind": "FUNCTION",
+      "summary": "Always fails.",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "EXPORT_API int connect(const Address& address)",
+      "symbolName": "connect",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.cpp::connect::563f653cc689#0",
+      "bodyHash": "807dfc12cb31"
+    },
+    {
+      "startLine": 26,
+      "endLine": 35,
+      "kind": "PREPROCESSOR",
+      "summary": "#ifndef HAS_RETRY",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.cpp::PREPROCESSOR::85481b19a1df#0",
+      "bodyHash": "bff06fb7bf49"
+    },
+    {
+      "startLine": 27,
+      "endLine": 29,
+      "kind": "FUNCTION",
+      "summary": "retry(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "int retry(int times)",
+      "symbolName": "retry",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.cpp::retry::b02a7da5844b#0",
+      "bodyHash": "cdcf98767eaf"
+    },
+    {
+      "startLine": 30,
+      "endLine": 34,
+      "kind": "PREPROCESSOR",
+      "summary": "#else",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 31,
+      "annotations": [],
+      "details": [
+        "Alternative to: #ifndef HAS_RETRY"
+      ],
+      "identityKey": "clauses.cpp::PREPROCESSOR::cd3172750255#1",
+      "bodyHash": "b913cbd2f30a"
+    },
+    {
+      "startLine": 31,
+      "endLine": 34,
+      "kind": "FUNCTION",
+      "summary": "retry(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "EXPORT_API int retry(int times)",
+      "symbolName": "retry",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.cpp::retry::b02a7da5844b#1",
+      "bodyHash": "c341758c43fc"
+    },
+    {
+      "startLine": 37,
+      "endLine": 72,
+      "kind": "FUNCTION",
+      "summary": "charge(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "void charge(Order& order)",
+      "symbolName": "charge",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.cpp::charge::35c3d4fd21eb#0",
+      "bodyHash": "22920a9bd95c"
+    },
+    {
+      "startLine": 38,
+      "endLine": 71,
+      "kind": "ERROR",
+      "summary": "try / catch",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [
+        "Catches: Declined | Timeout | NetworkError | std::exception | ..."
+      ],
+      "identityKey": "clauses.cpp::ERROR::0025f8739282#0",
+      "bodyHash": "889011b99d53"
+    },
+    {
+      "startLine": 40,
+      "endLine": 45,
+      "kind": "ERROR",
+      "summary": "Ask for another card",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "insertionLine": 41,
+      "docLines": [
+        41,
+        41
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.cpp::ERROR::702fb267f690#0",
+      "bodyHash": "593c53943875"
+    },
+    {
+      "startLine": 43,
+      "endLine": 45,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (order.online)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.cpp::CONTROL_FLOW::97462137ba3f#0",
+      "bodyHash": "efe6ae372ef2"
+    },
+    {
+      "startLine": 46,
+      "endLine": 51,
+      "kind": "ERROR",
+      "summary": "catch (const Timeout& error)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 47,
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.cpp::ERROR::338505bbb397#0",
+      "bodyHash": "4cc51f8dd140"
+    },
+    {
+      "startLine": 47,
+      "endLine": 51,
+      "kind": "CONTROL_FLOW",
+      "summary": "Repeating the request is safe",
+      "description": "because the gateway knows its number",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.cpp::CONTROL_FLOW::b22ede13b70a#0",
+      "bodyHash": "aad4bd803414"
+    },
+    {
+      "startLine": 52,
+      "endLine": 55,
+      "kind": "ERROR",
+      "summary": "catch (const NetworkError& error)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 53,
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.cpp::ERROR::4374dab79091#0",
+      "bodyHash": "acbf9eeba555"
+    },
+    {
+      "startLine": 53,
+      "endLine": 55,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (error.transient())",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.cpp::CONTROL_FLOW::f8f04852a6ad#0",
+      "bodyHash": "7f855136b0ca"
+    },
+    {
+      "startLine": 56,
+      "endLine": 62,
+      "kind": "ERROR",
+      "summary": "Nobody knows whether the customer has paid",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "insertionLine": 57,
+      "docLines": [
+        57,
+        57
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.cpp::ERROR::3f36615a4d86#0",
+      "bodyHash": "bb1dbd0afea7"
+    },
+    {
+      "startLine": 59,
+      "endLine": 62,
+      "kind": "LOOP",
+      "summary": "Keep others from charging again",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.cpp::LOOP::c223d2a31381#0",
+      "bodyHash": "df8bf2cd79ea"
+    },
+    {
+      "startLine": 63,
+      "endLine": 71,
+      "kind": "ERROR",
+      "summary": "catch (...)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 64,
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.cpp::ERROR::ff694afabc35#0",
+      "bodyHash": "53805346088e"
+    },
+    {
+      "startLine": 64,
+      "endLine": 70,
+      "kind": "ERROR",
+      "summary": "try / catch",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [
+        "Catches: NetworkError"
+      ],
+      "identityKey": "clauses.cpp::ERROR::0025f8739282#1",
+      "bodyHash": "13371e6d2eba"
+    },
+    {
+      "startLine": 66,
+      "endLine": 70,
+      "kind": "ERROR",
+      "summary": "The connection is gone anyway",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "insertionLine": 67,
+      "docLines": [
+        67,
+        67
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.cpp::ERROR::07b852c0b1e7#0",
+      "bodyHash": "df17b6ebda88"
+    },
+    {
+      "startLine": 74,
+      "endLine": 99,
+      "kind": "FUNCTION",
+      "summary": "listen(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "void listen(Queue& queue)",
+      "symbolName": "listen",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.cpp::listen::1f6a77c8a389#0",
+      "bodyHash": "b36620995b8d"
+    },
+    {
+      "startLine": 75,
+      "endLine": 76,
+      "kind": "CLOSURE",
+      "summary": "[&](Message& message) { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.cpp::CLOSURE::365aa831e3cf#0",
+      "bodyHash": "aadbd57bdd85"
+    },
+    {
+      "startLine": 77,
+      "endLine": 82,
+      "kind": "CLOSURE",
+      "summary": "[&](Failure& failure) { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 78,
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.cpp::CLOSURE::dc4cbaeeda41#0",
+      "bodyHash": "89516221521d"
+    },
+    {
+      "startLine": 78,
+      "endLine": 82,
+      "kind": "CONTROL_FLOW",
+      "summary": "Broken messages are kept for inspection",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [
+        "Note: They are never deleted"
+      ],
+      "identityKey": "clauses.cpp::CONTROL_FLOW::706006cd8d6b#0",
+      "bodyHash": "aee24b3a899e"
+    },
+    {
+      "startLine": 83,
+      "endLine": 88,
+      "kind": "CLOSURE",
+      "summary": "[&] { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 84,
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.cpp::CLOSURE::0c7aa2a27057#0",
+      "bodyHash": "862561b131ea"
+    },
+    {
+      "startLine": 84,
+      "endLine": 88,
+      "kind": "STEP",
+      "summary": "Reconnect",
+      "description": "The server closes idle connections",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.cpp::STEP::e1ea4d98cde6#0",
+      "bodyHash": "bd991f136ce5"
+    },
+    {
+      "startLine": 89,
+      "endLine": 93,
+      "kind": "CLOSURE",
+      "summary": "[&](Messages& rest) { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 90,
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.cpp::CLOSURE::936a2ca6942d#0",
+      "bodyHash": "edf590f7654f"
+    },
+    {
+      "startLine": 90,
+      "endLine": 93,
+      "kind": "CLOSURE",
+      "summary": "[&](Message& message) { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.cpp::CLOSURE::365aa831e3cf#1",
+      "bodyHash": "bc611c403614"
+    },
+    {
+      "startLine": 94,
+      "endLine": 98,
+      "kind": "CLOSURE",
+      "summary": "[&] { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 95,
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.cpp::CLOSURE::0c7aa2a27057#1",
+      "bodyHash": "3c7630d2c436"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 5,
+      "kind": "RETURN",
+      "label": "return open_socket(address)"
+    },
+    {
+      "line": 10,
+      "kind": "RETURN",
+      "label": "return open_pipe(address.name)"
+    },
+    {
+      "line": 16,
+      "kind": "RETURN",
+      "label": "return open_file(address.name)"
+    },
+    {
+      "line": 22,
+      "kind": "RETURN",
+      "label": "return -1"
+    },
+    {
+      "line": 28,
+      "kind": "RETURN",
+      "label": "return times"
+    },
+    {
+      "line": 33,
+      "kind": "RETURN",
+      "label": "return ::retry(times)"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 3,
+      "text": "Opens a socket",
+      "standalone": true
+    },
+    {
+      "line": 8,
+      "text": "Pipes only work on the same machine",
+      "standalone": true
+    },
+    {
+      "line": 13,
+      "text": "For tests only",
+      "standalone": true
+    },
+    {
+      "line": 41,
+      "text": "Ask for another card",
+      "standalone": true
+    },
+    {
+      "line": 47,
+      "text": "Repeating the request is safe",
+      "standalone": true
+    },
+    {
+      "line": 48,
+      "text": "because the gateway knows its number",
+      "standalone": true
+    },
+    {
+      "line": 57,
+      "text": "Nobody knows whether the customer has paid",
+      "standalone": true
+    },
+    {
+      "line": 59,
+      "text": "Keep others from charging again",
+      "standalone": true
+    },
+    {
+      "line": 67,
+      "text": "The connection is gone anyway",
+      "standalone": true
+    },
+    {
+      "line": 78,
+      "text": "Broken messages are kept for inspection",
+      "standalone": true
+    },
+    {
+      "line": 79,
+      "text": "@note They are never deleted",
+      "standalone": true
+    },
+    {
+      "line": 85,
+      "text": "The server closes idle connections",
+      "standalone": true
+    },
+    {
+      "line": 91,
+      "text": "Too late to handle it",
+      "standalone": true
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "language": "cpp",
+  "blocks": [
+    {
+      "startLine": 10,
+      "endLine": 77,
+      "kind": "TYPE",
+      "summary": "namespace example::model",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "namespace example::model",
+      "symbolName": "example::model",
+      "annotations": [],
+      "details": [],
+      "identityKey": "types.hpp::example::model::f163851d7c23#0",
+      "bodyHash": "c95e1e76a7ec"
+    },
+    {
+      "startLine": 12,
+      "endLine": 14,
+      "kind": "TYPE",
+      "summary": "namespace (anonymous)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "namespace",
+      "annotations": [],
+      "details": [],
+      "identityKey": "types.hpp::TYPE::f20fe628ad49#0",
+      "bodyHash": "23a8f71f201d"
+    },
+    {
+      "startLine": 16,
+      "endLine": 21,
+      "kind": "TYPE",
+      "summary": "Colors supported by every terminal",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "enum class Color : std::uint8_t",
+      "symbolName": "Color",
+      "annotations": [],
+      "details": [],
+      "identityKey": "types.hpp::Color::dc8c64a3054d#0",
+      "bodyHash": "e5f43903b6e6"
+    },
+    {
+      "startLine": 23,
+      "endLine": 24,
+      "kind": "TYPE",
+      "summary": "enum",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "enum",
+      "annotations": [],
+      "details": [],
+      "identityKey": "types.hpp::TYPE::f3ebea48a05f#0",
+      "bodyHash": "457cd979936c"
+    },
+    {
+      "startLine": 26,
+      "endLine": 34,
+      "kind": "TYPE",
+      "summary": "A value that is either a number or text.",
+      "description": "The active member is tracked by the owner.",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "union Payload",
+      "symbolName": "Payload",
+      "annotations": [],
+      "details": [],
+      "identityKey": "types.hpp::Payload::2bbe34279480#0",
+      "bodyHash": "ff64306f9523"
+    },
+    {
+      "startLine": 36,
+      "endLine": 39,
+      "kind": "TYPE",
+      "summary": "struct Size",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "typedef struct Size",
+      "symbolName": "Size",
+      "annotations": [],
+      "details": [],
+      "identityKey": "types.hpp::Size::691cb04ea0ae#0",
+      "bodyHash": "e54d05f4e1fd"
+    },
+    {
+      "startLine": 44,
+      "endLine": 60,
+      "kind": "TYPE",
+      "summary": "class Widget",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "class EXAMPLE_API Widget final : public virtual Observable<Widget>, private Size",
+      "symbolName": "Widget",
+      "annotations": [
+        "[[nodiscard]]"
+      ],
+      "details": [],
+      "identityKey": "types.hpp::Widget::9f5c6a0e3b3a#0",
+      "bodyHash": "75cefda25594"
+    },
+    {
+      "startLine": 50,
+      "endLine": 53,
+      "kind": "FUNCTION",
+      "summary": "Widget(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "explicit Widget(Color color)",
+      "symbolName": "Widget",
+      "annotations": [],
+      "details": [],
+      "identityKey": "types.hpp::Widget::9cf8ca4dbb1f#0",
+      "bodyHash": "210afe5b9974"
+    },
+    {
+      "startLine": 62,
+      "endLine": 64,
+      "kind": "TYPE",
+      "summary": "struct Widget::Style",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "struct Widget::Style",
+      "symbolName": "Style",
+      "annotations": [],
+      "details": [],
+      "identityKey": "types.hpp::Style::b78bd3120418#0",
+      "bodyHash": "ca2809408067"
+    },
+    {
+      "startLine": 66,
+      "endLine": 68,
+      "kind": "TYPE",
+      "summary": "struct Matrix",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "struct alignas(16) Matrix",
+      "symbolName": "Matrix",
+      "annotations": [],
+      "details": [],
+      "identityKey": "types.hpp::Matrix::5f6cfb244520#0",
+      "bodyHash": "57cabf8b3528"
+    },
+    {
+      "startLine": 72,
+      "endLine": 75,
+      "kind": "FUNCTION",
+      "summary": "find_color(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "enum Color* find_color(const char* name)",
+      "symbolName": "find_color",
+      "annotations": [],
+      "details": [],
+      "identityKey": "types.hpp::find_color::59e9ca0e4a0f#0",
+      "bodyHash": "a103caddb8cb"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 55,
+      "kind": "RETURN",
+      "label": "return color_"
+    },
+    {
+      "line": 70,
+      "kind": "RETURN",
+      "label": "return {width, height}"
+    },
+    {
+      "line": 74,
+      "kind": "RETURN",
+      "label": "return name ? &color : nullptr"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 16,
+      "text": "Colors supported by every terminal",
+      "standalone": true
+    },
+    {
+      "line": 77,
+      "text": "namespace example::model",
+      "standalone": false
+    },
+    {
+      "line": 79,
+      "text": "EXAMPLE_TYPES_HPP",
+      "standalone": false
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "language": "tsjs",
+  "blocks": [
+    {
+      "startLine": 2,
+      "endLine": 13,
+      "kind": "FUNCTION",
+      "summary": "function Row(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "function Row({ item, onRemove })",
+      "symbolName": "Row",
+      "annotations": [],
+      "details": [],
+      "identityKey": "lists.jsx::Row::c3d236b939ee#0",
+      "bodyHash": "f8fb3787eded"
+    },
+    {
+      "startLine": 6,
+      "endLine": 8,
+      "kind": "CLOSURE",
+      "summary": "() => { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "JSX_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "lists.jsx::CLOSURE::7a705373f253#0",
+      "bodyHash": "5ef05d0da1ec"
+    },
+    {
+      "startLine": 15,
+      "endLine": 56,
+      "kind": "FUNCTION",
+      "summary": "Entry point of the page",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export function TodoList({ items, loading, error, children })",
+      "symbolName": "TodoList",
+      "annotations": [],
+      "details": [],
+      "identityKey": "lists.jsx::TodoList::14f402d5545f#0",
+      "bodyHash": "6ae6a617a127"
+    },
+    {
+      "startLine": 19,
+      "endLine": 32,
+      "kind": "CONTROL_FLOW",
+      "summary": "{loading ? <Spinner> : error ? <Card.Error> : <ul>}",
+      "description": "",
+      "explicit": false,
+      "template": "JSX_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "lists.jsx::CONTROL_FLOW::992d91c028ad#0",
+      "bodyHash": "5227c1317f3e"
+    },
+    {
+      "startLine": 25,
+      "endLine": 30,
+      "kind": "LOOP",
+      "summary": "{items.filter().map(…)}",
+      "description": "",
+      "explicit": false,
+      "template": "JSX_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "lists.jsx::LOOP::b259fb2d02b8#0",
+      "bodyHash": "facac71c8325"
+    },
+    {
+      "startLine": 34,
+      "endLine": 36,
+      "kind": "CONTROL_FLOW",
+      "summary": "{items.length === 0 && <Empty>}",
+      "description": "",
+      "explicit": false,
+      "template": "JSX_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "lists.jsx::CONTROL_FLOW::c41b60116f48#0",
+      "bodyHash": "4a4f90e4a187"
+    },
+    {
+      "startLine": 37,
+      "endLine": 41,
+      "kind": "CONTROL_FLOW",
+      "summary": "{children ?? <>}",
+      "description": "",
+      "explicit": false,
+      "template": "JSX_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "lists.jsx::CONTROL_FLOW::6b24f4bdd328#0",
+      "bodyHash": "8e07f2131a07"
+    },
+    {
+      "startLine": 44,
+      "endLine": 47,
+      "kind": "CLOSURE",
+      "summary": "Rendered lazily",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "lists.jsx::CLOSURE::5d813ae3c910#0",
+      "bodyHash": "fd9f63f9449d"
+    },
+    {
+      "startLine": 49,
+      "endLine": 53,
+      "kind": "REGION",
+      "summary": "Footer",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "lists.jsx::REGION::26c87bb51e69#0",
+      "bodyHash": "b59af1f5672d"
+    },
+    {
+      "startLine": 58,
+      "endLine": 67,
+      "kind": "FUNCTION",
+      "summary": "function Help(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export function Help()",
+      "symbolName": "Help",
+      "annotations": [],
+      "details": [],
+      "identityKey": "lists.jsx::Help::f7e1c91f91ef#0",
+      "bodyHash": "a12a77dde9ae"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 3,
+      "kind": "RETURN",
+      "label": "return (<li> {item.done ? <s>{item.title}</s> : item.title}…"
+    },
+    {
+      "line": 17,
+      "kind": "RETURN",
+      "label": "return (<> {loading ? (<Spinner />) : error ? (<Card.Error…"
+    },
+    {
+      "line": 29,
+      "kind": "RETURN",
+      "label": "return <Row key={item.id} item={item} onRemove={remove} />"
+    },
+    {
+      "line": 61,
+      "kind": "RETURN",
+      "label": "return (<p onClick={ignore}> Write // to start a comment {…"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 15,
+      "text": "Entry point of the page",
+      "standalone": true
+    },
+    {
+      "line": 44,
+      "text": "Rendered lazily",
+      "standalone": true
+    },
+    {
+      "line": 63,
+      "text": "literal slashes",
+      "standalone": false
+    },
+    {
+      "line": 66,
+      "text": "shown on every page",
+      "standalone": false
+    }
+  ]
+}

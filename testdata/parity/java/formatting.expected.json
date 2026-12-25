@@ -1,0 +1,174 @@
+{
+  "language": "java",
+  "blocks": [
+    {
+      "startLine": 0,
+      "endLine": 20,
+      "kind": "TYPE",
+      "summary": "`Wrapped` is this class as a formatter could have written it, except for a lost space in a string.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "class Compact",
+      "symbolName": "Compact",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.java::Compact::a0f08c1e2c98#0",
+      "bodyHash": "ec0234f09dc5"
+    },
+    {
+      "startLine": 2,
+      "endLine": 6,
+      "kind": "FUNCTION",
+      "summary": "Creates the user.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "User create(Api api, User user)",
+      "symbolName": "create",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.java::create::2edc2a9c1cd6#0",
+      "bodyHash": "b4a5017f2c49"
+    },
+    {
+      "startLine": 8,
+      "endLine": 14,
+      "kind": "FUNCTION",
+      "summary": "Text blocks keep their inner indentation.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "String query()",
+      "symbolName": "query",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.java::query::ec0f20c5c6e1#0",
+      "bodyHash": "687f52b045a5"
+    },
+    {
+      "startLine": 16,
+      "endLine": 19,
+      "kind": "FUNCTION",
+      "summary": "Spaces in a string matter.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "String greeting()",
+      "symbolName": "greeting",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.java::greeting::14da91c6f57e#0",
+      "bodyHash": "52cecf76a9b7"
+    },
+    {
+      "startLine": 22,
+      "endLine": 55,
+      "kind": "TYPE",
+      "summary": "class Wrapped",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "class Wrapped",
+      "symbolName": "Wrapped",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.java::Wrapped::ab4a8b7c72ff#0",
+      "bodyHash": "f5be531978ea"
+    },
+    {
+      "startLine": 24,
+      "endLine": 41,
+      "kind": "FUNCTION",
+      "summary": "Creates the user.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "User create( Api api, User user )",
+      "symbolName": "create",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.java::create::2edc2a9c1cd6#1",
+      "bodyHash": "b4a5017f2c49"
+    },
+    {
+      "startLine": 43,
+      "endLine": 49,
+      "kind": "FUNCTION",
+      "summary": "Text blocks keep their inner indentation.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "String query()",
+      "symbolName": "query",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.java::query::ec0f20c5c6e1#1",
+      "bodyHash": "687f52b045a5"
+    },
+    {
+      "startLine": 51,
+      "endLine": 54,
+      "kind": "FUNCTION",
+      "summary": "Spaces in a string matter.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "String greeting()",
+      "symbolName": "greeting",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.java::greeting::14da91c6f57e#1",
+      "bodyHash": "7098e1ef954d"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 5,
+      "kind": "RETURN",
+      "label": "return api.post(\"/users\", user.name(), user.mail(), roles,…"
+    },
+    {
+      "line": 10,
+      "kind": "RETURN",
+      "label": "return \"\"\" select * from users \"\"\""
+    },
+    {
+      "line": 18,
+      "kind": "RETURN",
+      "label": "return \"Hello, world\""
+    },
+    {
+      "line": 34,
+      "kind": "RETURN",
+      "label": "return api.post( \"/users\", user.name(), user.mail(), roles,…"
+    },
+    {
+      "line": 45,
+      "kind": "RETURN",
+      "label": "return \"\"\" select * from users \"\"\""
+    },
+    {
+      "line": 53,
+      "kind": "RETURN",
+      "label": "return \"Hello, world\""
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 28,
+      "text": "Every user can write",
+      "standalone": true
+    },
+    {
+      "line": 31,
+      "text": "since 2.0",
+      "standalone": false
+    },
+    {
+      "line": 40,
+      "text": "may fail",
+      "standalone": false
+    }
+  ]
+}

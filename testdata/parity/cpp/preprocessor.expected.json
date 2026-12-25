@@ -1,0 +1,315 @@
+{
+  "language": "cpp",
+  "blocks": [
+    {
+      "startLine": 10,
+      "endLine": 16,
+      "kind": "TYPE",
+      "summary": "extern \"C\"",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "header": "extern \"C\"",
+      "annotations": [],
+      "details": [],
+      "identityKey": "preprocessor.cpp::TYPE::04b099bb0ea8#0",
+      "bodyHash": "9f3b9b8153f9"
+    },
+    {
+      "startLine": 19,
+      "endLine": 30,
+      "kind": "PREPROCESSOR",
+      "summary": "Tracing is compiled out of release builds",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "preprocessor.cpp::PREPROCESSOR::413cce011c5c#0",
+      "bodyHash": "e33533c10997"
+    },
+    {
+      "startLine": 21,
+      "endLine": 23,
+      "kind": "FUNCTION",
+      "summary": "trace(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "static void trace(const std::string& text)",
+      "symbolName": "trace",
+      "annotations": [],
+      "details": [],
+      "identityKey": "preprocessor.cpp::trace::2545aabe42cb#0",
+      "bodyHash": "1b0d457d7c55"
+    },
+    {
+      "startLine": 24,
+      "endLine": 26,
+      "kind": "PREPROCESSOR",
+      "summary": "#elif defined(TRACE_FILE)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 25,
+      "annotations": [],
+      "details": [
+        "Alternative to: #if defined(TRACE_LEVEL) && TRACE_LEVEL > 1"
+      ],
+      "identityKey": "preprocessor.cpp::PREPROCESSOR::93b8b07dde34#0",
+      "bodyHash": "1a1f1dda7e3f"
+    },
+    {
+      "startLine": 27,
+      "endLine": 29,
+      "kind": "PREPROCESSOR",
+      "summary": "Release builds stay silent",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "insertionLine": 28,
+      "docLines": [
+        28,
+        28
+      ],
+      "annotations": [],
+      "details": [
+        "Alternative to: #if defined(TRACE_LEVEL) && TRACE_LEVEL > 1"
+      ],
+      "identityKey": "preprocessor.cpp::PREPROCESSOR::92abd08f634a#0",
+      "bodyHash": "95bc387348c2"
+    },
+    {
+      "startLine": 33,
+      "endLine": 51,
+      "kind": "FUNCTION",
+      "summary": "read_config(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "int read_config(const wchar_t* path)",
+      "symbolName": "read_config",
+      "annotations": [],
+      "details": [],
+      "identityKey": "preprocessor.cpp::read_config::259bfbbf9310#0",
+      "bodyHash": "274e6299fd65"
+    },
+    {
+      "startLine": 34,
+      "endLine": 36,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (path == nullptr)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "preprocessor.cpp::CONTROL_FLOW::0fe0625b3020#0",
+      "bodyHash": "1afb11e1ad74"
+    },
+    {
+      "startLine": 37,
+      "endLine": 42,
+      "kind": "PREPROCESSOR",
+      "summary": "#else",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 38,
+      "annotations": [],
+      "details": [
+        "Alternative to: #ifdef _WIN32"
+      ],
+      "identityKey": "preprocessor.cpp::PREPROCESSOR::cd3172750255#0",
+      "bodyHash": "a3d578909607"
+    },
+    {
+      "startLine": 39,
+      "endLine": 42,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (path == nullptr)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "preprocessor.cpp::CONTROL_FLOW::0fe0625b3020#1",
+      "bodyHash": "b284d618b7af"
+    },
+    {
+      "startLine": 44,
+      "endLine": 49,
+      "kind": "LOOP",
+      "summary": "for (int attempt = 0; attempt < 3; ++attempt)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "preprocessor.cpp::LOOP::6179e30fea2b#0",
+      "bodyHash": "294f60576a0e"
+    },
+    {
+      "startLine": 45,
+      "endLine": 47,
+      "kind": "PREPROCESSOR",
+      "summary": "#if TRACE_LEVEL",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "preprocessor.cpp::PREPROCESSOR::0e48575b3672#0",
+      "bodyHash": "b1ea4755507b"
+    },
+    {
+      "startLine": 53,
+      "endLine": 62,
+      "kind": "PREPROCESSOR",
+      "summary": "Public API",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "preprocessor.cpp::PREPROCESSOR::ab3aa426f807#0",
+      "bodyHash": "ed6df491e86a"
+    },
+    {
+      "startLine": 54,
+      "endLine": 56,
+      "kind": "FUNCTION",
+      "summary": "open_config(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "int open_config()",
+      "symbolName": "open_config",
+      "annotations": [],
+      "details": [],
+      "identityKey": "preprocessor.cpp::open_config::a8c83eafd38f#0",
+      "bodyHash": "575f623850b1"
+    },
+    {
+      "startLine": 58,
+      "endLine": 61,
+      "kind": "PREPROCESSOR",
+      "summary": "#pragma region",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "preprocessor.cpp::PREPROCESSOR::eaaba0978dee#0",
+      "bodyHash": "423fb826421f"
+    },
+    {
+      "startLine": 64,
+      "endLine": 66,
+      "kind": "PREPROCESSOR",
+      "summary": "#if 0",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "preprocessor.cpp::PREPROCESSOR::7a2ab5dc15f5#0",
+      "bodyHash": "c1f1a107bd1f"
+    },
+    {
+      "startLine": 68,
+      "endLine": 78,
+      "kind": "FUNCTION",
+      "summary": "is_retryable(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "bool is_retryable(int error)",
+      "symbolName": "is_retryable",
+      "annotations": [],
+      "details": [],
+      "identityKey": "preprocessor.cpp::is_retryable::3fae0996ae5a#0",
+      "bodyHash": "5c664db6a6c4"
+    },
+    {
+      "startLine": 70,
+      "endLine": 76,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (error == 11)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "preprocessor.cpp::CONTROL_FLOW::d2a4e5e9c7b3#0",
+      "bodyHash": "1cf013c556ef"
+    },
+    {
+      "startLine": 72,
+      "endLine": 74,
+      "kind": "PREPROCESSOR",
+      "summary": "#ifdef _WIN32",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "preprocessor.cpp::PREPROCESSOR::9533256897a7#0",
+      "bodyHash": "7fe006f527b8"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 35,
+      "kind": "RETURN",
+      "label": "return -1"
+    },
+    {
+      "line": 41,
+      "kind": "RETURN",
+      "label": "return -2"
+    },
+    {
+      "line": 48,
+      "kind": "RETURN",
+      "label": "return attempt"
+    },
+    {
+      "line": 50,
+      "kind": "RETURN",
+      "label": "return 0"
+    },
+    {
+      "line": 55,
+      "kind": "RETURN",
+      "label": "return read_config(nullptr)"
+    },
+    {
+      "line": 75,
+      "kind": "RETURN",
+      "label": "return true"
+    },
+    {
+      "line": 77,
+      "kind": "RETURN",
+      "label": "return false"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 19,
+      "text": "Tracing is compiled out of release builds",
+      "standalone": true
+    },
+    {
+      "line": 20,
+      "text": "verbose",
+      "standalone": false
+    },
+    {
+      "line": 28,
+      "text": "Release builds stay silent",
+      "standalone": true
+    }
+  ]
+}

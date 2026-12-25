@@ -1,0 +1,189 @@
+{
+  "language": "java",
+  "blocks": [
+    {
+      "startLine": 4,
+      "endLine": 63,
+      "kind": "TYPE",
+      "summary": "Coordinates order placement.",
+      "description": "Every public method runs in its own transaction.",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "public class OrderService implements OrderOperations, AutoCloseable",
+      "symbolName": "OrderService",
+      "annotations": [
+        "@Service",
+        "@RequiredArgsConstructor"
+      ],
+      "details": [],
+      "identityKey": "annotations.java::OrderService::b44f4777b3e7#0",
+      "bodyHash": "5dcde57978c8"
+    },
+    {
+      "startLine": 16,
+      "endLine": 30,
+      "kind": "FUNCTION",
+      "summary": "Places an order for a customer.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "public Order place( @NotNull Customer customer, List<Item> items ) throws OutOfStockException",
+      "symbolName": "place",
+      "annotations": [
+        "@Override",
+        "@Transactional(isolation = Isolation.SERIALIZABLE)",
+        "@PreAuthorize(\"hasRole('BUYER') and #customer.active\")"
+      ],
+      "details": [],
+      "identityKey": "annotations.java::place::960ff6fdd19f#0",
+      "bodyHash": "9600ac1f7292"
+    },
+    {
+      "startLine": 32,
+      "endLine": 38,
+      "kind": "FUNCTION",
+      "summary": "find(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "public Order find(@PathVariable Long id)",
+      "symbolName": "find",
+      "annotations": [
+        "@GetMapping( path = \"/orders/{id}\", produces = \"application/json\" )",
+        "@Nullable"
+      ],
+      "details": [],
+      "identityKey": "annotations.java::find::5b0fa06cd501#0",
+      "bodyHash": "9a278b864a2a"
+    },
+    {
+      "startLine": 40,
+      "endLine": 43,
+      "kind": "FUNCTION",
+      "summary": "close(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "public void close()",
+      "symbolName": "close",
+      "annotations": [
+        "@Override"
+      ],
+      "details": [],
+      "identityKey": "annotations.java::close::8a12c98493ae#0",
+      "bodyHash": "ae9e93c8852a"
+    },
+    {
+      "startLine": 48,
+      "endLine": 51,
+      "kind": "FUNCTION",
+      "summary": "cancel(...)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "header": "public void cancel(Order order)",
+      "symbolName": "cancel",
+      "annotations": [
+        "@org.springframework.scheduling.annotation.Async"
+      ],
+      "details": [],
+      "identityKey": "annotations.java::cancel::ea7475accf18#0",
+      "bodyHash": "e9c47253a3eb"
+    },
+    {
+      "startLine": 53,
+      "endLine": 57,
+      "kind": "FUNCTION",
+      "summary": "Only used by the nightly job",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "void purge()",
+      "symbolName": "purge",
+      "annotations": [
+        "@Scheduled(cron = \"0 0 3 * * *\")"
+      ],
+      "details": [],
+      "identityKey": "annotations.java::purge::500e8b6b7b7a#0",
+      "bodyHash": "a8cc8b06283a"
+    },
+    {
+      "startLine": 59,
+      "endLine": 62,
+      "kind": "FUNCTION",
+      "summary": "Overview shown on the dashboard.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "public Stats stats()",
+      "symbolName": "stats",
+      "annotations": [
+        "@Cacheable(\"stats\")"
+      ],
+      "details": [],
+      "identityKey": "annotations.java::stats::96b904f90d80#0",
+      "bodyHash": "df31fe7a607a"
+    },
+    {
+      "startLine": 65,
+      "endLine": 69,
+      "kind": "TYPE",
+      "summary": "Marks methods whose calls are written to the audit log.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "@interface Audited",
+      "symbolName": "Audited",
+      "annotations": [
+        "@Retention(RetentionPolicy.RUNTIME)"
+      ],
+      "details": [],
+      "identityKey": "annotations.java::Audited::c0531b51c00d#0",
+      "bodyHash": "a72767256b3c"
+    },
+    {
+      "startLine": 71,
+      "endLine": 73,
+      "kind": "TYPE",
+      "summary": "@interface Internal",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "@interface Internal",
+      "symbolName": "Internal",
+      "annotations": [],
+      "details": [],
+      "identityKey": "annotations.java::Internal::eb161c7aa3f7#0",
+      "bodyHash": "20ab727549d2"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 29,
+      "kind": "RETURN",
+      "label": "return repository.save(new Order(customer, items))"
+    },
+    {
+      "line": 37,
+      "kind": "RETURN",
+      "label": "return repository.find(id)"
+    },
+    {
+      "line": 61,
+      "kind": "RETURN",
+      "label": "return repository.stats()"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 26,
+      "text": "checked by the caller",
+      "standalone": false
+    },
+    {
+      "line": 53,
+      "text": "Only used by the nightly job",
+      "standalone": true
+    }
+  ]
+}

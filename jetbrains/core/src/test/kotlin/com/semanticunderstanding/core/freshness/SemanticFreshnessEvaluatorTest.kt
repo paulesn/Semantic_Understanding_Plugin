@@ -1,0 +1,93 @@
+package com.semanticunderstanding.core.freshness
+
+import com.semanticunderstanding.core.blocks.SemanticBlock
+import com.semanticunderstanding.core.blocks.SemanticBlockKind
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class SemanticFreshnessEvaluatorTest {
+
+    /** One line of comment followed by three lines of code. */
+    private val description = BlockDescription(
+        block = SemanticBlock(
+            startLine = 0,
+            endLine = 3,
+            summary = "Adds.",
+            description = "",
+            kind = SemanticBlockKind.FUNCTION,
+            depth = 0,
+        ),
+        key = KEY,
+        bodyHash = "hash",
+        commentText = "// Adds.",
+        commentLines = 0..0,
+        bodyLines = 1..3,
+    )
+
+    private data class Result(
+        val status: FreshnessStatus?,
+        val baselines: Map<String, String?> = emptyMap(),
+        val needsBlame: Boolean = false,
+        val known: KnownDescription? = null,
+    )
+
+    private fun evaluate(
+        verifiedHash: String? = null,
+        lineTimestamps: Map<Int, Long>? = null,
+        previousStatus: FreshnessStatus? = null,
+        known: KnownDescription? = null,
+    ): Result {
+        val evaluation = SemanticFreshnessEvaluator.evaluate(
+            listOf(description),
+            lines = listOf("// Adds.", "fn add() {", "    a + b", "}"),
+            storedHashes = if (verifiedHash == null) emptyMap() else mapOf(KEY to verifiedHash),
+            unsavedHashes = emptyMap(),
+            lineTimestamps = lineTimestamps,
+            known = { code -> known.takeIf { code == description.code } },
+            previous = if (previousStatus == null) emptyMap() else mapOf(KEY to Judgement("hash", previousStatus)),
+        )
+        return Result(evaluation.judgements[KEY]?.status, evaluation.verified, evaluation.needsBlame, evaluation.known[description.code])
+    }
+
+    @Test
+    fun `a verified hash decides`() {
+        assertEquals(Result(FreshnessStatus.FRESH, known = VERIFIED), evaluate(verifiedHash = "hash"))
+        val stale = Result(FreshnessStatus.STALE, known = VERIFIED.copy(verifiedHash = "other"))
+        assertEquals(stale, evaluate(verifiedHash = "other"))
+    }
+
+    @Test
+    fun `the age of the lines decides about descriptions that were never verified`() {
+        val fresh = Result(FreshnessStatus.FRESH, baselines = mapOf(KEY to "hash"), known = VERIFIED)
+        assertEquals(fresh, evaluate(lineTimestamps = mapOf(1 to 20L, 2 to 10L, 3 to 10L, 4 to 10L)))
+        val stale = Result(FreshnessStatus.STALE, known = OUTDATED)
+        assertEquals(stale, evaluate(lineTimestamps = mapOf(1 to 10L, 2 to 10L, 3 to 20L, 4 to 10L)))
+        assertEquals("Files without a history", fresh, evaluate(lineTimestamps = emptyMap()))
+    }
+
+    @Test
+    fun `moving or indenting a block does not verify its description`() {
+        val stale = Result(FreshnessStatus.STALE, known = OUTDATED)
+        fun sameAge(time: Long) = (1..4).associateWith { time }
+        assertEquals(FreshnessStatus.FRESH, evaluate(lineTimestamps = sameAge(Long.MAX_VALUE)).status)
+        assertEquals(stale, evaluate(lineTimestamps = sameAge(Long.MAX_VALUE), known = OUTDATED))
+        assertEquals("committed", stale, evaluate(lineTimestamps = sameAge(30), known = OUTDATED))
+        assertEquals("no history", stale, evaluate(lineTimestamps = emptyMap(), known = OUTDATED))
+        assertEquals(FreshnessStatus.FRESH, evaluate(lineTimestamps = sameAge(10), known = OUTDATED).status)
+        // Other parts of the comment were adapted
+        val other = OUTDATED.copy(text = "// Subtracts.")
+        assertEquals(FreshnessStatus.FRESH, evaluate(lineTimestamps = sameAge(Long.MAX_VALUE), known = other).status)
+    }
+
+    @Test
+    fun `keeps the last status until the age of the lines is known`() {
+        assertEquals(Result(FreshnessStatus.UNKNOWN, needsBlame = true), evaluate())
+        assertEquals(Result(FreshnessStatus.STALE, needsBlame = true), evaluate(previousStatus = FreshnessStatus.STALE))
+    }
+
+    private companion object {
+        const val KEY = "a.txt::add::1#0"
+        val VERIFIED = KnownDescription("// Adds.", verifiedHash = "hash")
+        val OUTDATED = KnownDescription("// Adds.", time = 10)
+    }
+}

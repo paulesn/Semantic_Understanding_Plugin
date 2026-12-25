@@ -1,0 +1,150 @@
+<idea-plugin xmlns:xi="http://www.w3.org/2001/XInclude">
+    <id>com.semanticunderstanding</id>
+    <name>Semantic Understanding</name>
+    <vendor>Semantic Understanding</vendor>
+
+    <description><![CDATA[
+        Understanding-first developer tools for JetBrains IDEs: semantic block folding,
+        comment-delimited virtual blocks, AI-assisted summaries, split-view comments, exit-point gutter
+        markers, and fading of unrelated code.<br/><br/>
+        Supports Rust, Java, Kotlin, Python, TypeScript/JavaScript, and C++, each in the IDEs providing that
+        language (C++ works in every IDE).
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends optional="true" config-file="semantic-understanding-rust.xml">com.jetbrains.rust</depends>
+    <depends optional="true" config-file="semantic-understanding-java.xml">com.intellij.modules.java</depends>
+    <depends optional="true" config-file="semantic-understanding-kotlin.xml">org.jetbrains.kotlin</depends>
+    <depends optional="true" config-file="semantic-understanding-python.xml">com.intellij.modules.python</depends>
+    <depends optional="true" config-file="semantic-understanding-tsjs.xml">JavaScript</depends>
+
+    <extensionPoints>
+        <extensionPoint
+            qualifiedName="com.semanticunderstanding.languageSupport"
+            interface="com.semanticunderstanding.core.lang.SemanticLanguageSupport"
+            dynamic="true"/>
+    </extensionPoints>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <projectService
+            serviceImplementation="com.semanticunderstanding.core.SemanticUnderstandingService"/>
+        <postStartupActivity
+            implementation="com.semanticunderstanding.core.editor.SemanticUnderstandingStartupActivity"/>
+        <statusBarWidgetFactory
+            id="com.semanticunderstanding.SemanticFoldStatusBarWidget"
+            implementation="com.semanticunderstanding.core.ui.SemanticFoldStatusBarWidgetFactory"/>
+        <applicationConfigurable
+            parentId="tools"
+            instance="com.semanticunderstanding.core.settings.SemanticUnderstandingConfigurable"
+            id="com.semanticunderstanding.settings"
+            displayName="Semantic Understanding"/>
+        <notificationGroup
+            id="SemanticUnderstanding.Notifications"
+            displayType="BALLOON"/>
+        <!-- Every action that changes text: none of them may change code hidden by a card before the user has seen it -->
+        <editorActionHandler action="EditorBackSpace" order="first" implementationClass="com.semanticunderstanding.core.editor.BackspaceGuard"/>
+        <editorActionHandler action="EditorHungryBackSpace" order="first" implementationClass="com.semanticunderstanding.core.editor.HungryBackspaceGuard"/>
+        <editorActionHandler action="EditorDeleteToWordStart" order="first" implementationClass="com.semanticunderstanding.core.editor.DeleteToWordStartGuard"/>
+        <editorActionHandler action="EditorDeleteToWordStartInDifferentHumpsMode" order="first" implementationClass="com.semanticunderstanding.core.editor.DeleteToWordStartGuard"/>
+        <editorActionHandler action="EditorKillToWordStart" order="first" implementationClass="com.semanticunderstanding.core.editor.KillToWordStartGuard"/>
+        <editorActionHandler action="EditorDeleteToLineStart" order="first" implementationClass="com.semanticunderstanding.core.editor.DeleteToLineStartGuard"/>
+        <editorActionHandler action="EditorCutLineBackward" order="first" implementationClass="com.semanticunderstanding.core.editor.CutLineBackwardGuard"/>
+        <editorActionHandler action="EditorDelete" order="first" implementationClass="com.semanticunderstanding.core.editor.DeleteGuard"/>
+        <editorActionHandler action="EditorDeleteToWordEnd" order="first" implementationClass="com.semanticunderstanding.core.editor.DeleteToWordEndGuard"/>
+        <editorActionHandler action="EditorDeleteToWordEndInDifferentHumpsMode" order="first" implementationClass="com.semanticunderstanding.core.editor.DeleteToWordEndGuard"/>
+        <editorActionHandler action="EditorKillToWordEnd" order="first" implementationClass="com.semanticunderstanding.core.editor.KillToWordEndGuard"/>
+        <editorActionHandler action="EditorDeleteToLineEnd" order="first" implementationClass="com.semanticunderstanding.core.editor.DeleteToLineEndGuard"/>
+        <editorActionHandler action="EditorCutLineEnd" order="first" implementationClass="com.semanticunderstanding.core.editor.CutLineEndGuard"/>
+        <editorActionHandler action="EditorCut" order="first" implementationClass="com.semanticunderstanding.core.editor.CutGuard"/>
+        <editorActionHandler action="EditorKillRegion" order="first" implementationClass="com.semanticunderstanding.core.editor.CutGuard"/>
+        <editorActionHandler action="EditorPaste" order="first" implementationClass="com.semanticunderstanding.core.editor.PasteGuard"/>
+        <editorActionHandler action="EditorPasteSimple" order="first" implementationClass="com.semanticunderstanding.core.editor.PasteGuard"/>
+        <editorActionHandler action="EditorPasteFromX11" order="first" implementationClass="com.semanticunderstanding.core.editor.InsertTextGuard"/>
+        <editorActionHandler action="EditorEnter" order="first" implementationClass="com.semanticunderstanding.core.editor.EnterGuard"/>
+        <editorActionHandler action="EditorSplitLine" order="first" implementationClass="com.semanticunderstanding.core.editor.EnterGuard"/>
+        <!-- The platform's own check cannot cope with a handler like this one between itself and the action -->
+        <editorActionHandler action="EditorDeleteLine" order="first, before EditorDeleteLine.checkHandler" implementationClass="com.semanticunderstanding.core.editor.ChangeLinesGuard"/>
+        <editorActionHandler action="EditorTab" order="first" implementationClass="com.semanticunderstanding.core.editor.TabGuard"/>
+        <editorActionHandler action="EditorIndentSelection" order="first" implementationClass="com.semanticunderstanding.core.editor.ChangeLinesGuard"/>
+        <editorActionHandler action="EditorUnindentSelection" order="first" implementationClass="com.semanticunderstanding.core.editor.ChangeLinesGuard"/>
+        <editorActionHandler action="EditorIndentLineOrSelection" order="first" implementationClass="com.semanticunderstanding.core.editor.ChangeLinesGuard"/>
+        <editorActionHandler action="EditorStartNewLine" order="first" implementationClass="com.semanticunderstanding.core.editor.ChangeLinesGuard"/>
+        <editorActionHandler action="EditorStartNewLineBefore" order="first" implementationClass="com.semanticunderstanding.core.editor.StartNewLineBeforeGuard"/>
+        <editorActionHandler action="EditorCompleteStatement" order="first" implementationClass="com.semanticunderstanding.core.editor.ChangeLinesGuard"/>
+        <editorActionHandler action="EditorToggleCase" order="first" implementationClass="com.semanticunderstanding.core.editor.ToggleCaseGuard"/>
+        <editorActionHandler action="EditorTranspose" order="first" implementationClass="com.semanticunderstanding.core.editor.TransposeGuard"/>
+        <editorActionHandler action="EditorJoinLines" order="first" implementationClass="com.semanticunderstanding.core.editor.JoinLinesGuard"/>
+        <editorActionHandler action="MoveLineUp" order="first" implementationClass="com.semanticunderstanding.core.editor.MoveLineUpGuard"/>
+        <editorActionHandler action="MoveLineDown" order="first" implementationClass="com.semanticunderstanding.core.editor.MoveLineDownGuard"/>
+        <editorActionHandler action="MoveStatementUp" order="first" implementationClass="com.semanticunderstanding.core.editor.MoveStatementUpGuard"/>
+        <editorActionHandler action="MoveStatementDown" order="first" implementationClass="com.semanticunderstanding.core.editor.MoveStatementDownGuard"/>
+        <editorActionHandler action="EditorSortLines" order="first" implementationClass="com.semanticunderstanding.core.editor.ChangeSelectedLinesOrAllGuard"/>
+        <editorActionHandler action="EditorReverseLines" order="first" implementationClass="com.semanticunderstanding.core.editor.ChangeSelectedLinesOrAllGuard"/>
+        <editorActionHandler action="EditorUniqueLines" order="first" implementationClass="com.semanticunderstanding.core.editor.ChangeSelectedLinesOrAllGuard"/>
+        <customPasteProvider order="first" implementation="com.semanticunderstanding.core.editor.CardPasteProvider"/>
+        <!-- The completion popup would open for a character that is not typed after all -->
+        <typedHandler order="first, before completionAutoPopup" implementation="com.semanticunderstanding.core.editor.CardTypingGuard"/>
+    </extensions>
+
+    <!--
+        C++ is analyzed as text and needs no language plugin an optional dependency could name. Builds without the
+        module (-PincludeLanguages) lack this file.
+    -->
+    <xi:include href="/META-INF/semantic-understanding-cpp.xml" xpointer="xpointer(/idea-plugin/*)">
+        <xi:fallback/>
+    </xi:include>
+
+    <extensions defaultExtensionNs="org.jetbrains.kotlin">
+        <supportsKotlinPluginMode supportsK2="true"/>
+    </extensions>
+
+    <actions>
+        <action
+            id="com.semanticunderstanding.core.editor.CollectAsSemanticBlockAction"
+            class="com.semanticunderstanding.core.editor.CollectAsSemanticBlockAction"
+            text="Collect as Semantic Block"
+            description="Wrap highlighted code in a virtual semantic block (@step / @end)"
+            icon="AllIcons.Actions.Edit">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </action>
+        <action
+            id="com.semanticunderstanding.core.editor.CollectAsSemanticBlockWithAiAction"
+            class="com.semanticunderstanding.core.editor.CollectAsSemanticBlockWithAiAction"
+            text="Collect as Semantic Block with AI"
+            description="Wrap highlighted code in a virtual semantic block with an AI-generated summary"
+            icon="AllIcons.Actions.AiIntentionBulb">
+            <add-to-group
+                group-id="EditorPopupMenu"
+                anchor="after"
+                relative-to-action="com.semanticunderstanding.core.editor.CollectAsSemanticBlockAction"/>
+        </action>
+        <action
+            id="com.semanticunderstanding.core.split.ToggleSplitCommentsAction"
+            class="com.semanticunderstanding.core.split.ToggleSplitCommentsAction"
+            text="Toggle Split-View Line Comments"
+            description="Show or hide the height-aligned Split-View Line Comments pane"
+            icon="AllIcons.Actions.SplitVertically"/>
+        <action
+            id="com.semanticunderstanding.core.settings.SetUpProviderAction"
+            class="com.semanticunderstanding.core.settings.SetUpProviderAction"
+            text="Set Up AI Provider..."
+            description="Connect Semantic Understanding to a local or cloud model for generating descriptions">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+        <action
+            id="com.semanticunderstanding.core.fade.ToggleFadeUnrelatedAction"
+            class="com.semanticunderstanding.core.fade.ToggleFadeUnrelatedAction"
+            text="Fade Unrelated Code"
+            description="Dim all lines unrelated to the symbol or semantic block at the caret or mouse pointer">
+            <keyboard-shortcut keymap="$default" first-keystroke="ctrl alt shift O"/>
+            <add-to-group group-id="EditorToggleActions" anchor="last"/>
+        </action>
+        <action
+            id="com.semanticunderstanding.core.exits.ToggleExitPointsAction"
+            class="com.semanticunderstanding.core.exits.ToggleExitPointsAction"
+            text="Show Exit-Point Markers"
+            description="Mark early exits (return, throw, break, ?, await, ...) in the editor gutter">
+            <add-to-group group-id="EditorToggleActions" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>

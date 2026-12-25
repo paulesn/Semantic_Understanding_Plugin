@@ -1,0 +1,253 @@
+{
+  "language": "java",
+  "blocks": [
+    {
+      "startLine": 2,
+      "endLine": 50,
+      "kind": "TYPE",
+      "summary": "class ReportStore",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "public final class ReportStore",
+      "symbolName": "ReportStore",
+      "annotations": [],
+      "details": [],
+      "identityKey": "resources.java::ReportStore::424d559b0a5b#0",
+      "bodyHash": "da780a435b2b"
+    },
+    {
+      "startLine": 7,
+      "endLine": 10,
+      "kind": "FUNCTION",
+      "summary": "get(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "public static synchronized ReportStore get()",
+      "symbolName": "get",
+      "annotations": [],
+      "details": [
+        "Synchronized on: ReportStore.class"
+      ],
+      "identityKey": "resources.java::get::f23cc7906372#0",
+      "bodyHash": "14ff5c84994c"
+    },
+    {
+      "startLine": 12,
+      "endLine": 14,
+      "kind": "FUNCTION",
+      "summary": "touch(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "public synchronized void touch()",
+      "symbolName": "touch",
+      "annotations": [],
+      "details": [
+        "Synchronized on: this"
+      ],
+      "identityKey": "resources.java::touch::6239c196e441#0",
+      "bodyHash": "1859288b340f"
+    },
+    {
+      "startLine": 16,
+      "endLine": 49,
+      "kind": "FUNCTION",
+      "summary": "export(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "public void export(Path target) throws IOException",
+      "symbolName": "export",
+      "annotations": [],
+      "details": [],
+      "identityKey": "resources.java::export::23eb818f2b51#0",
+      "bodyHash": "9b580f6da84f"
+    },
+    {
+      "startLine": 17,
+      "endLine": 30,
+      "kind": "RESOURCE",
+      "summary": "Stream all rows into the target file",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [
+        "Manages: conn, stmt, this.audit",
+        "Catches: SQLException | TimeoutException | RuntimeException"
+      ],
+      "identityKey": "resources.java::RESOURCE::a00e62f2a236#0",
+      "bodyHash": "1e1b9f7ae8b3"
+    },
+    {
+      "startLine": 22,
+      "endLine": 25,
+      "kind": "ERROR",
+      "summary": "Database problems surface as I/O problems",
+      "description": "to keep the signature small",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "insertionLine": 23,
+      "docLines": [
+        23,
+        24
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "resources.java::ERROR::3b45d092c466#0",
+      "bodyHash": "e34b51859432"
+    },
+    {
+      "startLine": 26,
+      "endLine": 27,
+      "kind": "ERROR",
+      "summary": "catch (final RuntimeException e)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 27,
+      "annotations": [],
+      "details": [],
+      "identityKey": "resources.java::ERROR::c0b90e23199b#0",
+      "bodyHash": "8ffba2cc3655"
+    },
+    {
+      "startLine": 28,
+      "endLine": 30,
+      "kind": "ERROR",
+      "summary": "finally",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 29,
+      "annotations": [],
+      "details": [],
+      "identityKey": "resources.java::ERROR::205c3e16c66f#0",
+      "bodyHash": "02566eef8c5a"
+    },
+    {
+      "startLine": 32,
+      "endLine": 37,
+      "kind": "ERROR",
+      "summary": "try / catch",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [
+        "Catches: NoSuchFileException"
+      ],
+      "identityKey": "resources.java::ERROR::0025f8739282#0",
+      "bodyHash": "611d4b5895cd"
+    },
+    {
+      "startLine": 35,
+      "endLine": 37,
+      "kind": "ERROR",
+      "summary": "A missing file is fine",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "resources.java::ERROR::763161198d56#0",
+      "bodyHash": "01450732c5ca"
+    },
+    {
+      "startLine": 39,
+      "endLine": 44,
+      "kind": "ERROR",
+      "summary": "try / finally",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "resources.java::ERROR::d05361cf1397#0",
+      "bodyHash": "d3fa12be71b1"
+    },
+    {
+      "startLine": 41,
+      "endLine": 44,
+      "kind": "ERROR",
+      "summary": "finally",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 42,
+      "annotations": [],
+      "details": [],
+      "identityKey": "resources.java::ERROR::205c3e16c66f#1",
+      "bodyHash": "f30cc1eb7173"
+    },
+    {
+      "startLine": 46,
+      "endLine": 48,
+      "kind": "RESOURCE",
+      "summary": "synchronized (lock)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "resources.java::RESOURCE::452b70299fea#0",
+      "bodyHash": "6132d1c2f8e7"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 9,
+      "kind": "RETURN",
+      "label": "return instance"
+    },
+    {
+      "line": 25,
+      "kind": "THROW",
+      "label": "throw new IOException(\"Export failed\", e) (checked)"
+    },
+    {
+      "line": 27,
+      "kind": "THROW",
+      "label": "throw e"
+    },
+    {
+      "line": 28,
+      "kind": "FINALLY",
+      "label": "finally"
+    },
+    {
+      "line": 41,
+      "kind": "FINALLY",
+      "label": "finally"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 17,
+      "text": "Stream all rows into the target file",
+      "standalone": true
+    },
+    {
+      "line": 19,
+      "text": "closed in reverse order",
+      "standalone": false
+    },
+    {
+      "line": 23,
+      "text": "Database problems surface as I/O problems",
+      "standalone": true
+    },
+    {
+      "line": 24,
+      "text": "to keep the signature small",
+      "standalone": true
+    },
+    {
+      "line": 35,
+      "text": "A missing file is fine",
+      "standalone": true
+    }
+  ]
+}

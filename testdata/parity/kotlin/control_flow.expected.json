@@ -1,0 +1,398 @@
+{
+  "language": "kotlin",
+  "blocks": [
+    {
+      "startLine": 3,
+      "endLine": 40,
+      "kind": "FUNCTION",
+      "summary": "fun classify(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun classify(value: Any?, retries: Int): String",
+      "symbolName": "classify",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.kt::classify::fcf0c2d9c89c#0",
+      "bodyHash": "a0a5e5d0b3f6"
+    },
+    {
+      "startLine": 4,
+      "endLine": 11,
+      "kind": "CONTROL_FLOW",
+      "summary": "Reject missing values early.",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.kt::CONTROL_FLOW::1a7fd78b2770#0",
+      "bodyHash": "dd879fa1e497"
+    },
+    {
+      "startLine": 13,
+      "endLine": 25,
+      "kind": "CONTROL_FLOW",
+      "summary": "when (val text = value.toString().trim())",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.kt::CONTROL_FLOW::023ee4f1ded3#0",
+      "bodyHash": "a19221b07436"
+    },
+    {
+      "startLine": 15,
+      "endLine": 19,
+      "kind": "CONTROL_FLOW",
+      "summary": "Booleans are spelled out.",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.kt::CONTROL_FLOW::8fa591ff241f#0",
+      "bodyHash": "008b7511ab9b"
+    },
+    {
+      "startLine": 20,
+      "endLine": 24,
+      "kind": "CONTROL_FLOW",
+      "summary": "else -> ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.kt::CONTROL_FLOW::2158d0efcb48#0",
+      "bodyHash": "c8ce22cfc968"
+    },
+    {
+      "startLine": 27,
+      "endLine": 32,
+      "kind": "CONTROL_FLOW",
+      "summary": "when (value)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.kt::CONTROL_FLOW::afe08845d0a4#0",
+      "bodyHash": "8f87297fb6a7"
+    },
+    {
+      "startLine": 28,
+      "endLine": 30,
+      "kind": "CONTROL_FLOW",
+      "summary": "is Circle if value.radius > 0 -> ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.kt::CONTROL_FLOW::6f498f3ee67b#0",
+      "bodyHash": "11f5e2954e78"
+    },
+    {
+      "startLine": 34,
+      "endLine": 37,
+      "kind": "CONTROL_FLOW",
+      "summary": "when",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.kt::CONTROL_FLOW::15eaa75240ae#0",
+      "bodyHash": "26f7429622e4"
+    },
+    {
+      "startLine": 42,
+      "endLine": 66,
+      "kind": "FUNCTION",
+      "summary": "fun search(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun search(grid: Array<IntArray>, needle: Int): Pair<Int, Int>?",
+      "symbolName": "search",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.kt::search::e5dea7291337#0",
+      "bodyHash": "8651f3f83af1"
+    },
+    {
+      "startLine": 43,
+      "endLine": 49,
+      "kind": "LOOP",
+      "summary": "for ((row, cells) in grid.withIndex())",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.kt::LOOP::02c29f728a37#0",
+      "bodyHash": "a07f54eec0a7"
+    },
+    {
+      "startLine": 44,
+      "endLine": 48,
+      "kind": "LOOP",
+      "summary": "for (column in cells.indices)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.kt::LOOP::ddc4959e5a07#0",
+      "bodyHash": "9ec3930b56b7"
+    },
+    {
+      "startLine": 52,
+      "endLine": 55,
+      "kind": "LOOP",
+      "summary": "while (index < grid.size)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.kt::LOOP::ce4e7005244a#0",
+      "bodyHash": "586d759f6cff"
+    },
+    {
+      "startLine": 57,
+      "endLine": 59,
+      "kind": "LOOP",
+      "summary": "do ... while (index > 0)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.kt::LOOP::e97aac4d3abb#0",
+      "bodyHash": "c8547ba35460"
+    },
+    {
+      "startLine": 61,
+      "endLine": 64,
+      "kind": "CLOSURE",
+      "summary": "listOf(1, 2).forEach { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.kt::CLOSURE::2c1aa5d0e07e#0",
+      "bodyHash": "435fd1927efd"
+    },
+    {
+      "startLine": 68,
+      "endLine": 89,
+      "kind": "FUNCTION",
+      "summary": "fun read(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun read(path: String): String?",
+      "symbolName": "read",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.kt::read::ea41fa85167b#0",
+      "bodyHash": "58308129be7b"
+    },
+    {
+      "startLine": 69,
+      "endLine": 81,
+      "kind": "ERROR",
+      "summary": "try / catch / finally",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [
+        "Catches: FileNotFoundException, IOException"
+      ],
+      "identityKey": "control_flow.kt::ERROR::289233d23213#0",
+      "bodyHash": "aea896d71880"
+    },
+    {
+      "startLine": 71,
+      "endLine": 73,
+      "kind": "ERROR",
+      "summary": "A missing file is not an error.",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "insertionLine": 72,
+      "docLines": [
+        72,
+        72
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.kt::ERROR::098e9c32f868#0",
+      "bodyHash": "b21e401c09dd"
+    },
+    {
+      "startLine": 74,
+      "endLine": 78,
+      "kind": "ERROR",
+      "summary": "catch (e: IOException)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 75,
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.kt::ERROR::9225d4ef374f#0",
+      "bodyHash": "537d09841c59"
+    },
+    {
+      "startLine": 79,
+      "endLine": 81,
+      "kind": "ERROR",
+      "summary": "finally",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 80,
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.kt::ERROR::205c3e16c66f#0",
+      "bodyHash": "89ba00a79739"
+    },
+    {
+      "startLine": 83,
+      "endLine": 87,
+      "kind": "ERROR",
+      "summary": "try / finally",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.kt::ERROR::d05361cf1397#0",
+      "bodyHash": "b5f63bc1f637"
+    },
+    {
+      "startLine": 85,
+      "endLine": 87,
+      "kind": "ERROR",
+      "summary": "finally",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 86,
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.kt::ERROR::205c3e16c66f#1",
+      "bodyHash": "2d8642cf77a4"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 6,
+      "kind": "RETURN",
+      "label": "return \"none\""
+    },
+    {
+      "line": 8,
+      "kind": "RETURN",
+      "label": "return \"empty\""
+    },
+    {
+      "line": 35,
+      "kind": "THROW",
+      "label": "throw IllegalStateException(\"Too many retries: $retries\")"
+    },
+    {
+      "line": 36,
+      "kind": "THROW",
+      "label": "TODO(\"negative retries\")"
+    },
+    {
+      "line": 39,
+      "kind": "RETURN",
+      "label": "return label + shape"
+    },
+    {
+      "line": 45,
+      "kind": "CONTINUE",
+      "label": "continue@outer"
+    },
+    {
+      "line": 46,
+      "kind": "BREAK",
+      "label": "break"
+    },
+    {
+      "line": 47,
+      "kind": "RETURN",
+      "label": "return row to column"
+    },
+    {
+      "line": 53,
+      "kind": "BREAK",
+      "label": "?: break"
+    },
+    {
+      "line": 62,
+      "kind": "RETURN",
+      "label": "?: return@forEach"
+    },
+    {
+      "line": 65,
+      "kind": "RETURN",
+      "label": "return null"
+    },
+    {
+      "line": 70,
+      "kind": "RETURN",
+      "label": "return File(path).readText()"
+    },
+    {
+      "line": 75,
+      "kind": "THROW",
+      "label": "throw UncheckedIOException( \"Unreadable\", // rethrown with…"
+    },
+    {
+      "line": 79,
+      "kind": "FINALLY",
+      "label": "finally"
+    },
+    {
+      "line": 85,
+      "kind": "FINALLY",
+      "label": "finally"
+    },
+    {
+      "line": 88,
+      "kind": "RETURN",
+      "label": "return null"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 4,
+      "text": "Reject missing values early.",
+      "standalone": true
+    },
+    {
+      "line": 15,
+      "text": "Booleans are spelled out.",
+      "standalone": true
+    },
+    {
+      "line": 72,
+      "text": "A missing file is not an error.",
+      "standalone": true
+    },
+    {
+      "line": 76,
+      "text": "rethrown with context",
+      "standalone": false
+    }
+  ]
+}

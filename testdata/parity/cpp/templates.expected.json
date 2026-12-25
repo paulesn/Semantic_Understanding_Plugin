@@ -1,0 +1,261 @@
+{
+  "language": "cpp",
+  "blocks": [
+    {
+      "startLine": 8,
+      "endLine": 82,
+      "kind": "TYPE",
+      "summary": "namespace algo",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "namespace algo",
+      "symbolName": "algo",
+      "annotations": [],
+      "details": [],
+      "identityKey": "templates.hpp::algo::5713f057b501#0",
+      "bodyHash": "7036aef5bdc4"
+    },
+    {
+      "startLine": 10,
+      "endLine": 14,
+      "kind": "TYPE",
+      "summary": "A type whose values can be ordered and swapped",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "concept Sortable",
+      "symbolName": "Sortable",
+      "annotations": [],
+      "details": [
+        "Template: <typename T>"
+      ],
+      "identityKey": "templates.hpp::Sortable::13c2bf849543#0",
+      "bodyHash": "eba676c99278"
+    },
+    {
+      "startLine": 16,
+      "endLine": 23,
+      "kind": "FUNCTION",
+      "summary": "insertion_sort(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "constexpr void insertion_sort(T* first, T* last, Compare compare = {})",
+      "symbolName": "insertion_sort",
+      "annotations": [],
+      "details": [
+        "Template: <typename T, typename Compare = std::less<>> requires Sortable<T>"
+      ],
+      "identityKey": "templates.hpp::insertion_sort::386da998ca83#0",
+      "bodyHash": "1337d06e0c8b"
+    },
+    {
+      "startLine": 19,
+      "endLine": 22,
+      "kind": "LOOP",
+      "summary": "for (T* it = first; it != last; ++it)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "templates.hpp::LOOP::279f85260092#0",
+      "bodyHash": "71c268a97a34"
+    },
+    {
+      "startLine": 20,
+      "endLine": 21,
+      "kind": "LOOP",
+      "summary": "for (T* hole = it; hole != first && compare(*)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "templates.hpp::LOOP::d3c876f26585#0",
+      "bodyHash": "c912e04a64a0"
+    },
+    {
+      "startLine": 25,
+      "endLine": 34,
+      "kind": "FUNCTION",
+      "summary": "sum(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "Value sum(Iterator first, Iterator last)",
+      "symbolName": "sum",
+      "annotations": [],
+      "details": [
+        "Template: <typename Iterator, typename Value = typename std::iterator_traits<Iterator>::value_type, std::enable_if_t<std::is_arithmetic_v<Value>, int> = 0>"
+      ],
+      "identityKey": "templates.hpp::sum::f14df87699dd#0",
+      "bodyHash": "130a0aace091"
+    },
+    {
+      "startLine": 36,
+      "endLine": 50,
+      "kind": "TYPE",
+      "summary": "class RingBuffer",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "class RingBuffer",
+      "symbolName": "RingBuffer",
+      "annotations": [],
+      "details": [
+        "Template: <class T, std::size_t N>"
+      ],
+      "identityKey": "templates.hpp::RingBuffer::0263447ba489#0",
+      "bodyHash": "88b4ff5ebbae"
+    },
+    {
+      "startLine": 39,
+      "endLine": 43,
+      "kind": "FUNCTION",
+      "summary": "emplace(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "T& emplace(Args&&... args) requires std::constructible_from<T, Args...>",
+      "symbolName": "emplace",
+      "annotations": [],
+      "details": [
+        "Template: <typename... Args>"
+      ],
+      "identityKey": "templates.hpp::emplace::d53ce1637239#0",
+      "bodyHash": "b7dce193835c"
+    },
+    {
+      "startLine": 52,
+      "endLine": 55,
+      "kind": "FUNCTION",
+      "summary": "RingBuffer<T, N>::back(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "const T& RingBuffer<T, N>::back() const",
+      "symbolName": "back",
+      "annotations": [],
+      "details": [
+        "Template: <class T, std::size_t N>"
+      ],
+      "identityKey": "templates.hpp::back::b6e9b97f15ff#0",
+      "bodyHash": "2de868440c20"
+    },
+    {
+      "startLine": 57,
+      "endLine": 60,
+      "kind": "TYPE",
+      "summary": "class RingBuffer<bool, 0>",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "class RingBuffer<bool, 0>",
+      "symbolName": "RingBuffer",
+      "annotations": [],
+      "details": [],
+      "identityKey": "templates.hpp::RingBuffer::ee5d10bd2a1e#0",
+      "bodyHash": "6bf5d8c55511"
+    },
+    {
+      "startLine": 62,
+      "endLine": 66,
+      "kind": "TYPE",
+      "summary": "using Callback",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "using Callback",
+      "symbolName": "Callback",
+      "annotations": [],
+      "details": [
+        "Template: <typename T>"
+      ],
+      "identityKey": "templates.hpp::Callback::63bb7d26f194#0",
+      "bodyHash": "12e7d1da0b65"
+    },
+    {
+      "startLine": 68,
+      "endLine": 71,
+      "kind": "TYPE",
+      "summary": "struct Overloaded",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "struct Overloaded : Handlers...",
+      "symbolName": "Overloaded",
+      "annotations": [],
+      "details": [
+        "Template: <typename... Handlers>"
+      ],
+      "identityKey": "templates.hpp::Overloaded::6fc057c51cf5#0",
+      "bodyHash": "3c1ad490ff0a"
+    },
+    {
+      "startLine": 73,
+      "endLine": 80,
+      "kind": "FUNCTION",
+      "summary": "to_unsigned(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "auto to_unsigned(T value) requires requires(T x) { x + 1; }",
+      "symbolName": "to_unsigned",
+      "annotations": [],
+      "details": [
+        "Template: <typename T>"
+      ],
+      "identityKey": "templates.hpp::to_unsigned::d3158b395c87#0",
+      "bodyHash": "2874b05faffd"
+    },
+    {
+      "startLine": 75,
+      "endLine": 79,
+      "kind": "CONTROL_FLOW",
+      "summary": "if constexpr (std::is_signed_v<T>)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "templates.hpp::CONTROL_FLOW::f51be10554d5#0",
+      "bodyHash": "4d8e7e0845d4"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 33,
+      "kind": "RETURN",
+      "label": "return total"
+    },
+    {
+      "line": 42,
+      "kind": "RETURN",
+      "label": "return items_[head_] = T(std::forward<Args>(args)...)"
+    },
+    {
+      "line": 54,
+      "kind": "RETURN",
+      "label": "return items_[head_]"
+    },
+    {
+      "line": 76,
+      "kind": "RETURN",
+      "label": "return static_cast<std::make_unsigned_t<T>>(value)"
+    },
+    {
+      "line": 78,
+      "kind": "RETURN",
+      "label": "return value"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 82,
+      "text": "namespace algo",
+      "standalone": false
+    }
+  ]
+}

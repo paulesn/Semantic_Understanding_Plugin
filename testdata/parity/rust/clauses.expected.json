@@ -1,0 +1,338 @@
+{
+  "language": "rust",
+  "blocks": [
+    {
+      "startLine": 0,
+      "endLine": 59,
+      "kind": "FUNCTION",
+      "summary": "fn listen(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "fn listen(queue: &Queue)",
+      "symbolName": "listen",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.rs::listen::e5d4b6b0b584#0",
+      "bodyHash": "213da6eb2922"
+    },
+    {
+      "startLine": 1,
+      "endLine": 3,
+      "kind": "CLOSURE",
+      "summary": "|message| { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.rs::CLOSURE::e31efd293791#0",
+      "bodyHash": "23f60556306b"
+    },
+    {
+      "startLine": 3,
+      "endLine": 9,
+      "kind": "CLOSURE",
+      "summary": "Ask for another card",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "insertionLine": 4,
+      "docLines": [
+        4,
+        4
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.rs::CLOSURE::702fb267f690#0",
+      "bodyHash": "a382764c889e"
+    },
+    {
+      "startLine": 6,
+      "endLine": 8,
+      "kind": "CONTROL_FLOW",
+      "summary": "if declined.is_online()",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.rs::CONTROL_FLOW::473b2aa5e037#0",
+      "bodyHash": "4210a6a7a541"
+    },
+    {
+      "startLine": 9,
+      "endLine": 15,
+      "kind": "CLOSURE",
+      "summary": "|failure| { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 10,
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.rs::CLOSURE::6391c8eb9faf#0",
+      "bodyHash": "5b6943496961"
+    },
+    {
+      "startLine": 10,
+      "endLine": 14,
+      "kind": "CONTROL_FLOW",
+      "summary": "Broken messages are kept for inspection",
+      "description": "and never delivered again",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.rs::CONTROL_FLOW::b0529ce012cb#0",
+      "bodyHash": "86ee1bd0b740"
+    },
+    {
+      "startLine": 15,
+      "endLine": 20,
+      "kind": "CLOSURE",
+      "summary": "|timeout| { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 16,
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.rs::CLOSURE::3c31cb71a697#0",
+      "bodyHash": "bedf938ebd1d"
+    },
+    {
+      "startLine": 16,
+      "endLine": 19,
+      "kind": "CONTROL_FLOW",
+      "summary": "match timeout.reason()",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.rs::CONTROL_FLOW::7eb797692799#0",
+      "bodyHash": "b89b9a5e99ac"
+    },
+    {
+      "startLine": 20,
+      "endLine": 27,
+      "kind": "CLOSURE",
+      "summary": "Nobody knows whether the message was handled",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "insertionLine": 21,
+      "docLines": [
+        21,
+        21
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.rs::CLOSURE::2d02ed88d5f9#0",
+      "bodyHash": "6f21d88991e0"
+    },
+    {
+      "startLine": 23,
+      "endLine": 26,
+      "kind": "LOOP",
+      "summary": "Keep others from handling it again",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.rs::LOOP::72f27fcd33ca#0",
+      "bodyHash": "605654c864af"
+    },
+    {
+      "startLine": 27,
+      "endLine": 33,
+      "kind": "CLOSURE",
+      "summary": "|| { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 28,
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.rs::CLOSURE::c1c6ac1cf3df#0",
+      "bodyHash": "521ea32a00f2"
+    },
+    {
+      "startLine": 28,
+      "endLine": 32,
+      "kind": "STEP",
+      "summary": "Reconnect",
+      "description": "The server closes idle connections",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.rs::STEP::e1ea4d98cde6#0",
+      "bodyHash": "bd991f136ce5"
+    },
+    {
+      "startLine": 33,
+      "endLine": 38,
+      "kind": "CLOSURE",
+      "summary": "|rest| { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 34,
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.rs::CLOSURE::6d7b860bb7e6#0",
+      "bodyHash": "77f5d5baaf0c"
+    },
+    {
+      "startLine": 34,
+      "endLine": 37,
+      "kind": "CLOSURE",
+      "summary": "|message| { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.rs::CLOSURE::e31efd293791#1",
+      "bodyHash": "2bbb71fdab6a"
+    },
+    {
+      "startLine": 38,
+      "endLine": 45,
+      "kind": "CLOSURE",
+      "summary": "|header| { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 39,
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.rs::CLOSURE::d47438b225c1#0",
+      "bodyHash": "7bb425274d48"
+    },
+    {
+      "startLine": 39,
+      "endLine": 43,
+      "kind": "CONTROL_FLOW",
+      "summary": "The checksum is verified elsewhere",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.rs::CONTROL_FLOW::ced205216854#0",
+      "bodyHash": "efeaa79be299"
+    },
+    {
+      "startLine": 45,
+      "endLine": 51,
+      "kind": "CLOSURE",
+      "summary": "|body| { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 46,
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.rs::CLOSURE::d2649823b1c0#0",
+      "bodyHash": "8832e90e9b7b"
+    },
+    {
+      "startLine": 47,
+      "endLine": 49,
+      "kind": "CONTROL_FLOW",
+      "summary": "unsafe",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.rs::CONTROL_FLOW::629e3fc948fb#0",
+      "bodyHash": "cb27e536243e"
+    },
+    {
+      "startLine": 51,
+      "endLine": 58,
+      "kind": "CLOSURE",
+      "summary": "Runs before the queue is closed",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "insertionLine": 52,
+      "docLines": [
+        52,
+        52
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.rs::CLOSURE::85293571d0f0#0",
+      "bodyHash": "15a669fa320c"
+    },
+    {
+      "startLine": 53,
+      "endLine": 56,
+      "kind": "FUNCTION",
+      "summary": "Counts what was left.",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "fn count(queue: &Queue) -> usize",
+      "symbolName": "count",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.rs::count::5343c5281015#0",
+      "bodyHash": "6fafa20e5199"
+    }
+  ],
+  "exitPoints": [],
+  "inlineComments": [
+    {
+      "line": 4,
+      "text": "Ask for another card",
+      "standalone": true
+    },
+    {
+      "line": 10,
+      "text": "Broken messages are kept for inspection",
+      "standalone": true
+    },
+    {
+      "line": 11,
+      "text": "and never delivered again",
+      "standalone": true
+    },
+    {
+      "line": 21,
+      "text": "Nobody knows whether the message was handled",
+      "standalone": true
+    },
+    {
+      "line": 23,
+      "text": "Keep others from handling it again",
+      "standalone": true
+    },
+    {
+      "line": 29,
+      "text": "The server closes idle connections",
+      "standalone": true
+    },
+    {
+      "line": 35,
+      "text": "Too late to handle it",
+      "standalone": true
+    },
+    {
+      "line": 39,
+      "text": "The checksum is verified elsewhere",
+      "standalone": true
+    },
+    {
+      "line": 52,
+      "text": "Runs before the queue is closed",
+      "standalone": true
+    }
+  ]
+}

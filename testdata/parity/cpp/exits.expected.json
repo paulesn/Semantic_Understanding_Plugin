@@ -1,0 +1,239 @@
+{
+  "language": "cpp",
+  "blocks": [
+    {
+      "startLine": 12,
+      "endLine": 21,
+      "kind": "TYPE",
+      "summary": "struct Stream",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "struct Stream",
+      "symbolName": "Stream",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.cpp::Stream::9bc31dd41b50#0",
+      "bodyHash": "e7060073bdc6"
+    },
+    {
+      "startLine": 13,
+      "endLine": 20,
+      "kind": "TYPE",
+      "summary": "struct promise_type",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "struct promise_type",
+      "symbolName": "promise_type",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.cpp::promise_type::bf94f669815e#0",
+      "bodyHash": "5b6c4d082bbe"
+    },
+    {
+      "startLine": 26,
+      "endLine": 32,
+      "kind": "FUNCTION",
+      "summary": "produce(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "Stream produce(int count)",
+      "symbolName": "produce",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.cpp::produce::9893217b1cf6#0",
+      "bodyHash": "4bda75a1a373"
+    },
+    {
+      "startLine": 28,
+      "endLine": 31,
+      "kind": "LOOP",
+      "summary": "for (int i = 0; i < count; ++i)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.cpp::LOOP::dd48dab3e362#0",
+      "bodyHash": "3004d732e0c8"
+    },
+    {
+      "startLine": 34,
+      "endLine": 61,
+      "kind": "FUNCTION",
+      "summary": "process(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "int process(std::string (&paths)[4])",
+      "symbolName": "process",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.cpp::process::8fb0aa16ca5f#0",
+      "bodyHash": "3cef2a963170"
+    },
+    {
+      "startLine": 41,
+      "endLine": 49,
+      "kind": "LOOP",
+      "summary": "FOR_EACH(path, paths)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.cpp::LOOP::bf8a8990577f#0",
+      "bodyHash": "58c56efbac04"
+    },
+    {
+      "startLine": 43,
+      "endLine": 48,
+      "kind": "CONTROL_FLOW",
+      "summary": "switch (path.size())",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.cpp::CONTROL_FLOW::3661c51af126#0",
+      "bodyHash": "3d6e4bf2e0af"
+    },
+    {
+      "startLine": 45,
+      "endLine": 47,
+      "kind": "CONTROL_FLOW",
+      "summary": "case 2: ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.cpp::CONTROL_FLOW::37f0e19e2341#0",
+      "bodyHash": "b30d7fb1bd35"
+    },
+    {
+      "startLine": 50,
+      "endLine": 52,
+      "kind": "CLOSURE",
+      "summary": "validate = [](int value) { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.cpp::CLOSURE::1a4164a25ac2#0",
+      "bodyHash": "27d9a21d24e9"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 14,
+      "kind": "RETURN",
+      "label": "return {}"
+    },
+    {
+      "line": 15,
+      "kind": "RETURN",
+      "label": "return {}"
+    },
+    {
+      "line": 16,
+      "kind": "RETURN",
+      "label": "return {}"
+    },
+    {
+      "line": 17,
+      "kind": "RETURN",
+      "label": "return {}"
+    },
+    {
+      "line": 19,
+      "kind": "THROW",
+      "label": "throw"
+    },
+    {
+      "line": 27,
+      "kind": "AWAIT",
+      "label": "co_await read_chunk()"
+    },
+    {
+      "line": 29,
+      "kind": "RETURN",
+      "label": "co_return"
+    },
+    {
+      "line": 30,
+      "kind": "YIELD",
+      "label": "co_yield i * 2"
+    },
+    {
+      "line": 36,
+      "kind": "PROPAGATE",
+      "label": "RETURN_IF_ERROR(load(\"return; throw\"))"
+    },
+    {
+      "line": 37,
+      "kind": "PROPAGATE",
+      "label": "ASSIGN_OR_RETURN(size, load(paths[0]))"
+    },
+    {
+      "line": 38,
+      "kind": "PROPAGATE",
+      "label": "ARROW_RETURN_NOT_OK(check(size))"
+    },
+    {
+      "line": 42,
+      "kind": "BREAK",
+      "label": "break"
+    },
+    {
+      "line": 46,
+      "kind": "BREAK",
+      "label": "break"
+    },
+    {
+      "line": 47,
+      "kind": "CONTINUE",
+      "label": "continue"
+    },
+    {
+      "line": 51,
+      "kind": "RETURN",
+      "label": "return value > 0 ? value : throw std::out_of_range(\"value\")"
+    },
+    {
+      "line": 51,
+      "kind": "THROW",
+      "label": "throw std::out_of_range(\"value\")"
+    },
+    {
+      "line": 53,
+      "kind": "GOTO",
+      "label": "goto failed"
+    },
+    {
+      "line": 55,
+      "kind": "PROPAGATE",
+      "label": "BAIL_OUT(\"seven\")"
+    },
+    {
+      "line": 56,
+      "kind": "RETURN",
+      "label": "return size + 1"
+    },
+    {
+      "line": 59,
+      "kind": "THROW",
+      "label": "throw std::runtime_error(\"processing failed for \" + paths[0…"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 53,
+      "text": "return early",
+      "standalone": false
+    }
+  ]
+}

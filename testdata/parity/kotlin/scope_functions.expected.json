@@ -1,0 +1,337 @@
+{
+  "language": "kotlin",
+  "blocks": [
+    {
+      "startLine": 2,
+      "endLine": 38,
+      "kind": "FUNCTION",
+      "summary": "fun greet(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun greet(user: User?, session: Session, binding: Binding)",
+      "symbolName": "greet",
+      "annotations": [],
+      "details": [],
+      "identityKey": "scope_functions.kt::greet::b41fa689b37d#0",
+      "bodyHash": "f2b8c0e8b89c"
+    },
+    {
+      "startLine": 3,
+      "endLine": 6,
+      "kind": "CONTROL_FLOW",
+      "summary": "user?.let { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "scope_functions.kt::CONTROL_FLOW::90cfd532459b#0",
+      "bodyHash": "2c6ac14598b7"
+    },
+    {
+      "startLine": 8,
+      "endLine": 12,
+      "kind": "CONTROL_FLOW",
+      "summary": "Fill the view from the session.",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "scope_functions.kt::CONTROL_FLOW::37e7e22f7adb#0",
+      "bodyHash": "0bcd2f8540d8"
+    },
+    {
+      "startLine": 14,
+      "endLine": 17,
+      "kind": "DSL",
+      "summary": "Request().apply { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "scope_functions.kt::DSL::cd261774cada#0",
+      "bodyHash": "4cfe5ac79909"
+    },
+    {
+      "startLine": 19,
+      "endLine": 22,
+      "kind": "CONTROL_FLOW",
+      "summary": "request.also { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "scope_functions.kt::CONTROL_FLOW::772565a3f33a#0",
+      "bodyHash": "8c9260c1b66c"
+    },
+    {
+      "startLine": 24,
+      "endLine": 27,
+      "kind": "DSL",
+      "summary": "buildString { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "scope_functions.kt::DSL::971ec36e99dd#0",
+      "bodyHash": "f593f7b396dc"
+    },
+    {
+      "startLine": 29,
+      "endLine": 32,
+      "kind": "CONTROL_FLOW",
+      "summary": "run { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "scope_functions.kt::CONTROL_FLOW::bc1d3e89bec2#0",
+      "bodyHash": "3a727a4fc8ec"
+    },
+    {
+      "startLine": 34,
+      "endLine": 37,
+      "kind": "CLOSURE",
+      "summary": "repeat(3) { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "scope_functions.kt::CLOSURE::1eeb0ea22686#0",
+      "bodyHash": "34b056c17642"
+    },
+    {
+      "startLine": 40,
+      "endLine": 72,
+      "kind": "FUNCTION",
+      "summary": "fun importFile(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun importFile(path: String, lock: Lock): Int",
+      "symbolName": "importFile",
+      "annotations": [],
+      "details": [],
+      "identityKey": "scope_functions.kt::importFile::2a7a08835559#0",
+      "bodyHash": "6c8fe02c1e6f"
+    },
+    {
+      "startLine": 41,
+      "endLine": 44,
+      "kind": "RESOURCE",
+      "summary": "File(path).bufferedReader().use { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [
+        "Manages: File(path).bufferedReader()"
+      ],
+      "identityKey": "scope_functions.kt::RESOURCE::72a3925a75ce#0",
+      "bodyHash": "fd196c919588"
+    },
+    {
+      "startLine": 46,
+      "endLine": 49,
+      "kind": "RESOURCE",
+      "summary": "lock.withLock { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [
+        "Manages: lock"
+      ],
+      "identityKey": "scope_functions.kt::RESOURCE::01cc436f72fc#0",
+      "bodyHash": "af9d38590eff"
+    },
+    {
+      "startLine": 51,
+      "endLine": 54,
+      "kind": "RESOURCE",
+      "summary": "synchronized(registry) { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [
+        "Manages: registry"
+      ],
+      "identityKey": "scope_functions.kt::RESOURCE::5d4c8f1b1249#0",
+      "bodyHash": "f6eae6b8b575"
+    },
+    {
+      "startLine": 56,
+      "endLine": 63,
+      "kind": "ERROR",
+      "summary": "Broken files are skipped.",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "scope_functions.kt::ERROR::728c2dfca58c#0",
+      "bodyHash": "e276ea169053"
+    },
+    {
+      "startLine": 57,
+      "endLine": 58,
+      "kind": "ERROR",
+      "summary": "runCatching { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 58,
+      "annotations": [],
+      "details": [],
+      "identityKey": "scope_functions.kt::ERROR::3a70106cc1f2#0",
+      "bodyHash": "4a5527ce6d67"
+    },
+    {
+      "startLine": 59,
+      "endLine": 63,
+      "kind": "CLOSURE",
+      "summary": "Reported, but never fatal.",
+      "description": "The next file may be fine.",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "insertionLine": 60,
+      "docLines": [
+        60,
+        61
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "scope_functions.kt::CLOSURE::df63eacfb0bd#0",
+      "bodyHash": "e2713327399b"
+    },
+    {
+      "startLine": 65,
+      "endLine": 71,
+      "kind": "CONTROL_FLOW",
+      "summary": "findImporter(path)?.let { ... } ?: run { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "scope_functions.kt::CONTROL_FLOW::b2fbcbd879d9#0",
+      "bodyHash": "cb2ab6fc739a"
+    },
+    {
+      "startLine": 65,
+      "endLine": 67,
+      "kind": "CONTROL_FLOW",
+      "summary": "findImporter(path)?.let { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 66,
+      "annotations": [],
+      "details": [],
+      "identityKey": "scope_functions.kt::CONTROL_FLOW::8c0698b77880#0",
+      "bodyHash": "f4f07b3b827a"
+    },
+    {
+      "startLine": 68,
+      "endLine": 71,
+      "kind": "CONTROL_FLOW",
+      "summary": "run { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 69,
+      "annotations": [],
+      "details": [],
+      "identityKey": "scope_functions.kt::CONTROL_FLOW::bc1d3e89bec2#1",
+      "bodyHash": "a782b18f9fb6"
+    },
+    {
+      "startLine": 74,
+      "endLine": 82,
+      "kind": "FUNCTION",
+      "summary": "fun describe(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun describe(items: List<Item>, repository: Repository)",
+      "symbolName": "describe",
+      "annotations": [],
+      "details": [],
+      "identityKey": "scope_functions.kt::describe::760dea0ca23f#0",
+      "bodyHash": "af2565387c69"
+    },
+    {
+      "startLine": 75,
+      "endLine": 78,
+      "kind": "CONTROL_FLOW",
+      "summary": "repository.findAllMatching(...)?.also { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "scope_functions.kt::CONTROL_FLOW::46698906c360#0",
+      "bodyHash": "0fa2a6a7eb83"
+    },
+    {
+      "startLine": 79,
+      "endLine": 81,
+      "kind": "CLOSURE",
+      "summary": "session.connection!!.transaction(readOnly = true) { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "scope_functions.kt::CLOSURE::33c373bea0ee#0",
+      "bodyHash": "4593bf94b350"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 42,
+      "kind": "RETURN",
+      "label": "?: return 0"
+    },
+    {
+      "line": 65,
+      "kind": "RETURN",
+      "label": "return findImporter(path)?.let { importer -> importer.run(p…"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 8,
+      "text": "Fill the view from the session.",
+      "standalone": true
+    },
+    {
+      "line": 15,
+      "text": "not a comment: the URL",
+      "standalone": false
+    },
+    {
+      "line": 56,
+      "text": "Broken files are skipped.",
+      "standalone": true
+    },
+    {
+      "line": 60,
+      "text": "Reported, but never fatal.",
+      "standalone": true
+    },
+    {
+      "line": 61,
+      "text": "The next file may be fine.",
+      "standalone": true
+    }
+  ]
+}

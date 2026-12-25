@@ -1,0 +1,51 @@
+{
+  "language": "python",
+  "blocks": [
+    {
+      "startLine": 2,
+      "endLine": 14,
+      "kind": "TYPE",
+      "summary": "class Vector",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "class Vector",
+      "symbolName": "Vector",
+      "insertionLine": 3,
+      "annotations": [],
+      "details": [],
+      "identityKey": "stubs.pyi::Vector::17edcc0ad810#0",
+      "bodyHash": "9542846c8247"
+    },
+    {
+      "startLine": 11,
+      "endLine": 14,
+      "kind": "FUNCTION",
+      "summary": "def rotate(...)",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "header": "def rotate( self, angle: float, ) -> Vector",
+      "symbolName": "rotate",
+      "annotations": [],
+      "details": [],
+      "identityKey": "stubs.pyi::rotate::a6e32c16dfe2#0",
+      "bodyHash": "c8e15f08fe53"
+    },
+    {
+      "startLine": 16,
+      "endLine": 17,
+      "kind": "CONTROL_FLOW",
+      "summary": "if sys.platform == \"win32\"",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "stubs.pyi::CONTROL_FLOW::47588bcf19d0#0",
+      "bodyHash": "57de3ed3f3f9"
+    }
+  ],
+  "exitPoints": [],
+  "inlineComments": []
+}

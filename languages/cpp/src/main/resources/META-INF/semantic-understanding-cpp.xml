@@ -1,7 +1,0 @@
-<idea-plugin>
-    <!-- Register CppSemanticLanguageSupport once implemented:
-    <extensions defaultExtensionNs="com.semanticunderstanding">
-        <languageSupport implementation="com.semanticunderstanding.lang.cpp.CppSemanticLanguageSupport"/>
-    </extensions>
-    -->
-</idea-plugin>

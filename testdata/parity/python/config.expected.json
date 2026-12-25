@@ -1,0 +1,143 @@
+{
+  "language": "python",
+  "blocks": [
+    {
+      "startLine": 0,
+      "endLine": 10,
+      "kind": "DSL",
+      "summary": "Settings of the web server, overridden per environment.",
+      "description": "See the deployment guide.",
+      "explicit": true,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "config.py::DSL::22f3ed62f86f#0",
+      "bodyHash": "8da9a4729177"
+    },
+    {
+      "startLine": 12,
+      "endLine": 16,
+      "kind": "DSL",
+      "summary": "urlpatterns = […]",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "config.py::DSL::03fd6ad8ecf2#0",
+      "bodyHash": "df8beaeac435"
+    },
+    {
+      "startLine": 30,
+      "endLine": 33,
+      "kind": "LOOP",
+      "summary": "for handler in ( \"console\", \"file\", )",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "config.py::LOOP::42b9f5b00e60#0",
+      "bodyHash": "80b96a9b9395"
+    },
+    {
+      "startLine": 43,
+      "endLine": 56,
+      "kind": "TYPE",
+      "summary": "class Client",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "class Client",
+      "symbolName": "Client",
+      "insertionLine": 44,
+      "annotations": [],
+      "details": [],
+      "identityKey": "config.py::Client::3359aaba8131#0",
+      "bodyHash": "2e6dd54ebcb5"
+    },
+    {
+      "startLine": 44,
+      "endLine": 56,
+      "kind": "FUNCTION",
+      "summary": "def __init__(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "def __init__(self)",
+      "symbolName": "__init__",
+      "insertionLine": 45,
+      "annotations": [],
+      "details": [],
+      "identityKey": "config.py::__init__::c07cca15a6db#0",
+      "bodyHash": "7054b09a8473"
+    },
+    {
+      "startLine": 45,
+      "endLine": 49,
+      "kind": "DSL",
+      "summary": "self.default_headers = {…}",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "config.py::DSL::c5d753e88192#0",
+      "bodyHash": "4bb7e4415ff8"
+    },
+    {
+      "startLine": 50,
+      "endLine": 53,
+      "kind": "CLOSURE",
+      "summary": "Slow clients are retried with a longer pause",
+      "description": "",
+      "explicit": true,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "config.py::CLOSURE::bd4c75a3760c#0",
+      "bodyHash": "2f8e75b20055"
+    },
+    {
+      "startLine": 54,
+      "endLine": 56,
+      "kind": "CLOSURE",
+      "summary": "lambda: …",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "config.py::CLOSURE::ba188e1fd7ef#0",
+      "bodyHash": "eeb918a4c699"
+    }
+  ],
+  "exitPoints": [],
+  "inlineComments": [
+    {
+      "line": 0,
+      "text": "Settings of the web server, overridden per environment.",
+      "standalone": true
+    },
+    {
+      "line": 1,
+      "text": "See the deployment guide.",
+      "standalone": true
+    },
+    {
+      "line": 4,
+      "text": "brand color",
+      "standalone": false
+    },
+    {
+      "line": 38,
+      "text": "Reserved",
+      "standalone": true
+    },
+    {
+      "line": 50,
+      "text": "Slow clients are retried with a longer pause",
+      "standalone": true
+    }
+  ]
+}

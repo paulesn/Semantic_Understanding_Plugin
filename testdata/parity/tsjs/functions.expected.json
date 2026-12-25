@@ -1,0 +1,269 @@
+{
+  "language": "tsjs",
+  "blocks": [
+    {
+      "startLine": 5,
+      "endLine": 19,
+      "kind": "FUNCTION",
+      "summary": "Loads a user by id.",
+      "description": "Falls back to the replica when `a < b && c` or Map<K, {}> holds,\nsee https://example.com/#replicas.",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export async function loadUser(id: string, options: QueryOptions = {}): Promise<Row>",
+      "symbolName": "loadUser",
+      "annotations": [],
+      "details": [
+        "Parameter id: Primary key of the user.",
+        "Parameter options: Query options, merged with the defaults.",
+        "Returns The matching Row.",
+        "Throws NotFoundError: If there is no such user."
+      ],
+      "identityKey": "functions.ts::loadUser::f254cd7466de#0",
+      "bodyHash": "4eb2f7ed651c"
+    },
+    {
+      "startLine": 23,
+      "endLine": 28,
+      "kind": "FUNCTION",
+      "summary": "function formatName(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "function formatName(user: Row, locale = 'en'): string",
+      "symbolName": "formatName",
+      "annotations": [],
+      "details": [],
+      "identityKey": "functions.ts::formatName::aaf1d9ae8aa6#0",
+      "bodyHash": "7a6187f73df5"
+    },
+    {
+      "startLine": 33,
+      "endLine": 35,
+      "kind": "FUNCTION",
+      "summary": "printRows(...)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "header": "export const printRows = (rows: Row[]): void",
+      "symbolName": "printRows",
+      "annotations": [],
+      "details": [
+        "Parameter rows: Rows to print."
+      ],
+      "identityKey": "functions.ts::printRows::b27e6c0f084d#0",
+      "bodyHash": "e55af1920847"
+    },
+    {
+      "startLine": 37,
+      "endLine": 39,
+      "kind": "FUNCTION",
+      "summary": "Doubles as the default comparator.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "const byName = (a: Row, b: Row)",
+      "symbolName": "byName",
+      "annotations": [],
+      "details": [],
+      "identityKey": "functions.ts::byName::ec048f7e14eb#0",
+      "bodyHash": "8ecfcdc59f97"
+    },
+    {
+      "startLine": 43,
+      "endLine": 47,
+      "kind": "FUNCTION",
+      "summary": "Walks the tree depth-first.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "function* walk(node: Row): Generator<Row>",
+      "symbolName": "walk",
+      "annotations": [],
+      "details": [],
+      "identityKey": "functions.ts::walk::b77177c24636#0",
+      "bodyHash": "c03f6a2dad75"
+    },
+    {
+      "startLine": 49,
+      "endLine": 52,
+      "kind": "FUNCTION",
+      "summary": "withRetry(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export const withRetry = (attempts: number) => async (task: () => Promise<void>)",
+      "symbolName": "withRetry",
+      "annotations": [],
+      "details": [],
+      "identityKey": "functions.ts::withRetry::70d5447100e9#0",
+      "bodyHash": "e09f1c6a5025"
+    },
+    {
+      "startLine": 54,
+      "endLine": 56,
+      "kind": "FUNCTION",
+      "summary": "legacy(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "const legacy = function namedInside(this: Row)",
+      "symbolName": "legacy",
+      "annotations": [],
+      "details": [],
+      "identityKey": "functions.ts::legacy::cd5f7ef89537#0",
+      "bodyHash": "124a2c4706d0"
+    },
+    {
+      "startLine": 58,
+      "endLine": 72,
+      "kind": "DSL",
+      "summary": "const api = {…}",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "functions.ts::DSL::2c4456bca010#0",
+      "bodyHash": "647e575039eb"
+    },
+    {
+      "startLine": 59,
+      "endLine": 62,
+      "kind": "FUNCTION",
+      "summary": "Lists every user.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "list()",
+      "symbolName": "list",
+      "annotations": [],
+      "details": [],
+      "identityKey": "functions.ts::list::e2e60ed8a67a#0",
+      "bodyHash": "91839b5d6f0d"
+    },
+    {
+      "startLine": 63,
+      "endLine": 65,
+      "kind": "FUNCTION",
+      "summary": "remove(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "remove: async (id: string)",
+      "symbolName": "remove",
+      "annotations": [],
+      "details": [],
+      "identityKey": "functions.ts::remove::18c4886ab413#0",
+      "bodyHash": "83cac3ce5439"
+    },
+    {
+      "startLine": 66,
+      "endLine": 68,
+      "kind": "FUNCTION",
+      "summary": "get size()",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "get size()",
+      "symbolName": "size",
+      "annotations": [],
+      "details": [],
+      "identityKey": "functions.ts::size::c0fa818bc542#0",
+      "bodyHash": "f46dcd790f56"
+    },
+    {
+      "startLine": 69,
+      "endLine": 71,
+      "kind": "FUNCTION",
+      "summary": "quoted-name(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "'quoted-name': function ()",
+      "symbolName": "quoted-name",
+      "annotations": [],
+      "details": [],
+      "identityKey": "functions.ts::quoted-name::80c1b3bcc1f4#0",
+      "bodyHash": "ce379c57d739"
+    },
+    {
+      "startLine": 74,
+      "endLine": 77,
+      "kind": "FUNCTION",
+      "summary": "function main(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export default function main(): void",
+      "symbolName": "main",
+      "annotations": [],
+      "details": [],
+      "identityKey": "functions.ts::main::7b776f8c8de4#0",
+      "bodyHash": "ab8a6c0f9a96"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 18,
+      "kind": "RETURN",
+      "label": "return db.find('users', id, options)"
+    },
+    {
+      "line": 27,
+      "kind": "RETURN",
+      "label": "return new Intl.DisplayNames([locale], { type: 'language' }…"
+    },
+    {
+      "line": 45,
+      "kind": "YIELD",
+      "label": "yield node"
+    },
+    {
+      "line": 46,
+      "kind": "YIELD",
+      "label": "yield* node.children"
+    },
+    {
+      "line": 50,
+      "kind": "AWAIT",
+      "label": "await task()"
+    },
+    {
+      "line": 55,
+      "kind": "RETURN",
+      "label": "return this.id"
+    },
+    {
+      "line": 61,
+      "kind": "RETURN",
+      "label": "return db.all('users')"
+    },
+    {
+      "line": 64,
+      "kind": "AWAIT",
+      "label": "await db.delete('users', id)"
+    },
+    {
+      "line": 67,
+      "kind": "RETURN",
+      "label": "return db.count('users')"
+    },
+    {
+      "line": 70,
+      "kind": "RETURN",
+      "label": "return null"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 37,
+      "text": "Doubles as the default comparator.",
+      "standalone": true
+    },
+    {
+      "line": 41,
+      "text": "single line, no block",
+      "standalone": false
+    }
+  ]
+}

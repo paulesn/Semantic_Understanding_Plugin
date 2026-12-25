@@ -1,0 +1,127 @@
+{
+  "language": "cpp",
+  "blocks": [
+    {
+      "startLine": 11,
+      "endLine": 21,
+      "kind": "TYPE",
+      "summary": "class ParserTest",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "class ParserTest",
+      "symbolName": "ParserTest",
+      "annotations": [],
+      "details": [],
+      "identityKey": "unit_tests.cpp::ParserTest::f4fe89ee272e#0",
+      "bodyHash": "140767d20ed1"
+    },
+    {
+      "startLine": 13,
+      "endLine": 15,
+      "kind": "FUNCTION",
+      "summary": "ParserTest(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "ParserTest()",
+      "symbolName": "ParserTest",
+      "annotations": [],
+      "details": [],
+      "identityKey": "unit_tests.cpp::ParserTest::def74ebf286b#0",
+      "bodyHash": "5af7081edf33"
+    },
+    {
+      "startLine": 23,
+      "endLine": 26,
+      "kind": "FUNCTION",
+      "summary": "Digits form a single token",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "TEST(Lexer, ReadsNumbers)",
+      "symbolName": "ReadsNumbers",
+      "annotations": [],
+      "details": [],
+      "identityKey": "unit_tests.cpp::ReadsNumbers::2b9ad533c712#0",
+      "bodyHash": "35b8b5230772"
+    },
+    {
+      "startLine": 28,
+      "endLine": 35,
+      "kind": "FUNCTION",
+      "summary": "TEST_F(ParserTest, RejectsGarbage)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "TEST_F(ParserTest, RejectsGarbage)",
+      "symbolName": "RejectsGarbage",
+      "annotations": [],
+      "details": [],
+      "identityKey": "unit_tests.cpp::RejectsGarbage::bdc3ee27e06f#0",
+      "bodyHash": "196960542dbd"
+    },
+    {
+      "startLine": 31,
+      "endLine": 33,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (text.empty())",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "unit_tests.cpp::CONTROL_FLOW::6bf9fbdace83#0",
+      "bodyHash": "5b220b333d05"
+    },
+    {
+      "startLine": 37,
+      "endLine": 46,
+      "kind": "FUNCTION",
+      "summary": "TEST_CASE(\"numbers are parsed\", \"[parser]\")",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "TEST_CASE(\"numbers are parsed\", \"[parser]\")",
+      "symbolName": "TEST_CASE",
+      "annotations": [],
+      "details": [],
+      "identityKey": "unit_tests.cpp::TEST_CASE::4c697e8ba542#0",
+      "bodyHash": "952132e8879a"
+    },
+    {
+      "startLine": 39,
+      "endLine": 41,
+      "kind": "CONTROL_FLOW",
+      "summary": "SECTION(\"negative\")",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "unit_tests.cpp::CONTROL_FLOW::06251dbab206#0",
+      "bodyHash": "fd4ade5b7570"
+    },
+    {
+      "startLine": 42,
+      "endLine": 44,
+      "kind": "CONTROL_FLOW",
+      "summary": "SECTION(\"positive\")",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "unit_tests.cpp::CONTROL_FLOW::46b8bca1ee10#0",
+      "bodyHash": "90c01bc55f49"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 32,
+      "kind": "THROW",
+      "label": "throw std::string(\"empty\")"
+    }
+  ],
+  "inlineComments": []
+}

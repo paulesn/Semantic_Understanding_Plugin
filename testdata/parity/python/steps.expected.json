@@ -1,0 +1,270 @@
+{
+  "language": "python",
+  "blocks": [
+    {
+      "startLine": 1,
+      "endLine": 28,
+      "kind": "FUNCTION",
+      "summary": "Import orders from the shop.",
+      "description": "",
+      "explicit": true,
+      "template": "DOCSTRING",
+      "header": "def import_orders(client, db)",
+      "symbolName": "import_orders",
+      "insertionLine": 3,
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.py::import_orders::980ec143e76b#0",
+      "bodyHash": "43920956584e"
+    },
+    {
+      "startLine": 3,
+      "endLine": 9,
+      "kind": "IO",
+      "summary": "Download the open orders",
+      "description": "Only the last week is fetched, older\norders were imported already.",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.py::IO::883d60477a85#0",
+      "bodyHash": "b65533560847"
+    },
+    {
+      "startLine": 7,
+      "endLine": 8,
+      "kind": "LOOP",
+      "summary": "for order in page",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.py::LOOP::6b7bd7ba2cd8#0",
+      "bodyHash": "ddffcb758a37"
+    },
+    {
+      "startLine": 11,
+      "endLine": 18,
+      "kind": "VALIDATION",
+      "summary": "Skip broken orders",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.py::VALIDATION::d2b7abaeae35#0",
+      "bodyHash": "443e7556b411"
+    },
+    {
+      "startLine": 12,
+      "endLine": 16,
+      "kind": "TRANSFORM",
+      "summary": "[… for order in page if …]",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.py::TRANSFORM::dd031d3000b1#0",
+      "bodyHash": "443e7556b411"
+    },
+    {
+      "startLine": 20,
+      "endLine": 28,
+      "kind": "STEP",
+      "summary": "Store everything",
+      "description": "In a single transaction",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.py::STEP::99849a20dc0f#0",
+      "bodyHash": "e3b53fe41e1c"
+    },
+    {
+      "startLine": 22,
+      "endLine": 27,
+      "kind": "RESOURCE",
+      "summary": "with db.transaction()",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [
+        "Manages: db.transaction()"
+      ],
+      "identityKey": "steps.py::RESOURCE::999a059a1199#0",
+      "bodyHash": "e3b53fe41e1c"
+    },
+    {
+      "startLine": 23,
+      "endLine": 27,
+      "kind": "LOOP",
+      "summary": "for order in valid",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.py::LOOP::36d4daee7702#0",
+      "bodyHash": "ebc274a0e536"
+    },
+    {
+      "startLine": 24,
+      "endLine": 27,
+      "kind": "ERROR",
+      "summary": "Report duplicates",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.py::ERROR::e5c0d2ddcf28#0",
+      "bodyHash": "2f94672b32f6"
+    },
+    {
+      "startLine": 25,
+      "endLine": 26,
+      "kind": "CONTROL_FLOW",
+      "summary": "if order.id in db",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.py::CONTROL_FLOW::ed63cfd4ac9f#0",
+      "bodyHash": "2f94672b32f6"
+    },
+    {
+      "startLine": 31,
+      "endLine": 52,
+      "kind": "REGION",
+      "summary": "Formatting",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.py::REGION::29d4198e41d8#0",
+      "bodyHash": "048b29fcf4f0"
+    },
+    {
+      "startLine": 34,
+      "endLine": 38,
+      "kind": "FUNCTION",
+      "summary": "Render a price for the invoice.",
+      "description": "",
+      "explicit": true,
+      "template": "DOCSTRING",
+      "header": "def format_price(cents)",
+      "symbolName": "format_price",
+      "insertionLine": 37,
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.py::format_price::dbd7ae6e52b6#0",
+      "bodyHash": "0df12a044e1b"
+    },
+    {
+      "startLine": 42,
+      "endLine": 50,
+      "kind": "FUNCTION",
+      "summary": "def format_name(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "def format_name(name)",
+      "symbolName": "format_name",
+      "insertionLine": 43,
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.py::format_name::f1c1f3d2c8d1#0",
+      "bodyHash": "284a8401846f"
+    },
+    {
+      "startLine": 46,
+      "endLine": 49,
+      "kind": "REGION",
+      "summary": "Shorten",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.py::REGION::b2e019b67bc0#0",
+      "bodyHash": "8e32e96f1901"
+    },
+    {
+      "startLine": 47,
+      "endLine": 48,
+      "kind": "CONTROL_FLOW",
+      "summary": "if len(name) > limit",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.py::CONTROL_FLOW::aa1274c30e98#0",
+      "bodyHash": "8e32e96f1901"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 38,
+      "kind": "RETURN",
+      "label": "return f\"{cents / 100:.2f} € {marker}\""
+    },
+    {
+      "line": 50,
+      "kind": "RETURN",
+      "label": "return name"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 1,
+      "text": "Import orders from the shop.",
+      "standalone": true
+    },
+    {
+      "line": 4,
+      "text": "Only the last week is fetched, older",
+      "standalone": true
+    },
+    {
+      "line": 6,
+      "text": "paginated",
+      "standalone": false
+    },
+    {
+      "line": 15,
+      "text": "see \"is_valid\"",
+      "standalone": false
+    },
+    {
+      "line": 21,
+      "text": "In a single transaction",
+      "standalone": true
+    },
+    {
+      "line": 33,
+      "text": "---------------------------------",
+      "standalone": true
+    },
+    {
+      "line": 34,
+      "text": "Render a price for the invoice.",
+      "standalone": true
+    },
+    {
+      "line": 35,
+      "text": "---------------------------------",
+      "standalone": true
+    },
+    {
+      "line": 43,
+      "text": ": Kept short for the label printer",
+      "standalone": true
+    }
+  ]
+}

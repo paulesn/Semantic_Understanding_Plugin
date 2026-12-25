@@ -1,0 +1,191 @@
+{
+  "language": "rust",
+  "blocks": [
+    {
+      "startLine": 2,
+      "endLine": 17,
+      "kind": "TYPE",
+      "summary": "mod compact",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "mod compact",
+      "symbolName": "compact",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.rs::compact::fa7d5f6968e5#0",
+      "bodyHash": "ff134ad8758b"
+    },
+    {
+      "startLine": 3,
+      "endLine": 10,
+      "kind": "FUNCTION",
+      "summary": "Sends the report.",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "fn send<T>(client: &Client, report: &Report<T>) -> Result<(), Error> where T: Serialize",
+      "symbolName": "send",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.rs::send::8194b6353273#0",
+      "bodyHash": "b1c95d94df1c"
+    },
+    {
+      "startLine": 6,
+      "endLine": 9,
+      "kind": "CONTROL_FLOW",
+      "summary": "match client.status()",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.rs::CONTROL_FLOW::5b81cc89241b#0",
+      "bodyHash": "51ef18de1e1f"
+    },
+    {
+      "startLine": 12,
+      "endLine": 16,
+      "kind": "FUNCTION",
+      "summary": "A tuple with one element is no parenthesis.",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "fn tuple(value: u8) -> (u8,)",
+      "symbolName": "tuple",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.rs::tuple::83b3de70ff3c#0",
+      "bodyHash": "6488267a0d62"
+    },
+    {
+      "startLine": 19,
+      "endLine": 59,
+      "kind": "TYPE",
+      "summary": "mod wrapped",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "mod wrapped",
+      "symbolName": "wrapped",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.rs::wrapped::df55e3152a5a#0",
+      "bodyHash": "62a5f0141957"
+    },
+    {
+      "startLine": 20,
+      "endLine": 52,
+      "kind": "FUNCTION",
+      "summary": "Sends the report.",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "fn send<T>( client: &Client, report: &Report<T>, ) -> Result<(), Error> where T: Serialize,",
+      "symbolName": "send",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.rs::send::8194b6353273#1",
+      "bodyHash": "b1c95d94df1c"
+    },
+    {
+      "startLine": 28,
+      "endLine": 35,
+      "kind": "TRANSFORM",
+      "summary": "Case does not matter",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.rs::TRANSFORM::5a8d2e28ebd3#0",
+      "bodyHash": "f4ab1dd1d9e3"
+    },
+    {
+      "startLine": 32,
+      "endLine": 34,
+      "kind": "CLOSURE",
+      "summary": "|row| { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.rs::CLOSURE::7a3188adaec8#0",
+      "bodyHash": "41cc1e1f8f43"
+    },
+    {
+      "startLine": 37,
+      "endLine": 51,
+      "kind": "CONTROL_FLOW",
+      "summary": "match client.status()",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.rs::CONTROL_FLOW::5b81cc89241b#1",
+      "bodyHash": "51ef18de1e1f"
+    },
+    {
+      "startLine": 38,
+      "endLine": 46,
+      "kind": "CONTROL_FLOW",
+      "summary": "Status::Ready => ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.rs::CONTROL_FLOW::3902c92c2a01#0",
+      "bodyHash": "a8fe38f19521"
+    },
+    {
+      "startLine": 48,
+      "endLine": 50,
+      "kind": "CONTROL_FLOW",
+      "summary": "Status::Busy(seconds) => ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.rs::CONTROL_FLOW::1e4a7022aae3#0",
+      "bodyHash": "7f39e8e36f60"
+    },
+    {
+      "startLine": 54,
+      "endLine": 58,
+      "kind": "FUNCTION",
+      "summary": "A tuple with one element is no parenthesis.",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "fn tuple(value: u8) -> (u8)",
+      "symbolName": "tuple",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.rs::tuple::83b3de70ff3c#1",
+      "bodyHash": "94d4a953cff5"
+    }
+  ],
+  "exitPoints": [],
+  "inlineComments": [
+    {
+      "line": 0,
+      "text": "`wrapped` is `compact` as rustfmt could have written it, except for a lost tuple.",
+      "standalone": true
+    },
+    {
+      "line": 28,
+      "text": "Case does not matter",
+      "standalone": true
+    },
+    {
+      "line": 35,
+      "text": "already unique",
+      "standalone": false
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "language": "rust",
+  "blocks": [
+    {
+      "startLine": 0,
+      "endLine": 6,
+      "kind": "FUNCTION",
+      "summary": "Parses a duration such as `5s`.",
+      "description": "Returns zero for empty input.",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "pub fn parse(input: &str) -> Duration",
+      "symbolName": "parse",
+      "annotations": [
+        "#[must_use]"
+      ],
+      "details": [],
+      "identityKey": "descriptions.rs::parse::e1f29bc79204#0",
+      "bodyHash": "cdb92d4a7a80"
+    },
+    {
+      "startLine": 8,
+      "endLine": 13,
+      "kind": "FUNCTION",
+      "summary": "Docs may also be a one-line block.",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "const fn none() -> Duration",
+      "symbolName": "none",
+      "annotations": [
+        "#[doc(alias = \"zero\")]"
+      ],
+      "details": [],
+      "identityKey": "descriptions.rs::none::a73e78dd839e#0",
+      "bodyHash": "fa598ae909d5"
+    },
+    {
+      "startLine": 15,
+      "endLine": 16,
+      "kind": "FUNCTION",
+      "summary": "Documented one-liners are cards.",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "pub fn limit() -> u32",
+      "symbolName": "limit",
+      "annotations": [],
+      "details": [],
+      "identityKey": "descriptions.rs::limit::303af2553784#0",
+      "bodyHash": "5d54b1335888"
+    },
+    {
+      "startLine": 21,
+      "endLine": 27,
+      "kind": "FUNCTION",
+      "summary": "Plain comments work too",
+      "description": "and may sit above attributes.",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "fn backoff(attempt: u32) -> u32",
+      "symbolName": "backoff",
+      "annotations": [
+        "#[inline]",
+        "#[must_use]"
+      ],
+      "details": [],
+      "identityKey": "descriptions.rs::backoff::310a3e570f0f#0",
+      "bodyHash": "45f5bd30d70c"
+    },
+    {
+      "startLine": 30,
+      "endLine": 33,
+      "kind": "FUNCTION",
+      "summary": "Doubles the backoff.",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "fn double(attempt: u32) -> u32",
+      "symbolName": "double",
+      "annotations": [],
+      "details": [],
+      "identityKey": "descriptions.rs::double::19dd50aafdf5#0",
+      "bodyHash": "5a09c6776e8c"
+    },
+    {
+      "startLine": 36,
+      "endLine": 38,
+      "kind": "FUNCTION",
+      "summary": "fn halve(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "fn halve(attempt: u32) -> u32",
+      "symbolName": "halve",
+      "annotations": [],
+      "details": [],
+      "identityKey": "descriptions.rs::halve::53de623f2697#0",
+      "bodyHash": "b8e7fe22f502"
+    },
+    {
+      "startLine": 42,
+      "endLine": 65,
+      "kind": "FUNCTION",
+      "summary": "fn run(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "fn run(input: &str) -> u32",
+      "symbolName": "run",
+      "annotations": [],
+      "details": [],
+      "identityKey": "descriptions.rs::run::be2614540710#0",
+      "bodyHash": "8e10d5d92ac3"
+    },
+    {
+      "startLine": 43,
+      "endLine": 49,
+      "kind": "STEP",
+      "summary": "Normalize the input",
+      "description": "Lowercase only, digits are kept.",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "descriptions.rs::STEP::0445f31d750b#0",
+      "bodyHash": "012fe767d972"
+    },
+    {
+      "startLine": 45,
+      "endLine": 48,
+      "kind": "CONTROL_FLOW",
+      "summary": "match input",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "descriptions.rs::CONTROL_FLOW::0b08fa3a3706#0",
+      "bodyHash": "012fe767d972"
+    },
+    {
+      "startLine": 50,
+      "endLine": 54,
+      "kind": "CONTROL_FLOW",
+      "summary": "Statements keep their attribute",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [
+        "#[allow(clippy::needless_return)]"
+      ],
+      "details": [],
+      "identityKey": "descriptions.rs::CONTROL_FLOW::f230772e731e#0",
+      "bodyHash": "c05dc8536c88"
+    },
+    {
+      "startLine": 55,
+      "endLine": 60,
+      "kind": "CONTROL_FLOW",
+      "summary": "Skips the attribute of the statement",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "descriptions.rs::CONTROL_FLOW::86f271985c38#0",
+      "bodyHash": "d064017d53bb"
+    },
+    {
+      "startLine": 61,
+      "endLine": 64,
+      "kind": "CONTROL_FLOW",
+      "summary": "Unusual but legal",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "descriptions.rs::CONTROL_FLOW::fb47a7fc1c0d#0",
+      "bodyHash": "faab6081809b"
+    },
+    {
+      "startLine": 67,
+      "endLine": 75,
+      "kind": "TYPE",
+      "summary": "Limits announced by the server.",
+      "description": "Missing values mean \"unlimited\".",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "pub struct Limits",
+      "symbolName": "Limits",
+      "docLines": [
+        70,
+        72
+      ],
+      "annotations": [
+        "#[derive(Debug, Clone)]",
+        "#[non_exhaustive]"
+      ],
+      "details": [],
+      "identityKey": "descriptions.rs::Limits::b6c507db7933#0",
+      "bodyHash": "a3a70d61968d"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 53,
+      "kind": "RETURN",
+      "label": "return 0"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 1,
+      "text": "TODO(ops): accept minutes",
+      "standalone": true
+    },
+    {
+      "line": 21,
+      "text": "Plain comments work too",
+      "standalone": true
+    },
+    {
+      "line": 22,
+      "text": "and may sit above attributes.",
+      "standalone": true
+    },
+    {
+      "line": 29,
+      "text": "Outranked by the docs below",
+      "standalone": true
+    },
+    {
+      "line": 40,
+      "text": "Detached by a blank line",
+      "standalone": true
+    },
+    {
+      "line": 44,
+      "text": "Lowercase only, digits are kept.",
+      "standalone": true
+    },
+    {
+      "line": 50,
+      "text": "Statements keep their attribute",
+      "standalone": true
+    },
+    {
+      "line": 55,
+      "text": "Skips the attribute of the statement",
+      "standalone": true
+    },
+    {
+      "line": 68,
+      "text": "Kept in sync with the server",
+      "standalone": true
+    },
+    {
+      "line": 74,
+      "text": "requests",
+      "standalone": false
+    }
+  ]
+}

@@ -1,0 +1,260 @@
+{
+  "language": "rust",
+  "blocks": [
+    {
+      "startLine": 0,
+      "endLine": 16,
+      "kind": "FUNCTION",
+      "summary": "Finds the first cell that repeats.",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "fn find_repeat(grid: &Grid) -> Option<Cell>",
+      "symbolName": "find_repeat",
+      "annotations": [],
+      "details": [],
+      "identityKey": "loops_closures.rs::find_repeat::74d9f8f70d17#0",
+      "bodyHash": "d0d9b576e566"
+    },
+    {
+      "startLine": 3,
+      "endLine": 14,
+      "kind": "LOOP",
+      "summary": "'rows: for (index, (label, row)) in grid.labelled_rows(Order::RowMaj",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "loops_closures.rs::LOOP::61a1da4da1e3#0",
+      "bodyHash": "0536c08a9dc0"
+    },
+    {
+      "startLine": 4,
+      "endLine": 12,
+      "kind": "LOOP",
+      "summary": "Blank cells end the row",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "loops_closures.rs::LOOP::dd2c108ff7b1#0",
+      "bodyHash": "0a935e6e8b7e"
+    },
+    {
+      "startLine": 6,
+      "endLine": 8,
+      "kind": "CONTROL_FLOW",
+      "summary": "if cell.is_blank()",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "loops_closures.rs::CONTROL_FLOW::e5d4af4a25c9#0",
+      "bodyHash": "eb28fc6395d9"
+    },
+    {
+      "startLine": 9,
+      "endLine": 11,
+      "kind": "CONTROL_FLOW",
+      "summary": "if !seen.insert(cell.id)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "loops_closures.rs::CONTROL_FLOW::8e0b8ccbe607#0",
+      "bodyHash": "e8f220db180e"
+    },
+    {
+      "startLine": 18,
+      "endLine": 36,
+      "kind": "FUNCTION",
+      "summary": "fn drain(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "fn drain(queue: &mut Queue) -> usize",
+      "symbolName": "drain",
+      "annotations": [],
+      "details": [],
+      "identityKey": "loops_closures.rs::drain::21520b04e4cb#0",
+      "bodyHash": "6212ff005ab8"
+    },
+    {
+      "startLine": 20,
+      "endLine": 22,
+      "kind": "LOOP",
+      "summary": "while let Some(job) = queue.pop()",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "loops_closures.rs::LOOP::2ea20750b669#0",
+      "bodyHash": "8e8f9a0fd99e"
+    },
+    {
+      "startLine": 24,
+      "endLine": 26,
+      "kind": "LOOP",
+      "summary": "'idle: while handled < queue.expected()",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "loops_closures.rs::LOOP::9c5f79f13c6f#0",
+      "bodyHash": "09e8e5fadb43"
+    },
+    {
+      "startLine": 28,
+      "endLine": 34,
+      "kind": "LOOP",
+      "summary": "Wait for stragglers",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "loops_closures.rs::LOOP::d038428e05c4#0",
+      "bodyHash": "da49a386bbcf"
+    },
+    {
+      "startLine": 30,
+      "endLine": 33,
+      "kind": "CONTROL_FLOW",
+      "summary": "match queue.poll()",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "loops_closures.rs::CONTROL_FLOW::4b23eb92e7c6#0",
+      "bodyHash": "9fa3a4460d7a"
+    },
+    {
+      "startLine": 38,
+      "endLine": 64,
+      "kind": "FUNCTION",
+      "summary": "fn install(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "fn install(registry: &mut Registry, prefix: String)",
+      "symbolName": "install",
+      "annotations": [],
+      "details": [],
+      "identityKey": "loops_closures.rs::install::a6dd143ba0e6#0",
+      "bodyHash": "464da86e5631"
+    },
+    {
+      "startLine": 39,
+      "endLine": 42,
+      "kind": "CLOSURE",
+      "summary": "move |event: &Event| -> bool { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "loops_closures.rs::CLOSURE::dc7f85301397#0",
+      "bodyHash": "10696858c612"
+    },
+    {
+      "startLine": 47,
+      "endLine": 52,
+      "kind": "CLOSURE",
+      "summary": "Compare by priority first",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "loops_closures.rs::CLOSURE::b27ca069f2ef#0",
+      "bodyHash": "932247e8a271"
+    },
+    {
+      "startLine": 56,
+      "endLine": 58,
+      "kind": "CLOSURE",
+      "summary": "|slot| unsafe { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "loops_closures.rs::CLOSURE::8bd1b5fda6b2#0",
+      "bodyHash": "377f7f27ed72"
+    },
+    {
+      "startLine": 60,
+      "endLine": 63,
+      "kind": "CONTROL_FLOW",
+      "summary": "match left",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "loops_closures.rs::CONTROL_FLOW::6aaac9bdf4cb#0",
+      "bodyHash": "6ef964181f6f"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 7,
+      "kind": "CONTINUE",
+      "label": "continue 'rows"
+    },
+    {
+      "line": 10,
+      "kind": "RETURN",
+      "label": "return Some(*cell)"
+    },
+    {
+      "line": 13,
+      "kind": "BREAK",
+      "label": "break 'rows"
+    },
+    {
+      "line": 25,
+      "kind": "BREAK",
+      "label": "break 'idle"
+    },
+    {
+      "line": 31,
+      "kind": "BREAK",
+      "label": "break job.run()"
+    },
+    {
+      "line": 32,
+      "kind": "CONTINUE",
+      "label": "continue"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 4,
+      "text": "Blank cells end the row",
+      "standalone": true
+    },
+    {
+      "line": 28,
+      "text": "Wait for stragglers",
+      "standalone": true
+    },
+    {
+      "line": 47,
+      "text": "Compare by priority first",
+      "standalone": true
+    },
+    {
+      "line": 49,
+      "text": "Higher priority wins",
+      "standalone": true
+    }
+  ]
+}

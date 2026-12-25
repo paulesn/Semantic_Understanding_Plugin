@@ -1,0 +1,309 @@
+{
+  "language": "kotlin",
+  "blocks": [
+    {
+      "startLine": 3,
+      "endLine": 5,
+      "kind": "FUNCTION",
+      "summary": "fun undescribed(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun undescribed(value: Int): Int",
+      "symbolName": "undescribed",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.kt::undescribed::0fcba435e762#0",
+      "bodyHash": "4ef2edb40635"
+    },
+    {
+      "startLine": 7,
+      "endLine": 11,
+      "kind": "FUNCTION",
+      "summary": "Doubles a value",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun doubled(value: Int): Int",
+      "symbolName": "doubled",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.kt::doubled::f9a43f195c53#0",
+      "bodyHash": "84743e762ebd"
+    },
+    {
+      "startLine": 13,
+      "endLine": 21,
+      "kind": "FUNCTION",
+      "summary": "Halves a value",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun halved(value: Int): Int",
+      "symbolName": "halved",
+      "annotations": [
+        "@Deprecated(\"Divide\")"
+      ],
+      "details": [],
+      "identityKey": "directives.kt::halved::9d1a78075b5c#0",
+      "bodyHash": "c9e74250862e"
+    },
+    {
+      "startLine": 27,
+      "endLine": 29,
+      "kind": "FUNCTION",
+      "summary": "fun negated(...)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "header": "fun negated(value: Int): Int",
+      "symbolName": "negated",
+      "annotations": [],
+      "details": [
+        "Parameter value: Value to negate"
+      ],
+      "identityKey": "directives.kt::negated::43bb80d21b3e#0",
+      "bodyHash": "a57e6f1c200a"
+    },
+    {
+      "startLine": 32,
+      "endLine": 35,
+      "kind": "FUNCTION",
+      "summary": "fun squared(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun squared(value: Int): Int",
+      "symbolName": "squared",
+      "annotations": [
+        "@Deprecated(\"Multiply\")"
+      ],
+      "details": [],
+      "identityKey": "directives.kt::squared::905fcd15de5d#0",
+      "bodyHash": "4553ace2bc76"
+    },
+    {
+      "startLine": 37,
+      "endLine": 41,
+      "kind": "TYPE",
+      "summary": "Sorted by hand",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "class Table",
+      "symbolName": "Table",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.kt::Table::a89868958eab#0",
+      "bodyHash": "342b4a4128ed"
+    },
+    {
+      "startLine": 44,
+      "endLine": 46,
+      "kind": "TYPE",
+      "summary": "class Row",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "class Row",
+      "symbolName": "Row",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.kt::Row::f39a099df651#0",
+      "bodyHash": "d5a4fff9cc7e"
+    },
+    {
+      "startLine": 49,
+      "endLine": 51,
+      "kind": "TYPE",
+      "summary": "class Matrix",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "class Matrix",
+      "symbolName": "Matrix",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.kt::Matrix::81ec07c4e8f2#0",
+      "bodyHash": "92b52e9a5bdc"
+    },
+    {
+      "startLine": 55,
+      "endLine": 58,
+      "kind": "FUNCTION",
+      "summary": "Fills the cells",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun fill(cells: IntArray)",
+      "symbolName": "fill",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.kt::fill::1e177075cfff#0",
+      "bodyHash": "55571ab0d5b8"
+    },
+    {
+      "startLine": 61,
+      "endLine": 92,
+      "kind": "FUNCTION",
+      "summary": "fun statements(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun statements(values: MutableList<Int>)",
+      "symbolName": "statements",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.kt::statements::0eed2b94db09#0",
+      "bodyHash": "a7587a5cb22c"
+    },
+    {
+      "startLine": 63,
+      "endLine": 65,
+      "kind": "LOOP",
+      "summary": "for (i in 0..2)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.kt::LOOP::9e1a197c42b5#0",
+      "bodyHash": "45c74cd37497"
+    },
+    {
+      "startLine": 67,
+      "endLine": 71,
+      "kind": "LOOP",
+      "summary": "Removes them again",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.kt::LOOP::fc0a64f8f56d#0",
+      "bodyHash": "6cdc125abdce"
+    },
+    {
+      "startLine": 75,
+      "endLine": 77,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (values.size > 0)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.kt::CONTROL_FLOW::257ed71dbe72#0",
+      "bodyHash": "bb3385657e33"
+    },
+    {
+      "startLine": 79,
+      "endLine": 84,
+      "kind": "STEP",
+      "summary": "Check the result",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.kt::STEP::6e72b6df58d8#0",
+      "bodyHash": "605c283f2caa"
+    },
+    {
+      "startLine": 81,
+      "endLine": 83,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (values.size == 0)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.kt::CONTROL_FLOW::e53400cfc646#0",
+      "bodyHash": "605c283f2caa"
+    },
+    {
+      "startLine": 86,
+      "endLine": 91,
+      "kind": "ERROR",
+      "summary": "try / catch",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [
+        "Catches: IllegalStateException"
+      ],
+      "identityKey": "directives.kt::ERROR::0025f8739282#0",
+      "bodyHash": "897ad55df5dc"
+    },
+    {
+      "startLine": 88,
+      "endLine": 91,
+      "kind": "ERROR",
+      "summary": "catch (e: IllegalStateException)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 89,
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.kt::ERROR::84a951c06c39#0",
+      "bodyHash": "e9c91b98a1ac"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 4,
+      "kind": "RETURN",
+      "label": "return value"
+    },
+    {
+      "line": 10,
+      "kind": "RETURN",
+      "label": "return 2 * value"
+    },
+    {
+      "line": 20,
+      "kind": "RETURN",
+      "label": "return value / 2"
+    },
+    {
+      "line": 28,
+      "kind": "RETURN",
+      "label": "return -value"
+    },
+    {
+      "line": 34,
+      "kind": "RETURN",
+      "label": "return value * value"
+    },
+    {
+      "line": 82,
+      "kind": "RETURN",
+      "label": "return"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 37,
+      "text": "Sorted by hand",
+      "standalone": true
+    },
+    {
+      "line": 55,
+      "text": "Fills the cells",
+      "standalone": true
+    },
+    {
+      "line": 67,
+      "text": "Removes them again",
+      "standalone": true
+    },
+    {
+      "line": 73,
+      "text": "----------------------------",
+      "standalone": true
+    }
+  ]
+}

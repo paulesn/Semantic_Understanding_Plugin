@@ -1,0 +1,175 @@
+{
+  "language": "python",
+  "blocks": [
+    {
+      "startLine": 0,
+      "endLine": 4,
+      "kind": "FUNCTION",
+      "summary": "def copy(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "def copy(source, target)",
+      "symbolName": "copy",
+      "insertionLine": 1,
+      "annotations": [],
+      "details": [],
+      "identityKey": "resources.py::copy::30ce03b42273#0",
+      "bodyHash": "9bd8b294570d"
+    },
+    {
+      "startLine": 1,
+      "endLine": 4,
+      "kind": "RESOURCE",
+      "summary": "Both files are closed even if copying fails",
+      "description": "",
+      "explicit": true,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [
+        "Manages: reader, writer"
+      ],
+      "identityKey": "resources.py::RESOURCE::d617b213b951#0",
+      "bodyHash": "b7ac307f545c"
+    },
+    {
+      "startLine": 3,
+      "endLine": 4,
+      "kind": "LOOP",
+      "summary": "while chunk := reader.read(4096)",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "resources.py::LOOP::a669c4fb57e2#0",
+      "bodyHash": "1f1d066819fc"
+    },
+    {
+      "startLine": 7,
+      "endLine": 19,
+      "kind": "FUNCTION",
+      "summary": "def snapshot(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "def snapshot(db, path)",
+      "symbolName": "snapshot",
+      "insertionLine": 8,
+      "annotations": [],
+      "details": [],
+      "identityKey": "resources.py::snapshot::c812b45f3199#0",
+      "bodyHash": "3538dc7c2237"
+    },
+    {
+      "startLine": 8,
+      "endLine": 9,
+      "kind": "RESOURCE",
+      "summary": "with lock",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [
+        "Manages: lock"
+      ],
+      "identityKey": "resources.py::RESOURCE::c77ab959eead#0",
+      "bodyHash": "97a8def39ec0"
+    },
+    {
+      "startLine": 11,
+      "endLine": 17,
+      "kind": "RESOURCE",
+      "summary": "with tempfile.TemporaryDirectory() as directory, db.transaction()",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [
+        "Manages: directory, (cursor, savepoint), suppress(FileNotFoundError)"
+      ],
+      "identityKey": "resources.py::RESOURCE::73bd237216be#0",
+      "bodyHash": "0fa2a53e2406"
+    },
+    {
+      "startLine": 22,
+      "endLine": 26,
+      "kind": "FUNCTION",
+      "summary": "async def download(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "async def download(url)",
+      "symbolName": "download",
+      "insertionLine": 23,
+      "annotations": [],
+      "details": [],
+      "identityKey": "resources.py::download::64aaa65494d2#0",
+      "bodyHash": "9eb73b20ec69"
+    },
+    {
+      "startLine": 23,
+      "endLine": 26,
+      "kind": "RESOURCE",
+      "summary": "async with aiohttp.ClientSession(timeout=TIMEOUT) as session",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [
+        "Manages: session"
+      ],
+      "identityKey": "resources.py::RESOURCE::47a2c783da51#0",
+      "bodyHash": "337e7df29a61"
+    },
+    {
+      "startLine": 24,
+      "endLine": 26,
+      "kind": "RESOURCE",
+      "summary": "Retries happen in the session",
+      "description": "",
+      "explicit": true,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [
+        "Manages: response, limiter"
+      ],
+      "identityKey": "resources.py::RESOURCE::65b4e9f3ec93#0",
+      "bodyHash": "f2498e5afbb9"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 23,
+      "kind": "AWAIT",
+      "label": "async with aiohttp.ClientSession(timeout=TIMEOUT) as session"
+    },
+    {
+      "line": 25,
+      "kind": "AWAIT",
+      "label": "async with session.get(url) as response, limiter"
+    },
+    {
+      "line": 26,
+      "kind": "RETURN",
+      "label": "return await response.read()"
+    },
+    {
+      "line": 26,
+      "kind": "AWAIT",
+      "label": "await response.read()"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 1,
+      "text": "Both files are closed even if copying fails",
+      "standalone": true
+    },
+    {
+      "line": 24,
+      "text": "Retries happen in the session",
+      "standalone": true
+    }
+  ]
+}

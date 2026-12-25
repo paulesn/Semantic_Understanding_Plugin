@@ -1,0 +1,300 @@
+{
+  "language": "cpp",
+  "blocks": [
+    {
+      "startLine": 6,
+      "endLine": 82,
+      "kind": "TYPE",
+      "summary": "namespace geo",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "namespace geo",
+      "symbolName": "geo",
+      "annotations": [],
+      "details": [],
+      "identityKey": "functions.cpp::geo::aa293efc6e74#0",
+      "bodyHash": "df3bed45c942"
+    },
+    {
+      "startLine": 8,
+      "endLine": 13,
+      "kind": "TYPE",
+      "summary": "struct Point",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "struct Point",
+      "symbolName": "Point",
+      "annotations": [],
+      "details": [],
+      "identityKey": "functions.cpp::Point::e368b95d8219#0",
+      "bodyHash": "c10a8c0e8ad8"
+    },
+    {
+      "startLine": 15,
+      "endLine": 33,
+      "kind": "TYPE",
+      "summary": "class Polygon",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "class Polygon",
+      "symbolName": "Polygon",
+      "annotations": [],
+      "details": [],
+      "identityKey": "functions.cpp::Polygon::5bd1b712d1d2#0",
+      "bodyHash": "e4aa839f5a8b"
+    },
+    {
+      "startLine": 21,
+      "endLine": 24,
+      "kind": "FUNCTION",
+      "summary": "operator()(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "double operator()(std::size_t index) const",
+      "symbolName": "operator()",
+      "annotations": [],
+      "details": [],
+      "identityKey": "functions.cpp::operator()::c9f705dc94b8#0",
+      "bodyHash": "3512114ec31b"
+    },
+    {
+      "startLine": 25,
+      "endLine": 27,
+      "kind": "FUNCTION",
+      "summary": "operator bool(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "explicit operator bool() const",
+      "symbolName": "operator bool",
+      "annotations": [],
+      "details": [],
+      "identityKey": "functions.cpp::operator bool::ccd6a6c9b5f1#0",
+      "bodyHash": "f31e156c4bcc"
+    },
+    {
+      "startLine": 35,
+      "endLine": 39,
+      "kind": "FUNCTION",
+      "summary": "Polygon::Polygon(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "Polygon::Polygon(std::vector<Point> points)",
+      "symbolName": "Polygon",
+      "annotations": [],
+      "details": [],
+      "identityKey": "functions.cpp::Polygon::a3721bbfbf0b#0",
+      "bodyHash": "775971e49c84"
+    },
+    {
+      "startLine": 41,
+      "endLine": 43,
+      "kind": "FUNCTION",
+      "summary": "Polygon::~Polygon(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "Polygon::~Polygon()",
+      "symbolName": "~Polygon",
+      "annotations": [],
+      "details": [],
+      "identityKey": "functions.cpp::~Polygon::844c919a2d3b#0",
+      "bodyHash": "cede9b5435dc"
+    },
+    {
+      "startLine": 45,
+      "endLine": 51,
+      "kind": "FUNCTION",
+      "summary": "Uses the shoelace formula",
+      "description": "and therefore requires a simple polygon.",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "double Polygon::area() const noexcept",
+      "symbolName": "area",
+      "annotations": [
+        "[[nodiscard]]",
+        "[[gnu::pure]]"
+      ],
+      "details": [],
+      "identityKey": "functions.cpp::area::b0d60a0c887c#0",
+      "bodyHash": "86fa61c45190"
+    },
+    {
+      "startLine": 53,
+      "endLine": 56,
+      "kind": "FUNCTION",
+      "summary": "Polygon::operator+=(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "Polygon& Polygon::operator+=(const Point& point)",
+      "symbolName": "operator+=",
+      "annotations": [],
+      "details": [],
+      "identityKey": "functions.cpp::operator+=::fae1a2e8e0c7#0",
+      "bodyHash": "a465c7efcd2f"
+    },
+    {
+      "startLine": 58,
+      "endLine": 65,
+      "kind": "FUNCTION",
+      "summary": "Polygon::parse(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "auto Polygon::parse(const std::string& text, char separator) -> std::unique_ptr<Polygon>",
+      "symbolName": "parse",
+      "annotations": [],
+      "details": [
+        "Catches: std::invalid_argument"
+      ],
+      "identityKey": "functions.cpp::parse::fa07216c7cd0#0",
+      "bodyHash": "49070c049147"
+    },
+    {
+      "startLine": 63,
+      "endLine": 65,
+      "kind": "ERROR",
+      "summary": "catch (const std::invalid_argument&)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 64,
+      "annotations": [],
+      "details": [],
+      "identityKey": "functions.cpp::ERROR::0ae80a4e0055#0",
+      "bodyHash": "b9a7a3558ddc"
+    },
+    {
+      "startLine": 67,
+      "endLine": 70,
+      "kind": "FUNCTION",
+      "summary": "group_by_name(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "static std::map<std::string, std::vector<Point>> group_by_name(const std::vector<Point>& points)",
+      "symbolName": "group_by_name",
+      "annotations": [],
+      "details": [],
+      "identityKey": "functions.cpp::group_by_name::5f263ffdf679#0",
+      "bodyHash": "10a442ec5205"
+    },
+    {
+      "startLine": 72,
+      "endLine": 75,
+      "kind": "FUNCTION",
+      "summary": "select_metric(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "double (*select_metric(bool precise))(const Polygon&)",
+      "symbolName": "select_metric",
+      "annotations": [],
+      "details": [],
+      "identityKey": "functions.cpp::select_metric::2f4bae9c83ca#0",
+      "bodyHash": "925c70bf1162"
+    },
+    {
+      "startLine": 77,
+      "endLine": 80,
+      "kind": "FUNCTION",
+      "summary": "legacy_area(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "inline double legacy_area(const Polygon& polygon)",
+      "symbolName": "legacy_area",
+      "annotations": [
+        "[[deprecated(\"use Polygon::area\")]]"
+      ],
+      "details": [],
+      "identityKey": "functions.cpp::legacy_area::0815d1f63d54#0",
+      "bodyHash": "b60a42a6a3ad"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 22,
+      "kind": "RETURN",
+      "label": "return points_[index].x + points_[index].y"
+    },
+    {
+      "line": 26,
+      "kind": "RETURN",
+      "label": "return !points_.empty()"
+    },
+    {
+      "line": 38,
+      "kind": "THROW",
+      "label": "throw std::invalid_argument(\"too few points\")"
+    },
+    {
+      "line": 50,
+      "kind": "RETURN",
+      "label": "return sum / 2"
+    },
+    {
+      "line": 55,
+      "kind": "RETURN",
+      "label": "return *this"
+    },
+    {
+      "line": 62,
+      "kind": "RETURN",
+      "label": "return std::make_unique<Polygon>(std::vector<Point>(text.si…"
+    },
+    {
+      "line": 64,
+      "kind": "RETURN",
+      "label": "return nullptr"
+    },
+    {
+      "line": 69,
+      "kind": "RETURN",
+      "label": "return {{\"all\", points}}"
+    },
+    {
+      "line": 74,
+      "kind": "RETURN",
+      "label": "return [](const Polygon& polygon) { return polygon.area(); }"
+    },
+    {
+      "line": 74,
+      "kind": "RETURN",
+      "label": "return polygon.area()"
+    },
+    {
+      "line": 79,
+      "kind": "RETURN",
+      "label": "return polygon.area()"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 45,
+      "text": "Uses the shoelace formula",
+      "standalone": true
+    },
+    {
+      "line": 46,
+      "text": "and therefore requires a simple polygon.",
+      "standalone": true
+    },
+    {
+      "line": 59,
+      "text": "comma separated",
+      "standalone": false
+    },
+    {
+      "line": 82,
+      "text": "namespace geo",
+      "standalone": false
+    }
+  ]
+}

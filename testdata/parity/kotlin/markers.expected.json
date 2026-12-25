@@ -1,0 +1,142 @@
+{
+  "language": "kotlin",
+  "blocks": [
+    {
+      "startLine": 2,
+      "endLine": 27,
+      "kind": "REGION",
+      "summary": "Parsing",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "markers.kt::REGION::3bdead763923#0",
+      "bodyHash": "badd926f7c5e"
+    },
+    {
+      "startLine": 4,
+      "endLine": 25,
+      "kind": "FUNCTION",
+      "summary": "Parses a raw order line.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun parse(line: String): Order",
+      "symbolName": "parse",
+      "annotations": [],
+      "details": [],
+      "identityKey": "markers.kt::parse::66536bb71726#0",
+      "bodyHash": "badd926f7c5e"
+    },
+    {
+      "startLine": 6,
+      "endLine": 13,
+      "kind": "VALIDATION",
+      "summary": "Reject malformed input",
+      "description": "Every line has exactly three fields.\nFields may be blank.",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "markers.kt::VALIDATION::79ec9d1f49c0#0",
+      "bodyHash": "8bcef867a907"
+    },
+    {
+      "startLine": 10,
+      "endLine": 12,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (fields.size != 3)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "markers.kt::CONTROL_FLOW::9d5060348341#0",
+      "bodyHash": "aa4af063b55e"
+    },
+    {
+      "startLine": 15,
+      "endLine": 23,
+      "kind": "STEP",
+      "summary": "Build the order",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "markers.kt::STEP::fb4715a88df3#0",
+      "bodyHash": "be9955629e75"
+    },
+    {
+      "startLine": 16,
+      "endLine": 22,
+      "kind": "DSL",
+      "summary": "Order(fields[0]).apply { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "markers.kt::DSL::c8f7daef39cd#0",
+      "bodyHash": "be9955629e75"
+    },
+    {
+      "startLine": 17,
+      "endLine": 20,
+      "kind": "TRANSFORM",
+      "summary": "Normalise names",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "markers.kt::TRANSFORM::ded62f906604#0",
+      "bodyHash": "3c60310956a6"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 11,
+      "kind": "THROW",
+      "label": "throw IllegalArgumentException(\"Expected 3 fields: $line\")"
+    },
+    {
+      "line": 24,
+      "kind": "RETURN",
+      "label": "return order"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 7,
+      "text": "Every line has exactly three fields.",
+      "standalone": true
+    },
+    {
+      "line": 8,
+      "text": "Fields may be blank.",
+      "standalone": true
+    },
+    {
+      "line": 9,
+      "text": "semicolon separated",
+      "standalone": false
+    },
+    {
+      "line": 29,
+      "text": "the double slash is part of the URL",
+      "standalone": false
+    },
+    {
+      "line": 30,
+      "text": "a character literal",
+      "standalone": false
+    },
+    {
+      "line": 31,
+      "text": "after a block comment",
+      "standalone": false
+    }
+  ]
+}

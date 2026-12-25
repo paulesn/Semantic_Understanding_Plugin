@@ -1,0 +1,351 @@
+{
+  "language": "kotlin",
+  "blocks": [
+    {
+      "startLine": 2,
+      "endLine": 65,
+      "kind": "TYPE",
+      "summary": "class SyncViewModel",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "class SyncViewModel(private val api: Api, private val ioDispatcher: CoroutineDispatcher) : ViewModel()",
+      "symbolName": "SyncViewModel",
+      "annotations": [],
+      "details": [],
+      "identityKey": "coroutines.kt::SyncViewModel::bf58b7784c82#0",
+      "bodyHash": "35b7c1ca5e77"
+    },
+    {
+      "startLine": 7,
+      "endLine": 11,
+      "kind": "FUNCTION",
+      "summary": "Loads the profile without blocking the UI.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "suspend fun loadProfile(id: String): Profile",
+      "symbolName": "loadProfile",
+      "annotations": [
+        "Dispatchers.IO"
+      ],
+      "details": [],
+      "identityKey": "coroutines.kt::loadProfile::aff5bd6e3e4b#0",
+      "bodyHash": "18c84804ff09"
+    },
+    {
+      "startLine": 13,
+      "endLine": 33,
+      "kind": "FUNCTION",
+      "summary": "fun refresh(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun refresh()",
+      "symbolName": "refresh",
+      "annotations": [],
+      "details": [],
+      "identityKey": "coroutines.kt::refresh::88d53782d835#0",
+      "bodyHash": "bf2e5b641caa"
+    },
+    {
+      "startLine": 14,
+      "endLine": 22,
+      "kind": "ASYNC",
+      "summary": "Refresh in the background.",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [
+        "viewModelScope",
+        "Dispatchers.Default"
+      ],
+      "details": [],
+      "identityKey": "coroutines.kt::ASYNC::8880b0f0ea13#0",
+      "bodyHash": "a6d8b2b36379"
+    },
+    {
+      "startLine": 17,
+      "endLine": 20,
+      "kind": "ASYNC",
+      "summary": "async(ioDispatcher) { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [
+        "ioDispatcher"
+      ],
+      "details": [],
+      "identityKey": "coroutines.kt::ASYNC::41855e43f0ad#0",
+      "bodyHash": "3c394a9d6893"
+    },
+    {
+      "startLine": 24,
+      "endLine": 28,
+      "kind": "ASYNC",
+      "summary": "GlobalScope.launch { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [
+        "GlobalScope"
+      ],
+      "details": [],
+      "identityKey": "coroutines.kt::ASYNC::489c28cb3c2b#0",
+      "bodyHash": "1bb8bbc07e5d"
+    },
+    {
+      "startLine": 25,
+      "endLine": 27,
+      "kind": "IO",
+      "summary": "withContext(ioDispatcher) { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [
+        "ioDispatcher"
+      ],
+      "details": [],
+      "identityKey": "coroutines.kt::IO::3ab8efae3972#0",
+      "bodyHash": "9ca4c82fa8b0"
+    },
+    {
+      "startLine": 30,
+      "endLine": 32,
+      "kind": "ASYNC",
+      "summary": "CoroutineScope(...).launch(start = CoroutineStart.LAZY) { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [
+        "CoroutineScope",
+        "Dispatchers.Main"
+      ],
+      "details": [],
+      "identityKey": "coroutines.kt::ASYNC::ab00e0ac020c#0",
+      "bodyHash": "a98b2496400a"
+    },
+    {
+      "startLine": 35,
+      "endLine": 41,
+      "kind": "FUNCTION",
+      "summary": "fun loadAll(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "suspend fun loadAll(ids: List<String>)",
+      "symbolName": "loadAll",
+      "annotations": [],
+      "details": [],
+      "identityKey": "coroutines.kt::loadAll::ff6d85ee8872#0",
+      "bodyHash": "dbb483837af3"
+    },
+    {
+      "startLine": 37,
+      "endLine": 39,
+      "kind": "CLOSURE",
+      "summary": "map { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "coroutines.kt::CLOSURE::83d8b96db458#0",
+      "bodyHash": "7924757c3f3a"
+    },
+    {
+      "startLine": 43,
+      "endLine": 49,
+      "kind": "FUNCTION",
+      "summary": "fun ticks(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun ticks(): Flow<Int>",
+      "symbolName": "ticks",
+      "annotations": [],
+      "details": [],
+      "identityKey": "coroutines.kt::ticks::6aebf521b9e8#0",
+      "bodyHash": "4ff45b933954"
+    },
+    {
+      "startLine": 45,
+      "endLine": 48,
+      "kind": "LOOP",
+      "summary": "while (true)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "coroutines.kt::LOOP::161faf3d5593#0",
+      "bodyHash": "d4652553bd47"
+    },
+    {
+      "startLine": 51,
+      "endLine": 57,
+      "kind": "FUNCTION",
+      "summary": "fun events(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun events(): Flow<Event>",
+      "symbolName": "events",
+      "annotations": [],
+      "details": [],
+      "identityKey": "coroutines.kt::events::ec80d786293b#0",
+      "bodyHash": "039aa8e75215"
+    },
+    {
+      "startLine": 52,
+      "endLine": 56,
+      "kind": "ASYNC",
+      "summary": "callbackFlow { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "coroutines.kt::ASYNC::6d02afecd16e#0",
+      "bodyHash": "2d4d650e31d8"
+    },
+    {
+      "startLine": 59,
+      "endLine": 64,
+      "kind": "FUNCTION",
+      "summary": "fun publish(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "suspend fun publish(event: Event)",
+      "symbolName": "publish",
+      "annotations": [],
+      "details": [],
+      "identityKey": "coroutines.kt::publish::01c2347126db#0",
+      "bodyHash": "6567542da9dc"
+    },
+    {
+      "startLine": 61,
+      "endLine": 63,
+      "kind": "ASYNC",
+      "summary": "withTimeoutOrNull(5_000) { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "coroutines.kt::ASYNC::73823a4193d6#0",
+      "bodyHash": "22fd0205ec40"
+    },
+    {
+      "startLine": 67,
+      "endLine": 73,
+      "kind": "DSL",
+      "summary": "sequence { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "coroutines.kt::DSL::7658213e76e1#0",
+      "bodyHash": "378bf3e445e9"
+    },
+    {
+      "startLine": 69,
+      "endLine": 72,
+      "kind": "LOOP",
+      "summary": "while (true)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "coroutines.kt::LOOP::161faf3d5593#1",
+      "bodyHash": "620fdb46369e"
+    },
+    {
+      "startLine": 75,
+      "endLine": 78,
+      "kind": "FUNCTION",
+      "summary": "fun main(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun main()",
+      "symbolName": "main",
+      "annotations": [],
+      "details": [],
+      "identityKey": "coroutines.kt::main::7964cdac6276#0",
+      "bodyHash": "38c4443e1b95"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 10,
+      "kind": "THROW",
+      "label": "?: error(\"Empty body for $id\")"
+    },
+    {
+      "line": 18,
+      "kind": "AWAIT",
+      "label": "delay(100)"
+    },
+    {
+      "line": 21,
+      "kind": "AWAIT",
+      "label": "user.await()"
+    },
+    {
+      "line": 21,
+      "kind": "AWAIT",
+      "label": "orders.await()"
+    },
+    {
+      "line": 40,
+      "kind": "AWAIT",
+      "label": "awaitAll()"
+    },
+    {
+      "line": 46,
+      "kind": "YIELD",
+      "label": "emit(tick++)"
+    },
+    {
+      "line": 47,
+      "kind": "AWAIT",
+      "label": "delay(1_000)"
+    },
+    {
+      "line": 52,
+      "kind": "RETURN",
+      "label": "return callbackFlow { val listener = api.listen { event ->…"
+    },
+    {
+      "line": 54,
+      "kind": "YIELD",
+      "label": "send(Event.Connected)"
+    },
+    {
+      "line": 63,
+      "kind": "THROW",
+      "label": "?: throw TimeoutException(\"push\")"
+    },
+    {
+      "line": 70,
+      "kind": "YIELD",
+      "label": "yield(pair.first)"
+    },
+    {
+      "line": 76,
+      "kind": "AWAIT",
+      "label": "awaitAll(launchServer(), launchClient())"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 14,
+      "text": "Refresh in the background.",
+      "standalone": true
+    }
+  ]
+}

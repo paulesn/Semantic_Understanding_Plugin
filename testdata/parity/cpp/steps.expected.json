@@ -1,0 +1,182 @@
+{
+  "language": "cpp",
+  "blocks": [
+    {
+      "startLine": 5,
+      "endLine": 9,
+      "kind": "REGION",
+      "summary": "Parsing helpers",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.cpp::REGION::13587c544008#0",
+      "bodyHash": "4ac5c5807d85"
+    },
+    {
+      "startLine": 6,
+      "endLine": 8,
+      "kind": "FUNCTION",
+      "summary": "unescape(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "char unescape(char symbol)",
+      "symbolName": "unescape",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.cpp::unescape::c798da81821b#0",
+      "bodyHash": "4ac5c5807d85"
+    },
+    {
+      "startLine": 11,
+      "endLine": 37,
+      "kind": "FUNCTION",
+      "summary": "render(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "std::string render(const std::vector<std::string>& cells)",
+      "symbolName": "render",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.cpp::render::2417e184ee1e#0",
+      "bodyHash": "71895ef77a74"
+    },
+    {
+      "startLine": 12,
+      "endLine": 17,
+      "kind": "VALIDATION",
+      "summary": "Reject oversized tables",
+      "description": "The limit keeps rendering time bounded.",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.cpp::VALIDATION::10cc321aeadd#0",
+      "bodyHash": "ad59b653777f"
+    },
+    {
+      "startLine": 14,
+      "endLine": 16,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (cells.size() > 1'000'000)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.cpp::CONTROL_FLOW::507d9d04afff#0",
+      "bodyHash": "ad59b653777f"
+    },
+    {
+      "startLine": 19,
+      "endLine": 32,
+      "kind": "TRANSFORM",
+      "summary": "Join the cells",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.cpp::TRANSFORM::35bff8393d59#0",
+      "bodyHash": "0a722ffa5f63"
+    },
+    {
+      "startLine": 21,
+      "endLine": 27,
+      "kind": "LOOP",
+      "summary": "Cells are escaped by the caller",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.cpp::LOOP::f8fab8a66539#0",
+      "bodyHash": "729413eb81c4"
+    },
+    {
+      "startLine": 28,
+      "endLine": 31,
+      "kind": "IO",
+      "summary": "Trace the result",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.cpp::IO::6b04d85e520f#0",
+      "bodyHash": "4cc3758679c0"
+    },
+    {
+      "startLine": 45,
+      "endLine": 47,
+      "kind": "FUNCTION",
+      "summary": "mask(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "long mask()",
+      "symbolName": "mask",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.cpp::mask::1cbbfb0bb29d#0",
+      "bodyHash": "24f2c3c00f22"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 7,
+      "kind": "RETURN",
+      "label": "return symbol == '\"' ? '\\'' : symbol"
+    },
+    {
+      "line": 15,
+      "kind": "RETURN",
+      "label": "return \"\""
+    },
+    {
+      "line": 36,
+      "kind": "RETURN",
+      "label": "return html"
+    },
+    {
+      "line": 46,
+      "kind": "RETURN",
+      "label": "return 0xFF'FFL & 'a'"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 7,
+      "text": "quotes swap",
+      "standalone": false
+    },
+    {
+      "line": 13,
+      "text": "The limit keeps rendering time bounded.",
+      "standalone": true
+    },
+    {
+      "line": 14,
+      "text": "about 50 MB",
+      "standalone": false
+    },
+    {
+      "line": 21,
+      "text": "Cells are escaped by the caller",
+      "standalone": true
+    },
+    {
+      "line": 23,
+      "text": "appended verbatim",
+      "standalone": false
+    },
+    {
+      "line": 39,
+      "text": "this comment continues \\",
+      "standalone": false
+    }
+  ]
+}

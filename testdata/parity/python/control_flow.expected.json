@@ -1,0 +1,261 @@
+{
+  "language": "python",
+  "blocks": [
+    {
+      "startLine": 3,
+      "endLine": 15,
+      "kind": "FUNCTION",
+      "summary": "Map an event to the queue handling it.",
+      "description": "",
+      "explicit": true,
+      "template": "DOCSTRING",
+      "header": "def classify(event, strict=False)",
+      "symbolName": "classify",
+      "insertionLine": 4,
+      "docLines": [
+        4,
+        4
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.py::classify::9d869a7fd77f#0",
+      "bodyHash": "74f3fc22ccf0"
+    },
+    {
+      "startLine": 5,
+      "endLine": 15,
+      "kind": "CONTROL_FLOW",
+      "summary": "Heartbeats never reach a queue",
+      "description": "",
+      "explicit": true,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.py::CONTROL_FLOW::1a986fb404db#0",
+      "bodyHash": "463d735c8731"
+    },
+    {
+      "startLine": 13,
+      "endLine": 14,
+      "kind": "CONTROL_FLOW",
+      "summary": "if strict and event.source not in KNOWN_SOU",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.py::CONTROL_FLOW::f292093ae174#0",
+      "bodyHash": "2307b26d2e76"
+    },
+    {
+      "startLine": 18,
+      "endLine": 46,
+      "kind": "FUNCTION",
+      "summary": "def dispatch(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "def dispatch(message)",
+      "symbolName": "dispatch",
+      "insertionLine": 19,
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.py::dispatch::91b546bc4d9a#0",
+      "bodyHash": "672e10faab4f"
+    },
+    {
+      "startLine": 19,
+      "endLine": 31,
+      "kind": "CONTROL_FLOW",
+      "summary": "Route by shape",
+      "description": "",
+      "explicit": true,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.py::CONTROL_FLOW::7ec9d819a49c#0",
+      "bodyHash": "18f2e9f4d7ec"
+    },
+    {
+      "startLine": 21,
+      "endLine": 22,
+      "kind": "CONTROL_FLOW",
+      "summary": "case {\"type\": \"click\", \"x\": x, \"y\": y}",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.py::CONTROL_FLOW::bbf1a248a36d#0",
+      "bodyHash": "784e089e9566"
+    },
+    {
+      "startLine": 23,
+      "endLine": 24,
+      "kind": "CONTROL_FLOW",
+      "summary": "case [first, *rest] if len(rest) > MAX_BATCH_SI",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.py::CONTROL_FLOW::ddac3793e155#0",
+      "bodyHash": "9efb8d63e8e6"
+    },
+    {
+      "startLine": 25,
+      "endLine": 28,
+      "kind": "CONTROL_FLOW",
+      "summary": "Moves are throttled",
+      "description": "",
+      "explicit": true,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.py::CONTROL_FLOW::6c5acf7c2d67#0",
+      "bodyHash": "745e4488189a"
+    },
+    {
+      "startLine": 30,
+      "endLine": 31,
+      "kind": "CONTROL_FLOW",
+      "summary": "case _",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.py::CONTROL_FLOW::10f60006202b#0",
+      "bodyHash": "34a1c6016daa"
+    },
+    {
+      "startLine": 33,
+      "endLine": 37,
+      "kind": "CONTROL_FLOW",
+      "summary": "if message.is_reply and not message.is_forw",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.py::CONTROL_FLOW::da592afd029a#0",
+      "bodyHash": "bfa95879f8ad"
+    },
+    {
+      "startLine": 39,
+      "endLine": 41,
+      "kind": "CONTROL_FLOW",
+      "summary": "if message.sender == \"admin\" and message.ur",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.py::CONTROL_FLOW::a1d8d67042aa#0",
+      "bodyHash": "9a5e352e7a3f"
+    },
+    {
+      "startLine": 44,
+      "endLine": 46,
+      "kind": "CONTROL_FLOW",
+      "summary": "if DEBUG",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.py::CONTROL_FLOW::4d4630b0a9f6#0",
+      "bodyHash": "1facb1f84158"
+    },
+    {
+      "startLine": 49,
+      "endLine": 52,
+      "kind": "CONTROL_FLOW",
+      "summary": "if sys.version_info >= (3, 11)",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.py::CONTROL_FLOW::98141a9394d1#0",
+      "bodyHash": "e3177cb25175"
+    },
+    {
+      "startLine": 54,
+      "endLine": 56,
+      "kind": "CONTROL_FLOW",
+      "summary": "if __name__ == \"__main__\"",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.py::CONTROL_FLOW::8a5ee10fc503#0",
+      "bodyHash": "3fb7a637a7e7"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 7,
+      "kind": "RETURN",
+      "label": "return None"
+    },
+    {
+      "line": 10,
+      "kind": "RETURN",
+      "label": "return \"urgent\""
+    },
+    {
+      "line": 14,
+      "kind": "THROW",
+      "label": "raise UnknownSource(event.source)"
+    },
+    {
+      "line": 15,
+      "kind": "RETURN",
+      "label": "return \"normal\""
+    },
+    {
+      "line": 43,
+      "kind": "RETURN",
+      "label": "return"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 5,
+      "text": "Heartbeats never reach a queue",
+      "standalone": true
+    },
+    {
+      "line": 9,
+      "text": "Wake somebody up",
+      "standalone": true
+    },
+    {
+      "line": 11,
+      "text": "Everything else can wait",
+      "standalone": true
+    },
+    {
+      "line": 19,
+      "text": "Route by shape",
+      "standalone": true
+    },
+    {
+      "line": 25,
+      "text": "Moves are throttled",
+      "standalone": true
+    },
+    {
+      "line": 34,
+      "text": "answered already",
+      "standalone": false
+    },
+    {
+      "line": 56,
+      "text": "Reached only without an error",
+      "standalone": true
+    }
+  ]
+}

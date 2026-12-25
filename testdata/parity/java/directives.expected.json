@@ -1,0 +1,366 @@
+{
+  "language": "java",
+  "blocks": [
+    {
+      "startLine": 0,
+      "endLine": 103,
+      "kind": "TYPE",
+      "summary": "class Directives",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "class Directives",
+      "symbolName": "Directives",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.java::Directives::44ce149f9ac6#0",
+      "bodyHash": "721d71da16d6"
+    },
+    {
+      "startLine": 3,
+      "endLine": 5,
+      "kind": "FUNCTION",
+      "summary": "undescribed(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "int undescribed(int value)",
+      "symbolName": "undescribed",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.java::undescribed::056a1f590e9b#0",
+      "bodyHash": "58a3b685f672"
+    },
+    {
+      "startLine": 7,
+      "endLine": 11,
+      "kind": "FUNCTION",
+      "summary": "Doubles a value",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "int doubled(int value)",
+      "symbolName": "doubled",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.java::doubled::f9a43f195c53#0",
+      "bodyHash": "66fd2a26c811"
+    },
+    {
+      "startLine": 13,
+      "endLine": 21,
+      "kind": "FUNCTION",
+      "summary": "Halves a value",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "int halved(int value)",
+      "symbolName": "halved",
+      "annotations": [
+        "@Deprecated"
+      ],
+      "details": [],
+      "identityKey": "directives.java::halved::9d1a78075b5c#0",
+      "bodyHash": "691080015cf3"
+    },
+    {
+      "startLine": 27,
+      "endLine": 29,
+      "kind": "FUNCTION",
+      "summary": "negated(...)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "header": "int negated(int value)",
+      "symbolName": "negated",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.java::negated::67c12c09deef#0",
+      "bodyHash": "c962bcbf27e7"
+    },
+    {
+      "startLine": 32,
+      "endLine": 35,
+      "kind": "FUNCTION",
+      "summary": "squared(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "int squared(int value)",
+      "symbolName": "squared",
+      "annotations": [
+        "@Deprecated"
+      ],
+      "details": [],
+      "identityKey": "directives.java::squared::1e469bbb9bd8#0",
+      "bodyHash": "0da58943725c"
+    },
+    {
+      "startLine": 37,
+      "endLine": 41,
+      "kind": "TYPE",
+      "summary": "Sorted by hand",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "static class Table",
+      "symbolName": "Table",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.java::Table::a89868958eab#0",
+      "bodyHash": "6b681bb06e4f"
+    },
+    {
+      "startLine": 44,
+      "endLine": 46,
+      "kind": "TYPE",
+      "summary": "class Row",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "static class Row",
+      "symbolName": "Row",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.java::Row::f39a099df651#0",
+      "bodyHash": "dc6da66ee470"
+    },
+    {
+      "startLine": 49,
+      "endLine": 51,
+      "kind": "TYPE",
+      "summary": "class Matrix",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "static class Matrix",
+      "symbolName": "Matrix",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.java::Matrix::81ec07c4e8f2#0",
+      "bodyHash": "8b2ae4c84021"
+    },
+    {
+      "startLine": 55,
+      "endLine": 58,
+      "kind": "FUNCTION",
+      "summary": "Fills the cells",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "void fill(int[] cells)",
+      "symbolName": "fill",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.java::fill::1e177075cfff#0",
+      "bodyHash": "c67ef17a9ef1"
+    },
+    {
+      "startLine": 61,
+      "endLine": 102,
+      "kind": "FUNCTION",
+      "summary": "statements(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "void statements(java.util.List<Integer> values)",
+      "symbolName": "statements",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.java::statements::def070e18fa1#0",
+      "bodyHash": "f160e1a03711"
+    },
+    {
+      "startLine": 63,
+      "endLine": 65,
+      "kind": "LOOP",
+      "summary": "for (i < 3)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.java::LOOP::4aef4c8936ef#0",
+      "bodyHash": "db39fb00e360"
+    },
+    {
+      "startLine": 67,
+      "endLine": 71,
+      "kind": "LOOP",
+      "summary": "Removes them again",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.java::LOOP::fc0a64f8f56d#0",
+      "bodyHash": "c8f84501f347"
+    },
+    {
+      "startLine": 75,
+      "endLine": 77,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (values.size() > 0)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.java::CONTROL_FLOW::859da80cf39a#0",
+      "bodyHash": "195a6c2fb144"
+    },
+    {
+      "startLine": 79,
+      "endLine": 84,
+      "kind": "STEP",
+      "summary": "Check the result",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.java::STEP::6e72b6df58d8#0",
+      "bodyHash": "d604f20a0c2e"
+    },
+    {
+      "startLine": 81,
+      "endLine": 83,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (values.size() == 0)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.java::CONTROL_FLOW::d18d4f26b186#0",
+      "bodyHash": "d604f20a0c2e"
+    },
+    {
+      "startLine": 86,
+      "endLine": 94,
+      "kind": "CONTROL_FLOW",
+      "summary": "switch (values.size())",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.java::CONTROL_FLOW::15df4fdf1e16#0",
+      "bodyHash": "a6cba945444a"
+    },
+    {
+      "startLine": 87,
+      "endLine": 88,
+      "kind": "CONTROL_FLOW",
+      "summary": "case 1: ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.java::CONTROL_FLOW::cd17dfbba14b#0",
+      "bodyHash": "c11a555fc458"
+    },
+    {
+      "startLine": 91,
+      "endLine": 93,
+      "kind": "CONTROL_FLOW",
+      "summary": "case 2: ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.java::CONTROL_FLOW::37f0e19e2341#0",
+      "bodyHash": "10cad1fa8170"
+    },
+    {
+      "startLine": 96,
+      "endLine": 101,
+      "kind": "ERROR",
+      "summary": "try / catch",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [
+        "Catches: IllegalStateException"
+      ],
+      "identityKey": "directives.java::ERROR::0025f8739282#0",
+      "bodyHash": "90929f97b0ff"
+    },
+    {
+      "startLine": 98,
+      "endLine": 101,
+      "kind": "ERROR",
+      "summary": "catch (IllegalStateException e)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 99,
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.java::ERROR::5571a989dd2f#0",
+      "bodyHash": "25bbcb24fc48"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 4,
+      "kind": "RETURN",
+      "label": "return value"
+    },
+    {
+      "line": 10,
+      "kind": "RETURN",
+      "label": "return 2 * value"
+    },
+    {
+      "line": 20,
+      "kind": "RETURN",
+      "label": "return value / 2"
+    },
+    {
+      "line": 28,
+      "kind": "RETURN",
+      "label": "return -value"
+    },
+    {
+      "line": 34,
+      "kind": "RETURN",
+      "label": "return value * value"
+    },
+    {
+      "line": 82,
+      "kind": "RETURN",
+      "label": "return"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 37,
+      "text": "Sorted by hand",
+      "standalone": true
+    },
+    {
+      "line": 55,
+      "text": "Fills the cells",
+      "standalone": true
+    },
+    {
+      "line": 67,
+      "text": "Removes them again",
+      "standalone": true
+    },
+    {
+      "line": 73,
+      "text": "----------------------------",
+      "standalone": true
+    },
+    {
+      "line": 89,
+      "text": "fall through",
+      "standalone": true
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "language": "kotlin",
+  "blocks": [
+    {
+      "startLine": 2,
+      "endLine": 56,
+      "kind": "TYPE",
+      "summary": "class OrderStatistics",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "class OrderStatistics(private val orders: List<Order>)",
+      "symbolName": "OrderStatistics",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.kt::OrderStatistics::de5c5eee5c0f#0",
+      "bodyHash": "9dcccc4b888d"
+    },
+    {
+      "startLine": 4,
+      "endLine": 17,
+      "kind": "FUNCTION",
+      "summary": "fun topCustomers(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun topCustomers(limit: Int): List<String>",
+      "symbolName": "topCustomers",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.kt::topCustomers::03c766fd35bb#0",
+      "bodyHash": "2acbe913fa51"
+    },
+    {
+      "startLine": 5,
+      "endLine": 14,
+      "kind": "TRANSFORM",
+      "summary": "Rank customers by revenue.",
+      "description": "Cancelled orders do not count.",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.kt::TRANSFORM::df26b6543035#0",
+      "bodyHash": "6abded75be6e"
+    },
+    {
+      "startLine": 10,
+      "endLine": 12,
+      "kind": "CLOSURE",
+      "summary": "mapValues { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.kt::CLOSURE::568a500a25a8#0",
+      "bodyHash": "6f95aa503491"
+    },
+    {
+      "startLine": 19,
+      "endLine": 37,
+      "kind": "FUNCTION",
+      "summary": "fun print(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun print()",
+      "symbolName": "print",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.kt::print::3abaf506fe45#0",
+      "bodyHash": "e0810b77edbe"
+    },
+    {
+      "startLine": 20,
+      "endLine": 23,
+      "kind": "CLOSURE",
+      "summary": "orders.forEach { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.kt::CLOSURE::726a91cf183c#0",
+      "bodyHash": "4ce793c23b46"
+    },
+    {
+      "startLine": 25,
+      "endLine": 27,
+      "kind": "TRANSFORM",
+      "summary": "orders.filter { ... }.forEach { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.kt::TRANSFORM::a9ca42e814fe#0",
+      "bodyHash": "662e82b9c313"
+    },
+    {
+      "startLine": 29,
+      "endLine": 31,
+      "kind": "TRANSFORM",
+      "summary": "orders.map { ... }.joinToString(...)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.kt::TRANSFORM::5afe3b28fe2d#0",
+      "bodyHash": "a768896eddf1"
+    },
+    {
+      "startLine": 33,
+      "endLine": 36,
+      "kind": "CLOSURE",
+      "summary": "orders.forEachIndexed { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.kt::CLOSURE::290181874998#0",
+      "bodyHash": "f26c33ceb54a"
+    },
+    {
+      "startLine": 39,
+      "endLine": 42,
+      "kind": "FUNCTION",
+      "summary": "fun open(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun open(client: Client)",
+      "symbolName": "open",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.kt::open::5f1bfc937b3c#0",
+      "bodyHash": "52bdbb46241b"
+    },
+    {
+      "startLine": 44,
+      "endLine": 55,
+      "kind": "FUNCTION",
+      "summary": "fun watch(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun watch(updates: Flow<Order>, scope: CoroutineScope)",
+      "symbolName": "watch",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.kt::watch::55abdb5dce59#0",
+      "bodyHash": "ba5a2a248c16"
+    },
+    {
+      "startLine": 45,
+      "endLine": 50,
+      "kind": "TRANSFORM",
+      "summary": "updates.onEach { ... }.catch { ... }.launchIn(scope)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.kt::TRANSFORM::18f06a9e4db3#0",
+      "bodyHash": "a2715c190c43"
+    },
+    {
+      "startLine": 47,
+      "endLine": 49,
+      "kind": "CLOSURE",
+      "summary": "catch { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.kt::CLOSURE::ec968e7a1ac4#0",
+      "bodyHash": "dc56e2a12b2b"
+    },
+    {
+      "startLine": 52,
+      "endLine": 54,
+      "kind": "CLOSURE",
+      "summary": "updates.collect { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.kt::CLOSURE::1da95122544a#0",
+      "bodyHash": "ed3ba2e66c40"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 16,
+      "kind": "RETURN",
+      "label": "return ranked.take(limit).map { it.first }"
+    },
+    {
+      "line": 34,
+      "kind": "RETURN",
+      "label": "return@outer"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 5,
+      "text": "Rank customers by revenue.",
+      "standalone": true
+    },
+    {
+      "line": 6,
+      "text": "Cancelled orders do not count.",
+      "standalone": true
+    }
+  ]
+}

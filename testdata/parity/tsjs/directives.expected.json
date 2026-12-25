@@ -1,0 +1,438 @@
+{
+  "language": "tsjs",
+  "blocks": [
+    {
+      "startLine": 1,
+      "endLine": 3,
+      "kind": "FUNCTION",
+      "summary": "function undescribed(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export function undescribed(value)",
+      "symbolName": "undescribed",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.tsx::undescribed::3dba3ff854bd#0",
+      "bodyHash": "efa4ddd7371d"
+    },
+    {
+      "startLine": 5,
+      "endLine": 9,
+      "kind": "FUNCTION",
+      "summary": "Doubles a value",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export function doubled(value)",
+      "symbolName": "doubled",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.tsx::doubled::f9a43f195c53#0",
+      "bodyHash": "6b22346366fd"
+    },
+    {
+      "startLine": 11,
+      "endLine": 18,
+      "kind": "FUNCTION",
+      "summary": "Halves a value",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export function halved(value: number)",
+      "symbolName": "halved",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.tsx::halved::9d1a78075b5c#0",
+      "bodyHash": "f186e928c91b"
+    },
+    {
+      "startLine": 24,
+      "endLine": 26,
+      "kind": "FUNCTION",
+      "summary": "function negated(...)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "header": "export function negated(value: number)",
+      "symbolName": "negated",
+      "annotations": [],
+      "details": [
+        "Parameter value: Value to negate"
+      ],
+      "identityKey": "directives.tsx::negated::6b77719baaae#0",
+      "bodyHash": "3634912677d5"
+    },
+    {
+      "startLine": 29,
+      "endLine": 36,
+      "kind": "TYPE",
+      "summary": "class Rows",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export class Rows",
+      "symbolName": "Rows",
+      "annotations": [
+        "@Component({ selector: 'rows' })"
+      ],
+      "details": [],
+      "identityKey": "directives.tsx::Rows::1d083edbc71c#0",
+      "bodyHash": "bf2ae2626d38"
+    },
+    {
+      "startLine": 32,
+      "endLine": 35,
+      "kind": "FUNCTION",
+      "summary": "set rows(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "set rows(value: number)",
+      "symbolName": "rows",
+      "annotations": [
+        "@Input()"
+      ],
+      "details": [],
+      "identityKey": "directives.tsx::rows::7980f39fde80#0",
+      "bodyHash": "53f6a815eb58"
+    },
+    {
+      "startLine": 38,
+      "endLine": 42,
+      "kind": "TYPE",
+      "summary": "Sorted by hand",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export class Table",
+      "symbolName": "Table",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.tsx::Table::a89868958eab#0",
+      "bodyHash": "f8b60c411375"
+    },
+    {
+      "startLine": 45,
+      "endLine": 47,
+      "kind": "TYPE",
+      "summary": "class Row",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export class Row",
+      "symbolName": "Row",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.tsx::Row::f39a099df651#0",
+      "bodyHash": "ec11c3312785"
+    },
+    {
+      "startLine": 50,
+      "endLine": 52,
+      "kind": "TYPE",
+      "summary": "class Matrix",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export class Matrix",
+      "symbolName": "Matrix",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.tsx::Matrix::81ec07c4e8f2#0",
+      "bodyHash": "0c8b6683a62a"
+    },
+    {
+      "startLine": 55,
+      "endLine": 58,
+      "kind": "FUNCTION",
+      "summary": "Fills the cells",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export function fill(cells: number[])",
+      "symbolName": "fill",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.tsx::fill::1e177075cfff#0",
+      "bodyHash": "23dd95a96604"
+    },
+    {
+      "startLine": 61,
+      "endLine": 113,
+      "kind": "FUNCTION",
+      "summary": "function statements(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export function statements(values: number[])",
+      "symbolName": "statements",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.tsx::statements::213d1742cb9a#0",
+      "bodyHash": "62e678c2097d"
+    },
+    {
+      "startLine": 63,
+      "endLine": 65,
+      "kind": "LOOP",
+      "summary": "for (let i = 0; i < 3; i++)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.tsx::LOOP::91d2dfac79d7#0",
+      "bodyHash": "21be05943867"
+    },
+    {
+      "startLine": 67,
+      "endLine": 71,
+      "kind": "LOOP",
+      "summary": "Removes them again",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.tsx::LOOP::fc0a64f8f56d#0",
+      "bodyHash": "b7c191dbf7ee"
+    },
+    {
+      "startLine": 73,
+      "endLine": 77,
+      "kind": "CONTROL_FLOW",
+      "summary": "Adds the last one",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.tsx::CONTROL_FLOW::778f2ec80372#0",
+      "bodyHash": "81571b0d7c00"
+    },
+    {
+      "startLine": 80,
+      "endLine": 82,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (values.length > 3)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.tsx::CONTROL_FLOW::63f0b4cee7ab#0",
+      "bodyHash": "2dee918f565c"
+    },
+    {
+      "startLine": 86,
+      "endLine": 88,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (values.length > 0)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.tsx::CONTROL_FLOW::5e85e5e7ade3#0",
+      "bodyHash": "9d18ab9e63a4"
+    },
+    {
+      "startLine": 90,
+      "endLine": 95,
+      "kind": "STEP",
+      "summary": "Check the result",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.tsx::STEP::6e72b6df58d8#0",
+      "bodyHash": "3c336b551716"
+    },
+    {
+      "startLine": 92,
+      "endLine": 94,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (values.length === 0)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.tsx::CONTROL_FLOW::76945a64bff6#0",
+      "bodyHash": "3c336b551716"
+    },
+    {
+      "startLine": 97,
+      "endLine": 105,
+      "kind": "CONTROL_FLOW",
+      "summary": "switch (values.length)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.tsx::CONTROL_FLOW::006f03bfcdd2#0",
+      "bodyHash": "69616e3d5f95"
+    },
+    {
+      "startLine": 98,
+      "endLine": 99,
+      "kind": "CONTROL_FLOW",
+      "summary": "case 1: ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.tsx::CONTROL_FLOW::cd17dfbba14b#0",
+      "bodyHash": "c863e08b313d"
+    },
+    {
+      "startLine": 102,
+      "endLine": 104,
+      "kind": "CONTROL_FLOW",
+      "summary": "case 2: ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.tsx::CONTROL_FLOW::37f0e19e2341#0",
+      "bodyHash": "32950c1d0803"
+    },
+    {
+      "startLine": 107,
+      "endLine": 112,
+      "kind": "ERROR",
+      "summary": "try / catch",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.tsx::ERROR::0025f8739282#0",
+      "bodyHash": "ec0d64151700"
+    },
+    {
+      "startLine": 109,
+      "endLine": 112,
+      "kind": "ERROR",
+      "summary": "catch (error)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 110,
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.tsx::ERROR::034068a5188b#0",
+      "bodyHash": "c3155c5e4e1d"
+    },
+    {
+      "startLine": 115,
+      "endLine": 129,
+      "kind": "FUNCTION",
+      "summary": "function List(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export function List({ rows }: Props)",
+      "symbolName": "List",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.tsx::List::c10e4775363b#0",
+      "bodyHash": "0eb7034018b2"
+    },
+    {
+      "startLine": 119,
+      "endLine": 121,
+      "kind": "LOOP",
+      "summary": "{rows.map(…)}",
+      "description": "",
+      "explicit": false,
+      "template": "JSX_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.tsx::LOOP::78b13f57f1ec#0",
+      "bodyHash": "e9c05d89245c"
+    },
+    {
+      "startLine": 122,
+      "endLine": 126,
+      "kind": "LOOP",
+      "summary": "The other rows",
+      "description": "",
+      "explicit": true,
+      "template": "JSX_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.tsx::LOOP::ae0e2909cae6#0",
+      "bodyHash": "d3c3a13c7ea0"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 2,
+      "kind": "RETURN",
+      "label": "return value"
+    },
+    {
+      "line": 8,
+      "kind": "RETURN",
+      "label": "return 2 * value"
+    },
+    {
+      "line": 17,
+      "kind": "RETURN",
+      "label": "return value / 2"
+    },
+    {
+      "line": 25,
+      "kind": "RETURN",
+      "label": "return -value"
+    },
+    {
+      "line": 93,
+      "kind": "RETURN",
+      "label": "return"
+    },
+    {
+      "line": 116,
+      "kind": "RETURN",
+      "label": "return (<ul> { } {rows.map((row) => (<li>{row}</li>))} { }…"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 55,
+      "text": "Fills the cells",
+      "standalone": true
+    },
+    {
+      "line": 67,
+      "text": "Removes them again",
+      "standalone": true
+    },
+    {
+      "line": 73,
+      "text": "Adds the last one",
+      "standalone": true
+    },
+    {
+      "line": 84,
+      "text": "----------------------------",
+      "standalone": true
+    },
+    {
+      "line": 100,
+      "text": "falls through",
+      "standalone": true
+    },
+    {
+      "line": 122,
+      "text": "The other rows",
+      "standalone": true
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "language": "tsjs",
+  "blocks": [
+    {
+      "startLine": 2,
+      "endLine": 54,
+      "kind": "TYPE",
+      "summary": "Shows the current user.",
+      "description": "Updates whenever the session changes.",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export class UserCardComponent extends BaseCard<User> implements OnInit, OnDestroy",
+      "symbolName": "UserCardComponent",
+      "annotations": [
+        "@Component({ selector: 'user-card', template: '<b>{{ name }}</b>' })"
+      ],
+      "details": [],
+      "identityKey": "classes.ts::UserCardComponent::a3f68e1c1249#0",
+      "bodyHash": "40608a5b653c"
+    },
+    {
+      "startLine": 15,
+      "endLine": 18,
+      "kind": "FUNCTION",
+      "summary": "Keeps the handler bound to this instance",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "private onResize = (event: UIEvent)",
+      "symbolName": "onResize",
+      "annotations": [],
+      "details": [],
+      "identityKey": "classes.ts::onResize::a4ad0e684978#0",
+      "bodyHash": "0ee1f191ed78"
+    },
+    {
+      "startLine": 20,
+      "endLine": 23,
+      "kind": "IMPL",
+      "summary": "static { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "classes.ts::IMPL::f9c1ab7d696a#0",
+      "bodyHash": "e8948c4d4579"
+    },
+    {
+      "startLine": 25,
+      "endLine": 30,
+      "kind": "FUNCTION",
+      "summary": "constructor(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "constructor(private readonly session: Session, @Inject(LOGGER) private readonly logger: Logger)",
+      "symbolName": "constructor",
+      "annotations": [],
+      "details": [],
+      "identityKey": "classes.ts::constructor::315182b7dbf8#0",
+      "bodyHash": "95279177b8e9"
+    },
+    {
+      "startLine": 32,
+      "endLine": 35,
+      "kind": "FUNCTION",
+      "summary": "Display name in upper case.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "get title(): string",
+      "symbolName": "title",
+      "annotations": [],
+      "details": [],
+      "identityKey": "classes.ts::title::37b9aae9d3a6#0",
+      "bodyHash": "02c55e54f8dd"
+    },
+    {
+      "startLine": 37,
+      "endLine": 39,
+      "kind": "FUNCTION",
+      "summary": "set title(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "set title(value: string)",
+      "symbolName": "title",
+      "annotations": [],
+      "details": [],
+      "identityKey": "classes.ts::title::1a49ef2e7342#0",
+      "bodyHash": "5cb5ffa595df"
+    },
+    {
+      "startLine": 41,
+      "endLine": 45,
+      "kind": "FUNCTION",
+      "summary": "onKey(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "async onKey(event: KeyboardEvent): Promise<void>",
+      "symbolName": "onKey",
+      "annotations": [
+        "@HostListener('window:keydown', ['$event'])",
+        "@Debounced(100)"
+      ],
+      "details": [],
+      "identityKey": "classes.ts::onKey::3881ec047f67#0",
+      "bodyHash": "66182bdd42c8"
+    },
+    {
+      "startLine": 47,
+      "endLine": 49,
+      "kind": "FUNCTION",
+      "summary": "#refresh(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "#refresh()",
+      "symbolName": "#refresh",
+      "annotations": [],
+      "details": [],
+      "identityKey": "classes.ts::#refresh::e9dcd0c3db36#0",
+      "bodyHash": "0780ce4c0e15"
+    },
+    {
+      "startLine": 56,
+      "endLine": 58,
+      "kind": "TYPE",
+      "summary": "class BaseCard",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "abstract class BaseCard<T>",
+      "symbolName": "BaseCard",
+      "annotations": [],
+      "details": [],
+      "identityKey": "classes.ts::BaseCard::366445daab84#0",
+      "bodyHash": "2b722253e440"
+    },
+    {
+      "startLine": 60,
+      "endLine": 63,
+      "kind": "FUNCTION",
+      "summary": "Timestamped(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export const Timestamped = (Base: Constructor)",
+      "symbolName": "Timestamped",
+      "annotations": [],
+      "details": [],
+      "identityKey": "classes.ts::Timestamped::343b42bf32b4#0",
+      "bodyHash": "5fd6fbbb71e7"
+    },
+    {
+      "startLine": 61,
+      "endLine": 63,
+      "kind": "CLOSURE",
+      "summary": "class extends Base { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "classes.ts::CLOSURE::ab88b822308d#0",
+      "bodyHash": "14f61921717d"
+    },
+    {
+      "startLine": 65,
+      "endLine": 67,
+      "kind": "TYPE",
+      "summary": "class Registry",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "const Registry = class",
+      "symbolName": "Registry",
+      "annotations": [],
+      "details": [],
+      "identityKey": "classes.ts::Registry::2629091ebb2f#0",
+      "bodyHash": "171ac51c2729"
+    },
+    {
+      "startLine": 69,
+      "endLine": 71,
+      "kind": "TYPE",
+      "summary": "class default",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export default class extends BaseCard<string>",
+      "symbolName": "default",
+      "annotations": [],
+      "details": [],
+      "identityKey": "classes.ts::default::7615ff9f43ea#0",
+      "bodyHash": "2147abb5e2b2"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 34,
+      "kind": "RETURN",
+      "label": "return this.name.toUpperCase()"
+    },
+    {
+      "line": 44,
+      "kind": "AWAIT",
+      "label": "await this.session.touch(event.key)"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 15,
+      "text": "Keeps the handler bound to this instance",
+      "standalone": true
+    },
+    {
+      "line": 27,
+      "text": "for debugging",
+      "standalone": false
+    }
+  ]
+}

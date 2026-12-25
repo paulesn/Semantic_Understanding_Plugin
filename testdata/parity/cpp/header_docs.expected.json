@@ -1,0 +1,206 @@
+{
+  "language": "cpp",
+  "blocks": [
+    {
+      "startLine": 4,
+      "endLine": 8,
+      "kind": "TYPE",
+      "summary": "namespace (anonymous)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "namespace",
+      "annotations": [],
+      "details": [],
+      "identityKey": "header_docs.cpp::TYPE::f20fe628ad49#0",
+      "bodyHash": "80c7049246c4"
+    },
+    {
+      "startLine": 5,
+      "endLine": 7,
+      "kind": "FUNCTION",
+      "summary": "unrelated(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "int unrelated(int value)",
+      "symbolName": "unrelated",
+      "annotations": [],
+      "details": [],
+      "identityKey": "header_docs.cpp::unrelated::4926e85799c5#0",
+      "bodyHash": "6801782d5d39"
+    },
+    {
+      "startLine": 10,
+      "endLine": 12,
+      "kind": "FUNCTION",
+      "summary": "helper(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "static int helper(int value)",
+      "symbolName": "helper",
+      "annotations": [],
+      "details": [],
+      "identityKey": "header_docs.cpp::helper::bfa1f127eb04#0",
+      "bodyHash": "b674097901fc"
+    },
+    {
+      "startLine": 14,
+      "endLine": 16,
+      "kind": "FUNCTION",
+      "summary": "Splits text into words",
+      "description": "at any kind of whitespace.",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "std::vector<std::string> text::split(const std::string& input)",
+      "symbolName": "split",
+      "annotations": [],
+      "details": [
+        "Parameter input: Text to split",
+        "Returns Words in their original order"
+      ],
+      "identityKey": "header_docs.cpp::split::a3de5d5e519a#0",
+      "bodyHash": "fe26cf6eaab9"
+    },
+    {
+      "startLine": 18,
+      "endLine": 20,
+      "kind": "FUNCTION",
+      "summary": "Creates a cursor at the beginning of the text.",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "Cursor::Cursor(std::string text)",
+      "symbolName": "Cursor",
+      "annotations": [],
+      "details": [],
+      "identityKey": "header_docs.cpp::Cursor::a11f21cd8f6a#0",
+      "bodyHash": "1f0fbd864382"
+    },
+    {
+      "startLine": 22,
+      "endLine": 24,
+      "kind": "FUNCTION",
+      "summary": "Moves forward by a number of characters.",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "void Cursor::advance(int count)",
+      "symbolName": "advance",
+      "annotations": [],
+      "details": [],
+      "identityKey": "header_docs.cpp::advance::61503904663d#0",
+      "bodyHash": "bd9889bbfaee"
+    },
+    {
+      "startLine": 26,
+      "endLine": 28,
+      "kind": "FUNCTION",
+      "summary": "Moves behind the next occurrence of a word.",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "void Cursor::advance(const std::string& word)",
+      "symbolName": "advance",
+      "annotations": [],
+      "details": [],
+      "identityKey": "header_docs.cpp::advance::b4186a740d46#0",
+      "bodyHash": "d3abb914a206"
+    },
+    {
+      "startLine": 30,
+      "endLine": 32,
+      "kind": "FUNCTION",
+      "summary": "Cursor::advance(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "void Cursor::advance(int count, bool wrap)",
+      "symbolName": "advance",
+      "annotations": [],
+      "details": [],
+      "identityKey": "header_docs.cpp::advance::96a017e24535#0",
+      "bodyHash": "dfc21c5fc4c7"
+    },
+    {
+      "startLine": 34,
+      "endLine": 36,
+      "kind": "FUNCTION",
+      "summary": "Current line, counted from 1",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "int Cursor::line() const",
+      "symbolName": "line",
+      "annotations": [],
+      "details": [],
+      "identityKey": "header_docs.cpp::line::81307432c692#0",
+      "bodyHash": "21a126ff2a44"
+    },
+    {
+      "startLine": 38,
+      "endLine": 41,
+      "kind": "FUNCTION",
+      "summary": "Two cursors on different texts are never equal",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "bool Cursor::operator==(const Cursor& other) const",
+      "symbolName": "operator==",
+      "annotations": [],
+      "details": [],
+      "identityKey": "header_docs.cpp::operator==::54199235a0de#0",
+      "bodyHash": "656bfe3a4991"
+    },
+    {
+      "startLine": 43,
+      "endLine": 45,
+      "kind": "FUNCTION",
+      "summary": "Counts line breaks up to the position",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "void Cursor::update_line()",
+      "symbolName": "update_line",
+      "annotations": [],
+      "details": [],
+      "identityKey": "header_docs.cpp::update_line::62a78240fdf0#0",
+      "bodyHash": "46f45f5be386"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 6,
+      "kind": "RETURN",
+      "label": "return value"
+    },
+    {
+      "line": 11,
+      "kind": "RETURN",
+      "label": "return unrelated(value)"
+    },
+    {
+      "line": 15,
+      "kind": "RETURN",
+      "label": "return {input}"
+    },
+    {
+      "line": 35,
+      "kind": "RETURN",
+      "label": "return 1"
+    },
+    {
+      "line": 40,
+      "kind": "RETURN",
+      "label": "return position_ == other.position_"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 38,
+      "text": "Two cursors on different texts are never equal",
+      "standalone": true
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "language": "rust",
+  "blocks": [
+    {
+      "startLine": 0,
+      "endLine": 10,
+      "kind": "FUNCTION",
+      "summary": "fn reduce(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "fn reduce(mut n: i64, mut d: i64) -> (i64, i64)",
+      "symbolName": "reduce",
+      "annotations": [],
+      "details": [],
+      "identityKey": "breaks.rs::reduce::e244e5d03bbe#0",
+      "bodyHash": "8081b4b50b0c"
+    },
+    {
+      "startLine": 1,
+      "endLine": 8,
+      "kind": "LOOP",
+      "summary": "loop",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "breaks.rs::LOOP::254637f72efc#0",
+      "bodyHash": "ced23f262e13"
+    },
+    {
+      "startLine": 3,
+      "endLine": 5,
+      "kind": "CONTROL_FLOW",
+      "summary": "if k == 1",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "breaks.rs::CONTROL_FLOW::226b416486f8#0",
+      "bodyHash": "996d011b0649"
+    },
+    {
+      "startLine": 12,
+      "endLine": 27,
+      "kind": "FUNCTION",
+      "summary": "fn search(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "fn search(grid: &[Vec<i64>], needle: i64) -> Option<(usize, usize)>",
+      "symbolName": "search",
+      "annotations": [],
+      "details": [],
+      "identityKey": "breaks.rs::search::65844d5d1ec1#0",
+      "bodyHash": "9403740f8133"
+    },
+    {
+      "startLine": 13,
+      "endLine": 25,
+      "kind": "LOOP",
+      "summary": "'rows: loop",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "breaks.rs::LOOP::70cd1daa2cfa#0",
+      "bodyHash": "f72d015af80c"
+    },
+    {
+      "startLine": 14,
+      "endLine": 23,
+      "kind": "LOOP",
+      "summary": "for (y, row) in grid.iter().enumerate()",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "breaks.rs::LOOP::fc8054c53140#0",
+      "bodyHash": "0d0f9cfe086c"
+    },
+    {
+      "startLine": 15,
+      "endLine": 22,
+      "kind": "LOOP",
+      "summary": "for (x, cell) in row.iter().enumerate()",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "breaks.rs::LOOP::75aa329b8429#0",
+      "bodyHash": "dad51a1d491b"
+    },
+    {
+      "startLine": 16,
+      "endLine": 18,
+      "kind": "CONTROL_FLOW",
+      "summary": "if *cell == needle",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "breaks.rs::CONTROL_FLOW::bf3ff2612a9e#0",
+      "bodyHash": "abe0a4d3a911"
+    },
+    {
+      "startLine": 19,
+      "endLine": 21,
+      "kind": "CONTROL_FLOW",
+      "summary": "if *cell < 0",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "breaks.rs::CONTROL_FLOW::272f1a0af261#0",
+      "bodyHash": "b4d379ec5174"
+    },
+    {
+      "startLine": 29,
+      "endLine": 52,
+      "kind": "FUNCTION",
+      "summary": "fn values(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "fn values(items: &[i64], start: &i64) -> i64",
+      "symbolName": "values",
+      "annotations": [],
+      "details": [],
+      "identityKey": "breaks.rs::values::53ceb561db8e#0",
+      "bodyHash": "918e35ff4bb6"
+    },
+    {
+      "startLine": 30,
+      "endLine": 32,
+      "kind": "LOOP",
+      "summary": "loop",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "breaks.rs::LOOP::254637f72efc#1",
+      "bodyHash": "e4b4f8ae3394"
+    },
+    {
+      "startLine": 33,
+      "endLine": 35,
+      "kind": "LOOP",
+      "summary": "loop",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "breaks.rs::LOOP::254637f72efc#2",
+      "bodyHash": "0a68a7bd3609"
+    },
+    {
+      "startLine": 36,
+      "endLine": 38,
+      "kind": "LOOP",
+      "summary": "loop",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "breaks.rs::LOOP::254637f72efc#3",
+      "bodyHash": "38a3cfc33323"
+    },
+    {
+      "startLine": 39,
+      "endLine": 41,
+      "kind": "LOOP",
+      "summary": "loop",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "breaks.rs::LOOP::254637f72efc#4",
+      "bodyHash": "e144879c1a03"
+    },
+    {
+      "startLine": 42,
+      "endLine": 44,
+      "kind": "LOOP",
+      "summary": "loop",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "breaks.rs::LOOP::254637f72efc#5",
+      "bodyHash": "3d56f360334f"
+    },
+    {
+      "startLine": 45,
+      "endLine": 50,
+      "kind": "LOOP",
+      "summary": "loop",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "breaks.rs::LOOP::254637f72efc#6",
+      "bodyHash": "b98b6caa1707"
+    },
+    {
+      "startLine": 46,
+      "endLine": 49,
+      "kind": "CONTROL_FLOW",
+      "summary": "match items",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "breaks.rs::CONTROL_FLOW::16544e655be9#0",
+      "bodyHash": "a095fd7e9188"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 4,
+      "kind": "BREAK",
+      "label": "break (n, d)"
+    },
+    {
+      "line": 9,
+      "kind": "RETURN",
+      "label": "return (reduced.0, reduced.1)"
+    },
+    {
+      "line": 17,
+      "kind": "BREAK",
+      "label": "break 'rows Some((x, y))"
+    },
+    {
+      "line": 20,
+      "kind": "BREAK",
+      "label": "break 'rows (None)"
+    },
+    {
+      "line": 24,
+      "kind": "BREAK",
+      "label": "break 'rows None"
+    },
+    {
+      "line": 31,
+      "kind": "BREAK",
+      "label": "break -1"
+    },
+    {
+      "line": 34,
+      "kind": "BREAK",
+      "label": "break *start + 2"
+    },
+    {
+      "line": 37,
+      "kind": "BREAK",
+      "label": "break &items[0]"
+    },
+    {
+      "line": 40,
+      "kind": "BREAK",
+      "label": "break (a + b) * 2"
+    },
+    {
+      "line": 43,
+      "kind": "BREAK",
+      "label": "break (a, b).0"
+    },
+    {
+      "line": 46,
+      "kind": "BREAK",
+      "label": "break match items { [] => break, _ => continue, }"
+    },
+    {
+      "line": 47,
+      "kind": "BREAK",
+      "label": "break"
+    },
+    {
+      "line": 48,
+      "kind": "CONTINUE",
+      "label": "continue"
+    }
+  ],
+  "inlineComments": []
+}

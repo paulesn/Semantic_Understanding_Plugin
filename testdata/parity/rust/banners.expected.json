@@ -1,0 +1,250 @@
+{
+  "language": "rust",
+  "blocks": [
+    {
+      "startLine": 1,
+      "endLine": 6,
+      "kind": "FUNCTION",
+      "summary": "Parsing",
+      "description": "Accepts any line ending.",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "fn parse(input: &str) -> Vec<Row>",
+      "symbolName": "parse",
+      "annotations": [],
+      "details": [],
+      "identityKey": "banners.rs::parse::860a3311c07b#0",
+      "bodyHash": "7c95878bb0c5"
+    },
+    {
+      "startLine": 9,
+      "endLine": 21,
+      "kind": "FUNCTION",
+      "summary": "fn undocumented(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "fn undocumented(rows: &[Row])",
+      "symbolName": "undocumented",
+      "annotations": [],
+      "details": [],
+      "identityKey": "banners.rs::undocumented::2f22154ad2bf#0",
+      "bodyHash": "6ce47b56c05b"
+    },
+    {
+      "startLine": 11,
+      "endLine": 13,
+      "kind": "LOOP",
+      "summary": "for row in rows",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "banners.rs::LOOP::2013bd1eb395#0",
+      "bodyHash": "be8d12a16ca2"
+    },
+    {
+      "startLine": 16,
+      "endLine": 20,
+      "kind": "LOOP",
+      "summary": "Sends every row",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "banners.rs::LOOP::d27675df15db#0",
+      "bodyHash": "95eb81b8a02b"
+    },
+    {
+      "startLine": 23,
+      "endLine": 33,
+      "kind": "TYPE",
+      "summary": "Totals",
+      "description": "| unit | factor |\n|------|--------|\n| kg   | 1000   |",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "struct Totals",
+      "symbolName": "Totals",
+      "docLines": [
+        24,
+        29
+      ],
+      "annotations": [
+        "#[derive(Debug, Clone)]"
+      ],
+      "details": [],
+      "identityKey": "banners.rs::Totals::1b644ad4db39#0",
+      "bodyHash": "431c6f4fd6b9"
+    },
+    {
+      "startLine": 35,
+      "endLine": 39,
+      "kind": "TYPE",
+      "summary": "struct Ruled",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "struct Ruled",
+      "symbolName": "Ruled",
+      "annotations": [
+        "#[derive(Debug)]"
+      ],
+      "details": [],
+      "identityKey": "banners.rs::Ruled::e6a7bb02fda2#0",
+      "bodyHash": "0ac2db2e5366"
+    },
+    {
+      "startLine": 41,
+      "endLine": 46,
+      "kind": "FUNCTION",
+      "summary": "Written without a linter in mind",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "fn directive(rows: &[Row]) -> usize",
+      "symbolName": "directive",
+      "annotations": [
+        "#[inline]"
+      ],
+      "details": [],
+      "identityKey": "banners.rs::directive::20c981cbfe8c#0",
+      "bodyHash": "b30a041078f2"
+    },
+    {
+      "startLine": 49,
+      "endLine": 51,
+      "kind": "FUNCTION",
+      "summary": "fn only_directive(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "fn only_directive(rows: &[Row]) -> usize",
+      "symbolName": "only_directive",
+      "annotations": [],
+      "details": [],
+      "identityKey": "banners.rs::only_directive::06196bfb6532#0",
+      "bodyHash": "bff09bddeb6c"
+    },
+    {
+      "startLine": 53,
+      "endLine": 64,
+      "kind": "FUNCTION",
+      "summary": "fn inside(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "fn inside(rows: &[Row])",
+      "symbolName": "inside",
+      "annotations": [],
+      "details": [],
+      "identityKey": "banners.rs::inside::dc345a3a72d2#0",
+      "bodyHash": "4d264f71807f"
+    },
+    {
+      "startLine": 54,
+      "endLine": 56,
+      "kind": "CLOSURE",
+      "summary": "|row| { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "banners.rs::CLOSURE::7a3188adaec8#0",
+      "bodyHash": "c1202e920501"
+    },
+    {
+      "startLine": 56,
+      "endLine": 63,
+      "kind": "CLOSURE",
+      "summary": "Falls back to sending",
+      "description": "the row again",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "insertionLine": 57,
+      "docLines": [
+        58,
+        60
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "banners.rs::CLOSURE::34423a9ae8a4#0",
+      "bodyHash": "c1b6d9611e0e"
+    }
+  ],
+  "exitPoints": [],
+  "inlineComments": [
+    {
+      "line": 0,
+      "text": "------------------------------------------------",
+      "standalone": true
+    },
+    {
+      "line": 1,
+      "text": "Parsing",
+      "standalone": true
+    },
+    {
+      "line": 2,
+      "text": "Accepts any line ending.",
+      "standalone": true
+    },
+    {
+      "line": 3,
+      "text": "------------------------------------------------",
+      "standalone": true
+    },
+    {
+      "line": 8,
+      "text": "================================================",
+      "standalone": true
+    },
+    {
+      "line": 10,
+      "text": "-----",
+      "standalone": true
+    },
+    {
+      "line": 15,
+      "text": "-----",
+      "standalone": true
+    },
+    {
+      "line": 16,
+      "text": "Sends every row",
+      "standalone": true
+    },
+    {
+      "line": 17,
+      "text": "-----",
+      "standalone": true
+    },
+    {
+      "line": 41,
+      "text": "Written without a linter in mind",
+      "standalone": true
+    },
+    {
+      "line": 57,
+      "text": "----",
+      "standalone": true
+    },
+    {
+      "line": 58,
+      "text": "Falls back to sending",
+      "standalone": true
+    },
+    {
+      "line": 60,
+      "text": "the row again",
+      "standalone": true
+    },
+    {
+      "line": 61,
+      "text": "----",
+      "standalone": true
+    }
+  ]
+}

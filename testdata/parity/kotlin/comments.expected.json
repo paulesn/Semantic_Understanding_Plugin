@@ -1,0 +1,233 @@
+{
+  "language": "kotlin",
+  "blocks": [
+    {
+      "startLine": 2,
+      "endLine": 21,
+      "kind": "FUNCTION",
+      "summary": "Marks a function to be run before each test:",
+      "description": "```\nrun(before = { /* prepare */ })\n```\nApplies to /members/* of a class only. */",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun before(name: String)",
+      "symbolName": "before",
+      "annotations": [],
+      "details": [
+        "Parameter name: shown /* for example */ in reports"
+      ],
+      "identityKey": "comments.kt::before::dca958e012e7#0",
+      "bodyHash": "e299fc0be6da"
+    },
+    {
+      "startLine": 23,
+      "endLine": 28,
+      "kind": "FUNCTION",
+      "summary": "Loads the settings.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun banner()",
+      "symbolName": "banner",
+      "annotations": [],
+      "details": [],
+      "identityKey": "comments.kt::banner::08a016ae4d23#0",
+      "bodyHash": "bb249b7fbcfd"
+    },
+    {
+      "startLine": 31,
+      "endLine": 33,
+      "kind": "FUNCTION",
+      "summary": "fun ruled(...)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "header": "fun ruled()",
+      "symbolName": "ruled",
+      "annotations": [],
+      "details": [],
+      "identityKey": "comments.kt::ruled::e9ee3e7b34ea#0",
+      "bodyHash": "dc387718242f"
+    },
+    {
+      "startLine": 35,
+      "endLine": 37,
+      "kind": "FUNCTION",
+      "summary": "Loads the settings.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun sameLine()",
+      "symbolName": "sameLine",
+      "annotations": [],
+      "details": [],
+      "identityKey": "comments.kt::sameLine::08a016ae4d23#0",
+      "bodyHash": "43e49805ed78"
+    },
+    {
+      "startLine": 39,
+      "endLine": 63,
+      "kind": "FUNCTION",
+      "summary": "fun inside(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun inside(path: String)",
+      "symbolName": "inside",
+      "annotations": [],
+      "details": [],
+      "identityKey": "comments.kt::inside::f82a81f53e32#0",
+      "bodyHash": "8d622c60b0a8"
+    },
+    {
+      "startLine": 40,
+      "endLine": 62,
+      "kind": "ERROR",
+      "summary": "try / catch / finally",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [
+        "Catches: IOException, TimeoutException, ParseException"
+      ],
+      "identityKey": "comments.kt::ERROR::289233d23213#0",
+      "bodyHash": "bb009cac32c8"
+    },
+    {
+      "startLine": 42,
+      "endLine": 48,
+      "kind": "ERROR",
+      "summary": "Falls back to the defaults",
+      "description": "of the platform",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "insertionLine": 43,
+      "docLines": [
+        44,
+        46
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "comments.kt::ERROR::9fe943558e30#0",
+      "bodyHash": "939e4228de7e"
+    },
+    {
+      "startLine": 49,
+      "endLine": 51,
+      "kind": "ERROR",
+      "summary": "catch (e: TimeoutException)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 50,
+      "annotations": [],
+      "details": [],
+      "identityKey": "comments.kt::ERROR::faf25acfee00#0",
+      "bodyHash": "eb8b7d76d705"
+    },
+    {
+      "startLine": 52,
+      "endLine": 56,
+      "kind": "ERROR",
+      "summary": "catch (e: ParseException)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 53,
+      "annotations": [],
+      "details": [],
+      "identityKey": "comments.kt::ERROR::b1be3819077a#0",
+      "bodyHash": "d892c15ecb35"
+    },
+    {
+      "startLine": 54,
+      "endLine": 56,
+      "kind": "STEP",
+      "summary": "Report",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "comments.kt::STEP::b6ce788d9786#0",
+      "bodyHash": "291977a00b4d"
+    },
+    {
+      "startLine": 57,
+      "endLine": 62,
+      "kind": "ERROR",
+      "summary": "Always runs",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "insertionLine": 58,
+      "docLines": [
+        59,
+        59
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "comments.kt::ERROR::429600ec35d8#0",
+      "bodyHash": "743c5c226144"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 57,
+      "kind": "FINALLY",
+      "label": "finally"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 20,
+      "text": "trailing",
+      "standalone": false
+    },
+    {
+      "line": 43,
+      "text": "--------------------",
+      "standalone": true
+    },
+    {
+      "line": 44,
+      "text": "Falls back to the defaults",
+      "standalone": true
+    },
+    {
+      "line": 46,
+      "text": "of the platform",
+      "standalone": true
+    },
+    {
+      "line": 47,
+      "text": "--------------------",
+      "standalone": true
+    },
+    {
+      "line": 50,
+      "text": "--------------------",
+      "standalone": true
+    },
+    {
+      "line": 53,
+      "text": "--------------------",
+      "standalone": true
+    },
+    {
+      "line": 58,
+      "text": "====================",
+      "standalone": true
+    },
+    {
+      "line": 59,
+      "text": "Always runs",
+      "standalone": true
+    },
+    {
+      "line": 60,
+      "text": "====================",
+      "standalone": true
+    }
+  ]
+}

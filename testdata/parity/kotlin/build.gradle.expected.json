@@ -1,0 +1,132 @@
+{
+  "language": "kotlin",
+  "blocks": [
+    {
+      "startLine": 2,
+      "endLine": 5,
+      "kind": "DSL",
+      "summary": "plugins { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "build.gradle.kts::DSL::2390155c8fcc#0",
+      "bodyHash": "b68573df5ed5"
+    },
+    {
+      "startLine": 7,
+      "endLine": 11,
+      "kind": "DSL",
+      "summary": "Libraries shared by all modules.",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "build.gradle.kts::DSL::b2c3a8c7fe20#0",
+      "bodyHash": "5dda7bc7b519"
+    },
+    {
+      "startLine": 13,
+      "endLine": 16,
+      "kind": "FUNCTION",
+      "summary": "generateSources by registering { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "val generateSources by tasks.registering(Copy::class)",
+      "symbolName": "generateSources",
+      "annotations": [],
+      "details": [],
+      "identityKey": "build.gradle.kts::generateSources::f90d4a89248a#0",
+      "bodyHash": "f765f044db43"
+    },
+    {
+      "startLine": 18,
+      "endLine": 24,
+      "kind": "DSL",
+      "summary": "tasks.withType<Test>().configureEach { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "build.gradle.kts::DSL::1ee1377eaf49#0",
+      "bodyHash": "540f1a73a7f6"
+    },
+    {
+      "startLine": 20,
+      "endLine": 23,
+      "kind": "DSL",
+      "summary": "testLogging { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "build.gradle.kts::DSL::6dbaf55a9ec1#0",
+      "bodyHash": "bd7589686698"
+    },
+    {
+      "startLine": 26,
+      "endLine": 30,
+      "kind": "CLOSURE",
+      "summary": "listOf(\"alpha\", \"beta\").forEach { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "build.gradle.kts::CLOSURE::729a3905e980#0",
+      "bodyHash": "0e7a949fb830"
+    },
+    {
+      "startLine": 27,
+      "endLine": 29,
+      "kind": "DSL",
+      "summary": "tasks.register(\"print-$name\") { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "build.gradle.kts::DSL::ff2271e160a8#0",
+      "bodyHash": "fc57b5fc935b"
+    },
+    {
+      "startLine": 32,
+      "endLine": 34,
+      "kind": "FUNCTION",
+      "summary": "fun version(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun version(suffix: String): String",
+      "symbolName": "version",
+      "annotations": [],
+      "details": [],
+      "identityKey": "build.gradle.kts::version::b8bbd9d4ca3e#0",
+      "bodyHash": "7c76b2512be4"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 33,
+      "kind": "RETURN",
+      "label": "return \"1.0-$suffix\""
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 7,
+      "text": "Libraries shared by all modules.",
+      "standalone": true
+    },
+    {
+      "line": 10,
+      "text": "JUnit 4 only",
+      "standalone": false
+    }
+  ]
+}

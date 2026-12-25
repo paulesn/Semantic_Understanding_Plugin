@@ -1,0 +1,173 @@
+{
+  "language": "rust",
+  "blocks": [
+    {
+      "startLine": 0,
+      "endLine": 11,
+      "kind": "TYPE",
+      "summary": "Low-level bindings to the radio driver.",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "pub mod ffi",
+      "symbolName": "ffi",
+      "annotations": [
+        "#[allow(non_camel_case_types)]"
+      ],
+      "details": [],
+      "identityKey": "modules.rs::ffi::cacb7d045c8d#0",
+      "bodyHash": "70dd8c85625d"
+    },
+    {
+      "startLine": 5,
+      "endLine": 10,
+      "kind": "TYPE",
+      "summary": "Provided by libradio",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "header": "unsafe extern \"C\"",
+      "annotations": [
+        "#[link(name = \"radio\")]"
+      ],
+      "details": [],
+      "identityKey": "modules.rs::TYPE::1ca85156a753#0",
+      "bodyHash": "6cd711eba2fd"
+    },
+    {
+      "startLine": 13,
+      "endLine": 21,
+      "kind": "TYPE",
+      "summary": "Builds a map literal.",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "macro_rules! hash_map",
+      "symbolName": "hash_map",
+      "annotations": [
+        "#[macro_export]"
+      ],
+      "details": [],
+      "identityKey": "modules.rs::hash_map::f06cedc0b272#0",
+      "bodyHash": "b8ae0d3085dd"
+    },
+    {
+      "startLine": 23,
+      "endLine": 34,
+      "kind": "FUNCTION",
+      "summary": "Opens a channel and keeps it for the lifetime of the process.",
+      "description": "Safe to call twice.",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "pub fn open( channel: u8, retries: usize, timeout: Duration, on_event: impl Fn(Event) + 'static, flags: Flags, ) -> Result<Handle, RadioError>",
+      "symbolName": "open",
+      "annotations": [
+        "#[cold]"
+      ],
+      "details": [],
+      "identityKey": "modules.rs::open::fccb2f66f22d#0",
+      "bodyHash": "8368afb9a158"
+    },
+    {
+      "startLine": 37,
+      "endLine": 39,
+      "kind": "FUNCTION",
+      "summary": "fn below_a_ruler(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "fn below_a_ruler()",
+      "symbolName": "below_a_ruler",
+      "annotations": [],
+      "details": [],
+      "identityKey": "modules.rs::below_a_ruler::afe6d04fecee#0",
+      "bodyHash": "4cf744892174"
+    },
+    {
+      "startLine": 43,
+      "endLine": 57,
+      "kind": "TYPE",
+      "summary": "mod tests",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "mod tests",
+      "symbolName": "tests",
+      "annotations": [
+        "#[cfg(test)]"
+      ],
+      "details": [],
+      "identityKey": "modules.rs::tests::5269c2d98c94#0",
+      "bodyHash": "f75964bf1015"
+    },
+    {
+      "startLine": 47,
+      "endLine": 51,
+      "kind": "FUNCTION",
+      "summary": "fn open_is_not_finished(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "fn open_is_not_finished()",
+      "symbolName": "open_is_not_finished",
+      "annotations": [
+        "#[test]",
+        "#[should_panic(expected = \"wire up\")]"
+      ],
+      "details": [],
+      "identityKey": "modules.rs::open_is_not_finished::bcddd3410daf#0",
+      "bodyHash": "5eef99665005"
+    },
+    {
+      "startLine": 53,
+      "endLine": 56,
+      "kind": "FUNCTION",
+      "summary": "fn r#async(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "async fn r#async()",
+      "symbolName": "r#async",
+      "annotations": [
+        "#[tokio::test]"
+      ],
+      "details": [],
+      "identityKey": "modules.rs::r#async::2a61f57e599b#0",
+      "bodyHash": "6851e4885ef5"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 33,
+      "kind": "THROW",
+      "label": "todo!(\"wire up {channel}\")"
+    },
+    {
+      "line": 55,
+      "kind": "AWAIT",
+      "label": "ready().await"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 5,
+      "text": "Provided by libradio",
+      "standalone": true
+    },
+    {
+      "line": 23,
+      "text": "Opens a channel and keeps it for the lifetime of the process.",
+      "standalone": true
+    },
+    {
+      "line": 24,
+      "text": "Safe to call twice.",
+      "standalone": true
+    },
+    {
+      "line": 27,
+      "text": "0 to 13",
+      "standalone": false
+    }
+  ]
+}

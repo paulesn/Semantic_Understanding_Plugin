@@ -1,0 +1,344 @@
+{
+  "language": "python",
+  "blocks": [
+    {
+      "startLine": 5,
+      "endLine": 13,
+      "kind": "FUNCTION",
+      "summary": "def walk(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "def walk(node)",
+      "symbolName": "walk",
+      "insertionLine": 6,
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.py::walk::7487762bcefe#0",
+      "bodyHash": "f95aa2fb39cb"
+    },
+    {
+      "startLine": 6,
+      "endLine": 7,
+      "kind": "CONTROL_FLOW",
+      "summary": "if node is None",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.py::CONTROL_FLOW::99210cf6ffc7#0",
+      "bodyHash": "6b6e71212d82"
+    },
+    {
+      "startLine": 16,
+      "endLine": 33,
+      "kind": "FUNCTION",
+      "summary": "async def worker(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "async def worker(queue, client)",
+      "symbolName": "worker",
+      "insertionLine": 17,
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.py::worker::c65e688fc529#0",
+      "bodyHash": "0da798fed856"
+    },
+    {
+      "startLine": 17,
+      "endLine": 33,
+      "kind": "LOOP",
+      "summary": "while True",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.py::LOOP::fa58dc306ac9#0",
+      "bodyHash": "fc2193ae7bf5"
+    },
+    {
+      "startLine": 21,
+      "endLine": 32,
+      "kind": "ERROR",
+      "summary": "try / except / finally",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [
+        "Catches: TimeoutError"
+      ],
+      "identityKey": "exits.py::ERROR::93f56ca6e34d#0",
+      "bodyHash": "2381f8c39bae"
+    },
+    {
+      "startLine": 22,
+      "endLine": 24,
+      "kind": "RESOURCE",
+      "summary": "async with client.stream(job.url) as body, limiter",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [
+        "Manages: body, limiter"
+      ],
+      "identityKey": "exits.py::RESOURCE::c530c70c2950#0",
+      "bodyHash": "4feab422354c"
+    },
+    {
+      "startLine": 23,
+      "endLine": 24,
+      "kind": "LOOP",
+      "summary": "async for chunk in body.chunks()",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.py::LOOP::ba36976cc711#0",
+      "bodyHash": "8be9c346e456"
+    },
+    {
+      "startLine": 26,
+      "endLine": 30,
+      "kind": "ERROR",
+      "summary": "except TimeoutError as error",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.py::ERROR::653313f78b7f#0",
+      "bodyHash": "f3a78b2bd7a7"
+    },
+    {
+      "startLine": 31,
+      "endLine": 32,
+      "kind": "ERROR",
+      "summary": "finally",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.py::ERROR::205c3e16c66f#0",
+      "bodyHash": "5afc46c9609b"
+    },
+    {
+      "startLine": 36,
+      "endLine": 48,
+      "kind": "FUNCTION",
+      "summary": "def main(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "def main()",
+      "symbolName": "main",
+      "insertionLine": 37,
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.py::main::5434f74f7c95#0",
+      "bodyHash": "46abbca5004c"
+    },
+    {
+      "startLine": 37,
+      "endLine": 38,
+      "kind": "CONTROL_FLOW",
+      "summary": "if len(sys.argv) < 2",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.py::CONTROL_FLOW::7600a7dc7a99#0",
+      "bodyHash": "bf083f4601dd"
+    },
+    {
+      "startLine": 39,
+      "endLine": 40,
+      "kind": "CONTROL_FLOW",
+      "summary": "if os.fork() == 0",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.py::CONTROL_FLOW::1b72f09e95fd#0",
+      "bodyHash": "3b1c570a00df"
+    },
+    {
+      "startLine": 41,
+      "endLine": 47,
+      "kind": "ERROR",
+      "summary": "try / except",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [
+        "Catches: KeyboardInterrupt, SystemExit"
+      ],
+      "identityKey": "exits.py::ERROR::d98352176578#0",
+      "bodyHash": "4341193be3cf"
+    },
+    {
+      "startLine": 43,
+      "endLine": 44,
+      "kind": "ERROR",
+      "summary": "except KeyboardInterrupt",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.py::ERROR::8a144e56b39a#0",
+      "bodyHash": "96a38d4b56ec"
+    },
+    {
+      "startLine": 45,
+      "endLine": 47,
+      "kind": "ERROR",
+      "summary": "except SystemExit",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.py::ERROR::084c80cef9a3#0",
+      "bodyHash": "818b3878feeb"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 7,
+      "kind": "RETURN",
+      "label": "return"
+    },
+    {
+      "line": 8,
+      "kind": "YIELD",
+      "label": "yield node.value"
+    },
+    {
+      "line": 9,
+      "kind": "YIELD",
+      "label": "yield from walk(node.left)"
+    },
+    {
+      "line": 10,
+      "kind": "YIELD",
+      "label": "yield"
+    },
+    {
+      "line": 13,
+      "kind": "RETURN",
+      "label": "return received"
+    },
+    {
+      "line": 18,
+      "kind": "AWAIT",
+      "label": "await queue.get()"
+    },
+    {
+      "line": 19,
+      "kind": "BREAK",
+      "label": "break"
+    },
+    {
+      "line": 20,
+      "kind": "CONTINUE",
+      "label": "continue"
+    },
+    {
+      "line": 22,
+      "kind": "AWAIT",
+      "label": "async with client.stream(job.url) as body, limiter"
+    },
+    {
+      "line": 23,
+      "kind": "AWAIT",
+      "label": "async for chunk in body.chunks()"
+    },
+    {
+      "line": 24,
+      "kind": "AWAIT",
+      "label": "await decode(chunk)"
+    },
+    {
+      "line": 25,
+      "kind": "AWAIT",
+      "label": "async for part in job.parts()"
+    },
+    {
+      "line": 27,
+      "kind": "THROW",
+      "label": "raise JobFailed( job, attempt=3, ) from error"
+    },
+    {
+      "line": 31,
+      "kind": "FINALLY",
+      "label": "finally"
+    },
+    {
+      "line": 33,
+      "kind": "YIELD",
+      "label": "yield (await client.get(job.url)).json(), sizes"
+    },
+    {
+      "line": 33,
+      "kind": "AWAIT",
+      "label": "await client.get(job.url)"
+    },
+    {
+      "line": 38,
+      "kind": "THROW",
+      "label": "sys.exit(\"usage: exits.py FILE\")"
+    },
+    {
+      "line": 40,
+      "kind": "THROW",
+      "label": "os._exit(0)"
+    },
+    {
+      "line": 44,
+      "kind": "THROW",
+      "label": "exit()"
+    },
+    {
+      "line": 47,
+      "kind": "THROW",
+      "label": "quit(1)"
+    },
+    {
+      "line": 48,
+      "kind": "THROW",
+      "label": "raise NotImplementedError"
+    },
+    {
+      "line": 51,
+      "kind": "YIELD",
+      "label": "yield"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 8,
+      "text": "pre-order",
+      "standalone": false
+    },
+    {
+      "line": 11,
+      "text": "return in a comment is no exit",
+      "standalone": true
+    },
+    {
+      "line": 28,
+      "text": "shown to the user",
+      "standalone": false
+    }
+  ]
+}

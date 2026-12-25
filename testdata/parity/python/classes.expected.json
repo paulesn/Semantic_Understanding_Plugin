@@ -1,0 +1,237 @@
+{
+  "language": "python",
+  "blocks": [
+    {
+      "startLine": 3,
+      "endLine": 22,
+      "kind": "TYPE",
+      "summary": "An amount in a currency.",
+      "description": "",
+      "explicit": true,
+      "template": "DOCSTRING",
+      "header": "class Money",
+      "symbolName": "Money",
+      "insertionLine": 5,
+      "docLines": [
+        5,
+        5
+      ],
+      "annotations": [
+        "@dataclass(frozen=True, order=True)"
+      ],
+      "details": [],
+      "identityKey": "classes.py::Money::60782975a063#0",
+      "bodyHash": "bf26c57722f2"
+    },
+    {
+      "startLine": 10,
+      "endLine": 11,
+      "kind": "FUNCTION",
+      "summary": "def __add__(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "def __add__(self, other: \"Money\") -> \"Money\"",
+      "symbolName": "__add__",
+      "insertionLine": 11,
+      "annotations": [],
+      "details": [],
+      "identityKey": "classes.py::__add__::eb66d852df41#0",
+      "bodyHash": "48d4ef571844"
+    },
+    {
+      "startLine": 13,
+      "endLine": 16,
+      "kind": "FUNCTION",
+      "summary": "Whether the amount is negative.",
+      "description": "",
+      "explicit": true,
+      "template": "DOCSTRING",
+      "header": "def is_debt(self) -> bool",
+      "symbolName": "is_debt",
+      "insertionLine": 15,
+      "docLines": [
+        15,
+        15
+      ],
+      "annotations": [
+        "@property"
+      ],
+      "details": [],
+      "identityKey": "classes.py::is_debt::d4d26599c1c7#0",
+      "bodyHash": "88c02a539490"
+    },
+    {
+      "startLine": 25,
+      "endLine": 53,
+      "kind": "TYPE",
+      "summary": "class Repository",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "class Repository[T](Generic[T], metaclass=ABCMeta)",
+      "symbolName": "Repository",
+      "insertionLine": 26,
+      "annotations": [],
+      "details": [],
+      "identityKey": "classes.py::Repository::769c1c656755#0",
+      "bodyHash": "02cbe203208c"
+    },
+    {
+      "startLine": 29,
+      "endLine": 33,
+      "kind": "TYPE",
+      "summary": "class Meta",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "class Meta",
+      "symbolName": "Meta",
+      "insertionLine": 30,
+      "annotations": [],
+      "details": [],
+      "identityKey": "classes.py::Meta::289d3656df71#0",
+      "bodyHash": "3f89916802b5"
+    },
+    {
+      "startLine": 35,
+      "endLine": 42,
+      "kind": "FUNCTION",
+      "summary": "async def find(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "async def find( self, key: str, *filters: Filter, limit: int = 10, ) -> list[T]",
+      "symbolName": "find",
+      "insertionLine": 42,
+      "annotations": [
+        "@abstractmethod"
+      ],
+      "details": [],
+      "identityKey": "classes.py::find::712f334ceba4#0",
+      "bodyHash": "1ede8cce7b88"
+    },
+    {
+      "startLine": 44,
+      "endLine": 53,
+      "kind": "FUNCTION",
+      "summary": "Drop every cached row.",
+      "description": "",
+      "explicit": true,
+      "template": "DOCSTRING",
+      "header": "def clear(self)",
+      "symbolName": "clear",
+      "insertionLine": 53,
+      "annotations": [
+        "@app.route(\"/cache\", methods=[\"DELETE\"])",
+        "@app.route( \"/cache/all\", methods=[\"POST\"], )",
+        "@requires.role[\"admin\"].check"
+      ],
+      "details": [],
+      "identityKey": "classes.py::clear::f72e46456c3b#0",
+      "bodyHash": "13232a0fc79a"
+    },
+    {
+      "startLine": 56,
+      "endLine": 66,
+      "kind": "TYPE",
+      "summary": "Orders are immutable",
+      "description": "once they are paid.",
+      "explicit": true,
+      "template": "DOCSTRING",
+      "header": "class Order",
+      "symbolName": "Order",
+      "insertionLine": 60,
+      "annotations": [
+        "@dataclass"
+      ],
+      "details": [],
+      "identityKey": "classes.py::Order::528159c6cc2e#0",
+      "bodyHash": "3e97f5d82cf0"
+    },
+    {
+      "startLine": 62,
+      "endLine": 64,
+      "kind": "FUNCTION",
+      "summary": "def total(...)",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "header": "def total(self)",
+      "symbolName": "total",
+      "annotations": [],
+      "details": [],
+      "identityKey": "classes.py::total::e69cda343d7b#0",
+      "bodyHash": "400a56298a5b"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 11,
+      "kind": "RETURN",
+      "label": "return Money(self.amount + other.amount, self.currency)"
+    },
+    {
+      "line": 16,
+      "kind": "RETURN",
+      "label": "return self.amount < 0"
+    },
+    {
+      "line": 22,
+      "kind": "RETURN",
+      "label": "return Money(0)"
+    },
+    {
+      "line": 62,
+      "kind": "RETURN",
+      "label": "return sum( line.price for line in self.lines )"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 26,
+      "text": "Rows kept in memory",
+      "standalone": true
+    },
+    {
+      "line": 32,
+      "text": "Newest rows first",
+      "standalone": true
+    },
+    {
+      "line": 38,
+      "text": "primary key",
+      "standalone": false
+    },
+    {
+      "line": 44,
+      "text": "Drop every cached row.",
+      "standalone": true
+    },
+    {
+      "line": 47,
+      "text": "legacy path",
+      "standalone": false
+    },
+    {
+      "line": 50,
+      "text": "Only administrators",
+      "standalone": true
+    },
+    {
+      "line": 56,
+      "text": "Orders are immutable",
+      "standalone": true
+    },
+    {
+      "line": 57,
+      "text": "once they are paid.",
+      "standalone": true
+    },
+    {
+      "line": 66,
+      "text": "Hook for subclasses",
+      "standalone": true
+    }
+  ]
+}

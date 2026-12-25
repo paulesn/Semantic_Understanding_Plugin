@@ -1,0 +1,75 @@
+{
+  "language": "rust",
+  "blocks": [
+    {
+      "startLine": 4,
+      "endLine": 10,
+      "kind": "FUNCTION",
+      "summary": "Implements `Describe` by listing the fields.",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "pub fn derive_describe(input: TokenStream) -> TokenStream",
+      "symbolName": "derive_describe",
+      "annotations": [
+        "#[proc_macro_derive(Describe, attributes(describe))]"
+      ],
+      "details": [],
+      "identityKey": "proc_macros.rs::derive_describe::49e8d2a1188d#0",
+      "bodyHash": "8fdf91b00835"
+    },
+    {
+      "startLine": 12,
+      "endLine": 15,
+      "kind": "FUNCTION",
+      "summary": "fn derive_builder(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "pub fn derive_builder(input: TokenStream) -> TokenStream",
+      "symbolName": "derive_builder",
+      "annotations": [
+        "#[proc_macro_derive(Builder)]"
+      ],
+      "details": [],
+      "identityKey": "proc_macros.rs::derive_builder::da72dcc843e3#0",
+      "bodyHash": "04ec1f6b2d1f"
+    },
+    {
+      "startLine": 17,
+      "endLine": 20,
+      "kind": "FUNCTION",
+      "summary": "fn traced(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "pub fn traced(options: TokenStream, item: TokenStream) -> TokenStream",
+      "symbolName": "traced",
+      "annotations": [
+        "#[proc_macro_attribute]"
+      ],
+      "details": [],
+      "identityKey": "proc_macros.rs::traced::535b6d291fa4#0",
+      "bodyHash": "3aaaae9e3bb4"
+    },
+    {
+      "startLine": 22,
+      "endLine": 25,
+      "kind": "FUNCTION",
+      "summary": "fn sql(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "pub fn sql(query: TokenStream) -> TokenStream",
+      "symbolName": "sql",
+      "annotations": [
+        "#[proc_macro]"
+      ],
+      "details": [],
+      "identityKey": "proc_macros.rs::sql::afddc102d7e9#0",
+      "bodyHash": "323f15550466"
+    }
+  ],
+  "exitPoints": [],
+  "inlineComments": []
+}

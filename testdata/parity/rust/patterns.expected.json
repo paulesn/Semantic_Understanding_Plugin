@@ -1,0 +1,203 @@
+{
+  "language": "rust",
+  "blocks": [
+    {
+      "startLine": 0,
+      "endLine": 5,
+      "kind": "TYPE",
+      "summary": "enum Width",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "enum Width",
+      "symbolName": "Width",
+      "annotations": [],
+      "details": [],
+      "identityKey": "patterns.rs::Width::cc5356f14e21#0",
+      "bodyHash": "81f0563afdb7"
+    },
+    {
+      "startLine": 7,
+      "endLine": 33,
+      "kind": "FUNCTION",
+      "summary": "fn describe(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "fn describe(width: Width, size: u8) -> String",
+      "symbolName": "describe",
+      "annotations": [],
+      "details": [],
+      "identityKey": "patterns.rs::describe::29598e0ad628#0",
+      "bodyHash": "5efed49b179d"
+    },
+    {
+      "startLine": 8,
+      "endLine": 15,
+      "kind": "CONTROL_FLOW",
+      "summary": "match width",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "patterns.rs::CONTROL_FLOW::74948bbabb95#0",
+      "bodyHash": "63f53238db4d"
+    },
+    {
+      "startLine": 9,
+      "endLine": 11,
+      "kind": "CONTROL_FLOW",
+      "summary": "small @ (Width::Byte | Width::Short) => ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "patterns.rs::CONTROL_FLOW::0c3727cdc110#0",
+      "bodyHash": "21ff33450207"
+    },
+    {
+      "startLine": 12,
+      "endLine": 14,
+      "kind": "CONTROL_FLOW",
+      "summary": "ref large @ (Width::Int | Width::Long) => ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "patterns.rs::CONTROL_FLOW::f73f474ccfbf#0",
+      "bodyHash": "6520c0185e34"
+    },
+    {
+      "startLine": 16,
+      "endLine": 32,
+      "kind": "CONTROL_FLOW",
+      "summary": "match size",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "patterns.rs::CONTROL_FLOW::1655fc9bee54#0",
+      "bodyHash": "ddd67c33b3bc"
+    },
+    {
+      "startLine": 17,
+      "endLine": 20,
+      "kind": "CONTROL_FLOW",
+      "summary": "n @ 1..=4 if n != 3 => ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "patterns.rs::CONTROL_FLOW::c6c6026d4805#0",
+      "bodyHash": "fc2c2736ce9e"
+    },
+    {
+      "startLine": 21,
+      "endLine": 25,
+      "kind": "CONTROL_FLOW",
+      "summary": "n @ (5 | 6) => ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [
+        "#[cfg(test)]"
+      ],
+      "details": [],
+      "identityKey": "patterns.rs::CONTROL_FLOW::f65b52c9cc91#0",
+      "bodyHash": "5d1401db1c18"
+    },
+    {
+      "startLine": 26,
+      "endLine": 30,
+      "kind": "CONTROL_FLOW",
+      "summary": "Anything else is an error",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "patterns.rs::CONTROL_FLOW::0bb0dec2c81a#0",
+      "bodyHash": "54e1a26ebc2e"
+    },
+    {
+      "startLine": 35,
+      "endLine": 58,
+      "kind": "FUNCTION",
+      "summary": "fn connect(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "fn connect(config: Config) -> Result<Stream, Error>",
+      "symbolName": "connect",
+      "annotations": [],
+      "details": [],
+      "identityKey": "patterns.rs::connect::720afa509c8e#0",
+      "bodyHash": "b87fd3b8ee61"
+    },
+    {
+      "startLine": 44,
+      "endLine": 57,
+      "kind": "CONTROL_FLOW",
+      "summary": "match resolve(host)?",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "patterns.rs::CONTROL_FLOW::9476ace16e0a#0",
+      "bodyHash": "ad80d67db4ca"
+    },
+    {
+      "startLine": 45,
+      "endLine": 52,
+      "kind": "CONTROL_FLOW",
+      "summary": "Address { #[cfg(feature = \"ipv6\")] scope if port > 0 => ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "patterns.rs::CONTROL_FLOW::cadc35c9cb33#0",
+      "bodyHash": "42a2c86872c3"
+    },
+    {
+      "startLine": 53,
+      "endLine": 56,
+      "kind": "CONTROL_FLOW",
+      "summary": "Address { port, .. } => ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [
+        "#[cfg(unix)]"
+      ],
+      "details": [],
+      "identityKey": "patterns.rs::CONTROL_FLOW::97cf47dc956d#0",
+      "bodyHash": "ba7e6f00d00b"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 31,
+      "kind": "THROW",
+      "label": "unreachable!(\"no size {size}\")"
+    },
+    {
+      "line": 44,
+      "kind": "PROPAGATE",
+      "label": "resolve(host)?"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 26,
+      "text": "Anything else is an error",
+      "standalone": true
+    }
+  ]
+}

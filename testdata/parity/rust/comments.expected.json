@@ -1,0 +1,127 @@
+{
+  "language": "rust",
+  "blocks": [
+    {
+      "startLine": 2,
+      "endLine": 3,
+      "kind": "TYPE",
+      "summary": "type Lines",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "pub type Lines<'a>",
+      "symbolName": "Lines",
+      "annotations": [],
+      "details": [],
+      "identityKey": "comments.rs::Lines::58ade18e0449#0",
+      "bodyHash": "d9ef72ee4c50"
+    },
+    {
+      "startLine": 5,
+      "endLine": 19,
+      "kind": "FUNCTION",
+      "summary": "Counts the words.",
+      "description": "Skips /* this */\nand `/* that */`.",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "fn count(text: &str) -> usize",
+      "symbolName": "count",
+      "annotations": [],
+      "details": [],
+      "identityKey": "comments.rs::count::25bc4da6d3f3#0",
+      "bodyHash": "2cb13fdf7477"
+    },
+    {
+      "startLine": 24,
+      "endLine": 26,
+      "kind": "FUNCTION",
+      "summary": "fn banner(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "fn banner()",
+      "symbolName": "banner",
+      "annotations": [],
+      "details": [],
+      "identityKey": "comments.rs::banner::fcd5f609da88#0",
+      "bodyHash": "c8ba8cff189b"
+    },
+    {
+      "startLine": 28,
+      "endLine": 33,
+      "kind": "FUNCTION",
+      "summary": "Runs /* the",
+      "description": "body */ once.",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "fn nested_docs()",
+      "symbolName": "nested_docs",
+      "docLines": [
+        29,
+        30
+      ],
+      "annotations": [
+        "#[inline]"
+      ],
+      "details": [],
+      "identityKey": "comments.rs::nested_docs::d31beb9ba8b8#0",
+      "bodyHash": "c3de447d2a67"
+    },
+    {
+      "startLine": 35,
+      "endLine": 37,
+      "kind": "FUNCTION",
+      "summary": "Starts it.",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "fn same_line()",
+      "symbolName": "same_line",
+      "annotations": [],
+      "details": [],
+      "identityKey": "comments.rs::same_line::1d2fc28ae361#0",
+      "bodyHash": "b1b9e7c7dfcb"
+    },
+    {
+      "startLine": 43,
+      "endLine": 47,
+      "kind": "FUNCTION",
+      "summary": "fn enabled(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "fn enabled()",
+      "symbolName": "enabled",
+      "annotations": [],
+      "details": [],
+      "identityKey": "comments.rs::enabled::53ab606411ba#0",
+      "bodyHash": "be001de4955b"
+    },
+    {
+      "startLine": 44,
+      "endLine": 46,
+      "kind": "STEP",
+      "summary": "Run /* everything",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "comments.rs::STEP::95dbb83a0002#0",
+      "bodyHash": "32289bea4959"
+    }
+  ],
+  "exitPoints": [],
+  "inlineComments": [
+    {
+      "line": 0,
+      "text": "Licensed under the MIT license.",
+      "standalone": true
+    },
+    {
+      "line": 17,
+      "text": "trailing",
+      "standalone": false
+    }
+  ]
+}

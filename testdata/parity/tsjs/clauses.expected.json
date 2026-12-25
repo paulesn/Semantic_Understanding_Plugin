@@ -1,0 +1,473 @@
+{
+  "language": "tsjs",
+  "blocks": [
+    {
+      "startLine": 0,
+      "endLine": 43,
+      "kind": "FUNCTION",
+      "summary": "function charge(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export async function charge(order: Order): Promise<void>",
+      "symbolName": "charge",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.ts::charge::3a354ef79d18#0",
+      "bodyHash": "696350d40cca"
+    },
+    {
+      "startLine": 1,
+      "endLine": 17,
+      "kind": "ERROR",
+      "summary": "try / catch / finally",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.ts::ERROR::289233d23213#0",
+      "bodyHash": "099a6c3e82a7"
+    },
+    {
+      "startLine": 3,
+      "endLine": 8,
+      "kind": "ERROR",
+      "summary": "catch (error)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 4,
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.ts::ERROR::034068a5188b#0",
+      "bodyHash": "b8cf79b44d52"
+    },
+    {
+      "startLine": 4,
+      "endLine": 8,
+      "kind": "CONTROL_FLOW",
+      "summary": "Repeating the request is safe",
+      "description": "because the gateway knows its number",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.ts::CONTROL_FLOW::b22ede13b70a#0",
+      "bodyHash": "bd9b93cb96a4"
+    },
+    {
+      "startLine": 9,
+      "endLine": 17,
+      "kind": "ERROR",
+      "summary": "finally",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 10,
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.ts::ERROR::205c3e16c66f#0",
+      "bodyHash": "84d96fe9b24e"
+    },
+    {
+      "startLine": 10,
+      "endLine": 16,
+      "kind": "ERROR",
+      "summary": "try / catch",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.ts::ERROR::0025f8739282#0",
+      "bodyHash": "8016d1f237de"
+    },
+    {
+      "startLine": 12,
+      "endLine": 16,
+      "kind": "ERROR",
+      "summary": "The connection is gone anyway",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "insertionLine": 13,
+      "docLines": [
+        13,
+        13
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.ts::ERROR::07b852c0b1e7#0",
+      "bodyHash": "09de9875ddb9"
+    },
+    {
+      "startLine": 19,
+      "endLine": 31,
+      "kind": "ERROR",
+      "summary": "try / catch / finally",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.ts::ERROR::289233d23213#1",
+      "bodyHash": "e1c4a698add8"
+    },
+    {
+      "startLine": 21,
+      "endLine": 26,
+      "kind": "ERROR",
+      "summary": "Ask for another address",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "insertionLine": 22,
+      "docLines": [
+        22,
+        22
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.ts::ERROR::29f34895ddc7#0",
+      "bodyHash": "043cde6f98aa"
+    },
+    {
+      "startLine": 24,
+      "endLine": 26,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (order.isOnline)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.ts::CONTROL_FLOW::32a0fbbe4a75#0",
+      "bodyHash": "b274d86ce340"
+    },
+    {
+      "startLine": 27,
+      "endLine": 31,
+      "kind": "ERROR",
+      "summary": "finally",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 28,
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.ts::ERROR::205c3e16c66f#1",
+      "bodyHash": "ac1af56a1e78"
+    },
+    {
+      "startLine": 28,
+      "endLine": 30,
+      "kind": "LOOP",
+      "summary": "for (const listener of listeners)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.ts::LOOP::b83fba65f3e7#0",
+      "bodyHash": "5e945ec81014"
+    },
+    {
+      "startLine": 33,
+      "endLine": 42,
+      "kind": "ERROR",
+      "summary": "try / catch",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.ts::ERROR::0025f8739282#1",
+      "bodyHash": "138012406a5c"
+    },
+    {
+      "startLine": 35,
+      "endLine": 42,
+      "kind": "ERROR",
+      "summary": "Nobody knows whether the order was written",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "insertionLine": 36,
+      "docLines": [
+        36,
+        36
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.ts::ERROR::e6ce66ab83b8#0",
+      "bodyHash": "a994dc219d3f"
+    },
+    {
+      "startLine": 38,
+      "endLine": 41,
+      "kind": "LOOP",
+      "summary": "Keep others from writing it again",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.ts::LOOP::9740ab6fef74#0",
+      "bodyHash": "1fe6b1c35106"
+    },
+    {
+      "startLine": 45,
+      "endLine": 77,
+      "kind": "FUNCTION",
+      "summary": "function listen(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export function listen(queue: Queue): void",
+      "symbolName": "listen",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.ts::listen::494e5ed1f807#0",
+      "bodyHash": "173edef8b8be"
+    },
+    {
+      "startLine": 46,
+      "endLine": 47,
+      "kind": "CLOSURE",
+      "summary": "(message) => { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.ts::CLOSURE::43178039604a#0",
+      "bodyHash": "44def83d3de4"
+    },
+    {
+      "startLine": 48,
+      "endLine": 52,
+      "kind": "CLOSURE",
+      "summary": "(failure) => { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 49,
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.ts::CLOSURE::c43b07c5522c#0",
+      "bodyHash": "3ec7286f7c78"
+    },
+    {
+      "startLine": 49,
+      "endLine": 52,
+      "kind": "CONTROL_FLOW",
+      "summary": "Broken messages are kept for inspection",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.ts::CONTROL_FLOW::706006cd8d6b#0",
+      "bodyHash": "6c5d53f0686e"
+    },
+    {
+      "startLine": 53,
+      "endLine": 58,
+      "kind": "CLOSURE",
+      "summary": "() => { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 54,
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.ts::CLOSURE::7a705373f253#0",
+      "bodyHash": "5b97100f6799"
+    },
+    {
+      "startLine": 54,
+      "endLine": 58,
+      "kind": "STEP",
+      "summary": "Reconnect",
+      "description": "The server closes idle connections",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.ts::STEP::e1ea4d98cde6#0",
+      "bodyHash": "73f7bfc9d9ad"
+    },
+    {
+      "startLine": 59,
+      "endLine": 63,
+      "kind": "CLOSURE",
+      "summary": "(rest) => { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 60,
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.ts::CLOSURE::934555544a97#0",
+      "bodyHash": "085d75c6613d"
+    },
+    {
+      "startLine": 60,
+      "endLine": 63,
+      "kind": "CLOSURE",
+      "summary": "(message) => { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.ts::CLOSURE::43178039604a#1",
+      "bodyHash": "187a2b8174aa"
+    },
+    {
+      "startLine": 64,
+      "endLine": 70,
+      "kind": "CLOSURE",
+      "summary": "Runs before the queue is closed",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "insertionLine": 65,
+      "docLines": [
+        65,
+        65
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.ts::CLOSURE::85293571d0f0#0",
+      "bodyHash": "6055e879310f"
+    },
+    {
+      "startLine": 66,
+      "endLine": 69,
+      "kind": "FUNCTION",
+      "summary": "Counts what was left.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "function count(): number",
+      "symbolName": "count",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.ts::count::5343c5281015#0",
+      "bodyHash": "4dc55033da6e"
+    },
+    {
+      "startLine": 71,
+      "endLine": 76,
+      "kind": "CLOSURE",
+      "summary": "() => { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 72,
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.ts::CLOSURE::7a705373f253#1",
+      "bodyHash": "753bb4052b5e"
+    },
+    {
+      "startLine": 73,
+      "endLine": 75,
+      "kind": "LOOP",
+      "summary": "while (queue.isOpen)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.ts::LOOP::3d6e2f412880#0",
+      "bodyHash": "b861489171e0"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 2,
+      "kind": "AWAIT",
+      "label": "await gateway.charge(order)"
+    },
+    {
+      "line": 9,
+      "kind": "FINALLY",
+      "label": "finally"
+    },
+    {
+      "line": 20,
+      "kind": "AWAIT",
+      "label": "await notifyCustomer(order)"
+    },
+    {
+      "line": 27,
+      "kind": "FINALLY",
+      "label": "finally"
+    },
+    {
+      "line": 40,
+      "kind": "AWAIT",
+      "label": "await delay(100)"
+    },
+    {
+      "line": 68,
+      "kind": "RETURN",
+      "label": "return queue.length"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 4,
+      "text": "Repeating the request is safe",
+      "standalone": true
+    },
+    {
+      "line": 5,
+      "text": "because the gateway knows its number",
+      "standalone": true
+    },
+    {
+      "line": 13,
+      "text": "The connection is gone anyway",
+      "standalone": true
+    },
+    {
+      "line": 22,
+      "text": "Ask for another address",
+      "standalone": true
+    },
+    {
+      "line": 36,
+      "text": "Nobody knows whether the order was written",
+      "standalone": true
+    },
+    {
+      "line": 38,
+      "text": "Keep others from writing it again",
+      "standalone": true
+    },
+    {
+      "line": 49,
+      "text": "Broken messages are kept for inspection",
+      "standalone": true
+    },
+    {
+      "line": 55,
+      "text": "The server closes idle connections",
+      "standalone": true
+    },
+    {
+      "line": 61,
+      "text": "Too late to handle it",
+      "standalone": true
+    },
+    {
+      "line": 65,
+      "text": "Runs before the queue is closed",
+      "standalone": true
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "language": "rust",
+  "blocks": [
+    {
+      "startLine": 0,
+      "endLine": 41,
+      "kind": "FUNCTION",
+      "summary": "fn import(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "fn import(path: &Path, strict: bool) -> Result<Vec<Row>, Error>",
+      "symbolName": "import",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.rs::import::4d1ef82829c8#0",
+      "bodyHash": "36eee4790165"
+    },
+    {
+      "startLine": 2,
+      "endLine": 4,
+      "kind": "CONTROL_FLOW",
+      "summary": "if text.is_empty()",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.rs::CONTROL_FLOW::4083178eb891#0",
+      "bodyHash": "d97f9089a2e0"
+    },
+    {
+      "startLine": 14,
+      "endLine": 19,
+      "kind": "TRANSFORM",
+      "summary": "text.rows().map()",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.rs::TRANSFORM::bd7e40d1551d#0",
+      "bodyHash": "3a11be1cceef"
+    },
+    {
+      "startLine": 15,
+      "endLine": 17,
+      "kind": "CONTROL_FLOW",
+      "summary": "if row.len() > 80",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.rs::CONTROL_FLOW::81d10d490f1d#0",
+      "bodyHash": "c4c2c45ded6e"
+    },
+    {
+      "startLine": 20,
+      "endLine": 27,
+      "kind": "LOOP",
+      "summary": "for row in rows",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.rs::LOOP::2013bd1eb395#0",
+      "bodyHash": "f2799aa4daa0"
+    },
+    {
+      "startLine": 21,
+      "endLine": 26,
+      "kind": "CONTROL_FLOW",
+      "summary": "match row",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.rs::CONTROL_FLOW::4bc3471db5f6#0",
+      "bodyHash": "2b548678e587"
+    },
+    {
+      "startLine": 33,
+      "endLine": 37,
+      "kind": "CONTROL_FLOW",
+      "summary": "match kind",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.rs::CONTROL_FLOW::cd2c062ea324#0",
+      "bodyHash": "df50a067c7bf"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 1,
+      "kind": "PROPAGATE",
+      "label": "std::fs::read_to_string(path)?"
+    },
+    {
+      "line": 1,
+      "kind": "PROPAGATE",
+      "label": "std::fs::read_to_string(path)?.trim().parse::<Table>()?"
+    },
+    {
+      "line": 3,
+      "kind": "RETURN",
+      "label": "return Ok(vec![])"
+    },
+    {
+      "line": 5,
+      "kind": "THROW",
+      "label": "ensure!(text.width() < 100, \"too wide: {}\", text.width())"
+    },
+    {
+      "line": 7,
+      "kind": "PROPAGATE",
+      "label": "text.first()?"
+    },
+    {
+      "line": 9,
+      "kind": "PROPAGATE",
+      "label": "text.is_sorted()?"
+    },
+    {
+      "line": 9,
+      "kind": "PROPAGATE",
+      "label": "text.first()?"
+    },
+    {
+      "line": 10,
+      "kind": "PROPAGATE",
+      "label": "text.first()?"
+    },
+    {
+      "line": 10,
+      "kind": "PROPAGATE",
+      "label": "writeln!(report(), \"{first}\", first = dbg!(text.first()?))?"
+    },
+    {
+      "line": 11,
+      "kind": "PROPAGATE",
+      "label": "text.min()?"
+    },
+    {
+      "line": 11,
+      "kind": "PROPAGATE",
+      "label": "text.max()?"
+    },
+    {
+      "line": 12,
+      "kind": "PROPAGATE",
+      "label": "limit()?"
+    },
+    {
+      "line": 16,
+      "kind": "RETURN",
+      "label": "return Err(Error::TooLong { line: row.line, limit: 80, file…"
+    },
+    {
+      "line": 22,
+      "kind": "CONTINUE",
+      "label": "continue"
+    },
+    {
+      "line": 24,
+      "kind": "BREAK",
+      "label": "break"
+    },
+    {
+      "line": 25,
+      "kind": "THROW",
+      "label": "anyhow::bail!(error)"
+    },
+    {
+      "line": 30,
+      "kind": "BREAK",
+      "label": "break 'search Kind::Strict"
+    },
+    {
+      "line": 34,
+      "kind": "THROW",
+      "label": "todo!()"
+    },
+    {
+      "line": 35,
+      "kind": "THROW",
+      "label": "unimplemented!(\"lenient mode\")"
+    },
+    {
+      "line": 36,
+      "kind": "THROW",
+      "label": "panic!()"
+    },
+    {
+      "line": 40,
+      "kind": "RETURN",
+      "label": "return Err(Error::Unreachable(label))"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 38,
+      "text": "return is not an exit in a comment, and \"break?\" not in a string",
+      "standalone": true
+    }
+  ]
+}

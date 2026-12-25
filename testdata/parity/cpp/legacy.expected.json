@@ -1,0 +1,207 @@
+{
+  "language": "cpp",
+  "blocks": [
+    {
+      "startLine": 7,
+      "endLine": 11,
+      "kind": "TYPE",
+      "summary": "struct buffer",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "typedef struct buffer",
+      "symbolName": "buffer",
+      "annotations": [],
+      "details": [],
+      "identityKey": "legacy.c::buffer::abbdfda6b01c#0",
+      "bodyHash": "a6491f8441f5"
+    },
+    {
+      "startLine": 13,
+      "endLine": 16,
+      "kind": "TYPE",
+      "summary": "struct pool_ops",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "struct pool_ops",
+      "symbolName": "pool_ops",
+      "annotations": [],
+      "details": [],
+      "identityKey": "legacy.c::pool_ops::0e3f59e63342#0",
+      "bodyHash": "aae1dd5a0676"
+    },
+    {
+      "startLine": 20,
+      "endLine": 38,
+      "kind": "FUNCTION",
+      "summary": "Allocates a buffer of the given size.",
+      "description": "Returns NULL when memory is exhausted.",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "static struct buffer * buffer_new(size_t size)",
+      "symbolName": "buffer_new",
+      "annotations": [],
+      "details": [],
+      "identityKey": "legacy.c::buffer_new::2ccdbd83d665#0",
+      "bodyHash": "cc53abb828b4"
+    },
+    {
+      "startLine": 26,
+      "endLine": 27,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (!result)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "legacy.c::CONTROL_FLOW::d57b2f012cdb#0",
+      "bodyHash": "d854c0dd247e"
+    },
+    {
+      "startLine": 29,
+      "endLine": 31,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (!result->data)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "legacy.c::CONTROL_FLOW::2038317af85f#0",
+      "bodyHash": "6c480a443439"
+    },
+    {
+      "startLine": 45,
+      "endLine": 65,
+      "kind": "FUNCTION",
+      "summary": "pool_scan(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "int pool_scan(buffer_t *head, enum state state)",
+      "symbolName": "pool_scan",
+      "annotations": [],
+      "details": [],
+      "identityKey": "legacy.c::pool_scan::238b699f47da#0",
+      "bodyHash": "a20bf368c7ea"
+    },
+    {
+      "startLine": 50,
+      "endLine": 54,
+      "kind": "LOOP",
+      "summary": "list_for_each(pos, head)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "legacy.c::LOOP::22cc8b5ae1e3#0",
+      "bodyHash": "460d5f962277"
+    },
+    {
+      "startLine": 51,
+      "endLine": 52,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (pos->size == 0)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "legacy.c::CONTROL_FLOW::f3401fc845a4#0",
+      "bodyHash": "916d0b8d8734"
+    },
+    {
+      "startLine": 55,
+      "endLine": 61,
+      "kind": "CONTROL_FLOW",
+      "summary": "switch (state)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "legacy.c::CONTROL_FLOW::a8e1d9ab2f49#0",
+      "bodyHash": "4f094b7b33dc"
+    },
+    {
+      "startLine": 56,
+      "endLine": 57,
+      "kind": "CONTROL_FLOW",
+      "summary": "case IDLE: ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "legacy.c::CONTROL_FLOW::270ec2a6956a#0",
+      "bodyHash": "d2d5dad566f0"
+    },
+    {
+      "startLine": 58,
+      "endLine": 60,
+      "kind": "CONTROL_FLOW",
+      "summary": "case BUSY: ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "legacy.c::CONTROL_FLOW::8b9af104bf1f#0",
+      "bodyHash": "7822b6343ec0"
+    },
+    {
+      "startLine": 62,
+      "endLine": 63,
+      "kind": "LOOP",
+      "summary": "while (new --> 0)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "legacy.c::LOOP::51f6e530165c#0",
+      "bodyHash": "46b298146da0"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 27,
+      "kind": "GOTO",
+      "label": "goto fail"
+    },
+    {
+      "line": 30,
+      "kind": "GOTO",
+      "label": "goto fail_data"
+    },
+    {
+      "line": 32,
+      "kind": "RETURN",
+      "label": "return result"
+    },
+    {
+      "line": 37,
+      "kind": "RETURN",
+      "label": "return NULL"
+    },
+    {
+      "line": 52,
+      "kind": "BREAK",
+      "label": "break"
+    },
+    {
+      "line": 57,
+      "kind": "RETURN",
+      "label": "return class"
+    },
+    {
+      "line": 64,
+      "kind": "RETURN",
+      "label": "return default_ops.open ? 1 : 0"
+    }
+  ],
+  "inlineComments": []
+}

@@ -1,0 +1,477 @@
+{
+  "language": "java",
+  "blocks": [
+    {
+      "startLine": 2,
+      "endLine": 91,
+      "kind": "TYPE",
+      "summary": "class Dispatcher",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "class Dispatcher",
+      "symbolName": "Dispatcher",
+      "annotations": [],
+      "details": [],
+      "identityKey": "controlflow.java::Dispatcher::63390f987b67#0",
+      "bodyHash": "800367725582"
+    },
+    {
+      "startLine": 4,
+      "endLine": 64,
+      "kind": "FUNCTION",
+      "summary": "dispatch(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "int dispatch(Command command, int[][] grid)",
+      "symbolName": "dispatch",
+      "annotations": [],
+      "details": [],
+      "identityKey": "controlflow.java::dispatch::26170b996f67#0",
+      "bodyHash": "9ffb323a72e2"
+    },
+    {
+      "startLine": 5,
+      "endLine": 12,
+      "kind": "CONTROL_FLOW",
+      "summary": "Reject malformed commands early",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "controlflow.java::CONTROL_FLOW::27dab0b9bc1c#0",
+      "bodyHash": "7417c3d2f1b6"
+    },
+    {
+      "startLine": 14,
+      "endLine": 27,
+      "kind": "CONTROL_FLOW",
+      "summary": "switch (command.code())",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "controlflow.java::CONTROL_FLOW::f24daf8198eb#0",
+      "bodyHash": "aac5cc10e9cf"
+    },
+    {
+      "startLine": 15,
+      "endLine": 18,
+      "kind": "CONTROL_FLOW",
+      "summary": "Both codes start the engine",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "controlflow.java::CONTROL_FLOW::290c3a64116a#0",
+      "bodyHash": "2eed4bda0efa"
+    },
+    {
+      "startLine": 20,
+      "endLine": 23,
+      "kind": "CONTROL_FLOW",
+      "summary": "case 3: ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "controlflow.java::CONTROL_FLOW::a66f2f575625#0",
+      "bodyHash": "7946b453577c"
+    },
+    {
+      "startLine": 25,
+      "endLine": 26,
+      "kind": "CONTROL_FLOW",
+      "summary": "default: ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "controlflow.java::CONTROL_FLOW::f1c747b4db99#0",
+      "bodyHash": "9535b30aca38"
+    },
+    {
+      "startLine": 29,
+      "endLine": 43,
+      "kind": "LOOP",
+      "summary": "outer: for (row : grid)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "controlflow.java::LOOP::f98044d1577a#0",
+      "bodyHash": "031fa0cd3912"
+    },
+    {
+      "startLine": 31,
+      "endLine": 42,
+      "kind": "LOOP",
+      "summary": "for (i < row.length)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "controlflow.java::LOOP::0808ece611b2#0",
+      "bodyHash": "622431922328"
+    },
+    {
+      "startLine": 33,
+      "endLine": 35,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (row[i] < 0)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "controlflow.java::CONTROL_FLOW::86613630f26e#0",
+      "bodyHash": "cc07dcf2819f"
+    },
+    {
+      "startLine": 36,
+      "endLine": 41,
+      "kind": "CONTROL_FLOW",
+      "summary": "switch (row[i])",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "controlflow.java::CONTROL_FLOW::f733bdc36d8a#0",
+      "bodyHash": "8c56dd11475e"
+    },
+    {
+      "startLine": 37,
+      "endLine": 38,
+      "kind": "CONTROL_FLOW",
+      "summary": "case 99: ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "controlflow.java::CONTROL_FLOW::8cd8d813495e#0",
+      "bodyHash": "b4f129280955"
+    },
+    {
+      "startLine": 39,
+      "endLine": 40,
+      "kind": "CONTROL_FLOW",
+      "summary": "default: ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "controlflow.java::CONTROL_FLOW::f1c747b4db99#1",
+      "bodyHash": "1c6e29f1fcb6"
+    },
+    {
+      "startLine": 45,
+      "endLine": 48,
+      "kind": "CONTROL_FLOW",
+      "summary": "lookup: { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "controlflow.java::CONTROL_FLOW::87c40a9cffc9#0",
+      "bodyHash": "41f280c680be"
+    },
+    {
+      "startLine": 49,
+      "endLine": 51,
+      "kind": "LOOP",
+      "summary": "for (;;)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "controlflow.java::LOOP::e558979901af#0",
+      "bodyHash": "35b9cb562013"
+    },
+    {
+      "startLine": 52,
+      "endLine": 54,
+      "kind": "LOOP",
+      "summary": "do ... while (busy())",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "controlflow.java::LOOP::a998a863ffe6#0",
+      "bodyHash": "dd9e8f16340b"
+    },
+    {
+      "startLine": 55,
+      "endLine": 57,
+      "kind": "LOOP",
+      "summary": "while (hasNext())",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "controlflow.java::LOOP::17171c0e66d6#0",
+      "bodyHash": "365fdb8cbdc5"
+    },
+    {
+      "startLine": 58,
+      "endLine": 62,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (isIdle())",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "controlflow.java::CONTROL_FLOW::2196162cedb9#0",
+      "bodyHash": "064d55cd7583"
+    },
+    {
+      "startLine": 60,
+      "endLine": 62,
+      "kind": "LOOP",
+      "summary": "for (row : grid)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 61,
+      "annotations": [],
+      "details": [],
+      "identityKey": "controlflow.java::LOOP::822720d6d078#0",
+      "bodyHash": "4f3417c8fe46"
+    },
+    {
+      "startLine": 66,
+      "endLine": 78,
+      "kind": "FUNCTION",
+      "summary": "describe(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "String describe(Object shape)",
+      "symbolName": "describe",
+      "annotations": [],
+      "details": [],
+      "identityKey": "controlflow.java::describe::193b45f98063#0",
+      "bodyHash": "67fd0078adff"
+    },
+    {
+      "startLine": 67,
+      "endLine": 77,
+      "kind": "CONTROL_FLOW",
+      "summary": "switch (shape)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "controlflow.java::CONTROL_FLOW::2529aa2cd1a5#0",
+      "bodyHash": "0018864c497d"
+    },
+    {
+      "startLine": 68,
+      "endLine": 71,
+      "kind": "CONTROL_FLOW",
+      "summary": "case Circle c when c.radius() > 100 -> ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "controlflow.java::CONTROL_FLOW::84d0458f1615#0",
+      "bodyHash": "e0e318c12a75"
+    },
+    {
+      "startLine": 73,
+      "endLine": 75,
+      "kind": "CONTROL_FLOW",
+      "summary": "Polygons share one label",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "controlflow.java::CONTROL_FLOW::e980c369e11c#0",
+      "bodyHash": "a790bf40e2fd"
+    },
+    {
+      "startLine": 80,
+      "endLine": 90,
+      "kind": "FUNCTION",
+      "summary": "legacyScore(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "int legacyScore(String grade)",
+      "symbolName": "legacyScore",
+      "annotations": [],
+      "details": [],
+      "identityKey": "controlflow.java::legacyScore::93da8b5f43bb#0",
+      "bodyHash": "be2bad197d32"
+    },
+    {
+      "startLine": 81,
+      "endLine": 88,
+      "kind": "CONTROL_FLOW",
+      "summary": "switch (grade)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "controlflow.java::CONTROL_FLOW::2f84b7f6d890#0",
+      "bodyHash": "0e69fb480d06"
+    },
+    {
+      "startLine": 82,
+      "endLine": 83,
+      "kind": "CONTROL_FLOW",
+      "summary": "case \"A\": ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "controlflow.java::CONTROL_FLOW::7dedb9418907#0",
+      "bodyHash": "bf3ee479b108"
+    },
+    {
+      "startLine": 84,
+      "endLine": 85,
+      "kind": "CONTROL_FLOW",
+      "summary": "case \"B\", \"C\": ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "controlflow.java::CONTROL_FLOW::350904873849#0",
+      "bodyHash": "bb86643634d8"
+    },
+    {
+      "startLine": 86,
+      "endLine": 87,
+      "kind": "CONTROL_FLOW",
+      "summary": "default: ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "controlflow.java::CONTROL_FLOW::f1c747b4db99#2",
+      "bodyHash": "aa243eb41b2a"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 7,
+      "kind": "RETURN",
+      "label": "return -1"
+    },
+    {
+      "line": 9,
+      "kind": "RETURN",
+      "label": "return 0"
+    },
+    {
+      "line": 32,
+      "kind": "CONTINUE",
+      "label": "continue"
+    },
+    {
+      "line": 34,
+      "kind": "CONTINUE",
+      "label": "continue outer"
+    },
+    {
+      "line": 38,
+      "kind": "BREAK",
+      "label": "break outer"
+    },
+    {
+      "line": 46,
+      "kind": "BREAK",
+      "label": "break lookup"
+    },
+    {
+      "line": 50,
+      "kind": "BREAK",
+      "label": "break"
+    },
+    {
+      "line": 63,
+      "kind": "RETURN",
+      "label": "return 1"
+    },
+    {
+      "line": 67,
+      "kind": "RETURN",
+      "label": "return switch (shape) { case Circle c when c.radius() > 100…"
+    },
+    {
+      "line": 70,
+      "kind": "YIELD",
+      "label": "yield \"huge circle\""
+    },
+    {
+      "line": 76,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(\"Unknown shape: \" + shap… (unchecked)"
+    },
+    {
+      "line": 83,
+      "kind": "YIELD",
+      "label": "yield 100"
+    },
+    {
+      "line": 85,
+      "kind": "YIELD",
+      "label": "yield 50"
+    },
+    {
+      "line": 87,
+      "kind": "YIELD",
+      "label": "yield 0"
+    },
+    {
+      "line": 89,
+      "kind": "RETURN",
+      "label": "return score"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 5,
+      "text": "Reject malformed commands early",
+      "standalone": true
+    },
+    {
+      "line": 15,
+      "text": "Both codes start the engine",
+      "standalone": true
+    },
+    {
+      "line": 19,
+      "text": "fall through",
+      "standalone": true
+    },
+    {
+      "line": 73,
+      "text": "Polygons share one label",
+      "standalone": true
+    }
+  ]
+}

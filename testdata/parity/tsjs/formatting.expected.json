@@ -1,0 +1,170 @@
+{
+  "language": "tsjs",
+  "blocks": [
+    {
+      "startLine": 2,
+      "endLine": 16,
+      "kind": "TYPE",
+      "summary": "namespace Compact",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "namespace Compact",
+      "symbolName": "Compact",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.ts::Compact::5dfaf5f751c5#0",
+      "bodyHash": "26d4fc71dde7"
+    },
+    {
+      "startLine": 3,
+      "endLine": 8,
+      "kind": "FUNCTION",
+      "summary": "Creates the user.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export function create(api: Api, user: User): Promise<User>",
+      "symbolName": "create",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.ts::create::2edc2a9c1cd6#0",
+      "bodyHash": "d24d9e4cecf9"
+    },
+    {
+      "startLine": 10,
+      "endLine": 13,
+      "kind": "FUNCTION",
+      "summary": "A line break ends the statement.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export function first(items: Item[])",
+      "symbolName": "first",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.ts::first::60fc699760b9#0",
+      "bodyHash": "1059f9606de2"
+    },
+    {
+      "startLine": 18,
+      "endLine": 50,
+      "kind": "TYPE",
+      "summary": "namespace Wrapped",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "namespace Wrapped",
+      "symbolName": "Wrapped",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.ts::Wrapped::3ace09c4aa2b#0",
+      "bodyHash": "b176a02378bb"
+    },
+    {
+      "startLine": 19,
+      "endLine": 39,
+      "kind": "FUNCTION",
+      "summary": "Creates the user.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export function create(api: Api, user: User): Promise<User>",
+      "symbolName": "create",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.ts::create::2edc2a9c1cd6#1",
+      "bodyHash": "d24d9e4cecf9"
+    },
+    {
+      "startLine": 24,
+      "endLine": 28,
+      "kind": "DSL",
+      "summary": "const roles = […]",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.ts::DSL::9bbac54d6582#0",
+      "bodyHash": "56a927de3143"
+    },
+    {
+      "startLine": 31,
+      "endLine": 33,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (user.isNew)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.ts::CONTROL_FLOW::7e083ee0e805#0",
+      "bodyHash": "5e16b1cbac41"
+    },
+    {
+      "startLine": 41,
+      "endLine": 45,
+      "kind": "FUNCTION",
+      "summary": "A line break ends the statement.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export function first(items: Item[])",
+      "symbolName": "first",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.ts::first::60fc699760b9#1",
+      "bodyHash": "7d8200067d9b"
+    },
+    {
+      "startLine": 47,
+      "endLine": 49,
+      "kind": "TYPE",
+      "summary": "type Role",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "type Role",
+      "symbolName": "Role",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.ts::Role::2c34f7dcb23f#0",
+      "bodyHash": "9809ea26ff69"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 7,
+      "kind": "RETURN",
+      "label": "return api.post('/users', user.name, { mail: user.mail, rol…"
+    },
+    {
+      "line": 12,
+      "kind": "RETURN",
+      "label": "return items[0]"
+    },
+    {
+      "line": 35,
+      "kind": "RETURN",
+      "label": "return api.post(\"/users\", user.name, { mail: user.mail, rol…"
+    },
+    {
+      "line": 43,
+      "kind": "RETURN",
+      "label": "return"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 0,
+      "text": "`Wrapped` is `Compact` as Prettier could have written it, except for a statement that ends too early.",
+      "standalone": true
+    },
+    {
+      "line": 22,
+      "text": "new",
+      "standalone": false
+    }
+  ]
+}

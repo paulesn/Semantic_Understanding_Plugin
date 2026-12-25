@@ -1,0 +1,431 @@
+{
+  "language": "java",
+  "blocks": [
+    {
+      "startLine": 2,
+      "endLine": 72,
+      "kind": "TYPE",
+      "summary": "class Validator",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "class Validator",
+      "symbolName": "Validator",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.java::Validator::fb5658ed716f#0",
+      "bodyHash": "23b83e4bf4fe"
+    },
+    {
+      "startLine": 4,
+      "endLine": 11,
+      "kind": "FUNCTION",
+      "summary": "check(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "void check(Input input) throws ValidationException, IOException",
+      "symbolName": "check",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.java::check::e13a2e7d611f#0",
+      "bodyHash": "6dfd0b9b7b64"
+    },
+    {
+      "startLine": 13,
+      "endLine": 19,
+      "kind": "FUNCTION",
+      "summary": "find(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "Order find(long id)",
+      "symbolName": "find",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.java::find::5b0fa06cd501#0",
+      "bodyHash": "cb2a608e634b"
+    },
+    {
+      "startLine": 14,
+      "endLine": 17,
+      "kind": "LOOP",
+      "summary": "for (order : orders)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.java::LOOP::67a6e1b29d41#0",
+      "bodyHash": "65f5151c6bff"
+    },
+    {
+      "startLine": 21,
+      "endLine": 29,
+      "kind": "FUNCTION",
+      "summary": "parse(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "int parse(String text)",
+      "symbolName": "parse",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.java::parse::50a00438765d#0",
+      "bodyHash": "6e7163773f04"
+    },
+    {
+      "startLine": 22,
+      "endLine": 28,
+      "kind": "ERROR",
+      "summary": "try / catch / finally",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [
+        "Catches: NumberFormatException"
+      ],
+      "identityKey": "exits.java::ERROR::289233d23213#0",
+      "bodyHash": "08da97eef425"
+    },
+    {
+      "startLine": 24,
+      "endLine": 25,
+      "kind": "ERROR",
+      "summary": "catch (NumberFormatException e)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 25,
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.java::ERROR::8c342592236f#0",
+      "bodyHash": "14b187991d5a"
+    },
+    {
+      "startLine": 26,
+      "endLine": 28,
+      "kind": "ERROR",
+      "summary": "finally",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 27,
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.java::ERROR::205c3e16c66f#0",
+      "bodyHash": "77d5af8ad829"
+    },
+    {
+      "startLine": 31,
+      "endLine": 40,
+      "kind": "FUNCTION",
+      "summary": "guarded(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "Order guarded(long id)",
+      "symbolName": "guarded",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.java::guarded::124d10ece616#0",
+      "bodyHash": "e632c3841b36"
+    },
+    {
+      "startLine": 32,
+      "endLine": 39,
+      "kind": "ERROR",
+      "summary": "try / catch",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [
+        "Catches: InvalidIdException"
+      ],
+      "identityKey": "exits.java::ERROR::0025f8739282#0",
+      "bodyHash": "a74795c6e099"
+    },
+    {
+      "startLine": 33,
+      "endLine": 35,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (id < 0)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.java::CONTROL_FLOW::f5f4b3497b62#0",
+      "bodyHash": "a803e1a69060"
+    },
+    {
+      "startLine": 37,
+      "endLine": 39,
+      "kind": "ERROR",
+      "summary": "catch (InvalidIdException e)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 38,
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.java::ERROR::b9c25ab729b8#0",
+      "bodyHash": "d3b4a4125d91"
+    },
+    {
+      "startLine": 42,
+      "endLine": 51,
+      "kind": "FUNCTION",
+      "summary": "task(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "Callable<String> task(String log)",
+      "symbolName": "task",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.java::task::63e8c92b195f#0",
+      "bodyHash": "26392b17425a"
+    },
+    {
+      "startLine": 43,
+      "endLine": 50,
+      "kind": "CLOSURE",
+      "summary": "() -> { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.java::CLOSURE::3677e309adad#0",
+      "bodyHash": "5f7ac5a5f876"
+    },
+    {
+      "startLine": 44,
+      "endLine": 46,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (log.contains(\"return;\"))",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.java::CONTROL_FLOW::385997561f44#0",
+      "bodyHash": "0fb738d73d49"
+    },
+    {
+      "startLine": 53,
+      "endLine": 71,
+      "kind": "FUNCTION",
+      "summary": "classify(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "int classify(int code)",
+      "symbolName": "classify",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.java::classify::388bb8725cf2#0",
+      "bodyHash": "41326ff66bd9"
+    },
+    {
+      "startLine": 54,
+      "endLine": 70,
+      "kind": "LOOP",
+      "summary": "while (true)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.java::LOOP::161faf3d5593#0",
+      "bodyHash": "0bba0165ba9a"
+    },
+    {
+      "startLine": 55,
+      "endLine": 63,
+      "kind": "CONTROL_FLOW",
+      "summary": "switch (code)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.java::CONTROL_FLOW::c24ba4d60a06#0",
+      "bodyHash": "badfc0e6e428"
+    },
+    {
+      "startLine": 56,
+      "endLine": 58,
+      "kind": "CONTROL_FLOW",
+      "summary": "case 1 -> ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.java::CONTROL_FLOW::d42250a0bb98#0",
+      "bodyHash": "d7c1d64550ba"
+    },
+    {
+      "startLine": 60,
+      "endLine": 62,
+      "kind": "CONTROL_FLOW",
+      "summary": "default -> ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.java::CONTROL_FLOW::d4c947665ed2#0",
+      "bodyHash": "e89c30b29204"
+    },
+    {
+      "startLine": 64,
+      "endLine": 69,
+      "kind": "CONTROL_FLOW",
+      "summary": "switch (code % 2)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.java::CONTROL_FLOW::47883cd5a4af#0",
+      "bodyHash": "953146eacf7c"
+    },
+    {
+      "startLine": 66,
+      "endLine": 68,
+      "kind": "CONTROL_FLOW",
+      "summary": "default -> ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.java::CONTROL_FLOW::d4c947665ed2#1",
+      "bodyHash": "244bda86f70a"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 5,
+      "kind": "THROW",
+      "label": "throw new NullPointerException(\"input\") (unchecked)"
+    },
+    {
+      "line": 6,
+      "kind": "THROW",
+      "label": "throw new ValidationException(\"empty\") (checked)"
+    },
+    {
+      "line": 7,
+      "kind": "THROW",
+      "label": "throw new java.io.UncheckedIOException(input.cause()) (unchecked)"
+    },
+    {
+      "line": 8,
+      "kind": "THROW",
+      "label": "throw new OutOfMemoryError() (unchecked)"
+    },
+    {
+      "line": 9,
+      "kind": "THROW",
+      "label": "throw input.lockFailure()"
+    },
+    {
+      "line": 10,
+      "kind": "RETURN",
+      "label": "return"
+    },
+    {
+      "line": 16,
+      "kind": "RETURN",
+      "label": "return order"
+    },
+    {
+      "line": 18,
+      "kind": "THROW",
+      "label": "throw new OrderNotFoundException(\"No order with the id \" +… (unchecked)"
+    },
+    {
+      "line": 23,
+      "kind": "RETURN",
+      "label": "return Integer.parseInt(text)"
+    },
+    {
+      "line": 25,
+      "kind": "THROW",
+      "label": "throw new IllegalStateException(e) (unchecked)"
+    },
+    {
+      "line": 26,
+      "kind": "FINALLY",
+      "label": "finally"
+    },
+    {
+      "line": 34,
+      "kind": "THROW",
+      "label": "throw new InvalidIdException(id) (checked)"
+    },
+    {
+      "line": 36,
+      "kind": "RETURN",
+      "label": "return find(id)"
+    },
+    {
+      "line": 38,
+      "kind": "THROW",
+      "label": "throw new OrderNotFoundException(e) (unchecked)"
+    },
+    {
+      "line": 43,
+      "kind": "RETURN",
+      "label": "return () -> { if (log.contains(\"return;\")) { throw new Tas…"
+    },
+    {
+      "line": 45,
+      "kind": "THROW",
+      "label": "throw new TaskFailedException() (checked)"
+    },
+    {
+      "line": 47,
+      "kind": "RETURN",
+      "label": "return log .strip()"
+    },
+    {
+      "line": 59,
+      "kind": "THROW",
+      "label": "throw new IllegalStateException() (unchecked)"
+    },
+    {
+      "line": 61,
+      "kind": "CONTINUE",
+      "label": "continue"
+    },
+    {
+      "line": 64,
+      "kind": "RETURN",
+      "label": "return switch (code % 2) { case 0 -> 0; default -> { yield…"
+    },
+    {
+      "line": 67,
+      "kind": "YIELD",
+      "label": "yield code * 2"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 15,
+      "text": "return early",
+      "standalone": true
+    },
+    {
+      "line": 48,
+      "text": "newest entries only",
+      "standalone": true
+    }
+  ]
+}

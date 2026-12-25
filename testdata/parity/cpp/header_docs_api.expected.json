@@ -1,0 +1,48 @@
+{
+  "language": "cpp",
+  "blocks": [
+    {
+      "startLine": 5,
+      "endLine": 37,
+      "kind": "TYPE",
+      "summary": "namespace text",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "namespace text",
+      "symbolName": "text",
+      "annotations": [],
+      "details": [],
+      "identityKey": "header_docs_api.hpp::text::6c1a5265b82c#0",
+      "bodyHash": "68b29ef237d1"
+    },
+    {
+      "startLine": 13,
+      "endLine": 32,
+      "kind": "TYPE",
+      "summary": "class Cursor",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "class Cursor",
+      "symbolName": "Cursor",
+      "annotations": [],
+      "details": [],
+      "identityKey": "header_docs_api.hpp::Cursor::bd407a721cc9#0",
+      "bodyHash": "a54b1b03180c"
+    }
+  ],
+  "exitPoints": [],
+  "inlineComments": [
+    {
+      "line": 28,
+      "text": "Counts line breaks up to the position",
+      "standalone": true
+    },
+    {
+      "line": 37,
+      "text": "namespace text",
+      "standalone": false
+    }
+  ]
+}

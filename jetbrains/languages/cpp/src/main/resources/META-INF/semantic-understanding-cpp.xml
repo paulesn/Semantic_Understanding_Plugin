@@ -1,0 +1,5 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.semanticunderstanding">
+        <languageSupport implementation="com.semanticunderstanding.lang.cpp.CppSemanticLanguageSupport"/>
+    </extensions>
+</idea-plugin>

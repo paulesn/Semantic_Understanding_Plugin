@@ -1,0 +1,300 @@
+{
+  "language": "kotlin",
+  "blocks": [
+    {
+      "startLine": 4,
+      "endLine": 53,
+      "kind": "TYPE",
+      "summary": "An amount of money in minor units.",
+      "description": "Amounts of different currencies are never added implicitly.",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "data class Money(val minor: Long, val currency: String = \"EUR\") : Comparable<Money>",
+      "symbolName": "Money",
+      "annotations": [
+        "@Serializable",
+        "@Suppress(\"MagicNumber\", \"TooManyFunctions\")"
+      ],
+      "details": [
+        "Parameter minor: amount in cents",
+        "Property currency: ISO 4217 code, always upper case"
+      ],
+      "identityKey": "declarations.kt::Money::12025f94fcf8#0",
+      "bodyHash": "856a2c710e7b"
+    },
+    {
+      "startLine": 20,
+      "endLine": 22,
+      "kind": "IMPL",
+      "summary": "init",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "header": "init",
+      "symbolName": "init",
+      "annotations": [],
+      "details": [],
+      "identityKey": "declarations.kt::init::bb54068aea85#0",
+      "bodyHash": "6780d217bf7d"
+    },
+    {
+      "startLine": 24,
+      "endLine": 29,
+      "kind": "FUNCTION",
+      "summary": "constructor(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "constructor(amount: String) : this(amount.substringBefore(' ').toLong(), amount.substringAfter(' '))",
+      "symbolName": "constructor",
+      "annotations": [],
+      "details": [],
+      "identityKey": "declarations.kt::constructor::315182b7dbf8#0",
+      "bodyHash": "d49805b5ca52"
+    },
+    {
+      "startLine": 31,
+      "endLine": 44,
+      "kind": "FUNCTION",
+      "summary": "Adds [other] to this amount, keeping its [Money.currency].",
+      "description": "Only valid if both satisfy minor < Long.MAX_VALUE.",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "operator fun plus(other: Money): Money",
+      "symbolName": "plus",
+      "annotations": [
+        "@Throws(IllegalArgumentException::class)"
+      ],
+      "details": [
+        "Parameter other: summand in the same currency",
+        "Returns the sum",
+        "Throws IllegalArgumentException: if the currencies differ"
+      ],
+      "identityKey": "declarations.kt::plus::7869fa6f1c1c#0",
+      "bodyHash": "e961723a36f5"
+    },
+    {
+      "startLine": 49,
+      "endLine": 52,
+      "kind": "IMPL",
+      "summary": "Well-known amounts.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "companion object",
+      "symbolName": "companion",
+      "annotations": [],
+      "details": [],
+      "identityKey": "declarations.kt::companion::d0487cbd479d#0",
+      "bodyHash": "6212251e55a6"
+    },
+    {
+      "startLine": 55,
+      "endLine": 59,
+      "kind": "TYPE",
+      "summary": "Converts between currencies.",
+      "description": "Rates are refreshed daily.",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun interface Converter",
+      "symbolName": "Converter",
+      "annotations": [],
+      "details": [],
+      "identityKey": "declarations.kt::Converter::f74d54d0141b#0",
+      "bodyHash": "c437473766b9"
+    },
+    {
+      "startLine": 61,
+      "endLine": 72,
+      "kind": "TYPE",
+      "summary": "sealed interface Payment",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "sealed interface Payment",
+      "symbolName": "Payment",
+      "annotations": [],
+      "details": [],
+      "identityKey": "declarations.kt::Payment::48f1281364a7#0",
+      "bodyHash": "a133eb3dbfa3"
+    },
+    {
+      "startLine": 64,
+      "endLine": 66,
+      "kind": "TYPE",
+      "summary": "data object Free",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "data object Free : Payment",
+      "symbolName": "Free",
+      "annotations": [],
+      "details": [],
+      "identityKey": "declarations.kt::Free::defc80547cce#0",
+      "bodyHash": "507859099f3b"
+    },
+    {
+      "startLine": 68,
+      "endLine": 71,
+      "kind": "TYPE",
+      "summary": "class Card",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "class Card(override val id: UUID, val number: String) : Payment",
+      "symbolName": "Card",
+      "annotations": [],
+      "details": [],
+      "identityKey": "declarations.kt::Card::e2ae1740f953#0",
+      "bodyHash": "b0adf06f875b"
+    },
+    {
+      "startLine": 74,
+      "endLine": 85,
+      "kind": "TYPE",
+      "summary": "enum class Operation",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "enum class Operation(val symbol: String)",
+      "symbolName": "Operation",
+      "annotations": [],
+      "details": [],
+      "identityKey": "declarations.kt::Operation::07eacd3bfee9#0",
+      "bodyHash": "d6c0370584d4"
+    },
+    {
+      "startLine": 75,
+      "endLine": 78,
+      "kind": "TYPE",
+      "summary": "Adds both operands.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "PLUS(\"+\")",
+      "symbolName": "PLUS",
+      "annotations": [],
+      "details": [],
+      "identityKey": "declarations.kt::PLUS::2546a8473dc7#0",
+      "bodyHash": "4cdd3ce3775e"
+    },
+    {
+      "startLine": 79,
+      "endLine": 81,
+      "kind": "TYPE",
+      "summary": "MINUS { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "MINUS(\"-\")",
+      "symbolName": "MINUS",
+      "annotations": [],
+      "details": [],
+      "identityKey": "declarations.kt::MINUS::88da62605353#0",
+      "bodyHash": "c4db50b9db7a"
+    },
+    {
+      "startLine": 87,
+      "endLine": 90,
+      "kind": "TYPE",
+      "summary": "annotation class Audited",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "annotation class Audited(val reason: String)",
+      "symbolName": "Audited",
+      "annotations": [
+        "@Target(AnnotationTarget.FUNCTION)"
+      ],
+      "details": [],
+      "identityKey": "declarations.kt::Audited::1d920be58e2b#0",
+      "bodyHash": "67f4ab95ff3b"
+    },
+    {
+      "startLine": 92,
+      "endLine": 97,
+      "kind": "TYPE",
+      "summary": "value class Percent",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "value class Percent(val value: Int)",
+      "symbolName": "Percent",
+      "annotations": [
+        "@JvmInline"
+      ],
+      "details": [],
+      "identityKey": "declarations.kt::Percent::e537bcc1823b#0",
+      "bodyHash": "5e2c6ada6dcd"
+    },
+    {
+      "startLine": 94,
+      "endLine": 96,
+      "kind": "IMPL",
+      "summary": "init",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "header": "init",
+      "symbolName": "init",
+      "annotations": [],
+      "details": [],
+      "identityKey": "declarations.kt::init::bb54068aea85#1",
+      "bodyHash": "874942971dcd"
+    },
+    {
+      "startLine": 99,
+      "endLine": 101,
+      "kind": "TYPE",
+      "summary": "object Registry",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "object Registry",
+      "symbolName": "Registry",
+      "annotations": [],
+      "details": [],
+      "identityKey": "declarations.kt::Registry::ad1fc44d268e#0",
+      "bodyHash": "c700a85bd409"
+    },
+    {
+      "startLine": 103,
+      "endLine": 104,
+      "kind": "TYPE",
+      "summary": "typealias Rates",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "typealias Rates = Map<Pair<String, String>, Double>",
+      "symbolName": "Rates",
+      "annotations": [],
+      "details": [],
+      "identityKey": "declarations.kt::Rates::f2cd6da349e8#0",
+      "bodyHash": "cd961bd5445e"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 43,
+      "kind": "RETURN",
+      "label": "return copy(minor = minor + other.minor)"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 16,
+      "text": "may be negative",
+      "standalone": false
+    },
+    {
+      "line": 55,
+      "text": "Converts between currencies.",
+      "standalone": true
+    },
+    {
+      "line": 56,
+      "text": "Rates are refreshed daily.",
+      "standalone": true
+    }
+  ]
+}

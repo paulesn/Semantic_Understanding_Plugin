@@ -1,0 +1,247 @@
+{
+  "language": "python",
+  "blocks": [
+    {
+      "startLine": 6,
+      "endLine": 8,
+      "kind": "FUNCTION",
+      "summary": "Return the arithmetic mean, or \"nan\".",
+      "description": "",
+      "explicit": true,
+      "template": "DOCSTRING",
+      "header": "def average(values)",
+      "symbolName": "average",
+      "insertionLine": 7,
+      "docLines": [
+        7,
+        7
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "docstrings.py::average::e3f0942ceac3#0",
+      "bodyHash": "1dd0e8c85821"
+    },
+    {
+      "startLine": 11,
+      "endLine": 19,
+      "kind": "FUNCTION",
+      "summary": "Yield overlapping windows.",
+      "description": "",
+      "explicit": true,
+      "template": "DOCSTRING",
+      "header": "def window(values, size)",
+      "symbolName": "window",
+      "insertionLine": 12,
+      "docLines": [
+        12,
+        17
+      ],
+      "annotations": [],
+      "details": [
+        "Yields The next window."
+      ],
+      "identityKey": "docstrings.py::window::0feb7b5673cb#0",
+      "bodyHash": "79a649a07f2e"
+    },
+    {
+      "startLine": 18,
+      "endLine": 19,
+      "kind": "LOOP",
+      "summary": "for start in range(len(values) - size + 1)",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "docstrings.py::LOOP::a210278c797d#0",
+      "bodyHash": "823eeeb72a0b"
+    },
+    {
+      "startLine": 22,
+      "endLine": 25,
+      "kind": "FUNCTION",
+      "summary": "Clamp a value to the range of the sensor.",
+      "description": "Out-of-range values come from loose cables.",
+      "explicit": true,
+      "template": "DOCSTRING",
+      "header": "def clamp(value, low, high)",
+      "symbolName": "clamp",
+      "insertionLine": 25,
+      "annotations": [],
+      "details": [],
+      "identityKey": "docstrings.py::clamp::a29902181efa#0",
+      "bodyHash": "e3c6b35e9f89"
+    },
+    {
+      "startLine": 29,
+      "endLine": 31,
+      "kind": "FUNCTION",
+      "summary": "Convert a raw value to SI units.",
+      "description": "",
+      "explicit": true,
+      "template": "DOCSTRING",
+      "header": "def scale(value, factor)",
+      "symbolName": "scale",
+      "insertionLine": 30,
+      "docLines": [
+        30,
+        30
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "docstrings.py::scale::703b78db8f4e#0",
+      "bodyHash": "1f75d9f69a0e"
+    },
+    {
+      "startLine": 34,
+      "endLine": 39,
+      "kind": "FUNCTION",
+      "summary": "def translate(...)",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "header": "def translate(name)",
+      "symbolName": "translate",
+      "annotations": [],
+      "details": [
+        "Parameter name: Sensor name."
+      ],
+      "identityKey": "docstrings.py::translate::ac798caf1513#0",
+      "bodyHash": "24d40086a529"
+    },
+    {
+      "startLine": 42,
+      "endLine": 45,
+      "kind": "FUNCTION",
+      "summary": "def describe(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "def describe(name)",
+      "symbolName": "describe",
+      "insertionLine": 43,
+      "annotations": [],
+      "details": [],
+      "identityKey": "docstrings.py::describe::e5d0097fb594#0",
+      "bodyHash": "1db6f2298451"
+    },
+    {
+      "startLine": 48,
+      "endLine": 52,
+      "kind": "FUNCTION",
+      "summary": "def undocumented(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "def undocumented(value)",
+      "symbolName": "undocumented",
+      "insertionLine": 50,
+      "annotations": [],
+      "details": [],
+      "identityKey": "docstrings.py::undocumented::11cd7a26e11d#0",
+      "bodyHash": "e3319368e0e6"
+    },
+    {
+      "startLine": 55,
+      "endLine": 56,
+      "kind": "TYPE",
+      "summary": "The log header is damaged.",
+      "description": "",
+      "explicit": true,
+      "template": "DOCSTRING",
+      "header": "class CorruptLog(Exception)",
+      "symbolName": "CorruptLog",
+      "insertionLine": 56,
+      "docLines": [
+        56,
+        56
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "docstrings.py::CorruptLog::9cbff2931ec2#0",
+      "bodyHash": "cc8daa9e6290"
+    },
+    {
+      "startLine": 59,
+      "endLine": 70,
+      "kind": "TYPE",
+      "summary": "A single physical sensor.",
+      "description": "",
+      "explicit": true,
+      "template": "DOCSTRING",
+      "header": "class Sensor",
+      "symbolName": "Sensor",
+      "insertionLine": 60,
+      "docLines": [
+        60,
+        68
+      ],
+      "annotations": [],
+      "details": [
+        "Attribute name: Unique name.",
+        "Attribute unit (str): SI unit."
+      ],
+      "identityKey": "docstrings.py::Sensor::2cb80ec4e887#0",
+      "bodyHash": "9c16048f5fc6"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 8,
+      "kind": "RETURN",
+      "label": "return sum(values) / len(values) if values else float(\"nan\")"
+    },
+    {
+      "line": 19,
+      "kind": "YIELD",
+      "label": "yield values[start:start + size]"
+    },
+    {
+      "line": 25,
+      "kind": "RETURN",
+      "label": "return max(low, min(high, value))"
+    },
+    {
+      "line": 31,
+      "kind": "RETURN",
+      "label": "return value * factor"
+    },
+    {
+      "line": 39,
+      "kind": "RETURN",
+      "label": "return NAMES[name]"
+    },
+    {
+      "line": 45,
+      "kind": "RETURN",
+      "label": "return name.title()"
+    },
+    {
+      "line": 52,
+      "kind": "RETURN",
+      "label": "return text"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 22,
+      "text": "Clamp a value to the range of the sensor.",
+      "standalone": true
+    },
+    {
+      "line": 23,
+      "text": "Out-of-range values come from loose cables.",
+      "standalone": true
+    },
+    {
+      "line": 28,
+      "text": "Not used, because the docstring wins.",
+      "standalone": true
+    },
+    {
+      "line": 50,
+      "text": "Rounded for display only",
+      "standalone": true
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "language": "python",
+  "blocks": [
+    {
+      "startLine": 3,
+      "endLine": 17,
+      "kind": "FUNCTION",
+      "summary": "def monthly_revenue(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "def monthly_revenue(path)",
+      "symbolName": "monthly_revenue",
+      "insertionLine": 4,
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.py::monthly_revenue::6cc584b95b34#0",
+      "bodyHash": "c406305a3f92"
+    },
+    {
+      "startLine": 4,
+      "endLine": 12,
+      "kind": "TRANSFORM",
+      "summary": "Revenue per month, newest first",
+      "description": "",
+      "explicit": true,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.py::TRANSFORM::a6f995a5f3c5#0",
+      "bodyHash": "4552b4c7f9dc"
+    },
+    {
+      "startLine": 13,
+      "endLine": 16,
+      "kind": "TRANSFORM",
+      "summary": "revenue.groupby().agg().reset_index()",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.py::TRANSFORM::57e7dda1836d#0",
+      "bodyHash": "38506eda099a"
+    },
+    {
+      "startLine": 20,
+      "endLine": 24,
+      "kind": "FUNCTION",
+      "summary": "def active_users(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "def active_users(session, since)",
+      "symbolName": "active_users",
+      "insertionLine": 21,
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.py::active_users::b98160dd413c#0",
+      "bodyHash": "7e61d6962fb9"
+    },
+    {
+      "startLine": 21,
+      "endLine": 24,
+      "kind": "TRANSFORM",
+      "summary": "session.query().filter().order_by().all()",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.py::TRANSFORM::fc1bb52a4a90#0",
+      "bodyHash": "71507abba405"
+    },
+    {
+      "startLine": 27,
+      "endLine": 36,
+      "kind": "FUNCTION",
+      "summary": "async def latest(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "async def latest(session, limit)",
+      "symbolName": "latest",
+      "insertionLine": 28,
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.py::latest::3d6e68c6fdfc#0",
+      "bodyHash": "e4f26b0af5fe"
+    },
+    {
+      "startLine": 28,
+      "endLine": 32,
+      "kind": "TRANSFORM",
+      "summary": "session.scalars().unique().fetchmany()",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.py::TRANSFORM::a49becbc4d2f#0",
+      "bodyHash": "c551a1d882d7"
+    },
+    {
+      "startLine": 33,
+      "endLine": 35,
+      "kind": "TRANSFORM",
+      "summary": "(…).scalars().partitions()[…].rows",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.py::TRANSFORM::0ca77118987f#0",
+      "bodyHash": "ded24e7e66b4"
+    },
+    {
+      "startLine": 39,
+      "endLine": 50,
+      "kind": "FUNCTION",
+      "summary": "def not_pipelines(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "def not_pipelines(client, url)",
+      "symbolName": "not_pipelines",
+      "insertionLine": 40,
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.py::not_pipelines::9847ed00ef47#0",
+      "bodyHash": "b12ff1bf2e18"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 17,
+      "kind": "RETURN",
+      "label": "return summary"
+    },
+    {
+      "line": 21,
+      "kind": "RETURN",
+      "label": "return session.query(User) .filter(User.last_login > since)…"
+    },
+    {
+      "line": 28,
+      "kind": "AWAIT",
+      "label": "await ( session.scalars(select(Event)) .unique() .fetchmany…"
+    },
+    {
+      "line": 33,
+      "kind": "AWAIT",
+      "label": "await session.execute(query)"
+    },
+    {
+      "line": 36,
+      "kind": "RETURN",
+      "label": "return result, values"
+    },
+    {
+      "line": 50,
+      "kind": "RETURN",
+      "label": "return response.json()[\"items\"][0][\"name\"].strip().lower()…"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 4,
+      "text": "Revenue per month, newest first",
+      "standalone": true
+    },
+    {
+      "line": 7,
+      "text": "refunds are separate",
+      "standalone": false
+    }
+  ]
+}

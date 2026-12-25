@@ -1,0 +1,331 @@
+{
+  "language": "python",
+  "blocks": [
+    {
+      "startLine": 3,
+      "endLine": 26,
+      "kind": "TYPE",
+      "summary": "class Compact",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "class Compact",
+      "symbolName": "Compact",
+      "insertionLine": 4,
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.py::Compact::6552b822eae5#0",
+      "bodyHash": "482407e90b36"
+    },
+    {
+      "startLine": 4,
+      "endLine": 7,
+      "kind": "FUNCTION",
+      "summary": "Creates the user.",
+      "description": "",
+      "explicit": true,
+      "template": "DOCSTRING",
+      "header": "def create(self, api, user)",
+      "symbolName": "create",
+      "insertionLine": 5,
+      "docLines": [
+        5,
+        5
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.py::create::2edc2a9c1cd6#0",
+      "bodyHash": "cb296cad2780"
+    },
+    {
+      "startLine": 9,
+      "endLine": 15,
+      "kind": "FUNCTION",
+      "summary": "Adding documentation to a nested function changes nothing around it.",
+      "description": "",
+      "explicit": true,
+      "template": "DOCSTRING",
+      "header": "def nested(self)",
+      "symbolName": "nested",
+      "insertionLine": 10,
+      "docLines": [
+        10,
+        10
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.py::nested::5a28f504f313#0",
+      "bodyHash": "986c5bf32be1"
+    },
+    {
+      "startLine": 12,
+      "endLine": 13,
+      "kind": "FUNCTION",
+      "summary": "def inner(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "def inner(value)",
+      "symbolName": "inner",
+      "insertionLine": 13,
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.py::inner::20c21ce1f25d#0",
+      "bodyHash": "d77486870007"
+    },
+    {
+      "startLine": 17,
+      "endLine": 20,
+      "kind": "FUNCTION",
+      "summary": "A tuple with one element is no parenthesis.",
+      "description": "",
+      "explicit": true,
+      "template": "DOCSTRING",
+      "header": "def pair(self, first)",
+      "symbolName": "pair",
+      "insertionLine": 18,
+      "docLines": [
+        18,
+        18
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.py::pair::83b3de70ff3c#0",
+      "bodyHash": "2c56e961f211"
+    },
+    {
+      "startLine": 22,
+      "endLine": 26,
+      "kind": "FUNCTION",
+      "summary": "Indentation matters.",
+      "description": "",
+      "explicit": true,
+      "template": "DOCSTRING",
+      "header": "def block(self, done)",
+      "symbolName": "block",
+      "insertionLine": 23,
+      "docLines": [
+        23,
+        23
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.py::block::01e830c087a9#0",
+      "bodyHash": "dbff61c2acb7"
+    },
+    {
+      "startLine": 24,
+      "endLine": 26,
+      "kind": "CONTROL_FLOW",
+      "summary": "if done",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.py::CONTROL_FLOW::ec22a997efd1#0",
+      "bodyHash": "9acdea0af1bf"
+    },
+    {
+      "startLine": 29,
+      "endLine": 73,
+      "kind": "TYPE",
+      "summary": "class Wrapped",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "class Wrapped",
+      "symbolName": "Wrapped",
+      "insertionLine": 31,
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.py::Wrapped::ab4a8b7c72ff#0",
+      "bodyHash": "5131bacb1274"
+    },
+    {
+      "startLine": 31,
+      "endLine": 53,
+      "kind": "FUNCTION",
+      "summary": "Creates the user.",
+      "description": "",
+      "explicit": true,
+      "template": "DOCSTRING",
+      "header": "def create( self, api, user, )",
+      "symbolName": "create",
+      "insertionLine": 36,
+      "docLines": [
+        36,
+        36
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.py::create::2edc2a9c1cd6#1",
+      "bodyHash": "cb296cad2780"
+    },
+    {
+      "startLine": 37,
+      "endLine": 42,
+      "kind": "CONTROL_FLOW",
+      "summary": "Names are unique",
+      "description": "",
+      "explicit": true,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.py::CONTROL_FLOW::b4cbb061d27d#0",
+      "bodyHash": "196e8f970fe8"
+    },
+    {
+      "startLine": 55,
+      "endLine": 62,
+      "kind": "FUNCTION",
+      "summary": "Adding documentation to a nested function changes nothing around it.",
+      "description": "",
+      "explicit": true,
+      "template": "DOCSTRING",
+      "header": "def nested(self)",
+      "symbolName": "nested",
+      "insertionLine": 56,
+      "docLines": [
+        56,
+        56
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.py::nested::5a28f504f313#1",
+      "bodyHash": "986c5bf32be1"
+    },
+    {
+      "startLine": 58,
+      "endLine": 60,
+      "kind": "FUNCTION",
+      "summary": "Returns the next value.",
+      "description": "",
+      "explicit": true,
+      "template": "DOCSTRING",
+      "header": "def inner(value)",
+      "symbolName": "inner",
+      "insertionLine": 59,
+      "docLines": [
+        59,
+        59
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.py::inner::66246ecce607#0",
+      "bodyHash": "d77486870007"
+    },
+    {
+      "startLine": 64,
+      "endLine": 67,
+      "kind": "FUNCTION",
+      "summary": "A tuple with one element is no parenthesis.",
+      "description": "",
+      "explicit": true,
+      "template": "DOCSTRING",
+      "header": "def pair(self, first)",
+      "symbolName": "pair",
+      "insertionLine": 65,
+      "docLines": [
+        65,
+        65
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.py::pair::83b3de70ff3c#1",
+      "bodyHash": "6cb98dfd9ba2"
+    },
+    {
+      "startLine": 69,
+      "endLine": 73,
+      "kind": "FUNCTION",
+      "summary": "Indentation matters.",
+      "description": "",
+      "explicit": true,
+      "template": "DOCSTRING",
+      "header": "def block(self, done)",
+      "symbolName": "block",
+      "insertionLine": 70,
+      "docLines": [
+        70,
+        70
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.py::block::01e830c087a9#1",
+      "bodyHash": "445bff93265f"
+    },
+    {
+      "startLine": 71,
+      "endLine": 72,
+      "kind": "CONTROL_FLOW",
+      "summary": "if done",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.py::CONTROL_FLOW::ec22a997efd1#1",
+      "bodyHash": "cfea62f73ff4"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 7,
+      "kind": "RETURN",
+      "label": "return api.post('/users', user.name, {'mail': user.mail, 'r…"
+    },
+    {
+      "line": 13,
+      "kind": "RETURN",
+      "label": "return value + 1"
+    },
+    {
+      "line": 15,
+      "kind": "RETURN",
+      "label": "return inner"
+    },
+    {
+      "line": 20,
+      "kind": "RETURN",
+      "label": "return pair"
+    },
+    {
+      "line": 44,
+      "kind": "RETURN",
+      "label": "return ( api.post( \"/users\", user.name, { \"mail\": user.mail…"
+    },
+    {
+      "line": 60,
+      "kind": "RETURN",
+      "label": "return value + 1"
+    },
+    {
+      "line": 62,
+      "kind": "RETURN",
+      "label": "return inner"
+    },
+    {
+      "line": 67,
+      "kind": "RETURN",
+      "label": "return pair"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 0,
+      "text": "`Wrapped` is `Compact` as Black could have written it, except for a lost tuple and a dedented line.",
+      "standalone": true
+    },
+    {
+      "line": 37,
+      "text": "Names are unique",
+      "standalone": true
+    },
+    {
+      "line": 47,
+      "text": "required",
+      "standalone": false
+    }
+  ]
+}

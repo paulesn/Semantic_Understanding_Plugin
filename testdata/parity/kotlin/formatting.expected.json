@@ -1,0 +1,185 @@
+{
+  "language": "kotlin",
+  "blocks": [
+    {
+      "startLine": 2,
+      "endLine": 21,
+      "kind": "TYPE",
+      "summary": "object Compact",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "object Compact",
+      "symbolName": "Compact",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.kt::Compact::b5e7f6d19815#0",
+      "bodyHash": "173bc0b6a1e6"
+    },
+    {
+      "startLine": 3,
+      "endLine": 7,
+      "kind": "FUNCTION",
+      "summary": "Creates the user.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun create(api: Api, user: User): User",
+      "symbolName": "create",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.kt::create::2edc2a9c1cd6#0",
+      "bodyHash": "0a7b4471bcf9"
+    },
+    {
+      "startLine": 9,
+      "endLine": 14,
+      "kind": "FUNCTION",
+      "summary": "The indentation of a trimmed text does not matter.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun query()",
+      "symbolName": "query",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.kt::query::c96f766c7f78#0",
+      "bodyHash": "639c10b455b4"
+    },
+    {
+      "startLine": 16,
+      "endLine": 20,
+      "kind": "FUNCTION",
+      "summary": "A line break ends the first statement.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun total(net: Int, tax: Int): Int",
+      "symbolName": "total",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.kt::total::dd27fbb4e0f8#0",
+      "bodyHash": "f725580b3ca0"
+    },
+    {
+      "startLine": 23,
+      "endLine": 57,
+      "kind": "TYPE",
+      "summary": "object Wrapped",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "object Wrapped",
+      "symbolName": "Wrapped",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.kt::Wrapped::ca1fe723f892#0",
+      "bodyHash": "df5e44fbf747"
+    },
+    {
+      "startLine": 24,
+      "endLine": 42,
+      "kind": "FUNCTION",
+      "summary": "Creates the user.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun create(api: Api, user: User): User",
+      "symbolName": "create",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.kt::create::2edc2a9c1cd6#1",
+      "bodyHash": "0a7b4471bcf9"
+    },
+    {
+      "startLine": 36,
+      "endLine": 41,
+      "kind": "CONTROL_FLOW",
+      "summary": "when (api.version)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.kt::CONTROL_FLOW::e0ec64eabb49#0",
+      "bodyHash": "0824c4593658"
+    },
+    {
+      "startLine": 37,
+      "endLine": 39,
+      "kind": "CONTROL_FLOW",
+      "summary": "1, 2, -> ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.kt::CONTROL_FLOW::569a4016c2c8#0",
+      "bodyHash": "ab8bb8fd675b"
+    },
+    {
+      "startLine": 44,
+      "endLine": 49,
+      "kind": "FUNCTION",
+      "summary": "The indentation of a trimmed text does not matter.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun query()",
+      "symbolName": "query",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.kt::query::c96f766c7f78#1",
+      "bodyHash": "639c10b455b4"
+    },
+    {
+      "startLine": 51,
+      "endLine": 56,
+      "kind": "FUNCTION",
+      "summary": "A line break ends the first statement.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun total(net: Int, tax: Int): Int",
+      "symbolName": "total",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.kt::total::dd27fbb4e0f8#1",
+      "bodyHash": "7960f4659a16"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 6,
+      "kind": "RETURN",
+      "label": "return when (api.version) { 1, 2 -> api.post(\"/users\", user…"
+    },
+    {
+      "line": 19,
+      "kind": "RETURN",
+      "label": "return total"
+    },
+    {
+      "line": 36,
+      "kind": "RETURN",
+      "label": "return when (api.version) { 1, 2, -> api.post(\"/users\", use…"
+    },
+    {
+      "line": 55,
+      "kind": "RETURN",
+      "label": "return total"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 0,
+      "text": "`Wrapped` is `Compact` as ktlint could have written it, except for a statement that ends too early.",
+      "standalone": true
+    },
+    {
+      "line": 27,
+      "text": "new",
+      "standalone": false
+    }
+  ]
+}

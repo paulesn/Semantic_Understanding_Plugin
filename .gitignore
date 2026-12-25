@@ -1,8 +1,9 @@
 # Gradle & IntelliJ Platform cache
 .gradle/
+.kotlin/
 .intellijPlatform/
 build/
-!gradle/wrapper/gradle-wrapper.jar
+!jetbrains/gradle/wrapper/gradle-wrapper.jar
 
 # IntelliJ IDEA / JetBrains
 .idea/
@@ -17,3 +18,11 @@ Thumbs.db
 
 # Local / Scratch
 *.log
+
+# VS Code extension
+node_modules/
+vscode/dist/
+vscode/out/
+vscode/.vscode-test/
+*.vsix
+.vscode/semantic-hashes.json

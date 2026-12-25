@@ -1,0 +1,508 @@
+{
+  "name": "semantic-understanding",
+  "displayName": "Semantic Understanding",
+  "description": "Read code at the level of intent: color-coded summary cards, comment-delimited steps, AI summaries with staleness tracking, a height-aligned comment pane, exit-point markers, and a focus mode.",
+  "version": "0.1.0",
+  "publisher": "semanticunderstanding",
+  "private": true,
+  "type": "module",
+  "main": "./dist/extension.cjs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/paulesn/Semantic_Understanding_Plugin.git",
+    "directory": "vscode"
+  },
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Visualization",
+    "Programming Languages",
+    "AI"
+  ],
+  "keywords": [
+    "folding",
+    "comments",
+    "code comprehension",
+    "documentation",
+    "focus"
+  ],
+  "activationEvents": [
+    "onLanguage:rust",
+    "onLanguage:java",
+    "onLanguage:kotlin",
+    "onLanguage:c",
+    "onLanguage:cpp",
+    "onLanguage:cuda-cpp",
+    "onLanguage:python",
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact",
+    "onLanguage:javascript",
+    "onLanguage:javascriptreact",
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "semanticUnderstanding.collapseAll",
+        "title": "Collapse All Blocks into Cards",
+        "category": "Semantic Understanding",
+        "icon": "$(collapse-all)"
+      },
+      {
+        "command": "semanticUnderstanding.expandAll",
+        "title": "Expand All Cards",
+        "category": "Semantic Understanding",
+        "icon": "$(expand-all)"
+      },
+      {
+        "command": "semanticUnderstanding.toggleBlock",
+        "title": "Collapse or Expand Block at Cursor",
+        "category": "Semantic Understanding"
+      },
+      {
+        "command": "semanticUnderstanding.editDescription",
+        "title": "Edit Block Description",
+        "category": "Semantic Understanding",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "semanticUnderstanding.generateDescription",
+        "title": "Generate Block Description with AI",
+        "category": "Semantic Understanding",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "semanticUnderstanding.markAccurate",
+        "title": "Mark Block Description as Accurate",
+        "category": "Semantic Understanding",
+        "icon": "$(check)"
+      },
+      {
+        "command": "semanticUnderstanding.moveBlockUp",
+        "title": "Move Block Up",
+        "category": "Semantic Understanding",
+        "icon": "$(arrow-up)"
+      },
+      {
+        "command": "semanticUnderstanding.moveBlockDown",
+        "title": "Move Block Down",
+        "category": "Semantic Understanding",
+        "icon": "$(arrow-down)"
+      },
+      {
+        "command": "semanticUnderstanding.collect",
+        "title": "Collect as Semantic Block",
+        "category": "Semantic Understanding",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "semanticUnderstanding.collectWithAi",
+        "title": "Collect as Semantic Block with AI",
+        "category": "Semantic Understanding",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "semanticUnderstanding.toggleSplitComments",
+        "title": "Toggle Split-View Line Comments",
+        "category": "Semantic Understanding",
+        "icon": "$(split-horizontal)"
+      },
+      {
+        "command": "semanticUnderstanding.toggleExitPoints",
+        "title": "Toggle Exit-Point Markers",
+        "category": "Semantic Understanding"
+      },
+      {
+        "command": "semanticUnderstanding.toggleFade",
+        "title": "Toggle Fade Unrelated Code",
+        "category": "Semantic Understanding"
+      },
+      {
+        "command": "semanticUnderstanding.setupProvider",
+        "title": "Set Up AI Provider...",
+        "category": "Semantic Understanding"
+      },
+      {
+        "command": "semanticUnderstanding.testConnection",
+        "title": "Test AI Connection",
+        "category": "Semantic Understanding"
+      },
+      {
+        "command": "semanticUnderstanding.clearApiKey",
+        "title": "Remove Stored API Key",
+        "category": "Semantic Understanding"
+      },
+      {
+        "command": "semanticUnderstanding.openSettings",
+        "title": "Open Settings",
+        "category": "Semantic Understanding",
+        "icon": "$(settings-gear)"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "semanticUnderstanding.collapseAll",
+          "when": "semanticUnderstanding.supportedEditor && !isInDiffEditor"
+        },
+        {
+          "command": "semanticUnderstanding.expandAll",
+          "when": "semanticUnderstanding.supportedEditor && !isInDiffEditor"
+        },
+        {
+          "command": "semanticUnderstanding.toggleBlock",
+          "when": "semanticUnderstanding.supportedEditor && !isInDiffEditor"
+        },
+        {
+          "command": "semanticUnderstanding.editDescription",
+          "when": "semanticUnderstanding.supportedEditor"
+        },
+        {
+          "command": "semanticUnderstanding.generateDescription",
+          "when": "semanticUnderstanding.supportedEditor"
+        },
+        {
+          "command": "semanticUnderstanding.markAccurate",
+          "when": "semanticUnderstanding.supportedEditor"
+        },
+        {
+          "command": "semanticUnderstanding.moveBlockUp",
+          "when": "semanticUnderstanding.supportedEditor"
+        },
+        {
+          "command": "semanticUnderstanding.moveBlockDown",
+          "when": "semanticUnderstanding.supportedEditor"
+        },
+        {
+          "command": "semanticUnderstanding.toggleSplitComments",
+          "when": "semanticUnderstanding.supportedEditor || activeWebviewPanelId == 'semanticUnderstanding.comments'"
+        },
+        {
+          "command": "semanticUnderstanding.collect",
+          "when": "semanticUnderstanding.supportedEditor && editorHasSelection"
+        },
+        {
+          "command": "semanticUnderstanding.collectWithAi",
+          "when": "semanticUnderstanding.supportedEditor && editorHasSelection"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "semanticUnderstanding.collect",
+          "when": "semanticUnderstanding.supportedEditor && editorHasSelection",
+          "group": "1_modification@90"
+        },
+        {
+          "command": "semanticUnderstanding.collectWithAi",
+          "when": "semanticUnderstanding.supportedEditor && editorHasSelection",
+          "group": "1_modification@91"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "semanticUnderstanding.collapseAll",
+          "when": "view == semanticUnderstanding.blocks",
+          "group": "navigation@1"
+        },
+        {
+          "command": "semanticUnderstanding.expandAll",
+          "when": "view == semanticUnderstanding.blocks",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "semanticUnderstanding.editDescription",
+          "when": "view == semanticUnderstanding.blocks",
+          "group": "inline@1"
+        },
+        {
+          "command": "semanticUnderstanding.generateDescription",
+          "when": "view == semanticUnderstanding.blocks && viewItem =~ /undocumented/",
+          "group": "inline@2"
+        },
+        {
+          "command": "semanticUnderstanding.markAccurate",
+          "when": "view == semanticUnderstanding.blocks && viewItem =~ /stale/",
+          "group": "inline@2"
+        },
+        {
+          "command": "semanticUnderstanding.moveBlockUp",
+          "when": "view == semanticUnderstanding.blocks",
+          "group": "1_move@1"
+        },
+        {
+          "command": "semanticUnderstanding.moveBlockDown",
+          "when": "view == semanticUnderstanding.blocks",
+          "group": "1_move@2"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "semanticUnderstanding.toggleBlock",
+        "key": "ctrl+alt+[",
+        "mac": "cmd+alt+shift+[",
+        "when": "editorTextFocus && semanticUnderstanding.supportedEditor"
+      },
+      {
+        "command": "semanticUnderstanding.toggleFade",
+        "key": "ctrl+alt+shift+o",
+        "mac": "cmd+alt+shift+o",
+        "when": "editorTextFocus && semanticUnderstanding.supportedEditor"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "semanticUnderstanding.blocks",
+          "name": "Semantic Blocks",
+          "icon": "media/icons/view.svg",
+          "contextualTitle": "Semantic Understanding",
+          "visibility": "collapsed",
+          "when": "semanticUnderstanding.blocksAvailable"
+        }
+      ]
+    },
+    "configuration": [
+      {
+        "title": "Cards",
+        "order": 1,
+        "properties": {
+          "semanticUnderstanding.cards.maxSummaryLines": {
+            "type": "integer",
+            "default": 1,
+            "minimum": 1,
+            "maximum": 10,
+            "order": 1,
+            "markdownDescription": "Maximum number of comment lines shown inside a collapsed card. Cards for functions, types, and impl blocks add one more line for the declaration."
+          },
+          "semanticUnderstanding.cards.annotations": {
+            "type": "string",
+            "enum": [
+              "icons",
+              "text",
+              "hidden"
+            ],
+            "enumDescriptions": [
+              "Show an icon per annotation category.",
+              "Show annotations as text badges.",
+              "Do not show annotations."
+            ],
+            "default": "icons",
+            "order": 2,
+            "description": "How annotations, attributes, and decorators are shown on cards."
+          },
+          "semanticUnderstanding.cards.expandOnClick": {
+            "type": "boolean",
+            "default": true,
+            "order": 3,
+            "description": "Expand a card when it is clicked."
+          },
+          "semanticUnderstanding.cards.accentColors": {
+            "type": "object",
+            "default": {},
+            "order": 4,
+            "additionalProperties": false,
+            "markdownDescription": "Custom accent colors (`#RRGGBB`) per group of block kinds. The rest of the card palette is derived from the accent.",
+            "properties": {
+              "functionAndStep": {
+                "type": "string",
+                "format": "color",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "Functions and @step blocks"
+              },
+              "typeAndImpl": {
+                "type": "string",
+                "format": "color",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "Types and impl blocks"
+              },
+              "flowAndValidation": {
+                "type": "string",
+                "format": "color",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "Control flow, validation, and preprocessor blocks"
+              },
+              "loopIoAndResource": {
+                "type": "string",
+                "format": "color",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "Loops, I/O, and resource scopes"
+              },
+              "error": {
+                "type": "string",
+                "format": "color",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "Error handling"
+              },
+              "closureAsyncAndTransform": {
+                "type": "string",
+                "format": "color",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "Closures, async code, transforms, and DSLs"
+              },
+              "region": {
+                "type": "string",
+                "format": "color",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "Regions"
+              }
+            }
+          },
+          "semanticUnderstanding.recognizeRegions": {
+            "type": "boolean",
+            "default": true,
+            "order": 5,
+            "description": "Treat region / endregion comments as semantic blocks."
+          }
+        }
+      },
+      {
+        "title": "AI Summaries",
+        "order": 2,
+        "properties": {
+          "semanticUnderstanding.provider": {
+            "type": "string",
+            "enum": [
+              "opencode-go",
+              "openai-compatible",
+              "anthropic",
+              "gemini"
+            ],
+            "enumItemLabels": [
+              "OpenCode Go",
+              "OpenAI-compatible / local (Ollama, LM Studio)",
+              "Anthropic (Claude)",
+              "Google Gemini"
+            ],
+            "default": "openai-compatible",
+            "order": 1,
+            "scope": "application",
+            "markdownDescription": "API format used to generate summaries. [Run the setup wizard](command:semanticUnderstanding.setupProvider) to configure provider, model, and key together. API keys are kept in the system's secret storage, never in settings."
+          },
+          "semanticUnderstanding.baseUrl": {
+            "type": "string",
+            "default": "",
+            "order": 2,
+            "scope": "application",
+            "description": "Base URL of the API, e.g. http://localhost:11434/v1. Empty disables AI features."
+          },
+          "semanticUnderstanding.model": {
+            "type": "string",
+            "default": "",
+            "order": 3,
+            "scope": "application",
+            "description": "Model identifier. Empty disables AI features."
+          },
+          "semanticUnderstanding.contextLinesBefore": {
+            "type": "integer",
+            "default": 25,
+            "minimum": 0,
+            "maximum": 200,
+            "order": 4,
+            "scope": "application",
+            "description": "Lines of code before the block sent to the model as context."
+          },
+          "semanticUnderstanding.contextLinesAfter": {
+            "type": "integer",
+            "default": 10,
+            "minimum": 0,
+            "maximum": 200,
+            "order": 5,
+            "scope": "application",
+            "description": "Lines of code after the block sent to the model as context."
+          }
+        }
+      },
+      {
+        "title": "Split-View Comments",
+        "order": 3,
+        "properties": {
+          "semanticUnderstanding.comments.showIndicator": {
+            "type": "boolean",
+            "default": true,
+            "order": 1,
+            "description": "Show a 💬 marker where a trailing comment was moved to the comment pane. When off, moved comments are hidden completely."
+          },
+          "semanticUnderstanding.comments.includeStandalone": {
+            "type": "boolean",
+            "default": false,
+            "order": 2,
+            "description": "Also move comments that occupy a line of their own to the comment pane."
+          }
+        }
+      },
+      {
+        "title": "Comprehension Aids",
+        "order": 4,
+        "properties": {
+          "semanticUnderstanding.exitPoints.enabled": {
+            "type": "boolean",
+            "default": true,
+            "order": 1,
+            "description": "Mark lines where control flow leaves early (return, throw, ?, break, continue, ...) in the gutter."
+          },
+          "semanticUnderstanding.exitPoints.showSuspensionPoints": {
+            "type": "boolean",
+            "default": true,
+            "order": 2,
+            "description": "Include suspension points (await, yield) among the exit-point markers."
+          },
+          "semanticUnderstanding.fade.enabled": {
+            "type": "boolean",
+            "default": false,
+            "order": 3,
+            "description": "Dim code unrelated to the symbol or block at the cursor."
+          },
+          "semanticUnderstanding.fade.onHover": {
+            "type": "boolean",
+            "default": true,
+            "order": 4,
+            "description": "While fading is on, also follow the symbol under the mouse pointer."
+          },
+          "semanticUnderstanding.fade.opacity": {
+            "type": "integer",
+            "default": 35,
+            "minimum": 10,
+            "maximum": 90,
+            "order": 5,
+            "description": "Remaining opacity of unrelated code, in percent."
+          }
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "typecheck": "tsc --noEmit && tsc -p src/split/webview",
+    "test": "npm run typecheck && npm run build && node --test \"test/unit/**/*.test.ts\"",
+    "test:e2e": "npm run build && node test/e2e/run.mjs",
+    "package": "npm run build -- --production && vsce package --no-dependencies --skip-license"
+  },
+  "devDependencies": {
+    "@tree-sitter-grammars/tree-sitter-kotlin": "1.1.0",
+    "@types/node": "^24.0.0",
+    "@types/vscode": "1.100.0",
+    "@vscode/tree-sitter-wasm": "0.3.1",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2",
+    "web-tree-sitter": "0.27.3"
+  },
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "In untrusted workspaces, code is never sent to a language model and `git blame` is not executed."
+    },
+    "virtualWorkspaces": {
+      "supported": "limited",
+      "description": "Staleness tracking needs a file system and git."
+    }
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "language": "java",
+  "blocks": [
+    {
+      "startLine": 0,
+      "endLine": 54,
+      "kind": "TYPE",
+      "summary": "Runs jobs. Methods that only inherit their documentation have no description of their own.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "class JobRunner extends Runner",
+      "symbolName": "JobRunner",
+      "annotations": [],
+      "details": [],
+      "identityKey": "inherit_doc.java::JobRunner::153f04cfc6a4#0",
+      "bodyHash": "51cbd766a5c9"
+    },
+    {
+      "startLine": 4,
+      "endLine": 7,
+      "kind": "FUNCTION",
+      "summary": "run(...)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "header": "public void run()",
+      "symbolName": "run",
+      "annotations": [
+        "@Override"
+      ],
+      "details": [],
+      "identityKey": "inherit_doc.java::run::9f39f0e658d3#0",
+      "bodyHash": "dabec3853b6a"
+    },
+    {
+      "startLine": 14,
+      "endLine": 17,
+      "kind": "FUNCTION",
+      "summary": "stop(...)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "header": "public void stop(Job job)",
+      "symbolName": "stop",
+      "annotations": [
+        "@Override"
+      ],
+      "details": [],
+      "identityKey": "inherit_doc.java::stop::ad58f8974895#0",
+      "bodyHash": "d51d99c04ad8"
+    },
+    {
+      "startLine": 20,
+      "endLine": 22,
+      "kind": "FUNCTION",
+      "summary": "pause(...)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "header": "public void pause()",
+      "symbolName": "pause",
+      "annotations": [],
+      "details": [],
+      "identityKey": "inherit_doc.java::pause::be73f1cc0ba8#0",
+      "bodyHash": "56abce1f0001"
+    },
+    {
+      "startLine": 25,
+      "endLine": 27,
+      "kind": "FUNCTION",
+      "summary": "resume(...)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "header": "public void resume()",
+      "symbolName": "resume",
+      "annotations": [],
+      "details": [],
+      "identityKey": "inherit_doc.java::resume::348936dec180#0",
+      "bodyHash": "b0a5ddf306dc"
+    },
+    {
+      "startLine": 29,
+      "endLine": 38,
+      "kind": "FUNCTION",
+      "summary": "Retries failed jobs once.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "public void retry(Job job)",
+      "symbolName": "retry",
+      "annotations": [
+        "@Override"
+      ],
+      "details": [],
+      "identityKey": "inherit_doc.java::retry::ce67bf97c4b4#0",
+      "bodyHash": "c14d2917ef21"
+    },
+    {
+      "startLine": 40,
+      "endLine": 53,
+      "kind": "FUNCTION",
+      "summary": "Closes the queue as well",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "public void close()",
+      "symbolName": "close",
+      "annotations": [
+        "@Override"
+      ],
+      "details": [],
+      "identityKey": "inherit_doc.java::close::5906af94419c#0",
+      "bodyHash": "fb506a4b63a1"
+    },
+    {
+      "startLine": 43,
+      "endLine": 52,
+      "kind": "ERROR",
+      "summary": "try / catch",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [
+        "Catches: IOException"
+      ],
+      "identityKey": "inherit_doc.java::ERROR::0025f8739282#0",
+      "bodyHash": "9a6ab1782ef2"
+    },
+    {
+      "startLine": 45,
+      "endLine": 52,
+      "kind": "ERROR",
+      "summary": "Reports the error",
+      "description": "but goes on",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "insertionLine": 46,
+      "docLines": [
+        47,
+        49
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "inherit_doc.java::ERROR::cd16ef6a1478#0",
+      "bodyHash": "dac406a06146"
+    }
+  ],
+  "exitPoints": [],
+  "inlineComments": [
+    {
+      "line": 40,
+      "text": "Closes the queue as well",
+      "standalone": true
+    },
+    {
+      "line": 46,
+      "text": "-----------------",
+      "standalone": true
+    },
+    {
+      "line": 47,
+      "text": "Reports the error",
+      "standalone": true
+    },
+    {
+      "line": 49,
+      "text": "but goes on",
+      "standalone": true
+    },
+    {
+      "line": 50,
+      "text": "-----------------",
+      "standalone": true
+    }
+  ]
+}

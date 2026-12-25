@@ -1,0 +1,234 @@
+{
+  "language": "tsjs",
+  "blocks": [
+    {
+      "startLine": 0,
+      "endLine": 27,
+      "kind": "FUNCTION",
+      "summary": "Loads everything the dashboard shows.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export async function loadDashboard(userId: string)",
+      "symbolName": "loadDashboard",
+      "annotations": [],
+      "details": [],
+      "identityKey": "async.ts::loadDashboard::fc7209685b86#0",
+      "bodyHash": "bd2fa61aee17"
+    },
+    {
+      "startLine": 2,
+      "endLine": 6,
+      "kind": "ASYNC",
+      "summary": "Independent requests run in parallel",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "async.ts::ASYNC::bffb43eb7dcf#0",
+      "bodyHash": "15d2b2ff6368"
+    },
+    {
+      "startLine": 8,
+      "endLine": 12,
+      "kind": "ASYNC",
+      "summary": "Promise.allSettled(posts.map(...))",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "async.ts::ASYNC::a99b8006c1c9#0",
+      "bodyHash": "2133877ec085"
+    },
+    {
+      "startLine": 9,
+      "endLine": 11,
+      "kind": "CLOSURE",
+      "summary": "async (post) => { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "async.ts::CLOSURE::df8f239caae5#0",
+      "bodyHash": "0f576b890c57"
+    },
+    {
+      "startLine": 14,
+      "endLine": 21,
+      "kind": "TRANSFORM",
+      "summary": "Newest unread posts first",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "async.ts::TRANSFORM::c06c03336f6b#0",
+      "bodyHash": "cca5e009409c"
+    },
+    {
+      "startLine": 17,
+      "endLine": 20,
+      "kind": "CLOSURE",
+      "summary": "([, post]) => ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "async.ts::CLOSURE::83c38c3c930e#0",
+      "bodyHash": "3f36b9f9252a"
+    },
+    {
+      "startLine": 29,
+      "endLine": 43,
+      "kind": "FUNCTION",
+      "summary": "function save(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export function save(draft: Draft): Promise<void>",
+      "symbolName": "save",
+      "annotations": [],
+      "details": [],
+      "identityKey": "async.ts::save::0efea96a9fe0#0",
+      "bodyHash": "8a141d2c0ccc"
+    },
+    {
+      "startLine": 30,
+      "endLine": 42,
+      "kind": "ASYNC",
+      "summary": "fetch('/api/drafts', {…}).then().catch().finally()",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "async.ts::ASYNC::e2e43b8bf7c2#0",
+      "bodyHash": "ea6bf062b023"
+    },
+    {
+      "startLine": 34,
+      "endLine": 37,
+      "kind": "CLOSURE",
+      "summary": "(response) => { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "async.ts::CLOSURE::183724ad8674#0",
+      "bodyHash": "60fc124912a3"
+    },
+    {
+      "startLine": 38,
+      "endLine": 41,
+      "kind": "CLOSURE",
+      "summary": "Offline: keep the draft for later",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "async.ts::CLOSURE::a5fbfa7a5ed2#0",
+      "bodyHash": "2d0a1aa83ef8"
+    },
+    {
+      "startLine": 45,
+      "endLine": 47,
+      "kind": "ASYNC",
+      "summary": "import('./setup').then()",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "async.ts::ASYNC::d7ede58f5124#0",
+      "bodyHash": "b5a4a9208dcf"
+    },
+    {
+      "startLine": 49,
+      "endLine": 52,
+      "kind": "FUNCTION",
+      "summary": "wait(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export const wait = (ms: number)",
+      "symbolName": "wait",
+      "annotations": [],
+      "details": [],
+      "identityKey": "async.ts::wait::fc35ae7853ec#0",
+      "bodyHash": "c3c815f82047"
+    },
+    {
+      "startLine": 50,
+      "endLine": 52,
+      "kind": "CLOSURE",
+      "summary": "(resolve) => { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "async.ts::CLOSURE::f380fd69e842#0",
+      "bodyHash": "cd534d94338f"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 3,
+      "kind": "AWAIT",
+      "label": "await Promise.all([api.users.get(userId), api.posts.list({…"
+    },
+    {
+      "line": 8,
+      "kind": "AWAIT",
+      "label": "await Promise.allSettled(posts.map(async (post) => { await…"
+    },
+    {
+      "line": 10,
+      "kind": "AWAIT",
+      "label": "await warmUp(post)"
+    },
+    {
+      "line": 26,
+      "kind": "RETURN",
+      "label": "return { user, unread, results, total }"
+    },
+    {
+      "line": 30,
+      "kind": "RETURN",
+      "label": "return fetch('/api/drafts', { method: 'POST', body: JSON.st…"
+    },
+    {
+      "line": 35,
+      "kind": "THROW",
+      "label": "throw new HttpError(response.status)"
+    },
+    {
+      "line": 36,
+      "kind": "RETURN",
+      "label": "return response.json()"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 2,
+      "text": "Independent requests run in parallel",
+      "standalone": true
+    },
+    {
+      "line": 14,
+      "text": "Newest unread posts first",
+      "standalone": true
+    },
+    {
+      "line": 38,
+      "text": "Offline: keep the draft for later",
+      "standalone": true
+    }
+  ]
+}

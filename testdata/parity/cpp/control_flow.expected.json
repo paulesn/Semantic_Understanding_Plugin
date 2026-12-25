@@ -1,0 +1,380 @@
+{
+  "language": "cpp",
+  "blocks": [
+    {
+      "startLine": 10,
+      "endLine": 68,
+      "kind": "FUNCTION",
+      "summary": "run(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "int run(const std::vector<Frame>& program, std::map<std::string, int>& labels)",
+      "symbolName": "run",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.cpp::run::9f39f0e658d3#0",
+      "bodyHash": "3922197fb9b2"
+    },
+    {
+      "startLine": 11,
+      "endLine": 19,
+      "kind": "CONTROL_FLOW",
+      "summary": "Empty programs terminate immediately",
+      "description": "instead of reporting an error.",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.cpp::CONTROL_FLOW::ec6a5189bbb6#0",
+      "bodyHash": "50bca92db3f9"
+    },
+    {
+      "startLine": 22,
+      "endLine": 46,
+      "kind": "LOOP",
+      "summary": "for (std::size_t pc = 0; pc < program.size();)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.cpp::LOOP::4257a33272d5#0",
+      "bodyHash": "bc5fe18628e1"
+    },
+    {
+      "startLine": 24,
+      "endLine": 45,
+      "kind": "CONTROL_FLOW",
+      "summary": "switch (frame.op)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.cpp::CONTROL_FLOW::eabde9dbde8d#0",
+      "bodyHash": "e6a6c521b935"
+    },
+    {
+      "startLine": 25,
+      "endLine": 30,
+      "kind": "CONTROL_FLOW",
+      "summary": "Both only touch the top of the stack",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.cpp::CONTROL_FLOW::94b7d7d42bb8#0",
+      "bodyHash": "f57c801b1016"
+    },
+    {
+      "startLine": 28,
+      "endLine": 29,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (frame.op == Op::Push)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.cpp::CONTROL_FLOW::252d3e7993ce#0",
+      "bodyHash": "6ff7ea7cba3b"
+    },
+    {
+      "startLine": 31,
+      "endLine": 36,
+      "kind": "CONTROL_FLOW",
+      "summary": "case Op::Add: ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.cpp::CONTROL_FLOW::e38237c481ad#0",
+      "bodyHash": "4d34b968049c"
+    },
+    {
+      "startLine": 37,
+      "endLine": 38,
+      "kind": "CONTROL_FLOW",
+      "summary": "case Op::Jump: ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.cpp::CONTROL_FLOW::f402bf4761e4#0",
+      "bodyHash": "3b38343d5711"
+    },
+    {
+      "startLine": 40,
+      "endLine": 43,
+      "kind": "CONTROL_FLOW",
+      "summary": "case Op::Halt: ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.cpp::CONTROL_FLOW::56485f6bae9b#0",
+      "bodyHash": "79f70a38d3f0"
+    },
+    {
+      "startLine": 41,
+      "endLine": 42,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (stack.size() > 100)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.cpp::CONTROL_FLOW::ba710edb5c58#0",
+      "bodyHash": "ae10540feddc"
+    },
+    {
+      "startLine": 48,
+      "endLine": 57,
+      "kind": "LOOP",
+      "summary": "for (const auto& [name, address] : labels)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.cpp::LOOP::aa4957fae49b#0",
+      "bodyHash": "8acb155a216f"
+    },
+    {
+      "startLine": 51,
+      "endLine": 56,
+      "kind": "LOOP",
+      "summary": "while (auto token = next_token())",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.cpp::LOOP::5aabb8755126#0",
+      "bodyHash": "3e7d7a18458d"
+    },
+    {
+      "startLine": 52,
+      "endLine": 54,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (*token == address && !name.empty() && na)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [
+        "[[unlikely]]"
+      ],
+      "details": [],
+      "identityKey": "control_flow.cpp::CONTROL_FLOW::7d1b9de5d7a4#0",
+      "bodyHash": "db2401b7b859"
+    },
+    {
+      "startLine": 59,
+      "endLine": 61,
+      "kind": "LOOP",
+      "summary": "do ... while (!stack.empty())",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.cpp::LOOP::dacc8dbe756d#0",
+      "bodyHash": "ad5ddc27c508"
+    },
+    {
+      "startLine": 63,
+      "endLine": 65,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (stack.empty())",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.cpp::CONTROL_FLOW::c4675771ecbd#0",
+      "bodyHash": "01d78771a2a8"
+    },
+    {
+      "startLine": 64,
+      "endLine": 65,
+      "kind": "LOOP",
+      "summary": "for (const Frame& frame : program)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.cpp::LOOP::e2dd85bbde30#0",
+      "bodyHash": "f80efc4a0071"
+    },
+    {
+      "startLine": 70,
+      "endLine": 80,
+      "kind": "FUNCTION",
+      "summary": "describe(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "const char* describe(int code)",
+      "symbolName": "describe",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.cpp::describe::193b45f98063#0",
+      "bodyHash": "0c777e5ee174"
+    },
+    {
+      "startLine": 71,
+      "endLine": 79,
+      "kind": "CONTROL_FLOW",
+      "summary": "switch (code)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.cpp::CONTROL_FLOW::c24ba4d60a06#0",
+      "bodyHash": "4360f3f06d9e"
+    },
+    {
+      "startLine": 72,
+      "endLine": 75,
+      "kind": "CONTROL_FLOW",
+      "summary": "case 1, 2, 3 ... 9: ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.cpp::CONTROL_FLOW::3a82a15aafc8#0",
+      "bodyHash": "8892f390f52c"
+    },
+    {
+      "startLine": 76,
+      "endLine": 78,
+      "kind": "CONTROL_FLOW",
+      "summary": "case -1, default: ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.cpp::CONTROL_FLOW::d79d83c1c32a#0",
+      "bodyHash": "ecdea8b6acc6"
+    },
+    {
+      "startLine": 82,
+      "endLine": 89,
+      "kind": "FUNCTION",
+      "summary": "unroll(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "int unroll()",
+      "symbolName": "unroll",
+      "annotations": [],
+      "details": [
+        "Template: <int N>"
+      ],
+      "identityKey": "control_flow.cpp::unroll::49fa49482939#0",
+      "bodyHash": "3914d679753c"
+    },
+    {
+      "startLine": 84,
+      "endLine": 86,
+      "kind": "CONTROL_FLOW",
+      "summary": "if constexpr (N > 1)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.cpp::CONTROL_FLOW::ac61ae9c21aa#0",
+      "bodyHash": "b2ee58eeb284"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 14,
+      "kind": "RETURN",
+      "label": "return 0"
+    },
+    {
+      "line": 43,
+      "kind": "RETURN",
+      "label": "return stack.empty() ? 0 : stack.back()"
+    },
+    {
+      "line": 50,
+      "kind": "CONTINUE",
+      "label": "continue"
+    },
+    {
+      "line": 53,
+      "kind": "GOTO",
+      "label": "goto done"
+    },
+    {
+      "line": 55,
+      "kind": "BREAK",
+      "label": "break"
+    },
+    {
+      "line": 67,
+      "kind": "RETURN",
+      "label": "return -1"
+    },
+    {
+      "line": 75,
+      "kind": "RETURN",
+      "label": "return \"small\""
+    },
+    {
+      "line": 77,
+      "kind": "RETURN",
+      "label": "return code < 0 ? \"negative\" : \"large\""
+    },
+    {
+      "line": 85,
+      "kind": "RETURN",
+      "label": "return unroll<N - 1>()"
+    },
+    {
+      "line": 87,
+      "kind": "RETURN",
+      "label": "return 0"
+    },
+    {
+      "line": 88,
+      "kind": "RETURN",
+      "label": "return N"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 11,
+      "text": "Empty programs terminate immediately",
+      "standalone": true
+    },
+    {
+      "line": 12,
+      "text": "instead of reporting an error.",
+      "standalone": true
+    },
+    {
+      "line": 25,
+      "text": "Both only touch the top of the stack",
+      "standalone": true
+    },
+    {
+      "line": 39,
+      "text": "fall through",
+      "standalone": true
+    }
+  ]
+}

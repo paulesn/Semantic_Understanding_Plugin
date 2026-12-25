@@ -1,0 +1,179 @@
+{
+  "language": "cpp",
+  "blocks": [
+    {
+      "startLine": 2,
+      "endLine": 21,
+      "kind": "TYPE",
+      "summary": "namespace compact",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "namespace compact",
+      "symbolName": "compact",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.cpp::compact::c230020cc4c6#0",
+      "bodyHash": "87eefa979534"
+    },
+    {
+      "startLine": 4,
+      "endLine": 8,
+      "kind": "FUNCTION",
+      "summary": "Creates the user.",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "User *create(Api &api, const User &user)",
+      "symbolName": "create",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.cpp::create::2edc2a9c1cd6#0",
+      "bodyHash": "26bd4f55fce1"
+    },
+    {
+      "startLine": 10,
+      "endLine": 14,
+      "kind": "FUNCTION",
+      "summary": "Directives end with the line.",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "int limit()",
+      "symbolName": "limit",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.cpp::limit::a2f611014c6a#0",
+      "bodyHash": "528ca55072d1"
+    },
+    {
+      "startLine": 16,
+      "endLine": 19,
+      "kind": "FUNCTION",
+      "summary": "An address is no logical operator.",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "bool check(int a, int b)",
+      "symbolName": "check",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.cpp::check::961e46cda340#0",
+      "bodyHash": "804930a959ad"
+    },
+    {
+      "startLine": 23,
+      "endLine": 51,
+      "kind": "TYPE",
+      "summary": "namespace wrapped",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "namespace wrapped",
+      "symbolName": "wrapped",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.cpp::wrapped::4b297fce7119#0",
+      "bodyHash": "5b456ecc4b16"
+    },
+    {
+      "startLine": 25,
+      "endLine": 38,
+      "kind": "FUNCTION",
+      "summary": "Creates the user.",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "User* create(Api& api, const User& user)",
+      "symbolName": "create",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.cpp::create::2edc2a9c1cd6#1",
+      "bodyHash": "26bd4f55fce1"
+    },
+    {
+      "startLine": 40,
+      "endLine": 44,
+      "kind": "FUNCTION",
+      "summary": "Directives end with the line.",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "int limit()",
+      "symbolName": "limit",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.cpp::limit::a2f611014c6a#1",
+      "bodyHash": "315b2707ed44"
+    },
+    {
+      "startLine": 46,
+      "endLine": 49,
+      "kind": "FUNCTION",
+      "summary": "An address is no logical operator.",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "bool check(int a, int b)",
+      "symbolName": "check",
+      "annotations": [],
+      "details": [],
+      "identityKey": "formatting.cpp::check::961e46cda340#1",
+      "bodyHash": "9a8bee7c44ff"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 7,
+      "kind": "RETURN",
+      "label": "return api.post(\"/users\", user.name, roles, \"a user has a n…"
+    },
+    {
+      "line": 13,
+      "kind": "RETURN",
+      "label": "return LIMIT"
+    },
+    {
+      "line": 18,
+      "kind": "RETURN",
+      "label": "return a && b"
+    },
+    {
+      "line": 35,
+      "kind": "RETURN",
+      "label": "return api.post(\"/users\", user.name, roles, \"a user has a n…"
+    },
+    {
+      "line": 48,
+      "kind": "RETURN",
+      "label": "return a & &b"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 0,
+      "text": "`wrapped` is `compact` as clang-format could have written it, except for a longer directive and a lost operator.",
+      "standalone": true
+    },
+    {
+      "line": 21,
+      "text": "namespace compact",
+      "standalone": false
+    },
+    {
+      "line": 29,
+      "text": "Every user can write",
+      "standalone": true
+    },
+    {
+      "line": 37,
+      "text": "may fail",
+      "standalone": false
+    },
+    {
+      "line": 51,
+      "text": "namespace wrapped",
+      "standalone": false
+    }
+  ]
+}

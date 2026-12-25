@@ -1,0 +1,212 @@
+{
+  "language": "cpp",
+  "blocks": [
+    {
+      "startLine": 2,
+      "endLine": 75,
+      "kind": "TYPE",
+      "summary": "namespace audio",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "namespace audio",
+      "symbolName": "audio",
+      "annotations": [],
+      "details": [],
+      "identityKey": "doxygen.cpp::audio::16885fbefc13#0",
+      "bodyHash": "f8dba649beaa"
+    },
+    {
+      "startLine": 4,
+      "endLine": 19,
+      "kind": "FUNCTION",
+      "summary": "Mixes two buffers into one.",
+      "description": "Samples are clipped to the valid range, i.e. -1 <= x, see Channel.",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "int mix(const float* left, const float* right, float* out)",
+      "symbolName": "mix",
+      "annotations": [],
+      "details": [
+        "Parameter left: First buffer",
+        "Parameter right: Second buffer, which must have the same length as left",
+        "Parameter out: Receives the result",
+        "Returns Number of clipped samples",
+        "Throws std::length_error: if the lengths differ",
+        "Note: Not thread-safe."
+      ],
+      "identityKey": "doxygen.cpp::mix::6195490865e5#0",
+      "bodyHash": "3b6455d858ab"
+    },
+    {
+      "startLine": 21,
+      "endLine": 30,
+      "kind": "FUNCTION",
+      "summary": "Converts decibels to a linear gain factor.",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "T to_gain(T decibels)",
+      "symbolName": "to_gain",
+      "annotations": [],
+      "details": [
+        "Template: <typename T>",
+        "Type parameter T: Floating point type"
+      ],
+      "identityKey": "doxygen.cpp::to_gain::e10a53134b89#0",
+      "bodyHash": "68dff8988847"
+    },
+    {
+      "startLine": 32,
+      "endLine": 53,
+      "kind": "TYPE",
+      "summary": "Holds the state of one channel",
+      "description": "between two callbacks",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "struct Channel",
+      "symbolName": "Channel",
+      "annotations": [],
+      "details": [],
+      "identityKey": "doxygen.cpp::Channel::bd1022581de1#0",
+      "bodyHash": "bc7dffb75271"
+    },
+    {
+      "startLine": 38,
+      "endLine": 41,
+      "kind": "FUNCTION",
+      "summary": "Resets the peak meter.",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "void reset()",
+      "symbolName": "reset",
+      "annotations": [],
+      "details": [],
+      "identityKey": "doxygen.cpp::reset::1d38b90e5038#0",
+      "bodyHash": "8b4005e4dc1e"
+    },
+    {
+      "startLine": 43,
+      "endLine": 46,
+      "kind": "FUNCTION",
+      "summary": "Returns The highest level since the last reset",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "float level() const",
+      "symbolName": "level",
+      "annotations": [],
+      "details": [],
+      "identityKey": "doxygen.cpp::level::c4a661475d92#0",
+      "bodyHash": "44889db42164"
+    },
+    {
+      "startLine": 50,
+      "endLine": 52,
+      "kind": "FUNCTION",
+      "summary": "clear(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "void clear()",
+      "symbolName": "clear",
+      "annotations": [],
+      "details": [],
+      "identityKey": "doxygen.cpp::clear::2683e9b3d5c1#0",
+      "bodyHash": "9719311fc625"
+    },
+    {
+      "startLine": 55,
+      "endLine": 58,
+      "kind": "FUNCTION",
+      "summary": "Fades out over a number of frames.",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "void fade(Channel& channel, int frames)",
+      "symbolName": "fade",
+      "annotations": [],
+      "details": [],
+      "identityKey": "doxygen.cpp::fade::700bcd17f7c9#0",
+      "bodyHash": "01b0de421c68"
+    },
+    {
+      "startLine": 64,
+      "endLine": 68,
+      "kind": "FUNCTION",
+      "summary": "Sends the samples to the device",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "void Flush(Channel& channel)",
+      "symbolName": "Flush",
+      "annotations": [],
+      "details": [],
+      "identityKey": "doxygen.cpp::Flush::01c299d77716#0",
+      "bodyHash": "cb091372fe6a"
+    },
+    {
+      "startLine": 71,
+      "endLine": 73,
+      "kind": "FUNCTION",
+      "summary": "restore(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "void restore(Channel& channel)",
+      "symbolName": "restore",
+      "insertionLine": 70,
+      "annotations": [],
+      "details": [
+        "Parameter channel: Channel to restore"
+      ],
+      "identityKey": "doxygen.cpp::restore::6a2c7f956e7b#0",
+      "bodyHash": "1db89b105ab2"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 18,
+      "kind": "RETURN",
+      "label": "return left && right && out ? 0 : -1"
+    },
+    {
+      "line": 29,
+      "kind": "RETURN",
+      "label": "return decibels / T(20)"
+    },
+    {
+      "line": 45,
+      "kind": "RETURN",
+      "label": "return peak"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 0,
+      "text": "Copyright 2024 Example Corp.",
+      "standalone": true
+    },
+    {
+      "line": 1,
+      "text": "SPDX-License-Identifier: MIT",
+      "standalone": true
+    },
+    {
+      "line": 61,
+      "text": "Output",
+      "standalone": true
+    },
+    {
+      "line": 64,
+      "text": "Sends the samples to the device",
+      "standalone": true
+    },
+    {
+      "line": 75,
+      "text": "namespace audio",
+      "standalone": false
+    }
+  ]
+}

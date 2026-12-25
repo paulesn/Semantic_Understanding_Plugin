@@ -1,0 +1,198 @@
+{
+  "language": "tsjs",
+  "blocks": [
+    {
+      "startLine": 5,
+      "endLine": 18,
+      "kind": "FUNCTION",
+      "summary": "Checks the bearer token.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "exports.authenticate = function (req, res, next)",
+      "symbolName": "authenticate",
+      "annotations": [],
+      "details": [
+        "Parameter req: import('express').Request",
+        "Parameter res: Response of the current request",
+        "Parameter next: Function",
+        "Returns void"
+      ],
+      "identityKey": "server.cjs::authenticate::20041c488d01#0",
+      "bodyHash": "47003291d9c0"
+    },
+    {
+      "startLine": 14,
+      "endLine": 16,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (!req.headers.authorization)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "server.cjs::CONTROL_FLOW::a980be60c3ee#0",
+      "bodyHash": "986a340e4da5"
+    },
+    {
+      "startLine": 20,
+      "endLine": 23,
+      "kind": "CLOSURE",
+      "summary": "Health check for the load balancer",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "server.cjs::CLOSURE::be49e4d40693#0",
+      "bodyHash": "8cd439fdbdb6"
+    },
+    {
+      "startLine": 25,
+      "endLine": 28,
+      "kind": "CLOSURE",
+      "summary": "async (req, res, next) => { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "server.cjs::CLOSURE::fc88c4d4dc34#0",
+      "bodyHash": "ca49eff65556"
+    },
+    {
+      "startLine": 29,
+      "endLine": 31,
+      "kind": "CLOSURE",
+      "summary": "function onError(error, req, res, next) { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 30,
+      "annotations": [],
+      "details": [],
+      "identityKey": "server.cjs::CLOSURE::f44bd0ebe457#0",
+      "bodyHash": "22120da38b67"
+    },
+    {
+      "startLine": 33,
+      "endLine": 38,
+      "kind": "FUNCTION",
+      "summary": "function Queue(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "function Queue(size)",
+      "symbolName": "Queue",
+      "annotations": [],
+      "details": [],
+      "identityKey": "server.cjs::Queue::a27431b39227#0",
+      "bodyHash": "2f56d2a1b1c3"
+    },
+    {
+      "startLine": 35,
+      "endLine": 37,
+      "kind": "FUNCTION",
+      "summary": "onDrain(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "this.onDrain = ()",
+      "symbolName": "onDrain",
+      "annotations": [],
+      "details": [],
+      "identityKey": "server.cjs::onDrain::9b0e47ff7527#0",
+      "bodyHash": "703dc14b238a"
+    },
+    {
+      "startLine": 40,
+      "endLine": 42,
+      "kind": "FUNCTION",
+      "summary": "push(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "Queue.prototype.push = function (item)",
+      "symbolName": "push",
+      "annotations": [],
+      "details": [],
+      "identityKey": "server.cjs::push::da9d18ffcaed#0",
+      "bodyHash": "5eaad4d30289"
+    },
+    {
+      "startLine": 44,
+      "endLine": 46,
+      "kind": "FUNCTION",
+      "summary": "create(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "Queue.create = async ({ size, name, retries }, { logger = console, clock })",
+      "symbolName": "create",
+      "annotations": [],
+      "details": [],
+      "identityKey": "server.cjs::create::c56629f81b6b#0",
+      "bodyHash": "bc4b47987b3c"
+    },
+    {
+      "startLine": 48,
+      "endLine": 50,
+      "kind": "CLOSURE",
+      "summary": "async () => { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "server.cjs::CLOSURE::efc6b2ab6331#0",
+      "bodyHash": "f3c57868d934"
+    },
+    {
+      "startLine": 52,
+      "endLine": 57,
+      "kind": "DSL",
+      "summary": "module.exports = {…}",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "server.cjs::DSL::ca58b409e75a#0",
+      "bodyHash": "5c78208a0f75"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 15,
+      "kind": "RETURN",
+      "label": "return res.status(401).end()"
+    },
+    {
+      "line": 27,
+      "kind": "AWAIT",
+      "label": "await createOrder(req.body)"
+    },
+    {
+      "line": 45,
+      "kind": "RETURN",
+      "label": "return new Queue(size)"
+    },
+    {
+      "line": 49,
+      "kind": "AWAIT",
+      "label": "await listen(app)"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 20,
+      "text": "Health check for the load balancer",
+      "standalone": true
+    },
+    {
+      "line": 26,
+      "text": "Totals are recomputed on the server",
+      "standalone": true
+    }
+  ]
+}

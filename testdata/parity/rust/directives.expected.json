@@ -1,0 +1,273 @@
+{
+  "language": "rust",
+  "blocks": [
+    {
+      "startLine": 1,
+      "endLine": 3,
+      "kind": "FUNCTION",
+      "summary": "fn undescribed(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "fn undescribed(value: i32) -> i32",
+      "symbolName": "undescribed",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.rs::undescribed::bdf29a3aeb67#0",
+      "bodyHash": "2009ad0db2b9"
+    },
+    {
+      "startLine": 5,
+      "endLine": 9,
+      "kind": "FUNCTION",
+      "summary": "Doubles a value",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "fn doubled(value: i32) -> i32",
+      "symbolName": "doubled",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.rs::doubled::f9a43f195c53#0",
+      "bodyHash": "3f42dfe0d256"
+    },
+    {
+      "startLine": 11,
+      "endLine": 17,
+      "kind": "FUNCTION",
+      "summary": "Halves a value",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "fn halved(value: i32) -> i32",
+      "symbolName": "halved",
+      "annotations": [
+        "#[inline]"
+      ],
+      "details": [],
+      "identityKey": "directives.rs::halved::9d1a78075b5c#0",
+      "bodyHash": "f80906d3d0ea"
+    },
+    {
+      "startLine": 20,
+      "endLine": 23,
+      "kind": "FUNCTION",
+      "summary": "fn squared(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "fn squared(value: i32) -> i32",
+      "symbolName": "squared",
+      "annotations": [
+        "#[inline]"
+      ],
+      "details": [],
+      "identityKey": "directives.rs::squared::09ffc84c7d42#0",
+      "bodyHash": "d1016ed9047b"
+    },
+    {
+      "startLine": 25,
+      "endLine": 29,
+      "kind": "TYPE",
+      "summary": "Sorted by hand",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "struct Table",
+      "symbolName": "Table",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.rs::Table::a89868958eab#0",
+      "bodyHash": "8835e12112af"
+    },
+    {
+      "startLine": 32,
+      "endLine": 34,
+      "kind": "TYPE",
+      "summary": "struct Row",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "struct Row",
+      "symbolName": "Row",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.rs::Row::758735612e4d#0",
+      "bodyHash": "9fa5a1c75bfd"
+    },
+    {
+      "startLine": 37,
+      "endLine": 39,
+      "kind": "TYPE",
+      "summary": "struct Matrix",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "struct Matrix",
+      "symbolName": "Matrix",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.rs::Matrix::5f6cfb244520#0",
+      "bodyHash": "60c247431cfd"
+    },
+    {
+      "startLine": 43,
+      "endLine": 46,
+      "kind": "FUNCTION",
+      "summary": "Fills the cells",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "fn fill(cells: &mut [i32])",
+      "symbolName": "fill",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.rs::fill::1e177075cfff#0",
+      "bodyHash": "098e7b283027"
+    },
+    {
+      "startLine": 49,
+      "endLine": 86,
+      "kind": "FUNCTION",
+      "summary": "fn statements(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "fn statements(values: &mut Vec<i32>)",
+      "symbolName": "statements",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.rs::statements::69a0590f908e#0",
+      "bodyHash": "2e1069983d58"
+    },
+    {
+      "startLine": 51,
+      "endLine": 53,
+      "kind": "LOOP",
+      "summary": "for i in 0..3",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.rs::LOOP::3b093d0df190#0",
+      "bodyHash": "33cf3a2a68e4"
+    },
+    {
+      "startLine": 55,
+      "endLine": 59,
+      "kind": "LOOP",
+      "summary": "Removes them again",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.rs::LOOP::fc0a64f8f56d#0",
+      "bodyHash": "98e840421557"
+    },
+    {
+      "startLine": 61,
+      "endLine": 65,
+      "kind": "LOOP",
+      "summary": "Adds the last one",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.rs::LOOP::778f2ec80372#0",
+      "bodyHash": "971edba1d581"
+    },
+    {
+      "startLine": 69,
+      "endLine": 71,
+      "kind": "CONTROL_FLOW",
+      "summary": "if values.len() > 0",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.rs::CONTROL_FLOW::8ed2aaa6fc75#0",
+      "bodyHash": "146af34fb6a2"
+    },
+    {
+      "startLine": 73,
+      "endLine": 78,
+      "kind": "STEP",
+      "summary": "Check the result",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.rs::STEP::6e72b6df58d8#0",
+      "bodyHash": "abbbfc0fd7ea"
+    },
+    {
+      "startLine": 75,
+      "endLine": 77,
+      "kind": "CONTROL_FLOW",
+      "summary": "if values.len() == 0",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.rs::CONTROL_FLOW::f0e3a3d9e245#0",
+      "bodyHash": "abbbfc0fd7ea"
+    },
+    {
+      "startLine": 80,
+      "endLine": 82,
+      "kind": "CLOSURE",
+      "summary": "|value| { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.rs::CLOSURE::adcca8bb5f53#0",
+      "bodyHash": "f921c93da31d"
+    },
+    {
+      "startLine": 82,
+      "endLine": 85,
+      "kind": "CLOSURE",
+      "summary": "|value| { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 83,
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.rs::CLOSURE::adcca8bb5f53#1",
+      "bodyHash": "a7145fd6b6d9"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 76,
+      "kind": "RETURN",
+      "label": "return"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 55,
+      "text": "Removes them again",
+      "standalone": true
+    },
+    {
+      "line": 61,
+      "text": "Adds the last one",
+      "standalone": true
+    },
+    {
+      "line": 67,
+      "text": "----------------------------",
+      "standalone": true
+    }
+  ]
+}

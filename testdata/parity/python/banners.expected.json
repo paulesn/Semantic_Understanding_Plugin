@@ -1,0 +1,261 @@
+{
+  "language": "python",
+  "blocks": [
+    {
+      "startLine": 5,
+      "endLine": 23,
+      "kind": "FUNCTION",
+      "summary": "Loads a file and",
+      "description": "parses it.",
+      "explicit": true,
+      "template": "DOCSTRING",
+      "header": "def load(path)",
+      "symbolName": "load",
+      "insertionLine": 9,
+      "annotations": [],
+      "details": [],
+      "identityKey": "banners.py::load::728f76abedb3#0",
+      "bodyHash": "300f61035535"
+    },
+    {
+      "startLine": 9,
+      "endLine": 23,
+      "kind": "ERROR",
+      "summary": "try / except / finally",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [
+        "Catches: Exception"
+      ],
+      "identityKey": "banners.py::ERROR::93f56ca6e34d#0",
+      "bodyHash": "7a6397cf55e2"
+    },
+    {
+      "startLine": 12,
+      "endLine": 20,
+      "kind": "ERROR",
+      "summary": "Falls back to an empty file",
+      "description": "",
+      "explicit": true,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "banners.py::ERROR::cfdf9fc63de7#0",
+      "bodyHash": "bcdfeca21386"
+    },
+    {
+      "startLine": 17,
+      "endLine": 20,
+      "kind": "CONTROL_FLOW",
+      "summary": "Says what happened",
+      "description": "",
+      "explicit": true,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "banners.py::CONTROL_FLOW::014cb2b70fef#0",
+      "bodyHash": "a75552f6ea84"
+    },
+    {
+      "startLine": 22,
+      "endLine": 23,
+      "kind": "ERROR",
+      "summary": "finally",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "banners.py::ERROR::205c3e16c66f#0",
+      "bodyHash": "25372e9ba001"
+    },
+    {
+      "startLine": 27,
+      "endLine": 32,
+      "kind": "FUNCTION",
+      "summary": "def undocumented(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "def undocumented(rows)",
+      "symbolName": "undocumented",
+      "insertionLine": 28,
+      "annotations": [],
+      "details": [],
+      "identityKey": "banners.py::undocumented::11cd7a26e11d#0",
+      "bodyHash": "4e7126139487"
+    },
+    {
+      "startLine": 29,
+      "endLine": 32,
+      "kind": "LOOP",
+      "summary": "Sends the rows",
+      "description": "",
+      "explicit": true,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "banners.py::LOOP::4a4c5543a915#0",
+      "bodyHash": "8260dfd2614f"
+    },
+    {
+      "startLine": 36,
+      "endLine": 46,
+      "kind": "TYPE",
+      "summary": "Keeps rows.",
+      "description": "",
+      "explicit": true,
+      "template": "DOCSTRING",
+      "header": "class Ruled",
+      "symbolName": "Ruled",
+      "insertionLine": 37,
+      "docLines": [
+        37,
+        41
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "banners.py::Ruled::e94bcc0faa19#0",
+      "bodyHash": "4207f4ede6da"
+    },
+    {
+      "startLine": 44,
+      "endLine": 46,
+      "kind": "FUNCTION",
+      "summary": "def count(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "def count(self)",
+      "symbolName": "count",
+      "insertionLine": 46,
+      "annotations": [
+        "@property"
+      ],
+      "details": [],
+      "identityKey": "banners.py::count::f91b9e266bd8#0",
+      "bodyHash": "7bd2a037d6a8"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 10,
+      "kind": "RETURN",
+      "label": "return parse(path)"
+    },
+    {
+      "line": 22,
+      "kind": "FINALLY",
+      "label": "finally"
+    },
+    {
+      "line": 46,
+      "kind": "RETURN",
+      "label": "return len(self.rows)"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 0,
+      "text": "------------------------------------------------",
+      "standalone": true
+    },
+    {
+      "line": 1,
+      "text": "Section",
+      "standalone": true
+    },
+    {
+      "line": 2,
+      "text": "------------------------------------------------",
+      "standalone": true
+    },
+    {
+      "line": 4,
+      "text": "------------------------------------------------",
+      "standalone": true
+    },
+    {
+      "line": 5,
+      "text": "Loads a file and",
+      "standalone": true
+    },
+    {
+      "line": 6,
+      "text": "parses it.",
+      "standalone": true
+    },
+    {
+      "line": 7,
+      "text": "------------------------------------------------",
+      "standalone": true
+    },
+    {
+      "line": 11,
+      "text": "--------------------",
+      "standalone": true
+    },
+    {
+      "line": 12,
+      "text": "Falls back to an empty file",
+      "standalone": true
+    },
+    {
+      "line": 14,
+      "text": "--------------------",
+      "standalone": true
+    },
+    {
+      "line": 16,
+      "text": "--------------------",
+      "standalone": true
+    },
+    {
+      "line": 17,
+      "text": "Says what happened",
+      "standalone": true
+    },
+    {
+      "line": 18,
+      "text": "--------------------",
+      "standalone": true
+    },
+    {
+      "line": 21,
+      "text": "====================",
+      "standalone": true
+    },
+    {
+      "line": 26,
+      "text": "###############################################",
+      "standalone": true
+    },
+    {
+      "line": 28,
+      "text": "###############",
+      "standalone": true
+    },
+    {
+      "line": 29,
+      "text": "Sends the rows",
+      "standalone": true
+    },
+    {
+      "line": 30,
+      "text": "###############",
+      "standalone": true
+    },
+    {
+      "line": 35,
+      "text": "================================================",
+      "standalone": true
+    },
+    {
+      "line": 43,
+      "text": "----",
+      "standalone": true
+    }
+  ]
+}

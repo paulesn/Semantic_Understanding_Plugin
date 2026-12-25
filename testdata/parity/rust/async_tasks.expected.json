@@ -1,0 +1,182 @@
+{
+  "language": "rust",
+  "blocks": [
+    {
+      "startLine": 0,
+      "endLine": 43,
+      "kind": "FUNCTION",
+      "summary": "Serves requests until shutdown.",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "async fn main() -> anyhow::Result<()>",
+      "symbolName": "main",
+      "annotations": [
+        "#[tokio::main]"
+      ],
+      "details": [],
+      "identityKey": "async_tasks.rs::main::a93435bd0cf4#0",
+      "bodyHash": "f324f7909293"
+    },
+    {
+      "startLine": 5,
+      "endLine": 8,
+      "kind": "ASYNC",
+      "summary": "Reload the configuration in the background",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "async_tasks.rs::ASYNC::091b9e300816#0",
+      "bodyHash": "6a4c72de11df"
+    },
+    {
+      "startLine": 10,
+      "endLine": 12,
+      "kind": "ASYNC",
+      "summary": "async move",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "async_tasks.rs::ASYNC::d40e3af24efc#0",
+      "bodyHash": "b040dffdfc4f"
+    },
+    {
+      "startLine": 14,
+      "endLine": 16,
+      "kind": "ASYNC",
+      "summary": "async",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "async_tasks.rs::ASYNC::2d4a6334d2f2#0",
+      "bodyHash": "f31329cca531"
+    },
+    {
+      "startLine": 18,
+      "endLine": 21,
+      "kind": "ASYNC",
+      "summary": "|request: Request| async move { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "async_tasks.rs::ASYNC::76d28323ea46#0",
+      "bodyHash": "980e687d9494"
+    },
+    {
+      "startLine": 23,
+      "endLine": 25,
+      "kind": "ASYNC",
+      "summary": "async move |attempt: u32| { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "async_tasks.rs::ASYNC::b77ad4d27c86#0",
+      "bodyHash": "3d7b3ddf0d01"
+    },
+    {
+      "startLine": 27,
+      "endLine": 35,
+      "kind": "LOOP",
+      "summary": "loop",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "async_tasks.rs::LOOP::254637f72efc#0",
+      "bodyHash": "726706808b82"
+    },
+    {
+      "startLine": 37,
+      "endLine": 41,
+      "kind": "TRANSFORM",
+      "summary": "reloader.await?.into_iter().map().for_each()",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "async_tasks.rs::TRANSFORM::0c10c371ae6f#0",
+      "bodyHash": "974f319901b3"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 3,
+      "kind": "AWAIT",
+      "label": "TcpListener::bind(\"0.0.0.0:80\").await"
+    },
+    {
+      "line": 3,
+      "kind": "PROPAGATE",
+      "label": "TcpListener::bind(\"0.0.0.0:80\").await?"
+    },
+    {
+      "line": 7,
+      "kind": "AWAIT",
+      "label": "config::watch().await"
+    },
+    {
+      "line": 11,
+      "kind": "AWAIT",
+      "label": "signals::forward().await"
+    },
+    {
+      "line": 15,
+      "kind": "AWAIT",
+      "label": "metrics::collect().await"
+    },
+    {
+      "line": 19,
+      "kind": "AWAIT",
+      "label": "request.body().await"
+    },
+    {
+      "line": 19,
+      "kind": "PROPAGATE",
+      "label": "request.body().await?"
+    },
+    {
+      "line": 20,
+      "kind": "AWAIT",
+      "label": "route(body).await"
+    },
+    {
+      "line": 24,
+      "kind": "AWAIT",
+      "label": "sleep(BACKOFF * attempt).await"
+    },
+    {
+      "line": 38,
+      "kind": "AWAIT",
+      "label": "reloader .await"
+    },
+    {
+      "line": 38,
+      "kind": "PROPAGATE",
+      "label": "reloader .await?"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 5,
+      "text": "Reload the configuration in the background",
+      "standalone": true
+    },
+    {
+      "line": 28,
+      "text": "Macro input is opaque: nothing inside `select!` is a block or an exit",
+      "standalone": true
+    }
+  ]
+}

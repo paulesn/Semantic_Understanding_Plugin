@@ -1,0 +1,352 @@
+{
+  "language": "tsjs",
+  "blocks": [
+    {
+      "startLine": 0,
+      "endLine": 24,
+      "kind": "FUNCTION",
+      "summary": "function* readAll(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export async function* readAll(source: Source, limit: number): AsyncGenerator<Item>",
+      "symbolName": "readAll",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.ts::readAll::afffb6701c79#0",
+      "bodyHash": "dda950f83ed1"
+    },
+    {
+      "startLine": 3,
+      "endLine": 20,
+      "kind": "LOOP",
+      "summary": "scan: for (const page of source.pages)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.ts::LOOP::7787b5f6acff#0",
+      "bodyHash": "b4be082634ac"
+    },
+    {
+      "startLine": 4,
+      "endLine": 16,
+      "kind": "LOOP",
+      "summary": "for await (const item of page.items())",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.ts::LOOP::634719d0bf8e#0",
+      "bodyHash": "25042ba1764e"
+    },
+    {
+      "startLine": 8,
+      "endLine": 15,
+      "kind": "CONTROL_FLOW",
+      "summary": "switch (item.kind)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.ts::CONTROL_FLOW::343b84f84e70#0",
+      "bodyHash": "fdb79e634f36"
+    },
+    {
+      "startLine": 9,
+      "endLine": 10,
+      "kind": "CONTROL_FLOW",
+      "summary": "case 'end': ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.ts::CONTROL_FLOW::711795925846#0",
+      "bodyHash": "135091f89e71"
+    },
+    {
+      "startLine": 11,
+      "endLine": 12,
+      "kind": "CONTROL_FLOW",
+      "summary": "case 'stop': ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.ts::CONTROL_FLOW::8a94831641ef#0",
+      "bodyHash": "349f963e886e"
+    },
+    {
+      "startLine": 13,
+      "endLine": 14,
+      "kind": "CONTROL_FLOW",
+      "summary": "default: ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.ts::CONTROL_FLOW::f1c747b4db99#0",
+      "bodyHash": "caf14f9376a2"
+    },
+    {
+      "startLine": 17,
+      "endLine": 19,
+      "kind": "LOOP",
+      "summary": "while (true)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.ts::LOOP::161faf3d5593#0",
+      "bodyHash": "b68422277ccd"
+    },
+    {
+      "startLine": 26,
+      "endLine": 38,
+      "kind": "FUNCTION",
+      "summary": "function open(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export function open(path: string): Promise<Handle>",
+      "symbolName": "open",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.ts::open::a8224f1eceba#0",
+      "bodyHash": "568404cbae6a"
+    },
+    {
+      "startLine": 29,
+      "endLine": 37,
+      "kind": "CLOSURE",
+      "summary": "(resolve, reject) => { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.ts::CLOSURE::f55ad3870800#0",
+      "bodyHash": "77bf405bd0d8"
+    },
+    {
+      "startLine": 31,
+      "endLine": 35,
+      "kind": "CLOSURE",
+      "summary": "(error, handle) => { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.ts::CLOSURE::e67cb861a99b#0",
+      "bodyHash": "80d238423aab"
+    },
+    {
+      "startLine": 40,
+      "endLine": 44,
+      "kind": "FUNCTION",
+      "summary": "function reject(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "function reject(reason: string): never",
+      "symbolName": "reject",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.ts::reject::9f11f0eff692#0",
+      "bodyHash": "8ad7f77c2044"
+    },
+    {
+      "startLine": 46,
+      "endLine": 60,
+      "kind": "FUNCTION",
+      "summary": "function main(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export async function main(argv: string[])",
+      "symbolName": "main",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.ts::main::7b776f8c8de4#0",
+      "bodyHash": "6741631a41b8"
+    },
+    {
+      "startLine": 47,
+      "endLine": 55,
+      "kind": "ERROR",
+      "summary": "try / catch / finally",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.ts::ERROR::289233d23213#0",
+      "bodyHash": "b1f0619ac92c"
+    },
+    {
+      "startLine": 50,
+      "endLine": 52,
+      "kind": "ERROR",
+      "summary": "catch (error)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 51,
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.ts::ERROR::034068a5188b#0",
+      "bodyHash": "702ac682590e"
+    },
+    {
+      "startLine": 53,
+      "endLine": 55,
+      "kind": "ERROR",
+      "summary": "finally",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 54,
+      "annotations": [],
+      "details": [],
+      "identityKey": "exits.ts::ERROR::205c3e16c66f#0",
+      "bodyHash": "77d2d4bfdc48"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 1,
+      "kind": "RETURN",
+      "label": "return"
+    },
+    {
+      "line": 4,
+      "kind": "AWAIT",
+      "label": "for await (const item of page.items())"
+    },
+    {
+      "line": 5,
+      "kind": "CONTINUE",
+      "label": "continue"
+    },
+    {
+      "line": 6,
+      "kind": "BREAK",
+      "label": "break scan"
+    },
+    {
+      "line": 7,
+      "kind": "CONTINUE",
+      "label": "continue scan"
+    },
+    {
+      "line": 12,
+      "kind": "BREAK",
+      "label": "break scan"
+    },
+    {
+      "line": 14,
+      "kind": "YIELD",
+      "label": "yield item"
+    },
+    {
+      "line": 18,
+      "kind": "BREAK",
+      "label": "break"
+    },
+    {
+      "line": 22,
+      "kind": "YIELD",
+      "label": "yield* source.trailer()"
+    },
+    {
+      "line": 23,
+      "kind": "YIELD",
+      "label": "yield"
+    },
+    {
+      "line": 28,
+      "kind": "RETURN",
+      "label": "return Promise.reject(new TypeError('path'))"
+    },
+    {
+      "line": 28,
+      "kind": "THROW",
+      "label": "Promise.reject(new TypeError('path'))"
+    },
+    {
+      "line": 29,
+      "kind": "RETURN",
+      "label": "return new Promise((resolve, reject) => { const timer = set…"
+    },
+    {
+      "line": 30,
+      "kind": "THROW",
+      "label": "reject(new Error('timeout'))"
+    },
+    {
+      "line": 32,
+      "kind": "RETURN",
+      "label": "return reject(error)"
+    },
+    {
+      "line": 32,
+      "kind": "THROW",
+      "label": "reject(error)"
+    },
+    {
+      "line": 41,
+      "kind": "THROW",
+      "label": "throw new Error(reason)"
+    },
+    {
+      "line": 48,
+      "kind": "AWAIT",
+      "label": "await open(argv[2])"
+    },
+    {
+      "line": 49,
+      "kind": "AWAIT",
+      "label": "await handle.read()"
+    },
+    {
+      "line": 52,
+      "kind": "THROW",
+      "label": "process.exit(1)"
+    },
+    {
+      "line": 53,
+      "kind": "FINALLY",
+      "label": "finally"
+    },
+    {
+      "line": 54,
+      "kind": "AWAIT",
+      "label": "await cleanup()"
+    },
+    {
+      "line": 56,
+      "kind": "RETURN",
+      "label": "return { code: 0 }"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 27,
+      "text": "return early? throw?",
+      "standalone": false
+    },
+    {
+      "line": 42,
+      "text": "shown to the user",
+      "standalone": false
+    }
+  ]
+}

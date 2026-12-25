@@ -1,0 +1,239 @@
+/* The colors, and the class names on the body, are provided by VS Code. */
+:root {
+    --row-height: 19px;
+    --header-height: 0px;
+    --columns: 0;
+    --text-start: 14px;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    background: var(--vscode-editor-background);
+    color: var(--vscode-editor-foreground);
+    user-select: none;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Takes the place of the breadcrumbs above the code */
+#header {
+    box-sizing: border-box;
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: var(--header-height);
+    padding: 0 var(--text-start);
+    color: var(--vscode-breadcrumb-foreground, var(--vscode-descriptionForeground));
+    background: var(--vscode-breadcrumb-background, transparent);
+    font-family: var(--vscode-font-family);
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+#count {
+    opacity: 0.7;
+    font-variant-numeric: tabular-nums;
+}
+
+#code {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    border-left: 1px solid var(--vscode-contrastBorder, transparent);
+    font-family: var(--code-font-family, var(--vscode-editor-font-family));
+    font-size: var(--code-font-size, var(--vscode-editor-font-size));
+    font-weight: var(--code-font-weight, normal);
+    font-feature-settings: var(--code-font-features, normal);
+    letter-spacing: var(--code-letter-spacing, normal);
+    tab-size: var(--code-tab-size, 4);
+    line-height: var(--row-height);
+}
+
+/* Continues the highlight of the current line in the editor */
+#active-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    box-sizing: border-box;
+    background: var(--vscode-editor-lineHighlightBackground, transparent);
+    border: solid var(--vscode-editor-lineHighlightBorder, transparent);
+    border-width: 2px 0;
+}
+
+/* Long comments are scrolled horizontally, independent of the editor */
+#scroller {
+    position: absolute;
+    inset: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+#rows {
+    position: relative;
+    height: 100%;
+    min-width: max(100%, calc(var(--columns) * 1ch + 2 * var(--text-start)));
+    width: max-content;
+}
+
+.row {
+    position: absolute;
+    left: 0;
+    min-width: 100%;
+    height: var(--row-height);
+}
+
+/* A mark connecting the comment to its line of code */
+.row::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 3px;
+    bottom: 3px;
+    width: 2px;
+    border-radius: 1px;
+    background: var(--vscode-editorIndentGuide-activeBackground1, var(--vscode-widget-border));
+}
+
+.row button {
+    all: unset;
+    box-sizing: border-box;
+    display: block;
+    min-width: 100%;
+    height: 100%;
+    padding: 0 var(--text-start);
+    color: var(--vscode-descriptionForeground);
+    font-style: italic;
+    line-height: inherit;
+    white-space: pre;
+    cursor: text;
+    transition: color 80ms;
+}
+
+.row:hover::before,
+.row:focus-within::before {
+    background: var(--vscode-focusBorder);
+}
+
+.row:hover button,
+.row button:focus {
+    color: var(--vscode-editor-foreground);
+}
+
+.row:hover button {
+    background: var(--vscode-list-hoverBackground);
+}
+
+.row button:focus-visible {
+    outline: 1px solid var(--vscode-focusBorder);
+    outline-offset: -1px;
+}
+
+.row.edited {
+    visibility: hidden;
+}
+
+#code > input {
+    position: absolute;
+    left: calc(var(--text-start) - 5px);
+    right: 6px;
+    width: auto;
+    box-sizing: border-box;
+    height: var(--row-height);
+    margin: 0;
+    padding: 0 4px;
+    border: 1px solid var(--vscode-focusBorder);
+    border-radius: 2px;
+    outline: none;
+    background: var(--vscode-input-background);
+    color: var(--vscode-input-foreground);
+    font: inherit;
+    font-feature-settings: inherit;
+    letter-spacing: inherit;
+}
+
+#code > input::placeholder {
+    color: var(--vscode-input-placeholderForeground);
+}
+
+#notice {
+    position: absolute;
+    inset: 0 0 auto;
+    padding: 16px var(--text-start);
+    /* Lines below the notice can still be double-clicked */
+    pointer-events: none;
+    color: var(--vscode-descriptionForeground);
+    font-family: var(--vscode-font-family);
+    font-size: var(--vscode-font-size);
+    letter-spacing: normal;
+    line-height: 1.5;
+}
+
+#notice p {
+    margin: 0 0 10px;
+}
+
+#enable {
+    pointer-events: auto;
+    padding: 4px 10px;
+    border: 1px solid var(--vscode-button-border, transparent);
+    border-radius: 2px;
+    background: var(--vscode-button-secondaryBackground);
+    color: var(--vscode-button-secondaryForeground);
+    font: inherit;
+    cursor: pointer;
+}
+
+#enable:hover {
+    background: var(--vscode-button-secondaryHoverBackground);
+}
+
+#enable:focus-visible {
+    outline: 1px solid var(--vscode-focusBorder);
+    outline-offset: 2px;
+}
+
+#hint {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 14px;
+    padding: 6px 10px;
+    border: 1px solid var(--vscode-widget-border, var(--vscode-contrastBorder, transparent));
+    border-radius: 4px;
+    background: var(--vscode-notifications-background, var(--vscode-editorWidget-background));
+    color: var(--vscode-notifications-foreground, var(--vscode-editorWidget-foreground));
+    box-shadow: 0 2px 8px var(--vscode-widget-shadow, transparent);
+    font-family: var(--vscode-font-family);
+    font-size: var(--vscode-font-size);
+    letter-spacing: normal;
+    line-height: 1.4;
+}
+
+#hint:empty {
+    display: none;
+}
+
+body.vscode-reduce-motion .row button {
+    transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .row button {
+        transition: none;
+    }
+}

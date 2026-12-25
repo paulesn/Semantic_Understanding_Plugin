@@ -1,0 +1,284 @@
+{
+  "language": "python",
+  "blocks": [
+    {
+      "startLine": 0,
+      "endLine": 9,
+      "kind": "FUNCTION",
+      "summary": "def first_free(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "def first_free(rooms, nights)",
+      "symbolName": "first_free",
+      "insertionLine": 1,
+      "annotations": [],
+      "details": [],
+      "identityKey": "loops.py::first_free::d6a6cef2b2dc#0",
+      "bodyHash": "48550d7dec9f"
+    },
+    {
+      "startLine": 1,
+      "endLine": 8,
+      "kind": "LOOP",
+      "summary": "Look for a room that is free every night",
+      "description": "",
+      "explicit": true,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "loops.py::LOOP::cc284318a595#0",
+      "bodyHash": "933d69d4fed1"
+    },
+    {
+      "startLine": 3,
+      "endLine": 8,
+      "kind": "LOOP",
+      "summary": "for night in nights",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "loops.py::LOOP::7b3c0c8aa3a6#0",
+      "bodyHash": "e0d0d7d8467b"
+    },
+    {
+      "startLine": 4,
+      "endLine": 5,
+      "kind": "CONTROL_FLOW",
+      "summary": "if room.is_taken(night)",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "loops.py::CONTROL_FLOW::bcf141a5d3aa#0",
+      "bodyHash": "3e7fd9c247fa"
+    },
+    {
+      "startLine": 6,
+      "endLine": 8,
+      "kind": "CONTROL_FLOW",
+      "summary": "Free for the whole stay",
+      "description": "",
+      "explicit": true,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "loops.py::CONTROL_FLOW::b8ed8cc8183b#0",
+      "bodyHash": "20b44ac50537"
+    },
+    {
+      "startLine": 12,
+      "endLine": 18,
+      "kind": "FUNCTION",
+      "summary": "def poll(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "def poll(queue)",
+      "symbolName": "poll",
+      "insertionLine": 13,
+      "annotations": [],
+      "details": [],
+      "identityKey": "loops.py::poll::f4946e3c7855#0",
+      "bodyHash": "54dd2ee30e96"
+    },
+    {
+      "startLine": 13,
+      "endLine": 18,
+      "kind": "LOOP",
+      "summary": "while True",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "loops.py::LOOP::fa58dc306ac9#0",
+      "bodyHash": "29a24b89c5ac"
+    },
+    {
+      "startLine": 15,
+      "endLine": 16,
+      "kind": "CONTROL_FLOW",
+      "summary": "if item is None",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "loops.py::CONTROL_FLOW::d999501a698f#0",
+      "bodyHash": "331c69ce6962"
+    },
+    {
+      "startLine": 21,
+      "endLine": 32,
+      "kind": "FUNCTION",
+      "summary": "def drain(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "def drain(queue, retries)",
+      "symbolName": "drain",
+      "insertionLine": 22,
+      "annotations": [],
+      "details": [],
+      "identityKey": "loops.py::drain::32b9b21e4417#0",
+      "bodyHash": "5f28b694fb54"
+    },
+    {
+      "startLine": 22,
+      "endLine": 27,
+      "kind": "LOOP",
+      "summary": "while retries > 0 and not queue.empty()",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "loops.py::LOOP::4eafc3075add#0",
+      "bodyHash": "c70640fda1a4"
+    },
+    {
+      "startLine": 25,
+      "endLine": 27,
+      "kind": "CONTROL_FLOW",
+      "summary": "else (no break)",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "loops.py::CONTROL_FLOW::043cb4f74726#0",
+      "bodyHash": "f4f5bda077aa"
+    },
+    {
+      "startLine": 31,
+      "endLine": 32,
+      "kind": "LOOP",
+      "summary": "for index, (name, value) in enumerate(sorted(queue.remaining",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "loops.py::LOOP::37357699f5da#0",
+      "bodyHash": "d36c5fad468c"
+    },
+    {
+      "startLine": 35,
+      "endLine": 43,
+      "kind": "FUNCTION",
+      "summary": "async def follow(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "async def follow(stream)",
+      "symbolName": "follow",
+      "insertionLine": 36,
+      "annotations": [],
+      "details": [],
+      "identityKey": "loops.py::follow::a865126921f1#0",
+      "bodyHash": "9fb02a9211d7"
+    },
+    {
+      "startLine": 36,
+      "endLine": 41,
+      "kind": "LOOP",
+      "summary": "async for line in stream.lines()",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "loops.py::LOOP::4e81ba1a1c4a#0",
+      "bodyHash": "10a321e76e26"
+    },
+    {
+      "startLine": 37,
+      "endLine": 38,
+      "kind": "CONTROL_FLOW",
+      "summary": "if not line",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "loops.py::CONTROL_FLOW::36f8fb5e5d4c#0",
+      "bodyHash": "53db6ed2de32"
+    },
+    {
+      "startLine": 40,
+      "endLine": 41,
+      "kind": "CONTROL_FLOW",
+      "summary": "else (no break)",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "loops.py::CONTROL_FLOW::043cb4f74726#1",
+      "bodyHash": "4da4f3732558"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 5,
+      "kind": "BREAK",
+      "label": "break"
+    },
+    {
+      "line": 8,
+      "kind": "RETURN",
+      "label": "return room"
+    },
+    {
+      "line": 9,
+      "kind": "RETURN",
+      "label": "return None"
+    },
+    {
+      "line": 16,
+      "kind": "BREAK",
+      "label": "break"
+    },
+    {
+      "line": 17,
+      "kind": "CONTINUE",
+      "label": "continue"
+    },
+    {
+      "line": 36,
+      "kind": "AWAIT",
+      "label": "async for line in stream.lines()"
+    },
+    {
+      "line": 38,
+      "kind": "CONTINUE",
+      "label": "continue"
+    },
+    {
+      "line": 43,
+      "kind": "AWAIT",
+      "label": "async for line in stream.errors()"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 1,
+      "text": "Look for a room that is free every night",
+      "standalone": true
+    },
+    {
+      "line": 6,
+      "text": "Free for the whole stay",
+      "standalone": true
+    },
+    {
+      "line": 27,
+      "text": "Nothing is left",
+      "standalone": true
+    }
+  ]
+}

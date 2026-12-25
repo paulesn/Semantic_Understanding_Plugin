@@ -2,7 +2,7 @@
 
 **Read code at the level of intent, not syntax.**
 
-**Semantic Understanding** is a JetBrains IDE plugin (supporting **RustRover** and **IntelliJ IDEA**) that turns comments, functions, classes, and logical steps into clean, color-coded summary cards—and lets you move cluttered inline comments into a height-aligned side pane.
+**Semantic Understanding** is a plugin for **JetBrains IDEs** (RustRover, IntelliJ IDEA, PyCharm, CLion, WebStorm) and an extension for **VS Code**. It turns comments, functions, classes, and logical steps into clean, color-coded summary cards—and lets you move cluttered inline comments into a height-aligned side pane. It supports Rust, Java, Kotlin, C/C++, Python, and TypeScript/JavaScript.
 
 Whether you are navigating unfamiliar code, reviewing AI-generated changes, or revisiting your own code weeks later, Semantic Understanding helps you grasp *what* the code does before diving into *how* it does it.
 
@@ -20,13 +20,17 @@ Standard IDE folding collapses code into an opaque `{...}`. Semantic Understandi
 | --- | --- |
 | ![Unfolded code block with leading comment](docs/media/unfolded.png) | ![Folded semantic card showing the comment as its summary](docs/media/folded.png) |
 
+The screenshots on this page show the JetBrains plugin. In VS Code, cards look alike but offer their actions when hovered:
+
+![Collapsed cards of structs and functions in VS Code](docs/media/vscode_cards.png)
+
 ---
 
 ### 2. AI Summaries & Stale-Description Detection
 Don't want to write every summary by hand—or worried comments will rot when the code changes?
 
-- **One-click AI generation:** Click the AI icon on any unannotated card (or right-click highlighted code → **Collect as Semantic Block with AI**) to generate a concise summary and hover description in the background using **OpenCode Go**, **Ollama / LM Studio**, **OpenAI-compatible**, **Anthropic**, or **Google Gemini** models.
-- **Automatic staleness tracking:** Every annotated block is tracked via normalized code hashes (stored in `.idea/semantic-hashes.json`, ignoring formatting changes and line shifts) with an automatic `git blame` fallback. Potentially outdated cards display an **amber dot** on the left; click it to verify the description and turn it **green**.
+- **One-click AI generation:** Click the AI icon on any unannotated card (or right-click highlighted code → **Collect as Semantic Block with AI**) to generate a concise summary and hover description in the background using **Ollama / LM Studio**, **OpenAI**, **Anthropic**, **Google Gemini**, **OpenCode Go**, or any OpenAI-compatible model.
+- **Automatic staleness tracking:** Every annotated block is tracked via normalized code hashes (stored in `.idea/` or `.vscode/semantic-hashes.json`, ignoring formatting changes and line shifts) with an automatic `git blame` fallback. Potentially outdated cards display an **amber dot** on the left; click it to verify the description and turn it **green**.
 
 | AI Summary Generation | Stale-Description Warning |
 | --- | --- |
@@ -44,72 +48,86 @@ Keep your code clean without losing inline explanations. Toggle **Split Comments
 
 ---
 
+### 4. Exit Points & Focus Mode
+Two aids for following control and data flow through unfamiliar code:
+
+- **Exit-point markers** show in the gutter where control flow leaves early (`return`, `throw`, `?`, `break`, `continue`, `panic!`, `co_return`, ...) or is suspended (`await`, `yield`).
+- **Fade Unrelated Code** dims everything that neither references the symbol at the cursor nor belongs to the selected block.
+
+| Exit points | Fade Unrelated Code |
+| --- | --- |
+| ![Gutter markers on lines with early exits](docs/media/exit_points.png) | ![Only the focused method keeps its colors](docs/media/fade_mode.png) |
+
+---
+
 ## Installation
 
-### Option 1: Build & Install from Disk (Recommended)
-Requires **Java 21+** (or Gradle will auto-provision a JDK 21 toolchain via `./gradlew`).
-
-1. Clone the repository and build the plugin ZIP:
-   ```bash
-   git clone https://github.com/your-username/semantic-understanding-plugin.git
-   cd semantic-understanding-plugin
-   ./gradlew buildPlugin
-   ```
-2. Open **RustRover** or **IntelliJ IDEA** (`2026.1+`).
-3. Go to **Settings / Preferences → Plugins → ⚙️ → Install Plugin from Disk...**
-4. Select the generated archive in `build/distributions/semantic-understanding-plugin-*.zip` and restart the IDE.
-
-### Option 2: Try Immediately in a Sandbox IDE
-Launch a pre-configured test IDE with the plugin already installed:
+The repository contains two independent projects: [`jetbrains/`](jetbrains/) and [`vscode/`](vscode/).
 
 ```bash
-# Launch RustRover 2026.1 sandbox
-./gradlew runIde
-
-# Launch IntelliJ IDEA 2026.1 sandbox
-./gradlew runIntelliJ
+git clone https://github.com/paulesn/Semantic_Understanding_Plugin.git
+cd Semantic_Understanding_Plugin
 ```
 
+### JetBrains IDEs (`2026.1+`)
+Requires **Java 21+** (or Gradle will auto-provision a JDK 21 toolchain).
+
+1. Build the plugin ZIP:
+   ```bash
+   cd jetbrains && ./gradlew buildPlugin
+   ```
+2. Go to **Settings / Preferences → Plugins → ⚙️ → Install Plugin from Disk...**
+3. Select `jetbrains/build/distributions/semantic-understanding-plugin-*.zip` and restart the IDE.
+
+To try it in a sandbox IDE instead, run `./gradlew runIde` (RustRover), `runIntelliJ`, `runPyCharm`, `runCLion`, or `runWebStorm`. The first run downloads that IDE.
+
+### VS Code (`1.100+`)
+Requires **Node.js 22.18+** to build.
+
+1. Build the extension package:
+   ```bash
+   cd vscode && npm install && npm run package
+   ```
+2. In VS Code, run **Extensions: Install from VSIX...** and select `vscode/semantic-understanding-*.vsix`.
+
 ### Optional: Configure an AI Provider
-Open **Settings / Preferences → Tools → Semantic Understanding** to connect **OpenCode Go** (with one-click CLI/env key import and live model fetching), a local model (**Ollama** / **LM Studio**), **Anthropic**, or **Google Gemini**. API keys are stored securely in IntelliJ's `PasswordSafe`.
+Run the setup wizard: **Tools → Set Up AI Provider...** in JetBrains IDEs, or **Semantic Understanding: Set Up AI Provider...** from the VS Code command palette. It detects local servers (**Ollama**, **LM Studio**), supports **OpenAI**, **Anthropic**, **Google Gemini**, **OpenCode Go** (with CLI/env key import), and any OpenAI-compatible endpoint, and lists the available models. API keys are stored in the IDE's password safe or VS Code's secret storage, never in settings files.
 
 ---
 
 ## Detailed Feature List & Language Support
 
 ### Highlights
-- **Semantic Folding Cards:** Single-line cards for control flow (including multi-line `match` arms, `when` branches, and `switch` arrow rules), loops, closures, and `@step` blocks; two-line cards with highlighted symbol names for functions, methods, classes, structs, enums, traits, interfaces, and `impl` blocks.
-- **Custom Annotation & Attribute Icons:** Displays 21 custom vector SVG icons on folded cards for common Rust `#[...]` attributes (`#[test]`, `#[derive]`, `#[cfg]`, `#[tokio::main]`, `#[inline]`, `#[repr]`, etc.) and Java/Kotlin `@...` annotations (`@Override`, `@Transactional`, `@PreAuthorize`, `@Service`, `@Cacheable`, `@Composable`, `@NotNull`, etc.). Hover any icon to see the full un-truncated annotation, or switch between **Icons**, **Text badges**, and **Hidden** in Settings.
-- **Drag-and-Drop Block Reordering:** Grab the `⋮⋮` grip handle on any collapsed card to drag and reorder the entire block (together with its comments and `@step`/`@end` markers) in a single undoable `Ctrl+Z` step, with live drop-line snapping, auto-scroll, and automatic indentation adjustment.
-- **Hover Details & Quick Edit:** Hover any collapsed card to read its full multi-line description. Click the pencil icon on any card to jump directly to its comment (or insert a `///` / `/** ... */` / `//` template if none exists yet).
+- **Semantic Folding Cards:** Single-line cards for control flow (including multi-line `match` arms, `when` branches, and `case` clauses), loops, closures, resources, pipelines, and `@step` blocks; two-line cards with highlighted symbol names for functions, methods, classes, structs, enums, traits, interfaces, and `impl` blocks.
+- **Custom Annotation & Attribute Icons:** Vector icons for common Rust `#[...]` attributes, Java/Kotlin/TypeScript annotations, Python decorators, C++ `[[...]]` attributes, React hook dependencies, and Kotlin dispatchers. Hover to see the full annotation, or switch between **Icons**, **Text badges**, and **Hidden** in the settings.
+- **Drag-and-Drop Block Reordering:** Move an entire block, together with its comments and `@step`/`@end` markers, in a single undoable step with automatic indentation adjustment. In JetBrains IDEs, drag the `⋮⋮` grip of a collapsed card; in VS Code, drag blocks in the *Semantic Blocks* view or use **Move Block Up/Down**.
+- **Hover Details & Quick Edit:** Hover a collapsed card to read its full description, documented parameters, managed resources, or caught exceptions. Jump directly to its comment, or insert one in the right form (`///`, `/** ... */`, docstring, `#`, `{/* */}`).
 - **Right-Click Collect Actions:** Highlight any lines → **Collect as Semantic Block** (inserts `@step:` / `@end` and focuses the cursor) or **Collect as Semantic Block with AI**.
-- **Global Controls:** Bottom status bar provides **Collapse All**, **Expand All**, and **Split Comments** toggles.
-- **Per-File Persistence:** Both folded/unfolded block states (surviving line shifts across sessions) and Split-View state/pane width are remembered per file across IDE restarts.
+- **Global Controls:** The status bar provides **Collapse All**, **Expand All**, and toggles for split comments, exit points, and fading.
+- **Per-File Persistence:** Folded blocks (surviving line shifts across sessions) and the split-view state are remembered per file across restarts.
+- **Customizable:** Accent colors per block category, number of comment lines on cards, context sent to the model, and fade strength.
 
 ### Feature Matrix
 
-Legend: **✅** Supported · **❌** Not applicable / not intended · **TBA** Planned (on the roadmap)
+Both variants extract the same blocks, labels, and exit points; shared golden files in [`testdata/parity/`](testdata/parity/) enforce this.
 
-| Feature | Rust | Java | Kotlin | C++ | Python | TypeScript / JS |
+Legend: **✅** Supported · **–** Not applicable to the language
+
+| Feature | Rust | Java | Kotlin | C/C++ | Python | TypeScript / JS |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: |
-| Structural PSI cards (functions, classes/structs, interfaces/traits) | ✅ | ✅ | ✅ | TBA | TBA | TBA |
-| Two-line cards with highlighted symbol names | ✅ | ✅ | ✅ | TBA | TBA | TBA |
-| Control-flow, `match`/`when`/`switch` cases, loop & closure folding | ✅ | ✅ | ✅ | TBA | TBA | TBA |
-| Custom SVG annotation / attribute icons & hover tooltips | ✅ | ✅ | ✅ | TBA | TBA | TBA |
-| Drag-and-drop block reordering (`⋮⋮` grip handle + auto-indent) | ✅ | ✅ | ✅ | TBA | TBA | TBA |
-| Persistent fold/unfold state across IDE restarts | ✅ | ✅ | ✅ | TBA | TBA | TBA |
-| Virtual semantic blocks (`@step` / `@end`, `region` / `endregion`) | ✅ | ✅ | ✅ | TBA | TBA | TBA |
-| Right-click **Collect as Semantic Block** (Manual & AI) | ✅ | ✅ | ✅ | TBA | TBA | TBA |
-| Native doc-comment integration (`///`, JavaDoc, KDoc, docstrings) | ✅ | ✅ | ✅ | TBA | TBA | TBA |
-| AI-assisted summary generation (OpenCode Go, Local, Cloud) | ✅ | ✅ | ✅ | TBA | TBA | TBA |
-| Hybrid stale-description detection (hashes + `git blame`) | ✅ | ✅ | ✅ | TBA | TBA | TBA |
-| Split-View Line Comments (height-aligned + bidirectional edit) | ✅ | ✅ | ✅ | TBA | TBA | TBA |
-| Rust `impl` / `match` & raw-string/lifetime-aware comment parsing | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| C/C++ preprocessor (`#ifdef` / `#region`) semantic blocks | ❌ | ❌ | ❌ | TBA | ❌ | ❌ |
-| Exit-point gutter markers (`?`, `return`, `break`, `continue`) | TBA | TBA | TBA | TBA | TBA | TBA |
-| Fade Unrelated Code focus mode | TBA | TBA | TBA | TBA | TBA | TBA |
+| Cards for functions, types, control flow, loops, closures | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Virtual blocks (`@step` / `@end`, `region` / `endregion`) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ (also in JSX) |
+| Doc-comment integration | `///`, `/** */` | Javadoc | KDoc | Doxygen, also from headers | Docstrings | JSDoc |
+| Annotation / attribute badges | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Resource & error-handling cards | – | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Async, pipeline & DSL cards | ✅ | ✅ | ✅ | – | ✅ | ✅ (incl. React hooks) |
+| Preprocessor cards (`#ifdef`, `#pragma region`) | – | – | – | ✅ | – | – |
+| Exit-point markers | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Fade Unrelated Code | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Split-view comments | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| AI summaries & stale-description detection | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
-See [docs/FEATURES.md](docs/FEATURES.md) for the full design specification and roadmap.
+See [docs/FEATURES.md](docs/FEATURES.md) for the full specification, including where the VS Code variant works differently.
 
 ---
 
@@ -117,19 +135,16 @@ See [docs/FEATURES.md](docs/FEATURES.md) for the full design specification and r
 
 Contributions, bug reports, and new language modules are very welcome!
 
-The codebase is organized into a language-agnostic `:core` module and pluggable `:languages:<lang>` modules (`rust`, `java`, `kotlin` are active; `cpp`, `python`, `tsjs` are scaffolded and ready for PSI extractors).
-
 ```bash
-# Run all unit tests across :core and active language modules
-./gradlew test
+# JetBrains: unit, PSI, and parity tests
+cd jetbrains && ./gradlew test
 
-# Test in RustRover or IntelliJ IDEA
-./gradlew runIde
-./gradlew runIntelliJ
+# VS Code: type check, unit and parity tests, then tests in a headless VS Code
+cd vscode && npm install && npm test && npm run test:e2e
 ```
 
-- Read [CONTRIBUTING.md](CONTRIBUTING.md) for the project layout, coding conventions, and a step-by-step guide to adding a new language module.
-- Read [AGENTS.md](AGENTS.md) for IntelliJ Platform invariants and AI coding agent guidelines.
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) for the project layout, coding conventions, and a step-by-step guide to adding a language to both variants.
+- Read [AGENTS.md](AGENTS.md) for platform invariants and AI coding agent guidelines.
 
 ---
 

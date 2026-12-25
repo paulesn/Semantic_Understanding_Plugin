@@ -1,0 +1,116 @@
+{
+  "language": "rust",
+  "blocks": [
+    {
+      "startLine": 0,
+      "endLine": 26,
+      "kind": "FUNCTION",
+      "summary": "fn wrapped_assertions(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "fn wrapped_assertions() -> Result<(), Error>",
+      "symbolName": "wrapped_assertions",
+      "annotations": [
+        "#[test]"
+      ],
+      "details": [],
+      "identityKey": "assertions.rs::wrapped_assertions::ada6244358e3#0",
+      "bodyHash": "26876beaaea4"
+    },
+    {
+      "startLine": 7,
+      "endLine": 14,
+      "kind": "TRANSFORM",
+      "summary": "rows.iter().filter().map().collect()",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "assertions.rs::TRANSFORM::02a0472fe4dc#0",
+      "bodyHash": "ac95bd0487f4"
+    },
+    {
+      "startLine": 10,
+      "endLine": 13,
+      "kind": "CLOSURE",
+      "summary": "|row| { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "assertions.rs::CLOSURE::7a3188adaec8#0",
+      "bodyHash": "2126d124ee69"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 3,
+      "kind": "PROPAGATE",
+      "label": "parse(\"a long line that makes rustfmt wrap\")?"
+    },
+    {
+      "line": 11,
+      "kind": "PROPAGATE",
+      "label": "row.size()?"
+    },
+    {
+      "line": 15,
+      "kind": "PROPAGATE",
+      "label": "first()?"
+    },
+    {
+      "line": 15,
+      "kind": "PROPAGATE",
+      "label": "second()?"
+    },
+    {
+      "line": 18,
+      "kind": "PROPAGATE",
+      "label": "parse(\"valid\")?"
+    },
+    {
+      "line": 20,
+      "kind": "PROPAGATE",
+      "label": "parse(\"1\")?"
+    },
+    {
+      "line": 20,
+      "kind": "PROPAGATE",
+      "label": "describe()?"
+    },
+    {
+      "line": 21,
+      "kind": "PROPAGATE",
+      "label": "size()?"
+    },
+    {
+      "line": 21,
+      "kind": "AWAIT",
+      "label": "count().await"
+    },
+    {
+      "line": 22,
+      "kind": "PROPAGATE",
+      "label": "nested()?"
+    },
+    {
+      "line": 22,
+      "kind": "PROPAGATE",
+      "label": "last()?"
+    },
+    {
+      "line": 23,
+      "kind": "PROPAGATE",
+      "label": "left()?"
+    },
+    {
+      "line": 23,
+      "kind": "PROPAGATE",
+      "label": "right()?"
+    }
+  ],
+  "inlineComments": []
+}

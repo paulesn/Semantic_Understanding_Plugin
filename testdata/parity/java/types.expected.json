@@ -1,0 +1,316 @@
+{
+  "language": "java",
+  "blocks": [
+    {
+      "startLine": 2,
+      "endLine": 10,
+      "kind": "TYPE",
+      "summary": "A drawable shape.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "public sealed interface Shape permits Circle, Square",
+      "symbolName": "Shape",
+      "annotations": [],
+      "details": [],
+      "identityKey": "types.java::Shape::00644274f70c#0",
+      "bodyHash": "3f7aaa3d25c0"
+    },
+    {
+      "startLine": 7,
+      "endLine": 9,
+      "kind": "FUNCTION",
+      "summary": "describe(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "default String describe()",
+      "symbolName": "describe",
+      "annotations": [],
+      "details": [],
+      "identityKey": "types.java::describe::193b45f98063#0",
+      "bodyHash": "c4d8ae8a12cf"
+    },
+    {
+      "startLine": 12,
+      "endLine": 40,
+      "kind": "TYPE",
+      "summary": "Circle around a center point.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "record Circle(Point center, double radius) implements Shape",
+      "symbolName": "Circle",
+      "annotations": [],
+      "details": [],
+      "identityKey": "types.java::Circle::fa76bd88a6bd#0",
+      "bodyHash": "55c5303a2a5e"
+    },
+    {
+      "startLine": 21,
+      "endLine": 23,
+      "kind": "IMPL",
+      "summary": "static initializer",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "types.java::IMPL::cb8d4ca44d12#0",
+      "bodyHash": "0c706a74025c"
+    },
+    {
+      "startLine": 25,
+      "endLine": 30,
+      "kind": "FUNCTION",
+      "summary": "Rejects invalid radii.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "Circle",
+      "symbolName": "Circle",
+      "annotations": [],
+      "details": [],
+      "identityKey": "types.java::Circle::6ba19f1fdfc6#0",
+      "bodyHash": "044a599686cb"
+    },
+    {
+      "startLine": 27,
+      "endLine": 29,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (radius <= 0)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "types.java::CONTROL_FLOW::8aeca1132a87#0",
+      "bodyHash": "0a0df39b35f9"
+    },
+    {
+      "startLine": 32,
+      "endLine": 34,
+      "kind": "FUNCTION",
+      "summary": "Circle(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "Circle(double radius)",
+      "symbolName": "Circle",
+      "annotations": [],
+      "details": [],
+      "identityKey": "types.java::Circle::62ceac0000fe#0",
+      "bodyHash": "98765d5503ad"
+    },
+    {
+      "startLine": 36,
+      "endLine": 39,
+      "kind": "FUNCTION",
+      "summary": "area(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "public double area()",
+      "symbolName": "area",
+      "annotations": [
+        "@Override"
+      ],
+      "details": [],
+      "identityKey": "types.java::area::3146d692632e#0",
+      "bodyHash": "e376d255a486"
+    },
+    {
+      "startLine": 42,
+      "endLine": 64,
+      "kind": "TYPE",
+      "summary": "enum Operator",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "enum Operator",
+      "symbolName": "Operator",
+      "annotations": [],
+      "details": [],
+      "identityKey": "types.java::Operator::f488d6ccb6ab#0",
+      "bodyHash": "204bda2702c2"
+    },
+    {
+      "startLine": 43,
+      "endLine": 49,
+      "kind": "TYPE",
+      "summary": "Adds both operands.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "PLUS(\"+\")",
+      "symbolName": "PLUS",
+      "annotations": [],
+      "details": [],
+      "identityKey": "types.java::PLUS::2546a8473dc7#0",
+      "bodyHash": "b13ffe59b247"
+    },
+    {
+      "startLine": 45,
+      "endLine": 48,
+      "kind": "FUNCTION",
+      "summary": "apply(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "int apply(int a, int b)",
+      "symbolName": "apply",
+      "annotations": [
+        "@Override"
+      ],
+      "details": [],
+      "identityKey": "types.java::apply::97a516eefcae#0",
+      "bodyHash": "134ff01b1718"
+    },
+    {
+      "startLine": 50,
+      "endLine": 55,
+      "kind": "TYPE",
+      "summary": "MINUS",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "MINUS(\"-\")",
+      "symbolName": "MINUS",
+      "annotations": [
+        "@Deprecated"
+      ],
+      "details": [],
+      "identityKey": "types.java::MINUS::e1bc3ab296d3#0",
+      "bodyHash": "d4048958ce04"
+    },
+    {
+      "startLine": 51,
+      "endLine": 54,
+      "kind": "FUNCTION",
+      "summary": "apply(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "int apply(int a, int b)",
+      "symbolName": "apply",
+      "annotations": [
+        "@Override"
+      ],
+      "details": [],
+      "identityKey": "types.java::apply::97a516eefcae#1",
+      "bodyHash": "575ff4911cc7"
+    },
+    {
+      "startLine": 59,
+      "endLine": 61,
+      "kind": "FUNCTION",
+      "summary": "Operator(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "Operator(String symbol)",
+      "symbolName": "Operator",
+      "annotations": [],
+      "details": [],
+      "identityKey": "types.java::Operator::7d96cb55e5a4#0",
+      "bodyHash": "174a3836ed19"
+    },
+    {
+      "startLine": 66,
+      "endLine": 84,
+      "kind": "TYPE",
+      "summary": "class Registry",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "abstract class Registry<K extends Comparable<K>, V> extends AbstractMap<K, V> implements Closeable",
+      "symbolName": "Registry",
+      "annotations": [],
+      "details": [],
+      "identityKey": "types.java::Registry::2629091ebb2f#0",
+      "bodyHash": "81429ab532a5"
+    },
+    {
+      "startLine": 72,
+      "endLine": 75,
+      "kind": "IMPL",
+      "summary": "Registries start with the built-in entries",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "types.java::IMPL::85734212f94c#0",
+      "bodyHash": "b42e7a2e39dc"
+    },
+    {
+      "startLine": 79,
+      "endLine": 83,
+      "kind": "TYPE",
+      "summary": "Mutable *cache* entry.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "static class Entry<T>",
+      "symbolName": "Entry",
+      "annotations": [],
+      "details": [],
+      "identityKey": "types.java::Entry::01d249ce3780#0",
+      "bodyHash": "79705706d588"
+    },
+    {
+      "startLine": 86,
+      "endLine": 96,
+      "kind": "TYPE",
+      "summary": "Reads shapes written by Shape.describe().",
+      "description": "Yields an Optional<Shape> for every line,\neven if width < 0 && strict.",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "final class ShapeReader",
+      "symbolName": "ShapeReader",
+      "annotations": [],
+      "details": [],
+      "identityKey": "types.java::ShapeReader::323a88c63b73#0",
+      "bodyHash": "7f5197594ce4"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 8,
+      "kind": "RETURN",
+      "label": "return \"area \" + area()"
+    },
+    {
+      "line": 28,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException(\"radius\") (unchecked)"
+    },
+    {
+      "line": 38,
+      "kind": "RETURN",
+      "label": "return TAU * radius * radius / 2"
+    },
+    {
+      "line": 47,
+      "kind": "RETURN",
+      "label": "return a + b"
+    },
+    {
+      "line": 53,
+      "kind": "RETURN",
+      "label": "return a - b"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 72,
+      "text": "Registries start with the built-in entries",
+      "standalone": true
+    },
+    {
+      "line": 95,
+      "text": "starts at 1",
+      "standalone": false
+    }
+  ]
+}

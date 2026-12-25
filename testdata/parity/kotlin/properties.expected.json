@@ -1,0 +1,249 @@
+{
+  "language": "kotlin",
+  "blocks": [
+    {
+      "startLine": 2,
+      "endLine": 73,
+      "kind": "TYPE",
+      "summary": "Reads user settings lazily.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "class SettingsStore(private val source: Source, private val clock: Clock)",
+      "symbolName": "SettingsStore",
+      "annotations": [],
+      "details": [],
+      "identityKey": "properties.kt::SettingsStore::65de337e588c#0",
+      "bodyHash": "61e149acc72e"
+    },
+    {
+      "startLine": 5,
+      "endLine": 13,
+      "kind": "FUNCTION",
+      "summary": "Parsed settings, loaded on first access.",
+      "description": "Later changes on disk are ignored.",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "private val settings: Map<String, String> by lazy",
+      "symbolName": "settings",
+      "annotations": [],
+      "details": [],
+      "identityKey": "properties.kt::settings::b85f356b18a3#0",
+      "bodyHash": "5d1e7ebf3866"
+    },
+    {
+      "startLine": 10,
+      "endLine": 12,
+      "kind": "TRANSFORM",
+      "summary": "source.readLines().filter { ... }.associate { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "properties.kt::TRANSFORM::5213363f0e73#0",
+      "bodyHash": "dd09c543bd5b"
+    },
+    {
+      "startLine": 17,
+      "endLine": 23,
+      "kind": "FUNCTION",
+      "summary": "Name shown in the title bar.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "val displayName: String get()",
+      "symbolName": "displayName",
+      "annotations": [
+        "@get:JvmName(\"title\")"
+      ],
+      "details": [],
+      "identityKey": "properties.kt::displayName::6c5daece988c#0",
+      "bodyHash": "19a32401f09c"
+    },
+    {
+      "startLine": 25,
+      "endLine": 29,
+      "kind": "FUNCTION",
+      "summary": "theme set(value)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "var theme: Theme set(value)",
+      "symbolName": "theme",
+      "annotations": [],
+      "details": [],
+      "identityKey": "properties.kt::theme::1ba0d90cf7e4#0",
+      "bodyHash": "6a38837145af"
+    },
+    {
+      "startLine": 32,
+      "endLine": 36,
+      "kind": "FUNCTION",
+      "summary": "Clamped to a readable size.",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "header": "var fontSize: Int get()",
+      "symbolName": "fontSize",
+      "annotations": [],
+      "details": [],
+      "identityKey": "properties.kt::fontSize::e81039a7650b#0",
+      "bodyHash": "2023c03143c4"
+    },
+    {
+      "startLine": 37,
+      "endLine": 40,
+      "kind": "FUNCTION",
+      "summary": "fontSize set(value)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "header": "var fontSize: Int set(value)",
+      "symbolName": "fontSize",
+      "annotations": [],
+      "details": [],
+      "identityKey": "properties.kt::fontSize::390d8b56a409#0",
+      "bodyHash": "c33ae77b6801"
+    },
+    {
+      "startLine": 42,
+      "endLine": 46,
+      "kind": "FUNCTION",
+      "summary": "isStale get()",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "val isStale: Boolean get()",
+      "symbolName": "isStale",
+      "annotations": [],
+      "details": [],
+      "identityKey": "properties.kt::isStale::84e3ca20a1cd#0",
+      "bodyHash": "89b26a378653"
+    },
+    {
+      "startLine": 48,
+      "endLine": 52,
+      "kind": "CLOSURE",
+      "summary": "Invoked after every change.",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "properties.kt::CLOSURE::e3138fae4d9d#0",
+      "bodyHash": "77f87c3de636"
+    },
+    {
+      "startLine": 54,
+      "endLine": 60,
+      "kind": "CLOSURE",
+      "summary": "object : FileWatcher(source.path), AutoCloseable { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "properties.kt::CLOSURE::b54150e35d4f#0",
+      "bodyHash": "e3e43eaf6a68"
+    },
+    {
+      "startLine": 55,
+      "endLine": 57,
+      "kind": "FUNCTION",
+      "summary": "fun onModified(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "override fun onModified()",
+      "symbolName": "onModified",
+      "annotations": [],
+      "details": [],
+      "identityKey": "properties.kt::onModified::1127b01a15b3#0",
+      "bodyHash": "ef1087df936c"
+    },
+    {
+      "startLine": 62,
+      "endLine": 72,
+      "kind": "FUNCTION",
+      "summary": "fun notifyListeners(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "private fun notifyListeners()",
+      "symbolName": "notifyListeners",
+      "annotations": [],
+      "details": [],
+      "identityKey": "properties.kt::notifyListeners::cacf5d90848e#0",
+      "bodyHash": "ff36302e9031"
+    },
+    {
+      "startLine": 63,
+      "endLine": 65,
+      "kind": "CLOSURE",
+      "summary": "fun(a: String, b: String): Int { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "properties.kt::CLOSURE::79c502029366#0",
+      "bodyHash": "90e85baf5a36"
+    },
+    {
+      "startLine": 66,
+      "endLine": 68,
+      "kind": "CLOSURE",
+      "summary": "{ ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "properties.kt::CLOSURE::061718346200#0",
+      "bodyHash": "d5dbdbaa9fea"
+    },
+    {
+      "startLine": 69,
+      "endLine": 71,
+      "kind": "CLOSURE",
+      "summary": "watcher.onError = { error -> ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "properties.kt::CLOSURE::9b3d8cf6e111#0",
+      "bodyHash": "b0a3fd45aa63"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 22,
+      "kind": "RETURN",
+      "label": "return name ?: \"Untitled\""
+    },
+    {
+      "line": 35,
+      "kind": "RETURN",
+      "label": "return raw?.coerceIn(8, 40) ?: 12"
+    },
+    {
+      "line": 64,
+      "kind": "RETURN",
+      "label": "return a.length - b.length"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 32,
+      "text": "Clamped to a readable size.",
+      "standalone": true
+    },
+    {
+      "line": 48,
+      "text": "Invoked after every change.",
+      "standalone": true
+    }
+  ]
+}

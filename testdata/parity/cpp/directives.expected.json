@@ -1,0 +1,371 @@
+{
+  "language": "cpp",
+  "blocks": [
+    {
+      "startLine": 3,
+      "endLine": 5,
+      "kind": "FUNCTION",
+      "summary": "undescribed(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "int undescribed(int value)",
+      "symbolName": "undescribed",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.cpp::undescribed::056a1f590e9b#0",
+      "bodyHash": "495a2ea97d58"
+    },
+    {
+      "startLine": 7,
+      "endLine": 11,
+      "kind": "FUNCTION",
+      "summary": "Doubles a value",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "int doubled(int value)",
+      "symbolName": "doubled",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.cpp::doubled::f9a43f195c53#0",
+      "bodyHash": "9fbc258eeb97"
+    },
+    {
+      "startLine": 13,
+      "endLine": 20,
+      "kind": "FUNCTION",
+      "summary": "Halves a value",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "int halved(int value)",
+      "symbolName": "halved",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.cpp::halved::9d1a78075b5c#0",
+      "bodyHash": "ba78194c3838"
+    },
+    {
+      "startLine": 24,
+      "endLine": 26,
+      "kind": "FUNCTION",
+      "summary": "negated(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "int negated(int value)",
+      "symbolName": "negated",
+      "insertionLine": 22,
+      "annotations": [],
+      "details": [
+        "Parameter value: Value to negate"
+      ],
+      "identityKey": "directives.cpp::negated::67c12c09deef#0",
+      "bodyHash": "1a26da1c9a25"
+    },
+    {
+      "startLine": 30,
+      "endLine": 32,
+      "kind": "FUNCTION",
+      "summary": "squared(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "int squared(int value)",
+      "symbolName": "squared",
+      "insertionLine": 29,
+      "annotations": [],
+      "details": [
+        "Parameter value: Value to square"
+      ],
+      "identityKey": "directives.cpp::squared::1e469bbb9bd8#0",
+      "bodyHash": "c3af379b551c"
+    },
+    {
+      "startLine": 34,
+      "endLine": 38,
+      "kind": "TYPE",
+      "summary": "Sorted by hand",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "struct Table",
+      "symbolName": "Table",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.cpp::Table::a89868958eab#0",
+      "bodyHash": "663894e56aad"
+    },
+    {
+      "startLine": 41,
+      "endLine": 43,
+      "kind": "TYPE",
+      "summary": "struct Row",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "struct Row",
+      "symbolName": "Row",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.cpp::Row::758735612e4d#0",
+      "bodyHash": "244961020ed5"
+    },
+    {
+      "startLine": 46,
+      "endLine": 48,
+      "kind": "TYPE",
+      "summary": "struct Matrix",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "struct Matrix",
+      "symbolName": "Matrix",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.cpp::Matrix::5f6cfb244520#0",
+      "bodyHash": "296c68ab3ec1"
+    },
+    {
+      "startLine": 52,
+      "endLine": 55,
+      "kind": "FUNCTION",
+      "summary": "Fills the cells",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "void fill(std::vector<int>& cells)",
+      "symbolName": "fill",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.cpp::fill::1e177075cfff#0",
+      "bodyHash": "209d01228887"
+    },
+    {
+      "startLine": 60,
+      "endLine": 62,
+      "kind": "FUNCTION",
+      "summary": "empty(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "void empty(std::vector<int>& cells)",
+      "symbolName": "empty",
+      "insertionLine": 59,
+      "annotations": [],
+      "details": [
+        "Parameter cells: Cells to empty"
+      ],
+      "identityKey": "directives.cpp::empty::eb7cd5d06b57#0",
+      "bodyHash": "a2610a0c3802"
+    },
+    {
+      "startLine": 65,
+      "endLine": 106,
+      "kind": "FUNCTION",
+      "summary": "statements(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "void statements(std::vector<int>& values)",
+      "symbolName": "statements",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.cpp::statements::def070e18fa1#0",
+      "bodyHash": "68d082d77c7c"
+    },
+    {
+      "startLine": 67,
+      "endLine": 69,
+      "kind": "LOOP",
+      "summary": "for (int i = 0; i < 3; i++)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.cpp::LOOP::2a44690ad52c#0",
+      "bodyHash": "1820f298fd77"
+    },
+    {
+      "startLine": 71,
+      "endLine": 75,
+      "kind": "LOOP",
+      "summary": "Removes them again",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.cpp::LOOP::fc0a64f8f56d#0",
+      "bodyHash": "4c30f9cdf199"
+    },
+    {
+      "startLine": 79,
+      "endLine": 81,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (values.capacity() > 100)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.cpp::CONTROL_FLOW::720b8282eef2#0",
+      "bodyHash": "aad0e6dacdc7"
+    },
+    {
+      "startLine": 83,
+      "endLine": 88,
+      "kind": "STEP",
+      "summary": "Check the result",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.cpp::STEP::6e72b6df58d8#0",
+      "bodyHash": "5f960a872f91"
+    },
+    {
+      "startLine": 85,
+      "endLine": 87,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (values.size() == 0)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.cpp::CONTROL_FLOW::d18d4f26b186#0",
+      "bodyHash": "5f960a872f91"
+    },
+    {
+      "startLine": 90,
+      "endLine": 98,
+      "kind": "CONTROL_FLOW",
+      "summary": "switch (values.size())",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.cpp::CONTROL_FLOW::15df4fdf1e16#0",
+      "bodyHash": "6cb11164eae5"
+    },
+    {
+      "startLine": 91,
+      "endLine": 92,
+      "kind": "CONTROL_FLOW",
+      "summary": "case 1: ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.cpp::CONTROL_FLOW::cd17dfbba14b#0",
+      "bodyHash": "c11a555fc458"
+    },
+    {
+      "startLine": 95,
+      "endLine": 97,
+      "kind": "CONTROL_FLOW",
+      "summary": "case 2: ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.cpp::CONTROL_FLOW::37f0e19e2341#0",
+      "bodyHash": "10cad1fa8170"
+    },
+    {
+      "startLine": 100,
+      "endLine": 105,
+      "kind": "ERROR",
+      "summary": "try / catch",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [
+        "Catches: ..."
+      ],
+      "identityKey": "directives.cpp::ERROR::0025f8739282#0",
+      "bodyHash": "fbdab7adfc8a"
+    },
+    {
+      "startLine": 102,
+      "endLine": 105,
+      "kind": "ERROR",
+      "summary": "catch (...)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 103,
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.cpp::ERROR::ff694afabc35#0",
+      "bodyHash": "f7e109518f67"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 4,
+      "kind": "RETURN",
+      "label": "return value"
+    },
+    {
+      "line": 10,
+      "kind": "RETURN",
+      "label": "return 2 * value"
+    },
+    {
+      "line": 19,
+      "kind": "RETURN",
+      "label": "return value / 2"
+    },
+    {
+      "line": 25,
+      "kind": "RETURN",
+      "label": "return -value"
+    },
+    {
+      "line": 31,
+      "kind": "RETURN",
+      "label": "return value * value"
+    },
+    {
+      "line": 86,
+      "kind": "RETURN",
+      "label": "return"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 34,
+      "text": "Sorted by hand",
+      "standalone": true
+    },
+    {
+      "line": 52,
+      "text": "Fills the cells",
+      "standalone": true
+    },
+    {
+      "line": 71,
+      "text": "Removes them again",
+      "standalone": true
+    },
+    {
+      "line": 77,
+      "text": "----------------------------",
+      "standalone": true
+    },
+    {
+      "line": 93,
+      "text": "fall through",
+      "standalone": true
+    }
+  ]
+}

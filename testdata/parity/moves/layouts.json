@@ -1,0 +1,2305 @@
+{
+  "cpp": [
+    {
+      "fileName": "sample.cpp",
+      "frame": [
+        "#include \"sample.h\"",
+        "",
+        "namespace sample {",
+        "",
+        "void Sample::run(const std::vector<Item>& items)",
+        "{",
+        "    ~",
+        "}",
+        "",
+        "static int",
+        "reset(int count)",
+        "{",
+        "    log(count);",
+        "    return 0;",
+        "}",
+        "",
+        "} // namespace sample"
+      ],
+      "neighbours": [
+        [
+          "for (const auto& item : items) {",
+          "    prepare(item);",
+          "    count++;",
+          "}"
+        ],
+        [
+          "while (queue.full()) {",
+          "    queue.pop();",
+          "    count--;",
+          "}"
+        ]
+      ],
+      "gaps": [
+        [""],
+        ["// Otherwise"],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          "// Otherwise"
+        ],
+        [
+          "// Otherwise",
+          ""
+        ],
+        [
+          "// Otherwise",
+          "// it waits"
+        ],
+        ["/* Otherwise */"],
+        [
+          "/*",
+          " * Otherwise",
+          " */"
+        ]
+      ],
+      "fragments": {
+        "if and else": [
+          "if (ready) {",
+          "    send();",
+          "}",
+          "~",
+          "else if (waiting) {",
+          "    queue.push(1);",
+          "}",
+          "~",
+          "else {",
+          "    stop();",
+          "}"
+        ],
+        "braces on their own lines": [
+          "if (ready)",
+          "{",
+          "    send();",
+          "    log();",
+          "}",
+          "~",
+          "else",
+          "{",
+          "    stop();",
+          "    log();",
+          "}"
+        ],
+        "indented braces": [
+          "if (ready)",
+          "  {",
+          "    send ();",
+          "    log ();",
+          "  }",
+          "~",
+          "else",
+          "  {",
+          "    stop ();",
+          "    log ();",
+          "  }"
+        ],
+        "tabs and spaces": [
+          "if (ready)",
+          "  {",
+          "    for (;;)",
+          "      {",
+          "\tsend ();",
+          "\tlog ();",
+          "      }",
+          "    while (waiting)",
+          "      {",
+          "\tif (last)",
+          "\t  {",
+          "\t    stop ();",
+          "\t    log ();",
+          "\t  }",
+          "      }",
+          "  }"
+        ],
+        "conditional else": [
+          "if (ready) {",
+          "    send();",
+          "}",
+          "#ifdef WAITING",
+          "else if (waiting) {",
+          "    queue.push(1);",
+          "}",
+          "#endif",
+          "~",
+          "else {",
+          "    stop();",
+          "}"
+        ],
+        "try and catch": [
+          "try {",
+          "    send();",
+          "}",
+          "~",
+          "catch (const std::exception& e) {",
+          "    log(e);",
+          "}",
+          "~",
+          "catch (...) {",
+          "    log();",
+          "}"
+        ],
+        "do and while": [
+          "do {",
+          "    send();",
+          "    count++;",
+          "}",
+          "~",
+          "while (count < 3);"
+        ],
+        "conditional group": [
+          "#ifdef DEBUG",
+          "    trace();",
+          "    if (ready) {",
+          "        log();",
+          "    }",
+          "#elif defined(QUIET)",
+          "    quiet();",
+          "    mute();",
+          "#else",
+          "    log();",
+          "    log();",
+          "#endif"
+        ],
+        "conditional group without a block": [
+          "#ifdef DEBUG",
+          "trace();",
+          "#endif"
+        ],
+        "conditional headers": [
+          "#ifdef FAST",
+          "    if (fast) {",
+          "#else",
+          "    if (ready) {",
+          "#endif",
+          "        send();",
+          "        log();",
+          "    }"
+        ],
+        "macro": [
+          "#define CHECK_ALL(x)      \\",
+          "    do {                  \\",
+          "        first(x);         \\",
+          "        second(x);        \\",
+          "    } while (0)",
+          "CHECK_ALL(count);",
+          "#undef CHECK_ALL"
+        ],
+        "macro with a single brace": [
+          "#define BEGIN if (ready) {",
+          "log();",
+          "#undef BEGIN"
+        ],
+        "lambdas ending with the call": [
+          "source.subscribe(",
+          "    [this](int value) {",
+          "        store(value);",
+          "        log(value);",
+          "    },",
+          "    [&] {",
+          "        log();",
+          "        retry();",
+          "    });"
+        ],
+        "lambdas ending before the call": [
+          "source.subscribe(",
+          "    [this](int value) {",
+          "        store(value);",
+          "        log(value);",
+          "    },",
+          "    ~",
+          "    [&] {",
+          "        log();",
+          "        retry();",
+          "    }",
+          ");"
+        ],
+        "comment with a comma": [
+          "first(1); /* the first one,",
+          "              or the second one */"
+        ],
+        "pragma": [
+          "#pragma omp parallel for",
+          "~",
+          "for (int i = 0; i < 3; i++) {",
+          "    send(i);",
+          "    log(i);",
+          "}"
+        ],
+        "switch": [
+          "switch (state) {",
+          "case 1:",
+          "case 2: {",
+          "    send();",
+          "    break;",
+          "}",
+          "~",
+          "case 3:",
+          "    for (;;) {",
+          "        log();",
+          "        send();",
+          "    }",
+          "    break;",
+          "default:",
+          "    stop();",
+          "    log();",
+          "    break;",
+          "}"
+        ],
+        "initializer": [
+          "static const Config configs[] = {",
+          "    {",
+          "        1,",
+          "        2,",
+          "    },",
+          "    {",
+          "        3,",
+          "        4,",
+          "    }",
+          "};"
+        ],
+        "raw string": [
+          "const char* text = R\"(",
+          "for (;;) {",
+          "}",
+          ")\";"
+        ],
+        "adjacent strings": [
+          "const char* text = \"first\"",
+          "\"second\";"
+        ]
+      }
+    },
+    {
+      "fileName": "sample.cpp",
+      "frame": [
+        "#pragma once",
+        "#include <vector>",
+        "#define LIMIT 3",
+        "",
+        "~",
+        "",
+        "class Sample : public Base {",
+        "public:",
+        "    Sample() : count(0) {",
+        "        first();",
+        "        second();",
+        "    }",
+        "",
+        "private:",
+        "    int count;",
+        "",
+        "    void changed() {",
+        "        log();",
+        "        count++;",
+        "    }",
+        "};"
+      ],
+      "neighbours": [
+        [
+          "void start() {",
+          "    prepare();",
+          "    finish();",
+          "}",
+          ""
+        ],
+        [
+          "",
+          "/// Runs.",
+          "template <typename T>",
+          "static T run() {",
+          "    prepare();",
+          "    finish();",
+          "    return T();",
+          "}"
+        ]
+      ],
+      "gaps": [
+        [""],
+        ["// Otherwise"],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          "// Otherwise"
+        ],
+        [
+          "// Otherwise",
+          ""
+        ]
+      ],
+      "fragments": {
+        "conditional function": [
+          "#ifdef FAST",
+          "static int limit() {",
+          "    log();",
+          "    return 1;",
+          "}",
+          "#else",
+          "static int limit() {",
+          "    log();",
+          "    return 2;",
+          "}",
+          "#endif"
+        ],
+        "C linkage": [
+          "#ifdef __cplusplus",
+          "extern \"C\" {",
+          "#endif",
+          "",
+          "int first() {",
+          "    log();",
+          "    return 1;",
+          "}",
+          "",
+          "int second() {",
+          "    log();",
+          "    return 2;",
+          "}",
+          "",
+          "#ifdef __cplusplus",
+          "}",
+          "#endif"
+        ],
+        "initializer list": [
+          "Sample::Sample(int count)",
+          "    : Base(count)",
+          "    , count(count)",
+          "{",
+          "    first();",
+          "    second();",
+          "}"
+        ],
+        "enum": [
+          "enum class State {",
+          "    Started,",
+          "    Failed",
+          "};"
+        ],
+        "struct with accessors": [
+          "struct Point {",
+          "    int x;",
+          "",
+          "    [[nodiscard]]",
+          "    ~",
+          "    int length() const {",
+          "        log();",
+          "        return x;",
+          "    }",
+          "",
+          "    explicit operator bool() const {",
+          "        log();",
+          "        return x != 0;",
+          "    }",
+          "};"
+        ],
+        "attributes and return type": [
+          "__attribute__((noinline))",
+          "static int",
+          "limit(void)",
+          "{",
+          "    log();",
+          "    return 1;",
+          "}"
+        ]
+      }
+    }
+  ],
+  "java": [
+    {
+      "fileName": "Sample.java",
+      "frame": [
+        "class Sample {",
+        "    void run(List<Item> items) {",
+        "        ~",
+        "    }",
+        "",
+        "    void reset() {",
+        "        count = 0;",
+        "        changed();",
+        "    }",
+        "}"
+      ],
+      "neighbours": [
+        [
+          "for (Item item : items) {",
+          "    prepare(item);",
+          "    count++;",
+          "}"
+        ],
+        [
+          "while (queue.isFull()) {",
+          "    queue.poll();",
+          "    count--;",
+          "}"
+        ]
+      ],
+      "gaps": [
+        [""],
+        ["// Otherwise"],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          "// Otherwise"
+        ],
+        [
+          "// Otherwise",
+          ""
+        ],
+        [
+          "// Otherwise",
+          "// it waits"
+        ],
+        ["/* Otherwise */"],
+        [
+          "/*",
+          " * Otherwise",
+          " */"
+        ]
+      ],
+      "fragments": {
+        "if and else": [
+          "if (ready) {",
+          "    send();",
+          "}",
+          "~",
+          "else if (waiting) {",
+          "    queue();",
+          "}",
+          "~",
+          "else {",
+          "    stop();",
+          "}"
+        ],
+        "if and else without braces": [
+          "if (ready)",
+          "    send();",
+          "~",
+          "else",
+          "    stop();"
+        ],
+        "if with a wrapped condition": [
+          "if (ready",
+          "    && waiting)",
+          "~",
+          "{",
+          "    send();",
+          "}",
+          "~",
+          "else",
+          "{",
+          "    stop();",
+          "}"
+        ],
+        "try and catch": [
+          "try {",
+          "    send();",
+          "}",
+          "~",
+          "catch (IOException e) {",
+          "    log(e);",
+          "}",
+          "~",
+          "finally {",
+          "    close();",
+          "}"
+        ],
+        "do and while": [
+          "do {",
+          "    send();",
+          "    count++;",
+          "}",
+          "~",
+          "while (count < 3);"
+        ],
+        "do and while in a line": [
+          "do {",
+          "    send();",
+          "    count++;",
+          "} while (count < 3);"
+        ],
+        "callbacks ending with the call": [
+          "source.subscribe(",
+          "    (value) -> {",
+          "        store(value);",
+          "        count++;",
+          "    },",
+          "    (error) -> {",
+          "        log(error);",
+          "        retry();",
+          "    });"
+        ],
+        "callbacks ending before the call": [
+          "source.subscribe(",
+          "    (value) -> {",
+          "        store(value);",
+          "        count++;",
+          "    },",
+          "    ~",
+          "    (error) -> {",
+          "        log(error);",
+          "        retry();",
+          "    }",
+          ");"
+        ],
+        "callback behind other arguments": [
+          "source.subscribe(",
+          "    \"name\",",
+          "    // Stores it",
+          "    (value) -> {",
+          "        store(value);",
+          "        count++;",
+          "    },",
+          "    \"last\");"
+        ],
+        "builder chain": [
+          "Client client = Client.builder()",
+          "    .name(\"client\")",
+          "    ~",
+          "    .retry((attempt) -> {",
+          "        log(attempt);",
+          "        sleep(attempt);",
+          "    })",
+          "    ~",
+          "    .filter((response) -> {",
+          "        log(response);",
+          "        return response.isValid();",
+          "    })",
+          "    .build();"
+        ],
+        "chain at the same indentation": [
+          "items.stream()",
+          "~",
+          ".map((item) -> {",
+          "    log(item);",
+          "    return item.name();",
+          "})",
+          ".toList();"
+        ],
+        "text block": [
+          "String text = \"\"\"",
+          "    for (;;) {",
+          "    }",
+          "    \"\"\";"
+        ],
+        "string at the end of a line": ["String name = \"client\";"],
+        "local class": [
+          "Runnable task = new Runnable() {",
+          "    private int count;",
+          "",
+          "    @Override",
+          "    public void run() {",
+          "        count++;",
+          "        log(count);",
+          "    }",
+          "",
+          "    void stop() {",
+          "        count = 0;",
+          "        log(count);",
+          "    }",
+          "};"
+        ],
+        "labelled loop": [
+          "outer:",
+          "for (Item item : items) {",
+          "    if (item.isLast()) {",
+          "        break outer;",
+          "    }",
+          "}"
+        ],
+        "switch": [
+          "switch (state) {",
+          "    case 1:",
+          "    case 2: {",
+          "        send();",
+          "        break;",
+          "    }",
+          "    ~",
+          "    case 3:",
+          "        for (Item item : items) {",
+          "            log(item);",
+          "        }",
+          "        if (ready) {",
+          "            send();",
+          "        }",
+          "        break;",
+          "    default:",
+          "        stop();",
+          "        break;",
+          "}"
+        ],
+        "switch with arrows": [
+          "switch (state) {",
+          "    case 1 -> {",
+          "        send();",
+          "        count++;",
+          "    }",
+          "    ~",
+          "    case 2 -> stop();",
+          "    default -> {",
+          "        log(state);",
+          "        retry();",
+          "    }",
+          "}"
+        ],
+        "synchronized and resources": [
+          "try (Reader reader = open();",
+          "     Writer writer = create()) {",
+          "    reader.transferTo(writer);",
+          "}"
+        ]
+      }
+    },
+    {
+      "fileName": "Sample.java",
+      "frame": [
+        "import java.util.List;",
+        "",
+        "/** Describes it. */",
+        "public final class Sample",
+        "    extends Base",
+        "    implements Runnable {",
+        "    private int count;",
+        "",
+        "    ~",
+        "",
+        "    interface Listener {",
+        "        void changed();",
+        "",
+        "        default void stopped() {",
+        "            changed();",
+        "        }",
+        "    }",
+        "}"
+      ],
+      "neighbours": [
+        [
+          "void start() {",
+          "    prepare();",
+          "    count++;",
+          "}",
+          ""
+        ],
+        [
+          "",
+          "/** Stops. */",
+          "void stop() {",
+          "    finish();",
+          "    count--;",
+          "}"
+        ]
+      ],
+      "gaps": [
+        [""],
+        ["// Otherwise"],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          "// Otherwise"
+        ],
+        [
+          "// Otherwise",
+          ""
+        ]
+      ],
+      "fragments": {
+        "annotations": [
+          "@Test",
+          "@DisplayName(",
+          "    \"sends\"",
+          ")",
+          "~",
+          "public void send()",
+          "    throws IOException {",
+          "    first();",
+          "    second();",
+          "}"
+        ],
+        "constructor": [
+          "Sample() {",
+          "    super(1);",
+          "    for (;;) {",
+          "        prepare();",
+          "    }",
+          "}"
+        ],
+        "enum with bodies": [
+          "enum Operation {",
+          "    PLUS {",
+          "        int apply(int a, int b) {",
+          "            return a + b;",
+          "        }",
+          "    },",
+          "    ~",
+          "    MINUS {",
+          "        int apply(int a, int b) {",
+          "            return a - b;",
+          "        }",
+          "    };",
+          "",
+          "    abstract int apply(int a, int b);",
+          "",
+          "    void log() {",
+          "        first();",
+          "        second();",
+          "    }",
+          "}"
+        ],
+        "enum with a separate semicolon": [
+          "enum Operation {",
+          "    PLUS {",
+          "        int apply() {",
+          "            return 1;",
+          "        }",
+          "    },",
+          "    MINUS {",
+          "        int apply() {",
+          "            return 2;",
+          "        }",
+          "    }",
+          "    ;",
+          "",
+          "    void log() {",
+          "        first();",
+          "        second();",
+          "    }",
+          "}"
+        ],
+        "enum without members": [
+          "enum Operation {",
+          "    PLUS {",
+          "        int apply() {",
+          "            return 1;",
+          "        }",
+          "    },",
+          "    MINUS {",
+          "        int apply() {",
+          "            return 2;",
+          "        }",
+          "    }",
+          "}"
+        ],
+        "field with an initializer": [
+          "private final Handler handler =",
+          "    new Handler((event) -> {",
+          "        log(event);",
+          "        count++;",
+          "    });"
+        ],
+        "static initializer": [
+          "static {",
+          "    first();",
+          "    second();",
+          "}"
+        ],
+        "record": [
+          "record Point(int x, int y) {",
+          "    Point {",
+          "        first();",
+          "        second();",
+          "    }",
+          "}"
+        ]
+      }
+    }
+  ],
+  "kotlin": [
+    {
+      "fileName": "Sample.kt",
+      "frame": [
+        "class Sample {",
+        "    fun run(items: List<Item>) {",
+        "        ~",
+        "    }",
+        "",
+        "    fun reset() {",
+        "        count = 0",
+        "        changed()",
+        "    }",
+        "}"
+      ],
+      "neighbours": [
+        [
+          "for (item in items) {",
+          "    prepare(item)",
+          "    count++",
+          "}"
+        ],
+        [
+          "while (queue.isFull) {",
+          "    queue.poll()",
+          "    count--",
+          "}"
+        ]
+      ],
+      "gaps": [
+        [""],
+        ["// Otherwise"],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          "// Otherwise"
+        ],
+        [
+          "// Otherwise",
+          ""
+        ],
+        [
+          "// Otherwise",
+          "// it waits"
+        ],
+        ["/* Otherwise */"],
+        [
+          "/*",
+          " * Otherwise",
+          " */"
+        ]
+      ],
+      "fragments": {
+        "if and else": [
+          "if (ready) {",
+          "    send()",
+          "}",
+          "~",
+          "else if (waiting) {",
+          "    queue()",
+          "}",
+          "~",
+          "else {",
+          "    stop()",
+          "}"
+        ],
+        "else at the end of a line": [
+          "val next = if (ready) first() else",
+          "runBlocking(context) {",
+          "    second()",
+          "    third()",
+          "}"
+        ],
+        "try and catch": [
+          "try {",
+          "    send()",
+          "}",
+          "~",
+          "catch (e: IOException) {",
+          "    log(e)",
+          "}",
+          "~",
+          "finally {",
+          "    close()",
+          "}"
+        ],
+        "do and while": [
+          "do {",
+          "    send()",
+          "    count++",
+          "}",
+          "~",
+          "while (count < 3)"
+        ],
+        "callbacks ending with the call": [
+          "source.subscribe(",
+          "    { value ->",
+          "        store(value)",
+          "        count++",
+          "    },",
+          "    { error ->",
+          "        log(error)",
+          "        retry()",
+          "    })"
+        ],
+        "callbacks ending before the call": [
+          "source.subscribe(",
+          "    { value ->",
+          "        store(value)",
+          "        count++",
+          "    },",
+          "    ~",
+          "    { error ->",
+          "        log(error)",
+          "        retry()",
+          "    },",
+          ")"
+        ],
+        "call chain": [
+          "val names = items",
+          "    .filter { it.isValid }",
+          "    ~",
+          "    .map { item ->",
+          "        log(item)",
+          "        item.name",
+          "    }",
+          "    ~",
+          "    .onEach { name ->",
+          "        log(name)",
+          "        store(name)",
+          "    }"
+        ],
+        "elvis operator": [
+          "val name = find()",
+          "~",
+          "?: run {",
+          "    log(\"none\")",
+          "    create()",
+          "}"
+        ],
+        "when": [
+          "when (state) {",
+          "    is Started -> {",
+          "        send()",
+          "        count++",
+          "    }",
+          "    ~",
+          "    is Waiting, is Paused -> queue()",
+          "    is Failed,",
+          "    is Stopped -> {",
+          "        log(state)",
+          "        retry()",
+          "    }",
+          "    ~",
+          "    else -> {",
+          "        stop()",
+          "        log(state)",
+          "    }",
+          "}"
+        ],
+        "when as a value": [
+          "val next = when {",
+          "    ready -> first()",
+          "    waiting -> {",
+          "        log(state)",
+          "        second()",
+          "    }",
+          "    else -> third()",
+          "}"
+        ],
+        "raw string": [
+          "val text = \"\"\"",
+          "    for (item in items) {",
+          "    }",
+          "\"\"\".trimIndent()"
+        ],
+        "local function": [
+          "fun send(item: Item) {",
+          "    log(item)",
+          "    store(item)",
+          "}"
+        ]
+      }
+    },
+    {
+      "fileName": "Sample.kt",
+      "frame": [
+        "package sample",
+        "",
+        "import java.io.File",
+        "",
+        "/** Describes it. */",
+        "class Sample(",
+        "    private val state: State,",
+        ") : Base(),",
+        "    Runnable {",
+        "    private val names = mutableListOf<String>()",
+        "",
+        "    ~",
+        "",
+        "    interface Listener {",
+        "        fun changed()",
+        "",
+        "        fun stopped() {",
+        "            changed()",
+        "        }",
+        "    }",
+        "}",
+        "",
+        "fun create(): Sample {",
+        "    val state = State()",
+        "    return Sample(state)",
+        "}"
+      ],
+      "neighbours": [
+        [
+          "fun start() {",
+          "    prepare()",
+          "    count++",
+          "}",
+          ""
+        ],
+        [
+          "",
+          "/** Stops. */",
+          "fun stop() {",
+          "    finish()",
+          "    count--",
+          "}"
+        ]
+      ],
+      "gaps": [
+        [""],
+        ["// Otherwise"],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          "// Otherwise"
+        ],
+        [
+          "// Otherwise",
+          ""
+        ]
+      ],
+      "fragments": {
+        "accessors": [
+          "var limit: Int",
+          "    get() = state.limit",
+          "    set(value) {",
+          "        state.limit = value",
+          "        changed()",
+          "    }"
+        ],
+        "accessors with bodies": [
+          "var limit: Int = 0",
+          "    // Clamped",
+          "    get() {",
+          "        log(\"read\")",
+          "        return field",
+          "    }",
+          "    ~",
+          "    private set(value) {",
+          "        field = value",
+          "        changed()",
+          "    }"
+        ],
+        "delegated property": [
+          "val settings by lazy {",
+          "    log(\"load\")",
+          "    load()",
+          "}"
+        ],
+        "expression body": [
+          "fun name(): String =",
+          "    names.joinToString {",
+          "        log(it)",
+          "        it.trim()",
+          "    }"
+        ],
+        "annotations": [
+          "@Test",
+          "@DisplayName(",
+          "    \"sends\",",
+          ")",
+          "override fun send() {",
+          "    first()",
+          "    second()",
+          "}"
+        ],
+        "enum class": [
+          "enum class Operation {",
+          "    PLUS {",
+          "        override fun apply() {",
+          "            first()",
+          "            second()",
+          "        }",
+          "    },",
+          "    ~",
+          "    MINUS {",
+          "        override fun apply() {",
+          "            second()",
+          "            first()",
+          "        }",
+          "    };",
+          "",
+          "    abstract fun apply()",
+          "",
+          "    fun log() {",
+          "        first()",
+          "        second()",
+          "    }",
+          "}"
+        ],
+        "initializer and constructor": [
+          "init {",
+          "    first()",
+          "    second()",
+          "}",
+          "",
+          "constructor(count: Int) : this(State(count)) {",
+          "    first()",
+          "    second()",
+          "}"
+        ],
+        "annotated base class": [
+          "abstract class Plugin internal constructor() :",
+          "    @Suppress(\"DEPRECATION\")",
+          "    BasePlugin() {",
+          "    override fun apply() {",
+          "        for (item in items) {",
+          "            log(item)",
+          "            store(item)",
+          "        }",
+          "        log(\"done\")",
+          "    }",
+          "",
+          "    //region Factory",
+          "    fun reset() {",
+          "        first()",
+          "        second()",
+          "    }",
+          "",
+          "    companion object {",
+          "        fun of() = Sample()",
+          "    }",
+          "    //endregion",
+          "}"
+        ],
+        "constructor on its own line": [
+          "internal class Point<T>",
+          "internal constructor(",
+          "    private val x: T,",
+          ") : Shape<T>(), Runnable {",
+          "    override fun run() {",
+          "        when {",
+          "            ready -> send()",
+          "            else -> stop()",
+          "        }",
+          "        log(x)",
+          "    }",
+          "",
+          "    fun reset() {",
+          "        first()",
+          "        second()",
+          "    }",
+          "}"
+        ],
+        "companion object": [
+          "companion object {",
+          "    const val LIMIT = 1",
+          "",
+          "    fun of(): Sample {",
+          "        log(\"of\")",
+          "        return create()",
+          "    }",
+          "}"
+        ]
+      }
+    }
+  ],
+  "python": [
+    {
+      "fileName": "sample.py",
+      "frame": [
+        "class Sample:",
+        "    \"\"\"Describes it.\"\"\"",
+        "",
+        "    def run(self, items):",
+        "        \"\"\"Runs.\"\"\"",
+        "        ~",
+        "",
+        "    @property",
+        "    def name(self):",
+        "        log(self)",
+        "        return self._name"
+      ],
+      "neighbours": [
+        [
+          "for item in items:",
+          "    prepare(item)",
+          "    self.count += 1"
+        ],
+        [
+          "while queue.full():",
+          "    queue.get()",
+          "    self.count -= 1"
+        ]
+      ],
+      "gaps": [
+        [""],
+        ["# Otherwise"],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          "# Otherwise"
+        ],
+        [
+          "# Otherwise",
+          ""
+        ],
+        [
+          "# Otherwise",
+          "# it waits"
+        ]
+      ],
+      "fragments": {
+        "if and else": [
+          "if ready:",
+          "    send()",
+          "    log()",
+          "~",
+          "elif waiting:",
+          "    queue.put()",
+          "    log()",
+          "~",
+          "else:",
+          "    stop()",
+          "    log()"
+        ],
+        "nested if": [
+          "if ready:",
+          "    if waiting:",
+          "        send()",
+          "        log()",
+          "    ~",
+          "    else:",
+          "        stop()",
+          "        log()",
+          "~",
+          "else:",
+          "    stop()",
+          "    log()"
+        ],
+        "loop with else": [
+          "for item in queue:",
+          "    send(item)",
+          "    log(item)",
+          "~",
+          "else:",
+          "    stop()",
+          "    log()"
+        ],
+        "try and except": [
+          "try:",
+          "    send()",
+          "    log()",
+          "~",
+          "except OSError as error:",
+          "    log(error)",
+          "    retry()",
+          "~",
+          "else:",
+          "    stop()",
+          "    log()",
+          "~",
+          "finally:",
+          "    close()",
+          "    log()"
+        ],
+        "comment in front of a body": [
+          "if ready:",
+          "# Not indented",
+          "    send()",
+          "    log()"
+        ],
+        "backslashes": [
+          "total = base + \\",
+          "    sum([",
+          "        item.price",
+          "        for item in items",
+          "    ])",
+          "assert total > 0, \\",
+          "    \"nothing\""
+        ],
+        "wrapped call": [
+          "store(",
+          "    [",
+          "        item.price",
+          "        for item in items",
+          "    ],",
+          "    ~",
+          "    {",
+          "        item.name: item",
+          "        for item in items",
+          "    })"
+        ],
+        "list of comprehensions": [
+          "groups = [",
+          "    [",
+          "        item.price",
+          "        for item in items",
+          "    ],",
+          "    [",
+          "        item.name",
+          "        for item in items",
+          "    ]",
+          "]"
+        ],
+        "nested generators": [
+          "store(",
+          "    (",
+          "        item.price",
+          "        for item in group",
+          "        if item.isValid",
+          "    )",
+          "    for group in groups",
+          ")"
+        ],
+        "multi-line string": [
+          "text = \"\"\"",
+          "for item in items:",
+          "    pass",
+          "\"\"\""
+        ],
+        "string at the end of a line": ["name = 'sample'"],
+        "match": [
+          "match state:",
+          "    case Started():",
+          "        send()",
+          "        log()",
+          "    ~",
+          "    case Waiting() | Paused():",
+          "        queue.put()",
+          "        log()",
+          "    case _:",
+          "        stop()",
+          "        log()"
+        ],
+        "with": [
+          "with (",
+          "    open(first) as source,",
+          "    open(second) as target,",
+          "):",
+          "    target.write(source.read())",
+          "    log()"
+        ],
+        "decorated function": [
+          "@wraps(run)",
+          "~",
+          "@cache",
+          "def send(item):",
+          "    log(item)",
+          "    return item"
+        ],
+        "body of a single statement": [
+          "if ready:",
+          "    for item in items:",
+          "        send(item)",
+          "        log(item)"
+        ]
+      }
+    },
+    {
+      "fileName": "sample.py",
+      "frame": [
+        "\"\"\"Describes it.\"\"\"",
+        "from __future__ import annotations",
+        "",
+        "import os",
+        "",
+        "~",
+        "",
+        "if __name__ == \"__main__\":",
+        "    start()",
+        "    run()"
+      ],
+      "neighbours": [
+        [
+          "def start():",
+          "    prepare()",
+          "    finish()",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "@cache",
+          "def run():",
+          "    \"\"\"Runs.\"\"\"",
+          "    prepare()",
+          "    finish()",
+          ""
+        ]
+      ],
+      "gaps": [
+        [""],
+        ["# Otherwise"],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          "# Otherwise"
+        ],
+        [
+          "# Otherwise",
+          ""
+        ]
+      ],
+      "fragments": {
+        "class": [
+          "@dataclass",
+          "class Point:",
+          "    \"\"\"Describes it.\"\"\"",
+          "",
+          "    x: int = 0",
+          "",
+          "    ~",
+          "    @property",
+          "    def length(self):",
+          "        log(self)",
+          "        return self.x",
+          "",
+          "    @length.setter",
+          "    def length(self, value):",
+          "        log(self)",
+          "        self.x = value"
+        ],
+        "conditional definition": [
+          "try:",
+          "    import json",
+          "    fast = True",
+          "~",
+          "except ImportError:",
+          "    json = None",
+          "    fast = False"
+        ],
+        "commented-out code": [
+          "def send():",
+          "#    old()",
+          "    first()",
+          "    second()"
+        ]
+      }
+    }
+  ],
+  "rust": [
+    {
+      "fileName": "sample.rs",
+      "frame": [
+        "impl Sample {",
+        "    fn run(&mut self, items: &[Item]) {",
+        "        ~",
+        "    }",
+        "",
+        "    fn reset(&mut self) -> usize {",
+        "        self.count = 0;",
+        "        self.changed()",
+        "    }",
+        "}"
+      ],
+      "neighbours": [
+        [
+          "for item in items {",
+          "    prepare(item);",
+          "    self.count += 1;",
+          "}"
+        ],
+        [
+          "while self.queue.is_full() {",
+          "    self.queue.pop();",
+          "    self.count -= 1;",
+          "}"
+        ]
+      ],
+      "gaps": [
+        [""],
+        ["// Otherwise"],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          "// Otherwise"
+        ],
+        [
+          "// Otherwise",
+          ""
+        ],
+        [
+          "// Otherwise",
+          "// it waits"
+        ],
+        ["/* Otherwise */"],
+        [
+          "/*",
+          " * Otherwise",
+          " */"
+        ]
+      ],
+      "fragments": {
+        "if and else": [
+          "if self.ready {",
+          "    send();",
+          "}",
+          "~",
+          "else if self.waiting {",
+          "    queue();",
+          "}",
+          "~",
+          "else {",
+          "    stop();",
+          "}"
+        ],
+        "let and else": [
+          "let Some(next) = self.next()",
+          "~",
+          "else {",
+          "    log(\"none\");",
+          "    return;",
+          "};"
+        ],
+        "match": [
+          "match state {",
+          "    State::Started => {",
+          "        send();",
+          "        self.count += 1;",
+          "    }",
+          "    ~",
+          "    State::Waiting => queue(),",
+          "    State::Paused",
+          "    | State::Failed => {",
+          "        log(state);",
+          "        retry();",
+          "    }",
+          "    ~",
+          "    _ => stop(),",
+          "}"
+        ],
+        "match with commas": [
+          "let next = match state {",
+          "    State::Started => Next {",
+          "        count: 1,",
+          "        done: false,",
+          "    },",
+          "    State::Waiting => {",
+          "        log(state);",
+          "        retry()",
+          "    },",
+          "    _ => Next {",
+          "        count: 2,",
+          "        done: true,",
+          "    }",
+          "};"
+        ],
+        "closures ending with the call": [
+          "source.subscribe(",
+          "    |value| {",
+          "        store(value);",
+          "        log(value);",
+          "    },",
+          "    |error| {",
+          "        log(error);",
+          "        retry();",
+          "    });"
+        ],
+        "closures ending before the call": [
+          "source.subscribe(",
+          "    |value| {",
+          "        store(value);",
+          "        log(value);",
+          "    },",
+          "    ~",
+          "    || {",
+          "        log(\"done\");",
+          "        retry();",
+          "    },",
+          ");"
+        ],
+        "iterator chain": [
+          "let names: Vec<_> = items",
+          "    .iter()",
+          "    ~",
+          "    .map(|item| {",
+          "        log(item);",
+          "        item.name()",
+          "    })",
+          "    ~",
+          "    .filter(|name| {",
+          "        log(name);",
+          "        !name.is_empty()",
+          "    })",
+          "    .collect();"
+        ],
+        "struct literal": [
+          "let config = Config {",
+          "    limit: 1,",
+          "    ~",
+          "    handler: Box::new(|event| {",
+          "        log(event);",
+          "        retry();",
+          "    }),",
+          "    ..Config::default()",
+          "};"
+        ],
+        "labelled loop": [
+          "'outer: loop {",
+          "    if self.ready {",
+          "        break 'outer;",
+          "    }",
+          "    send();",
+          "}"
+        ],
+        "attributes": [
+          "#[cfg(debug_assertions)]",
+          "~",
+          "{",
+          "    log(\"debug\");",
+          "    check();",
+          "}"
+        ],
+        "raw string": [
+          "let text = r#\"",
+          "    for item in items {",
+          "    }",
+          "\"#;"
+        ],
+        "item": [
+          "fn send(item: &Item) {",
+          "    log(item);",
+          "    store(item);",
+          "}"
+        ],
+        "macro": [
+          "tokio::select! {",
+          "    value = first() => {",
+          "        log(value);",
+          "        send();",
+          "    }",
+          "    value = second() => {",
+          "        log(value);",
+          "        stop();",
+          "    }",
+          "}"
+        ]
+      }
+    },
+    {
+      "fileName": "sample.rs",
+      "frame": [
+        "//! Describes it.",
+        "use std::fmt;",
+        "",
+        "~",
+        "",
+        "impl Sample {",
+        "    pub fn stop(&mut self) {",
+        "        finish();",
+        "        self.count -= 1;",
+        "    }",
+        "}",
+        "",
+        "mod tests {",
+        "    fn check() {",
+        "        first();",
+        "        second();",
+        "    }",
+        "}"
+      ],
+      "neighbours": [
+        [
+          "pub fn start() {",
+          "    prepare();",
+          "    finish();",
+          "}",
+          ""
+        ],
+        [
+          "",
+          "/// Runs.",
+          "#[inline]",
+          "pub fn run() {",
+          "    prepare();",
+          "    finish();",
+          "}"
+        ]
+      ],
+      "gaps": [
+        [""],
+        ["// Otherwise"],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          "// Otherwise"
+        ],
+        [
+          "// Otherwise",
+          ""
+        ]
+      ],
+      "fragments": {
+        "attributes of a type": [
+          "/// Describes it.",
+          "#[derive(",
+          "    Debug,",
+          ")]",
+          "pub struct Point {",
+          "    x: usize,",
+          "    y: usize,",
+          "}"
+        ],
+        "where clause": [
+          "impl<T, F> Handler<T> for F",
+          "~",
+          "where",
+          "    T: Event,",
+          "    F: Fn(T) -> bool,",
+          "{",
+          "    fn handle(&self, event: T) -> bool {",
+          "        log(&event);",
+          "        self(event)",
+          "    }",
+          "",
+          "    fn name(&self) -> &str {",
+          "        log(\"name\");",
+          "        \"handler\"",
+          "    }",
+          "}"
+        ],
+        "enum": [
+          "enum State {",
+          "    Started {",
+          "        count: usize,",
+          "        name: String,",
+          "    },",
+          "    ~",
+          "    Failed {",
+          "        error: Error,",
+          "        count: usize,",
+          "    }",
+          "}"
+        ],
+        "trait": [
+          "trait Runner {",
+          "    type Item;",
+          "",
+          "    fn run(&self);",
+          "",
+          "    fn stop(&self) {",
+          "        finish();",
+          "        self.run();",
+          "    }",
+          "}"
+        ],
+        "result of a closure": [
+          "fn slicer<'a>(start: &'a [u8]) -> impl Fn(usize) -> &'a [u8] {",
+          "    let offset = offset(start);",
+          "    move |end| {",
+          "        log(end);",
+          "        &start[offset..end]",
+          "    }",
+          "}"
+        ],
+        "result of a function": [
+          "fn create() -> Config {",
+          "    if ready() {",
+          "        prepare();",
+          "        finish();",
+          "    }",
+          "    Config {",
+          "        limit: 1,",
+          "        count: 2,",
+          "    }",
+          "}"
+        ],
+        "assignment as the result": [
+          "fn update(&mut self) {",
+          "    let next = next();",
+          "    self.state = match next {",
+          "        None => State::Stopped,",
+          "        Some(state) => state,",
+          "    }",
+          "}"
+        ]
+      }
+    }
+  ],
+  "tsjs": [
+    {
+      "fileName": "sample.ts",
+      "frame": [
+        "export function run(items: Item[]): void {",
+        "    ~",
+        "}",
+        "",
+        "class Sample {",
+        "    reset(): void {",
+        "        this.count = 0;",
+        "        this.changed();",
+        "    }",
+        "}"
+      ],
+      "neighbours": [
+        [
+          "for (const item of items) {",
+          "    prepare(item);",
+          "    count++;",
+          "}"
+        ],
+        [
+          "while (queue.isFull) {",
+          "    queue.poll();",
+          "    count--;",
+          "}"
+        ]
+      ],
+      "gaps": [
+        [""],
+        ["// Otherwise"],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          "// Otherwise"
+        ],
+        [
+          "// Otherwise",
+          ""
+        ],
+        [
+          "// Otherwise",
+          "// it waits"
+        ],
+        ["/* Otherwise */"],
+        [
+          "/*",
+          " * Otherwise",
+          " */"
+        ]
+      ],
+      "fragments": {
+        "if and else": [
+          "if (ready) {",
+          "    send();",
+          "}",
+          "~",
+          "else if (waiting) {",
+          "    queue.push();",
+          "}",
+          "~",
+          "else {",
+          "    stop();",
+          "}"
+        ],
+        "try and catch": [
+          "try {",
+          "    send();",
+          "}",
+          "~",
+          "catch (e) {",
+          "    log(e);",
+          "}",
+          "~",
+          "finally {",
+          "    close();",
+          "}"
+        ],
+        "do and while": [
+          "do {",
+          "    send();",
+          "    count++;",
+          "}",
+          "~",
+          "while (count < 3);"
+        ],
+        "callbacks ending with the call": [
+          "button.addEventListener(",
+          "    'click',",
+          "    (event) => {",
+          "        handle(event);",
+          "        log(event);",
+          "    },",
+          "    function (error) {",
+          "        log(error);",
+          "        retry();",
+          "    });"
+        ],
+        "callbacks ending before the call": [
+          "button.addEventListener(",
+          "    'click',",
+          "    (event) => {",
+          "        handle(event);",
+          "        log(event);",
+          "    },",
+          "    ~",
+          "    (error) => {",
+          "        log(error);",
+          "        retry();",
+          "    },",
+          ");"
+        ],
+        "promise chain": [
+          "load()",
+          "    .then((value) => {",
+          "        store(value);",
+          "        return value;",
+          "    })",
+          "    ~",
+          "    .catch((error) => {",
+          "        log(error);",
+          "        retry();",
+          "    })",
+          "    .finally(() => {",
+          "        close();",
+          "        log();",
+          "    });"
+        ],
+        "object literal": [
+          "const config = {",
+          "    ...defaults,",
+          "    first: {",
+          "        limit: 1,",
+          "        count: 2,",
+          "    },",
+          "    ~",
+          "    handle(event) {",
+          "        log(event);",
+          "        retry();",
+          "    },",
+          "    catch(error) {",
+          "        log(error);",
+          "        retry();",
+          "    },",
+          "    last: () => {",
+          "        log();",
+          "        stop();",
+          "    }",
+          "};"
+        ],
+        "array of calls": [
+          "const routes = [",
+          "    route('/', () => {",
+          "        log();",
+          "        return first;",
+          "    }),",
+          "    ~",
+          "    route('/second', () => {",
+          "        log();",
+          "        return second;",
+          "    })",
+          "];"
+        ],
+        "template literal": [
+          "const html = `",
+          "    <ul>",
+          "        ${items.map((item) => {",
+          "            log(item);",
+          "            return item.name;",
+          "        })}",
+          "    </ul>`;"
+        ],
+        "string at the end of a line": ["const name = 'sample';"],
+        "without semicolons": [
+          "const first = 'a'",
+          "const second = items.map((item) => {",
+          "    log(item)",
+          "    return item",
+          "})",
+          "const third = first +",
+          "    second"
+        ],
+        "object in front of a call": [
+          "(function (factory) {",
+          "    log(factory);",
+          "    factory(items);",
+          "})",
+          "(function (items) {",
+          "    log(items);",
+          "    return items;",
+          "});"
+        ],
+        "switch": [
+          "switch (state) {",
+          "    case 1:",
+          "    case 2: {",
+          "        send();",
+          "        break;",
+          "    }",
+          "    ~",
+          "    case 3:",
+          "        for (const item of items) {",
+          "            log(item);",
+          "        }",
+          "        if (ready) {",
+          "            send();",
+          "        }",
+          "        break;",
+          "    default:",
+          "        stop();",
+          "}"
+        ],
+        "labelled loop": [
+          "outer:",
+          "for (const item of items) {",
+          "    if (item.isLast) {",
+          "        break outer;",
+          "    }",
+          "}"
+        ],
+        "suppressed warning": [
+          "// eslint-disable-next-line no-eval",
+          "eval(() => {",
+          "    first();",
+          "    second();",
+          "});"
+        ]
+      }
+    },
+    {
+      "fileName": "sample.ts",
+      "frame": [
+        "import { log } from './log.ts';",
+        "",
+        "~",
+        "",
+        "export default class Sample extends Base {",
+        "    readonly #names: string[] = [];",
+        "",
+        "    constructor() {",
+        "        super();",
+        "        this.changed();",
+        "    }",
+        "",
+        "    changed(): void {",
+        "        log(this);",
+        "        this.count++;",
+        "    }",
+        "}"
+      ],
+      "neighbours": [
+        [
+          "function start(): void {",
+          "    prepare();",
+          "    finish();",
+          "}",
+          ""
+        ],
+        [
+          "",
+          "/** Runs. */",
+          "export function run(): void {",
+          "    prepare();",
+          "    finish();",
+          "}"
+        ]
+      ],
+      "gaps": [
+        [""],
+        ["// Otherwise"],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          "// Otherwise"
+        ],
+        [
+          "// Otherwise",
+          ""
+        ]
+      ],
+      "fragments": {
+        "class": [
+          "@Component({",
+          "    selector: 'sample',",
+          "})",
+          "~",
+          "export class Point<",
+          "    T extends Base,",
+          "> implements Shape {",
+          "    @Input() name = '';",
+          "",
+          "    get length(): number {",
+          "        log(this);",
+          "        return 1;",
+          "    }",
+          "",
+          "    ~",
+          "    static of(): Point {",
+          "        log(this);",
+          "        return new Point();",
+          "    }",
+          "",
+          "    catch(handler: Handler): void {",
+          "        log(handler);",
+          "        this.handler = handler;",
+          "    }",
+          "",
+          "    private readonly handle = (event: Event) => {",
+          "        log(event);",
+          "        this.changed();",
+          "    };",
+          "}"
+        ],
+        "wrapped headers": [
+          "class View",
+          "    implements",
+          "        Provider<Element>,",
+          "        Disposable",
+          "{",
+          "    dispose(): void {",
+          "        log(this);",
+          "        this.close();",
+          "    }",
+          "",
+          "    load(name: string): Promise<",
+          "        Element",
+          "    > {",
+          "        if (name) {",
+          "            log(name);",
+          "        }",
+          "        return load(name);",
+          "    }",
+          "",
+          "    find(): Promise<{",
+          "        name: string;",
+          "    }> {",
+          "        if (first) {",
+          "            log(first);",
+          "        }",
+          "        return search({",
+          "            first,",
+          "        });",
+          "    }",
+          "}"
+        ],
+        "interface": [
+          "export interface Shape {",
+          "    area: {",
+          "        width: number;",
+          "        height: number;",
+          "    };",
+          "    ~",
+          "    handler: {",
+          "        name: string;",
+          "        run(): void;",
+          "    }",
+          "}"
+        ],
+        "namespace": [
+          "export namespace shapes {",
+          "    export function area(): number {",
+          "        log();",
+          "        return 1;",
+          "    }",
+          "",
+          "    function length(): number {",
+          "        log();",
+          "        return 2;",
+          "    }",
+          "}"
+        ],
+        "type alias": [
+          "type Handler =",
+          "    | { kind: 'first' }",
+          "    | {",
+          "        kind: 'second';",
+          "        run(): void;",
+          "    };"
+        ],
+        "tests": [
+          "describe('sample', () => {",
+          "    beforeEach(() => {",
+          "        prepare();",
+          "        start();",
+          "    });",
+          "    ~",
+          "    it('runs', async () => {",
+          "        await run();",
+          "        check();",
+          "    });",
+          "});"
+        ]
+      }
+    },
+    {
+      "fileName": "sample.tsx",
+      "frame": [
+        "export function List({ items }: Props) {",
+        "    const [count, setCount] = useState(0);",
+        "    ~",
+        "}"
+      ],
+      "neighbours": [
+        [
+          "useEffect(() => {",
+          "    start();",
+          "    return stop;",
+          "}, []);",
+          ""
+        ],
+        [
+          "",
+          "function reset() {",
+          "    setCount(0);",
+          "    log();",
+          "}"
+        ]
+      ],
+      "gaps": [
+        [""],
+        ["{/* Otherwise */}"]
+      ],
+      "fragments": {
+        "markup": [
+          "const list = (",
+          "    <ul>",
+          "        <Header",
+          "            title=\"List\"",
+          "            onClick={() => {",
+          "                log();",
+          "                setCount(1);",
+          "            }}",
+          "        />",
+          "        ~",
+          "        {items.map((item) => (",
+          "            <li key={item.id}>",
+          "                {item.name}",
+          "            </li>",
+          "        ))}",
+          "        {/* @step: Footer */}",
+          "        <Footer />",
+          "        <Hint>",
+          "            There are {count}",
+          "            items.",
+          "        </Hint>",
+          "        {/* @end */}",
+          "    </ul>",
+          ");"
+        ],
+        "conditions": [
+          "if (count === 0) {",
+          "    return (",
+          "        <Hint>",
+          "            {/* @step: Text */}",
+          "            <Text />",
+          "            {/* @end */}",
+          "            ~",
+          "            <Text />",
+          "        </Hint>",
+          "    );",
+          "}"
+        ]
+      }
+    }
+  ]
+}

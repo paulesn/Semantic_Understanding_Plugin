@@ -1,0 +1,217 @@
+{
+  "language": "java",
+  "blocks": [
+    {
+      "startLine": 2,
+      "endLine": 50,
+      "kind": "TYPE",
+      "summary": "class Importer",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "public class Importer",
+      "symbolName": "Importer",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.java::Importer::670d2ad4b24b#0",
+      "bodyHash": "8a0e99739f8b"
+    },
+    {
+      "startLine": 4,
+      "endLine": 13,
+      "kind": "REGION",
+      "summary": "Accessors",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.java::REGION::359a9c85bfe2#0",
+      "bodyHash": "b0ed5b805b35"
+    },
+    {
+      "startLine": 5,
+      "endLine": 7,
+      "kind": "FUNCTION",
+      "summary": "name(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "public String name()",
+      "symbolName": "name",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.java::name::1c3961aec46e#0",
+      "bodyHash": "63dc1e411763"
+    },
+    {
+      "startLine": 9,
+      "endLine": 12,
+      "kind": "FUNCTION",
+      "summary": "Number of imported rows",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "public int count()",
+      "symbolName": "count",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.java::count::b312ee046c08#0",
+      "bodyHash": "b19ebc978c1f"
+    },
+    {
+      "startLine": 15,
+      "endLine": 49,
+      "kind": "FUNCTION",
+      "summary": "run(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "public Result run(Path file) throws IOException",
+      "symbolName": "run",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.java::run::9f39f0e658d3#0",
+      "bodyHash": "cc4b24a05f67"
+    },
+    {
+      "startLine": 16,
+      "endLine": 19,
+      "kind": "IO",
+      "summary": "Read the source file",
+      "description": "Lines are decoded as UTF-8.",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.java::IO::742c7cf82c83#0",
+      "bodyHash": "dc8a8a4a0e21"
+    },
+    {
+      "startLine": 21,
+      "endLine": 29,
+      "kind": "VALIDATION",
+      "summary": "Drop unusable rows",
+      "description": "Blank rows are common in exports.",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.java::VALIDATION::a919309baee2#0",
+      "bodyHash": "c08d70498b98"
+    },
+    {
+      "startLine": 23,
+      "endLine": 25,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (rows.isEmpty())",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.java::CONTROL_FLOW::7adc156d307f#0",
+      "bodyHash": "49ee94559b76"
+    },
+    {
+      "startLine": 26,
+      "endLine": 28,
+      "kind": "STEP",
+      "summary": "Skip the header",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.java::STEP::e6e1d531204e#0",
+      "bodyHash": "472e37947ff7"
+    },
+    {
+      "startLine": 43,
+      "endLine": 47,
+      "kind": "LOOP",
+      "summary": "Persist everything in one go",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.java::LOOP::5d616689dc49#0",
+      "bodyHash": "223e7c6e8f3c"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 6,
+      "kind": "RETURN",
+      "label": "return name"
+    },
+    {
+      "line": 11,
+      "kind": "RETURN",
+      "label": "return count"
+    },
+    {
+      "line": 24,
+      "kind": "RETURN",
+      "label": "return Result.EMPTY"
+    },
+    {
+      "line": 48,
+      "kind": "RETURN",
+      "label": "return new Result(rows.size())"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 6,
+      "text": "set once",
+      "standalone": false
+    },
+    {
+      "line": 9,
+      "text": "Number of imported rows",
+      "standalone": true
+    },
+    {
+      "line": 17,
+      "text": "Lines are decoded as UTF-8.",
+      "standalone": true
+    },
+    {
+      "line": 18,
+      "text": "whole file in memory",
+      "standalone": false
+    },
+    {
+      "line": 22,
+      "text": "Blank rows are common in exports.",
+      "standalone": true
+    },
+    {
+      "line": 31,
+      "text": "standalone remark",
+      "standalone": true
+    },
+    {
+      "line": 32,
+      "text": "the \"real\" endpoint",
+      "standalone": false
+    },
+    {
+      "line": 33,
+      "text": "tricky literals",
+      "standalone": false
+    },
+    {
+      "line": 41,
+      "text": "but this is one",
+      "standalone": false
+    },
+    {
+      "line": 43,
+      "text": "Persist everything in one go",
+      "standalone": true
+    }
+  ]
+}

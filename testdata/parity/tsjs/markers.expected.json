@@ -1,0 +1,168 @@
+{
+  "language": "tsjs",
+  "blocks": [
+    {
+      "startLine": 7,
+      "endLine": 42,
+      "kind": "REGION",
+      "summary": "Public API",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "markers.ts::REGION::ab3aa426f807#0",
+      "bodyHash": "a4b36b078e54"
+    },
+    {
+      "startLine": 9,
+      "endLine": 40,
+      "kind": "FUNCTION",
+      "summary": "Imports orders from a CSV file.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export function importOrders(csv: string): Order[]",
+      "symbolName": "importOrders",
+      "annotations": [],
+      "details": [],
+      "identityKey": "markers.ts::importOrders::d72efaa4af27#0",
+      "bodyHash": "a4b36b078e54"
+    },
+    {
+      "startLine": 11,
+      "endLine": 18,
+      "kind": "VALIDATION",
+      "summary": "Check the header",
+      "description": "Every column has to be present.\nThe order of columns does not matter.",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "markers.ts::VALIDATION::c66792180e8b#0",
+      "bodyHash": "f8b223a09efe"
+    },
+    {
+      "startLine": 15,
+      "endLine": 17,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (header !== 'id;total')",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "markers.ts::CONTROL_FLOW::1288dc315599#0",
+      "bodyHash": "c28e62df0b8c"
+    },
+    {
+      "startLine": 20,
+      "endLine": 29,
+      "kind": "TRANSFORM",
+      "summary": "Parse the rows",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "markers.ts::TRANSFORM::2dab754b3c75#0",
+      "bodyHash": "0a8e2190f9d4"
+    },
+    {
+      "startLine": 22,
+      "endLine": 28,
+      "kind": "LOOP",
+      "summary": "One order per line",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "markers.ts::LOOP::cf93a8143dc1#0",
+      "bodyHash": "a22458d5071f"
+    },
+    {
+      "startLine": 24,
+      "endLine": 27,
+      "kind": "STEP",
+      "summary": "Split into cells",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "markers.ts::STEP::c0e1ee180dd9#0",
+      "bodyHash": "4147b62910df"
+    },
+    {
+      "startLine": 34,
+      "endLine": 36,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (pattern.test(url))",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "markers.ts::CONTROL_FLOW::a6c7e61cbac0#0",
+      "bodyHash": "181315bf58ef"
+    },
+    {
+      "startLine": 44,
+      "endLine": 46,
+      "kind": "REGION",
+      "summary": "Internals",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "markers.ts::REGION::8ee13d4db83e#0",
+      "bodyHash": "79913a36ce46"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 16,
+      "kind": "THROW",
+      "label": "throw new Error(`Unexpected header: ${header}`)"
+    },
+    {
+      "line": 39,
+      "kind": "RETURN",
+      "label": "return orders"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 12,
+      "text": "Every column has to be present.",
+      "standalone": true
+    },
+    {
+      "line": 16,
+      "text": "keep in sync with the exporter",
+      "standalone": false
+    },
+    {
+      "line": 22,
+      "text": "One order per line",
+      "standalone": true
+    },
+    {
+      "line": 26,
+      "text": "totals are in cents",
+      "standalone": false
+    },
+    {
+      "line": 31,
+      "text": "sync target",
+      "standalone": false
+    },
+    {
+      "line": 38,
+      "text": "TODO: report skipped rows",
+      "standalone": true
+    }
+  ]
+}

@@ -1,0 +1,382 @@
+{
+  "language": "tsjs",
+  "blocks": [
+    {
+      "startLine": 0,
+      "endLine": 59,
+      "kind": "FUNCTION",
+      "summary": "function route(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export function route(req: Request, handlers: Handler[]): Response",
+      "symbolName": "route",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.ts::route::11ec5b496f61#0",
+      "bodyHash": "462d4701f235"
+    },
+    {
+      "startLine": 1,
+      "endLine": 8,
+      "kind": "CONTROL_FLOW",
+      "summary": "Reject requests without a session early",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.ts::CONTROL_FLOW::adc320703baf#0",
+      "bodyHash": "6b9471eb1418"
+    },
+    {
+      "startLine": 10,
+      "endLine": 14,
+      "kind": "LOOP",
+      "summary": "outer: for (const handler of handlers)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.ts::LOOP::d7713ad99241#0",
+      "bodyHash": "dd7edab9fb83"
+    },
+    {
+      "startLine": 11,
+      "endLine": 13,
+      "kind": "LOOP",
+      "summary": "for (let i = 0; i < handler.paths.length; i++)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.ts::LOOP::5078212f1b27#0",
+      "bodyHash": "fd51ffb593d6"
+    },
+    {
+      "startLine": 16,
+      "endLine": 18,
+      "kind": "LOOP",
+      "summary": "for (const key in req.headers)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.ts::LOOP::cb07993b1cad#0",
+      "bodyHash": "04135b2c6bfc"
+    },
+    {
+      "startLine": 21,
+      "endLine": 23,
+      "kind": "LOOP",
+      "summary": "while (queue.length > 0)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.ts::LOOP::19c3e82f0ad2#0",
+      "bodyHash": "f1d6ab2fc3fb"
+    },
+    {
+      "startLine": 25,
+      "endLine": 27,
+      "kind": "LOOP",
+      "summary": "do ... while (!ready())",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.ts::LOOP::b88b30ed48b7#0",
+      "bodyHash": "d7bbffee8544"
+    },
+    {
+      "startLine": 29,
+      "endLine": 46,
+      "kind": "CONTROL_FLOW",
+      "summary": "switch (req.method)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.ts::CONTROL_FLOW::3390895fce5a#0",
+      "bodyHash": "49428e72cfb8"
+    },
+    {
+      "startLine": 30,
+      "endLine": 34,
+      "kind": "CONTROL_FLOW",
+      "summary": "case 'GET', 'HEAD': ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.ts::CONTROL_FLOW::86af56752e45#0",
+      "bodyHash": "852b5f33dca4"
+    },
+    {
+      "startLine": 35,
+      "endLine": 39,
+      "kind": "CONTROL_FLOW",
+      "summary": "Mutations invalidate the cache",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.ts::CONTROL_FLOW::b2b56be50810#0",
+      "bodyHash": "c05846d22f0d"
+    },
+    {
+      "startLine": 40,
+      "endLine": 42,
+      "kind": "CONTROL_FLOW",
+      "summary": "case 'PATCH': ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.ts::CONTROL_FLOW::c8d252fe4b36#0",
+      "bodyHash": "882abd8ebd10"
+    },
+    {
+      "startLine": 44,
+      "endLine": 45,
+      "kind": "CONTROL_FLOW",
+      "summary": "default: ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.ts::CONTROL_FLOW::f1c747b4db99#0",
+      "bodyHash": "216522bf4187"
+    },
+    {
+      "startLine": 48,
+      "endLine": 58,
+      "kind": "ERROR",
+      "summary": "try / catch / finally",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [
+        "Catches: NotFoundError | GoneError"
+      ],
+      "identityKey": "control_flow.ts::ERROR::289233d23213#0",
+      "bodyHash": "b5dedfd6f8c1"
+    },
+    {
+      "startLine": 50,
+      "endLine": 55,
+      "kind": "ERROR",
+      "summary": "catch (error)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 51,
+      "annotations": [],
+      "details": [
+        "Catches: NotFoundError | GoneError"
+      ],
+      "identityKey": "control_flow.ts::ERROR::034068a5188b#0",
+      "bodyHash": "e1b9da5f2e7e"
+    },
+    {
+      "startLine": 51,
+      "endLine": 54,
+      "kind": "CONTROL_FLOW",
+      "summary": "Translate known failures into responses",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.ts::CONTROL_FLOW::d4d581af5258#0",
+      "bodyHash": "b5cee361b3bd"
+    },
+    {
+      "startLine": 56,
+      "endLine": 58,
+      "kind": "ERROR",
+      "summary": "finally",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 57,
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.ts::ERROR::205c3e16c66f#0",
+      "bodyHash": "e1341bd0cf32"
+    },
+    {
+      "startLine": 61,
+      "endLine": 74,
+      "kind": "FUNCTION",
+      "summary": "function drain(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export async function drain(stream: AsyncIterable<Chunk>): Promise<void>",
+      "symbolName": "drain",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.ts::drain::cc0b8d52e914#0",
+      "bodyHash": "d81531029b91"
+    },
+    {
+      "startLine": 62,
+      "endLine": 64,
+      "kind": "LOOP",
+      "summary": "for await (const chunk of stream)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.ts::LOOP::38edd9be8cc3#0",
+      "bodyHash": "148cf63814c1"
+    },
+    {
+      "startLine": 65,
+      "endLine": 69,
+      "kind": "ERROR",
+      "summary": "try / catch",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.ts::ERROR::0025f8739282#0",
+      "bodyHash": "17d5d93c5074"
+    },
+    {
+      "startLine": 67,
+      "endLine": 69,
+      "kind": "ERROR",
+      "summary": "ignored on purpose",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "insertionLine": 68,
+      "docLines": [
+        68,
+        68
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.ts::ERROR::6c465055f70c#0",
+      "bodyHash": "fb2c7189d10f"
+    },
+    {
+      "startLine": 70,
+      "endLine": 73,
+      "kind": "CONTROL_FLOW",
+      "summary": "transaction: { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.ts::CONTROL_FLOW::531cfa44b1f0#0",
+      "bodyHash": "4bcac0f40559"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 3,
+      "kind": "RETURN",
+      "label": "return unauthorized()"
+    },
+    {
+      "line": 5,
+      "kind": "RETURN",
+      "label": "return refresh(req.session)"
+    },
+    {
+      "line": 12,
+      "kind": "CONTINUE",
+      "label": "continue outer"
+    },
+    {
+      "line": 43,
+      "kind": "RETURN",
+      "label": "return preflight()"
+    },
+    {
+      "line": 49,
+      "kind": "RETURN",
+      "label": "return dispatch(req)"
+    },
+    {
+      "line": 53,
+      "kind": "RETURN",
+      "label": "return notFound()"
+    },
+    {
+      "line": 55,
+      "kind": "THROW",
+      "label": "throw error"
+    },
+    {
+      "line": 56,
+      "kind": "FINALLY",
+      "label": "finally"
+    },
+    {
+      "line": 62,
+      "kind": "AWAIT",
+      "label": "for await (const chunk of stream)"
+    },
+    {
+      "line": 66,
+      "kind": "AWAIT",
+      "label": "await close()"
+    },
+    {
+      "line": 71,
+      "kind": "BREAK",
+      "label": "break transaction"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 1,
+      "text": "Reject requests without a session early",
+      "standalone": true
+    },
+    {
+      "line": 32,
+      "text": "served from cache",
+      "standalone": true
+    },
+    {
+      "line": 35,
+      "text": "Mutations invalidate the cache",
+      "standalone": true
+    },
+    {
+      "line": 38,
+      "text": "falls through",
+      "standalone": true
+    },
+    {
+      "line": 51,
+      "text": "Translate known failures into responses",
+      "standalone": true
+    },
+    {
+      "line": 68,
+      "text": "ignored on purpose",
+      "standalone": true
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "language": "python",
+  "blocks": [
+    {
+      "startLine": 3,
+      "endLine": 4,
+      "kind": "CONTROL_FLOW",
+      "summary": "if limit > 3",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.py::CONTROL_FLOW::ebd3f5797fec#0",
+      "bodyHash": "1ead297b5912"
+    },
+    {
+      "startLine": 8,
+      "endLine": 9,
+      "kind": "FUNCTION",
+      "summary": "def undescribed(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "def undescribed(value)",
+      "symbolName": "undescribed",
+      "insertionLine": 9,
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.py::undescribed::023c44541cd5#0",
+      "bodyHash": "cc97548b9e45"
+    },
+    {
+      "startLine": 12,
+      "endLine": 15,
+      "kind": "FUNCTION",
+      "summary": "Doubles a value",
+      "description": "",
+      "explicit": true,
+      "template": "DOCSTRING",
+      "header": "def doubled(value)",
+      "symbolName": "doubled",
+      "insertionLine": 15,
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.py::doubled::f9a43f195c53#0",
+      "bodyHash": "911e7221f885"
+    },
+    {
+      "startLine": 20,
+      "endLine": 23,
+      "kind": "FUNCTION",
+      "summary": "def halved(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "def halved(value)",
+      "symbolName": "halved",
+      "insertionLine": 22,
+      "annotations": [
+        "@cached"
+      ],
+      "details": [],
+      "identityKey": "directives.py::halved::59a36d020924#0",
+      "bodyHash": "855c9137d886"
+    },
+    {
+      "startLine": 27,
+      "endLine": 28,
+      "kind": "TYPE",
+      "summary": "class Table",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "class Table",
+      "symbolName": "Table",
+      "insertionLine": 28,
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.py::Table::73d61dd9a2f8#0",
+      "bodyHash": "50f19feba861"
+    },
+    {
+      "startLine": 31,
+      "endLine": 67,
+      "kind": "FUNCTION",
+      "summary": "def statements(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "def statements(values)",
+      "symbolName": "statements",
+      "insertionLine": 32,
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.py::statements::8bc3c25bcc90#0",
+      "bodyHash": "2dec17a43b22"
+    },
+    {
+      "startLine": 33,
+      "endLine": 34,
+      "kind": "LOOP",
+      "summary": "for i in range(3)",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.py::LOOP::842781dd97e3#0",
+      "bodyHash": "f14aceeb7211"
+    },
+    {
+      "startLine": 36,
+      "endLine": 39,
+      "kind": "LOOP",
+      "summary": "Removes them again",
+      "description": "",
+      "explicit": true,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.py::LOOP::fc0a64f8f56d#0",
+      "bodyHash": "810711f040f6"
+    },
+    {
+      "startLine": 43,
+      "endLine": 44,
+      "kind": "CONTROL_FLOW",
+      "summary": "if len(values) > 0",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.py::CONTROL_FLOW::8678d5cac71a#0",
+      "bodyHash": "f1c99823cb92"
+    },
+    {
+      "startLine": 46,
+      "endLine": 50,
+      "kind": "STEP",
+      "summary": "Check the result",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.py::STEP::6e72b6df58d8#0",
+      "bodyHash": "b84d6044f6a9"
+    },
+    {
+      "startLine": 48,
+      "endLine": 49,
+      "kind": "CONTROL_FLOW",
+      "summary": "if len(values) == 0",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.py::CONTROL_FLOW::d43e548f232c#0",
+      "bodyHash": "b84d6044f6a9"
+    },
+    {
+      "startLine": 52,
+      "endLine": 56,
+      "kind": "ERROR",
+      "summary": "try / except",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [
+        "Catches: ValueError"
+      ],
+      "identityKey": "directives.py::ERROR::d98352176578#0",
+      "bodyHash": "9e82230997e6"
+    },
+    {
+      "startLine": 54,
+      "endLine": 56,
+      "kind": "ERROR",
+      "summary": "except ValueError",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.py::ERROR::ce728c56751e#0",
+      "bodyHash": "023a4cad4a4c"
+    },
+    {
+      "startLine": 59,
+      "endLine": 60,
+      "kind": "CONTROL_FLOW",
+      "summary": "if values",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.py::CONTROL_FLOW::969f047bca2b#0",
+      "bodyHash": "7c3ff30f663f"
+    },
+    {
+      "startLine": 64,
+      "endLine": 66,
+      "kind": "CONTROL_FLOW",
+      "summary": "Fills it again",
+      "description": "",
+      "explicit": true,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "directives.py::CONTROL_FLOW::9f312e855a7f#0",
+      "bodyHash": "1bcfd32eddb6"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 9,
+      "kind": "RETURN",
+      "label": "return value"
+    },
+    {
+      "line": 15,
+      "kind": "RETURN",
+      "label": "return 2 * value"
+    },
+    {
+      "line": 23,
+      "kind": "RETURN",
+      "label": "return (value / 2)"
+    },
+    {
+      "line": 49,
+      "kind": "RETURN",
+      "label": "return"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 12,
+      "text": "Doubles a value",
+      "standalone": true
+    },
+    {
+      "line": 36,
+      "text": "Removes them again",
+      "standalone": true
+    },
+    {
+      "line": 41,
+      "text": "----------------------------",
+      "standalone": true
+    },
+    {
+      "line": 64,
+      "text": "Fills it again",
+      "standalone": true
+    }
+  ]
+}

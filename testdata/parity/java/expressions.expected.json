@@ -1,0 +1,236 @@
+{
+  "language": "java",
+  "blocks": [
+    {
+      "startLine": 2,
+      "endLine": 52,
+      "kind": "TYPE",
+      "summary": "Matches paths such as /api/* and /static/*.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "class Expressions",
+      "symbolName": "Expressions",
+      "annotations": [],
+      "details": [],
+      "identityKey": "expressions.java::Expressions::74359c4aa6f6#0",
+      "bodyHash": "129be1b33aab"
+    },
+    {
+      "startLine": 7,
+      "endLine": 18,
+      "kind": "FUNCTION",
+      "summary": "rank(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "int rank(Tag tag)",
+      "symbolName": "rank",
+      "annotations": [],
+      "details": [],
+      "identityKey": "expressions.java::rank::b2d22ec2b90d#0",
+      "bodyHash": "fcf036a7fbc1"
+    },
+    {
+      "startLine": 10,
+      "endLine": 17,
+      "kind": "CONTROL_FLOW",
+      "summary": "switch (tag)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "expressions.java::CONTROL_FLOW::01b803037122#0",
+      "bodyHash": "459be97344cd"
+    },
+    {
+      "startLine": 12,
+      "endLine": 15,
+      "kind": "CONTROL_FLOW",
+      "summary": "case H2 -> ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "expressions.java::CONTROL_FLOW::117f685a135a#0",
+      "bodyHash": "d18ee58962b0"
+    },
+    {
+      "startLine": 20,
+      "endLine": 33,
+      "kind": "FUNCTION",
+      "summary": "size(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "int size(Tag tag, boolean isLarge)",
+      "symbolName": "size",
+      "annotations": [],
+      "details": [],
+      "identityKey": "expressions.java::size::93ce61397321#0",
+      "bodyHash": "d8df3d2987b2"
+    },
+    {
+      "startLine": 21,
+      "endLine": 24,
+      "kind": "CONTROL_FLOW",
+      "summary": "switch (tag)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "expressions.java::CONTROL_FLOW::01b803037122#1",
+      "bodyHash": "bd95d545e08f"
+    },
+    {
+      "startLine": 25,
+      "endLine": 31,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (factor > 1)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "expressions.java::CONTROL_FLOW::79613890f00d#0",
+      "bodyHash": "a2e3a021bd4f"
+    },
+    {
+      "startLine": 27,
+      "endLine": 28,
+      "kind": "CONTROL_FLOW",
+      "summary": "case H1: ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "expressions.java::CONTROL_FLOW::b83a9762150d#0",
+      "bodyHash": "be15107f1268"
+    },
+    {
+      "startLine": 29,
+      "endLine": 30,
+      "kind": "CONTROL_FLOW",
+      "summary": "default: ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "expressions.java::CONTROL_FLOW::f1c747b4db99#0",
+      "bodyHash": "1c6e29f1fcb6"
+    },
+    {
+      "startLine": 35,
+      "endLine": 51,
+      "kind": "FUNCTION",
+      "summary": "Logs a tag.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "void log(Tag tag)",
+      "symbolName": "log",
+      "annotations": [],
+      "details": [],
+      "identityKey": "expressions.java::log::c51461e887bd#0",
+      "bodyHash": "fccdd1af4af2"
+    },
+    {
+      "startLine": 39,
+      "endLine": 44,
+      "kind": "CLOSURE",
+      "summary": "other -> { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "expressions.java::CLOSURE::4cabb65f68a7#0",
+      "bodyHash": "05963d7dcd3f"
+    },
+    {
+      "startLine": 45,
+      "endLine": 50,
+      "kind": "CLOSURE",
+      "summary": "other -> { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "expressions.java::CLOSURE::4cabb65f68a7#1",
+      "bodyHash": "d99f0078f7ce"
+    },
+    {
+      "startLine": 47,
+      "endLine": 49,
+      "kind": "STEP",
+      "summary": "Compare",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "expressions.java::STEP::e888155d8c7d#0",
+      "bodyHash": "dc8a658b4e41"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 8,
+      "kind": "RETURN",
+      "label": "return tag == null ? 0 : switch (tag) { case H1 -> 1; case…"
+    },
+    {
+      "line": 14,
+      "kind": "YIELD",
+      "label": "yield 2"
+    },
+    {
+      "line": 16,
+      "kind": "THROW",
+      "label": "throw new IllegalArgumentException() (unchecked)"
+    },
+    {
+      "line": 28,
+      "kind": "RETURN",
+      "label": "return 1"
+    },
+    {
+      "line": 32,
+      "kind": "RETURN",
+      "label": "return factor"
+    },
+    {
+      "line": 42,
+      "kind": "RETURN",
+      "label": "return"
+    },
+    {
+      "line": 48,
+      "kind": "RETURN",
+      "label": "return other == null"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 40,
+      "text": "-----",
+      "standalone": true
+    },
+    {
+      "line": 41,
+      "text": "Skips the tag itself",
+      "standalone": true
+    },
+    {
+      "line": 46,
+      "text": "-----",
+      "standalone": true
+    }
+  ]
+}

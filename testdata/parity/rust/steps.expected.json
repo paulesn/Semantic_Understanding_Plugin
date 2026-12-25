@@ -1,0 +1,236 @@
+{
+  "language": "rust",
+  "blocks": [
+    {
+      "startLine": 0,
+      "endLine": 32,
+      "kind": "REGION",
+      "summary": "Handshake",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.rs::REGION::7443d0e10a42#0",
+      "bodyHash": "eda3be830220"
+    },
+    {
+      "startLine": 1,
+      "endLine": 31,
+      "kind": "FUNCTION",
+      "summary": "Negotiates the protocol version.",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "fn handshake(stream: &mut Stream) -> Result<Session, Error>",
+      "symbolName": "handshake",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.rs::handshake::6d4081e50eff#0",
+      "bodyHash": "eda3be830220"
+    },
+    {
+      "startLine": 3,
+      "endLine": 7,
+      "kind": "IO",
+      "summary": "Read the client hello",
+      "description": "Blocks until the first record arrives.",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.rs::IO::7be57181203f#0",
+      "bodyHash": "daadf861be50"
+    },
+    {
+      "startLine": 9,
+      "endLine": 17,
+      "kind": "VALIDATION",
+      "summary": "Reject old clients",
+      "description": "Versions before 3 lack key pinning.",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.rs::VALIDATION::937ead318fd0#0",
+      "bodyHash": "27331ee784c1"
+    },
+    {
+      "startLine": 11,
+      "endLine": 16,
+      "kind": "CONTROL_FLOW",
+      "summary": "if hello.version < 3",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.rs::CONTROL_FLOW::53895af3d0b2#0",
+      "bodyHash": "27331ee784c1"
+    },
+    {
+      "startLine": 12,
+      "endLine": 14,
+      "kind": "ERROR",
+      "summary": "Tell the client why",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.rs::ERROR::3c050b415534#0",
+      "bodyHash": "cb83ab5dbdcd"
+    },
+    {
+      "startLine": 19,
+      "endLine": 24,
+      "kind": "STEP",
+      "summary": "Derive keys",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.rs::STEP::1b945c0ceff5#0",
+      "bodyHash": "89b8b2875afa"
+    },
+    {
+      "startLine": 20,
+      "endLine": 23,
+      "kind": "CONTROL_FLOW",
+      "summary": "match hello.share",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.rs::CONTROL_FLOW::5b93c40534f2#0",
+      "bodyHash": "89b8b2875afa"
+    },
+    {
+      "startLine": 25,
+      "endLine": 29,
+      "kind": "CLOSURE",
+      "summary": "Everything below runs encrypted",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.rs::CLOSURE::5834e80c4192#0",
+      "bodyHash": "85287b0ea7d4"
+    },
+    {
+      "startLine": 33,
+      "endLine": 36,
+      "kind": "FUNCTION",
+      "summary": "fn after_the_region(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "fn after_the_region<'a>(input: &'a str) -> &'a str",
+      "symbolName": "after_the_region",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.rs::after_the_region::10af3d6818a4#0",
+      "bodyHash": "3388192f224b"
+    },
+    {
+      "startLine": 38,
+      "endLine": 42,
+      "kind": "TRANSFORM",
+      "summary": "Compatibility layer",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.rs::TRANSFORM::e424e24a4784#0",
+      "bodyHash": "a822e852dd73"
+    },
+    {
+      "startLine": 39,
+      "endLine": 41,
+      "kind": "FUNCTION",
+      "summary": "fn legacy_handshake(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "fn legacy_handshake()",
+      "symbolName": "legacy_handshake",
+      "annotations": [],
+      "details": [],
+      "identityKey": "steps.rs::legacy_handshake::53d7ceb7e422#0",
+      "bodyHash": "a822e852dd73"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 5,
+      "kind": "PROPAGATE",
+      "label": "stream.read_record()?"
+    },
+    {
+      "line": 13,
+      "kind": "PROPAGATE",
+      "label": "stream.send(Alert::VERSION)?"
+    },
+    {
+      "line": 15,
+      "kind": "RETURN",
+      "label": "return Err(Error::Version(hello.version))"
+    },
+    {
+      "line": 22,
+      "kind": "RETURN",
+      "label": "return Err(Error::NoShare)"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 4,
+      "text": "Blocks until the first record arrives.",
+      "standalone": true
+    },
+    {
+      "line": 5,
+      "text": "at most 16 KiB",
+      "standalone": false
+    },
+    {
+      "line": 6,
+      "text": "see section 4",
+      "standalone": false
+    },
+    {
+      "line": 10,
+      "text": "Versions before 3 lack key pinning.",
+      "standalone": true
+    },
+    {
+      "line": 21,
+      "text": "X25519",
+      "standalone": false
+    },
+    {
+      "line": 25,
+      "text": "Everything below runs encrypted",
+      "standalone": true
+    },
+    {
+      "line": 27,
+      "text": "not a string",
+      "standalone": false
+    },
+    {
+      "line": 34,
+      "text": "raw string",
+      "standalone": false
+    },
+    {
+      "line": 35,
+      "text": "trailing",
+      "standalone": false
+    }
+  ]
+}

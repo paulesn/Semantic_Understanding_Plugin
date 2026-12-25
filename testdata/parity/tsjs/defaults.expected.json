@@ -1,0 +1,224 @@
+{
+  "language": "tsjs",
+  "blocks": [
+    {
+      "startLine": 0,
+      "endLine": 5,
+      "kind": "FUNCTION",
+      "summary": "function create(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export function create(build: new (width: number, height: number) => Shape)",
+      "symbolName": "create",
+      "annotations": [],
+      "details": [],
+      "identityKey": "defaults.tsx::create::91a2a4a4ed4f#0",
+      "bodyHash": "ed7d524f0d6b"
+    },
+    {
+      "startLine": 7,
+      "endLine": 32,
+      "kind": "FUNCTION",
+      "summary": "Handles requests to /api/* and /static/*.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export function serve(options: Partial<Options>)",
+      "symbolName": "serve",
+      "annotations": [],
+      "details": [
+        "Parameter options.onError: called when a request fails"
+      ],
+      "identityKey": "defaults.tsx::serve::ee44f2bbc7e5#0",
+      "bodyHash": "22dfd7ed10bf"
+    },
+    {
+      "startLine": 15,
+      "endLine": 18,
+      "kind": "FUNCTION",
+      "summary": "Without a handler, errors are only counted",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "onError = (error: Error)",
+      "symbolName": "onError",
+      "annotations": [],
+      "details": [],
+      "identityKey": "defaults.tsx::onError::2beb8956565e#0",
+      "bodyHash": "d1820447cb6f"
+    },
+    {
+      "startLine": 19,
+      "endLine": 21,
+      "kind": "FUNCTION",
+      "summary": "close(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "close = async function ()",
+      "symbolName": "close",
+      "annotations": [],
+      "details": [],
+      "identityKey": "defaults.tsx::close::8a12c98493ae#0",
+      "bodyHash": "9f4b28885695"
+    },
+    {
+      "startLine": 22,
+      "endLine": 26,
+      "kind": "DSL",
+      "summary": "headers = {…}",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "defaults.tsx::DSL::89c4504146d6#0",
+      "bodyHash": "b60f21082640"
+    },
+    {
+      "startLine": 28,
+      "endLine": 30,
+      "kind": "FUNCTION",
+      "summary": "first(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "first = ()",
+      "symbolName": "first",
+      "annotations": [],
+      "details": [],
+      "identityKey": "defaults.tsx::first::9561e959bd6c#0",
+      "bodyHash": "4660daf71368"
+    },
+    {
+      "startLine": 34,
+      "endLine": 40,
+      "kind": "FUNCTION",
+      "summary": "function render(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "function render({ format = (value: number) => { return value.toFixed(2); } })",
+      "symbolName": "render",
+      "annotations": [],
+      "details": [],
+      "identityKey": "defaults.tsx::render::0e474068b9fc#0",
+      "bodyHash": "535004dd5f8e"
+    },
+    {
+      "startLine": 34,
+      "endLine": 36,
+      "kind": "CLOSURE",
+      "summary": "(value: number) => { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 35,
+      "annotations": [],
+      "details": [],
+      "identityKey": "defaults.tsx::CLOSURE::83ed2235b408#0",
+      "bodyHash": "b0ed5d40d2e0"
+    },
+    {
+      "startLine": 37,
+      "endLine": 39,
+      "kind": "CLOSURE",
+      "summary": "() => { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "defaults.tsx::CLOSURE::7a705373f253#0",
+      "bodyHash": "f6ecb0e1904d"
+    },
+    {
+      "startLine": 42,
+      "endLine": 50,
+      "kind": "FUNCTION",
+      "summary": "Shows the progress.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "function progress(done: number)",
+      "symbolName": "progress",
+      "annotations": [],
+      "details": [],
+      "identityKey": "defaults.tsx::progress::2e3bddb74f4f#0",
+      "bodyHash": "807d75a41251"
+    },
+    {
+      "startLine": 46,
+      "endLine": 48,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (done > 100)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "defaults.tsx::CONTROL_FLOW::2ca20ba7f1b7#0",
+      "bodyHash": "63ddf0c960ae"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 4,
+      "kind": "RETURN",
+      "label": "return new build(1, 1)"
+    },
+    {
+      "line": 20,
+      "kind": "AWAIT",
+      "label": "await server.stop()"
+    },
+    {
+      "line": 29,
+      "kind": "RETURN",
+      "label": "return port"
+    },
+    {
+      "line": 31,
+      "kind": "RETURN",
+      "label": "return <Server port={port} children={() => <Log onError={on…"
+    },
+    {
+      "line": 35,
+      "kind": "RETURN",
+      "label": "return value.toFixed(2)"
+    },
+    {
+      "line": 37,
+      "kind": "RETURN",
+      "label": "return () => { return !function () { return format(1); }();…"
+    },
+    {
+      "line": 38,
+      "kind": "RETURN",
+      "label": "return !function () { return format(1); }()"
+    },
+    {
+      "line": 38,
+      "kind": "RETURN",
+      "label": "return format(1)"
+    },
+    {
+      "line": 47,
+      "kind": "THROW",
+      "label": "throw new RangeError(`Everything or more is done: ${done}…"
+    },
+    {
+      "line": 49,
+      "kind": "RETURN",
+      "label": "return done"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 15,
+      "text": "Without a handler, errors are only counted",
+      "standalone": true
+    }
+  ]
+}

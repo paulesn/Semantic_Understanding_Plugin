@@ -1,0 +1,343 @@
+{
+  "language": "java",
+  "blocks": [
+    {
+      "startLine": 2,
+      "endLine": 69,
+      "kind": "TYPE",
+      "summary": "class Reports",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "class Reports",
+      "symbolName": "Reports",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.java::Reports::1f50034c8be4#0",
+      "bodyHash": "aca9622d49e2"
+    },
+    {
+      "startLine": 4,
+      "endLine": 7,
+      "kind": "TRANSFORM",
+      "summary": "Orders customers by name, then by age",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.java::TRANSFORM::d551487547a8#0",
+      "bodyHash": "41f5f4b230ab"
+    },
+    {
+      "startLine": 9,
+      "endLine": 16,
+      "kind": "FUNCTION",
+      "summary": "topCustomers(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "List<String> topCustomers(List<Order> orders)",
+      "symbolName": "topCustomers",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.java::topCustomers::80e1814c41bd#0",
+      "bodyHash": "d0ffd0fcaba7"
+    },
+    {
+      "startLine": 10,
+      "endLine": 15,
+      "kind": "TRANSFORM",
+      "summary": "Best paying customers first",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.java::TRANSFORM::a375f24ab6e6#0",
+      "bodyHash": "3f12adaee4e6"
+    },
+    {
+      "startLine": 18,
+      "endLine": 24,
+      "kind": "FUNCTION",
+      "summary": "discounted(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "Optional<Order> discounted(long id)",
+      "symbolName": "discounted",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.java::discounted::1c0fd5788dcd#0",
+      "bodyHash": "a8fcf001f151"
+    },
+    {
+      "startLine": 19,
+      "endLine": 23,
+      "kind": "TRANSFORM",
+      "summary": "repository.findById().map()",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.java::TRANSFORM::5266b395b8dc#0",
+      "bodyHash": "5d99f5926be6"
+    },
+    {
+      "startLine": 26,
+      "endLine": 35,
+      "kind": "FUNCTION",
+      "summary": "loadAsync(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "CompletableFuture<Report> loadAsync(String id)",
+      "symbolName": "loadAsync",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.java::loadAsync::be5c6749cfb6#0",
+      "bodyHash": "85b4ee181f4e"
+    },
+    {
+      "startLine": 27,
+      "endLine": 34,
+      "kind": "ASYNC",
+      "summary": "CompletableFuture.supplyAsync().thenApply().exceptionally()",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.java::ASYNC::20270abe3659#0",
+      "bodyHash": "fa606e918cae"
+    },
+    {
+      "startLine": 28,
+      "endLine": 30,
+      "kind": "CLOSURE",
+      "summary": "raw -> { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.java::CLOSURE::ad2e3cbe6add#0",
+      "bodyHash": "ed7bcc0743ac"
+    },
+    {
+      "startLine": 31,
+      "endLine": 34,
+      "kind": "CLOSURE",
+      "summary": "Fall back to an empty report",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "insertionLine": 32,
+      "docLines": [
+        32,
+        32
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.java::CLOSURE::6c43bc857b21#0",
+      "bodyHash": "bc5c30c41ea6"
+    },
+    {
+      "startLine": 37,
+      "endLine": 42,
+      "kind": "FUNCTION",
+      "summary": "request(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "HttpRequest request(URI uri)",
+      "symbolName": "request",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.java::request::8d9e0f27ecd2#0",
+      "bodyHash": "a7d0f59f3b2d"
+    },
+    {
+      "startLine": 38,
+      "endLine": 41,
+      "kind": "DSL",
+      "summary": "HttpRequest.newBuilder().header().timeout().build()",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.java::DSL::b9ff71474a25#0",
+      "bodyHash": "5e00a7b3047a"
+    },
+    {
+      "startLine": 44,
+      "endLine": 68,
+      "kind": "FUNCTION",
+      "summary": "start(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "void start(Executor executor)",
+      "symbolName": "start",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.java::start::3cdbc30f903c#0",
+      "bodyHash": "8f4c96d383f8"
+    },
+    {
+      "startLine": 45,
+      "endLine": 48,
+      "kind": "CLOSURE",
+      "summary": "Refresh in the background",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.java::CLOSURE::53700ad8feaa#0",
+      "bodyHash": "526a95229345"
+    },
+    {
+      "startLine": 50,
+      "endLine": 55,
+      "kind": "CLOSURE",
+      "summary": "new Runnable() { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.java::CLOSURE::b861f0abbf90#0",
+      "bodyHash": "c864cd03e787"
+    },
+    {
+      "startLine": 51,
+      "endLine": 54,
+      "kind": "FUNCTION",
+      "summary": "run(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "public void run()",
+      "symbolName": "run",
+      "annotations": [
+        "@Override"
+      ],
+      "details": [],
+      "identityKey": "pipelines.java::run::9f39f0e658d3#0",
+      "bodyHash": "bdc2822d8bab"
+    },
+    {
+      "startLine": 57,
+      "endLine": 58,
+      "kind": "CLOSURE",
+      "summary": "(key, value) -> { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.java::CLOSURE::707214d52271#0",
+      "bodyHash": "20e5aef09519"
+    },
+    {
+      "startLine": 59,
+      "endLine": 61,
+      "kind": "CLOSURE",
+      "summary": "() -> { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 60,
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.java::CLOSURE::3677e309adad#0",
+      "bodyHash": "65523cbbfa0c"
+    },
+    {
+      "startLine": 63,
+      "endLine": 65,
+      "kind": "TRANSFORM",
+      "summary": "this.settings.view().root.child().show()",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.java::TRANSFORM::f3df8e99ab0e#0",
+      "bodyHash": "8d802bcce1ec"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 11,
+      "kind": "RETURN",
+      "label": "return orders.stream() .filter(order -> order.total() > 100…"
+    },
+    {
+      "line": 19,
+      "kind": "RETURN",
+      "label": "return repository.findById(id).map(order -> { order.applyDi…"
+    },
+    {
+      "line": 22,
+      "kind": "RETURN",
+      "label": "return order"
+    },
+    {
+      "line": 27,
+      "kind": "RETURN",
+      "label": "return CompletableFuture.supplyAsync(() -> fetch(id)) .then…"
+    },
+    {
+      "line": 30,
+      "kind": "RETURN",
+      "label": "return parse(raw)"
+    },
+    {
+      "line": 33,
+      "kind": "RETURN",
+      "label": "return Report.EMPTY"
+    },
+    {
+      "line": 38,
+      "kind": "RETURN",
+      "label": "return HttpRequest.newBuilder(uri) .header(\"Accept\", \"appli…"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 4,
+      "text": "Orders customers by name, then by age",
+      "standalone": true
+    },
+    {
+      "line": 10,
+      "text": "Best paying customers first",
+      "standalone": true
+    },
+    {
+      "line": 12,
+      "text": "skip small orders",
+      "standalone": false
+    },
+    {
+      "line": 20,
+      "text": "Loyal customers pay less",
+      "standalone": true
+    },
+    {
+      "line": 32,
+      "text": "Fall back to an empty report",
+      "standalone": true
+    },
+    {
+      "line": 45,
+      "text": "Refresh in the background",
+      "standalone": true
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "language": "tsjs",
+  "blocks": [
+    {
+      "startLine": 3,
+      "endLine": 8,
+      "kind": "DSL",
+      "summary": "Every page of the application.",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "config.ts::DSL::723809239145#0",
+      "bodyHash": "2a590c819b97"
+    },
+    {
+      "startLine": 15,
+      "endLine": 19,
+      "kind": "DSL",
+      "summary": "const columns = […]",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "config.ts::DSL::493444e9e54a#0",
+      "bodyHash": "535e2ac9fa2d"
+    },
+    {
+      "startLine": 21,
+      "endLine": 30,
+      "kind": "DSL",
+      "summary": "Validated on the client and on the server",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "config.ts::DSL::e3a6dc7ed24a#0",
+      "bodyHash": "c22062aad4db"
+    },
+    {
+      "startLine": 25,
+      "endLine": 29,
+      "kind": "DSL",
+      "summary": "address: z.object({…})",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "config.ts::DSL::f3fd04d7ebd6#0",
+      "bodyHash": "44593948b332"
+    },
+    {
+      "startLine": 32,
+      "endLine": 43,
+      "kind": "DSL",
+      "summary": "const userSlice = createSlice({…})",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "config.ts::DSL::f5a387bb2873#0",
+      "bodyHash": "74e7cfbe4ebc"
+    },
+    {
+      "startLine": 36,
+      "endLine": 38,
+      "kind": "FUNCTION",
+      "summary": "rename(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "rename(state, action)",
+      "symbolName": "rename",
+      "annotations": [],
+      "details": [],
+      "identityKey": "config.ts::rename::d87917286088#0",
+      "bodyHash": "11e664ac891a"
+    },
+    {
+      "startLine": 39,
+      "endLine": 41,
+      "kind": "FUNCTION",
+      "summary": "clear(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "clear: (state)",
+      "symbolName": "clear",
+      "annotations": [],
+      "details": [],
+      "identityKey": "config.ts::clear::2683e9b3d5c1#0",
+      "bodyHash": "f07534f67fed"
+    },
+    {
+      "startLine": 45,
+      "endLine": 49,
+      "kind": "DSL",
+      "summary": "const useSettings = defineStore('settings', ...)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "config.ts::DSL::813625e2b7b6#0",
+      "bodyHash": "42654c403b54"
+    },
+    {
+      "startLine": 51,
+      "endLine": 55,
+      "kind": "DSL",
+      "summary": "const [filters, setFilters] = useState({…})",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "config.ts::DSL::7566e80a18e1#0",
+      "bodyHash": "79f99d7ee02a"
+    },
+    {
+      "startLine": 57,
+      "endLine": 61,
+      "kind": "DSL",
+      "summary": "const users = pgTable('users', {…})",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "config.ts::DSL::b4dfda48f309#0",
+      "bodyHash": "e3c88078a221"
+    },
+    {
+      "startLine": 63,
+      "endLine": 67,
+      "kind": "DSL",
+      "summary": "const STATUS = Object.freeze({…})",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "config.ts::DSL::72d91d297e6a#0",
+      "bodyHash": "6213684fcca5"
+    },
+    {
+      "startLine": 75,
+      "endLine": 80,
+      "kind": "DSL",
+      "summary": "export default defineConfig({…})",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "config.ts::DSL::ef654eb9795e#0",
+      "bodyHash": "4d699411c441"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 48,
+      "kind": "RETURN",
+      "label": "return { theme, locale }"
+    },
+    {
+      "line": 69,
+      "kind": "AWAIT",
+      "label": "await client.send({ subject: 'Hello', body: 'World', to: 't…"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 21,
+      "text": "Validated on the client and on the server",
+      "standalone": true
+    }
+  ]
+}

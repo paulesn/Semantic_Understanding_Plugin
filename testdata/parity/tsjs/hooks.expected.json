@@ -1,0 +1,278 @@
+{
+  "language": "tsjs",
+  "blocks": [
+    {
+      "startLine": 2,
+      "endLine": 5,
+      "kind": "TYPE",
+      "summary": "interface Props",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "interface Props",
+      "symbolName": "Props",
+      "annotations": [],
+      "details": [],
+      "identityKey": "hooks.tsx::Props::733dffcd3090#0",
+      "bodyHash": "e4887379eb74"
+    },
+    {
+      "startLine": 7,
+      "endLine": 71,
+      "kind": "FUNCTION",
+      "summary": "Profile of a single user.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export const Profile = memo(function Profile({ userId, onSelect }: Props)",
+      "symbolName": "Profile",
+      "annotations": [],
+      "details": [],
+      "identityKey": "hooks.tsx::Profile::7be5d5f83ca9#0",
+      "bodyHash": "5c49524da8fb"
+    },
+    {
+      "startLine": 11,
+      "endLine": 18,
+      "kind": "DSL",
+      "summary": "Load the user whenever the id changes",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [
+        "deps: [userId]"
+      ],
+      "details": [
+        "Depends on: userId"
+      ],
+      "identityKey": "hooks.tsx::DSL::195728ee90e6#0",
+      "bodyHash": "0c49b4792bd7"
+    },
+    {
+      "startLine": 15,
+      "endLine": 17,
+      "kind": "CLOSURE",
+      "summary": "() => { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "hooks.tsx::CLOSURE::7a705373f253#0",
+      "bodyHash": "4a182d56ca04"
+    },
+    {
+      "startLine": 20,
+      "endLine": 22,
+      "kind": "DSL",
+      "summary": "useEffect(...)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [
+        "Runs after every render"
+      ],
+      "identityKey": "hooks.tsx::DSL::3651635806e5#0",
+      "bodyHash": "1e72c08d8712"
+    },
+    {
+      "startLine": 24,
+      "endLine": 26,
+      "kind": "DSL",
+      "summary": "React.useLayoutEffect(...)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [
+        "deps: []"
+      ],
+      "details": [
+        "Runs once after mounting"
+      ],
+      "identityKey": "hooks.tsx::DSL::b60ee002ad77#0",
+      "bodyHash": "bb366e94bcf1"
+    },
+    {
+      "startLine": 28,
+      "endLine": 31,
+      "kind": "DSL",
+      "summary": "const badges = useMemo(...)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [
+        "deps: [user, user?.roles, onSelect, settings.theme]"
+      ],
+      "details": [
+        "Depends on: user, user?.roles, onSelect, settings.theme"
+      ],
+      "identityKey": "hooks.tsx::DSL::7d99ac0fbffd#0",
+      "bodyHash": "6a444d6efac7"
+    },
+    {
+      "startLine": 33,
+      "endLine": 35,
+      "kind": "DSL",
+      "summary": "const handleClick = useCallback(...)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [
+        "deps: [onSelect, userId]"
+      ],
+      "details": [
+        "Depends on: onSelect, userId"
+      ],
+      "identityKey": "hooks.tsx::DSL::ee3db494b32e#0",
+      "bodyHash": "7520c0bc1de4"
+    },
+    {
+      "startLine": 37,
+      "endLine": 39,
+      "kind": "DSL",
+      "summary": "const { width } = useResizeObserver(...)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "hooks.tsx::DSL::f07a2bf29f0e#0",
+      "bodyHash": "e58d91d2f4a6"
+    },
+    {
+      "startLine": 41,
+      "endLine": 43,
+      "kind": "DSL",
+      "summary": "useCallback(...)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [
+        "Depends on: dependencies"
+      ],
+      "identityKey": "hooks.tsx::DSL::66d78fa52025#0",
+      "bodyHash": "63cceeeceb6e"
+    },
+    {
+      "startLine": 45,
+      "endLine": 47,
+      "kind": "DSL",
+      "summary": "const [form, dispatch] = useReducer(...)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "hooks.tsx::DSL::3fe25389dc7d#0",
+      "bodyHash": "d33d0969874e"
+    },
+    {
+      "startLine": 51,
+      "endLine": 56,
+      "kind": "STEP",
+      "summary": "Badge list",
+      "description": "One badge per role",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "hooks.tsx::STEP::438bfffe919f#0",
+      "bodyHash": "7972cbd27a33"
+    },
+    {
+      "startLine": 53,
+      "endLine": 55,
+      "kind": "LOOP",
+      "summary": "{badges.map(…)}",
+      "description": "",
+      "explicit": false,
+      "template": "JSX_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "hooks.tsx::LOOP::953d202f0386#0",
+      "bodyHash": "3ca8918afcaa"
+    },
+    {
+      "startLine": 58,
+      "endLine": 68,
+      "kind": "CONTROL_FLOW",
+      "summary": "Only admins may edit",
+      "description": "",
+      "explicit": true,
+      "template": "JSX_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "hooks.tsx::CONTROL_FLOW::266301ba14ac#0",
+      "bodyHash": "cc6ac65cca06"
+    },
+    {
+      "startLine": 62,
+      "endLine": 64,
+      "kind": "CLOSURE",
+      "summary": "() => { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "hooks.tsx::CLOSURE::7a705373f253#1",
+      "bodyHash": "cb1681827077"
+    },
+    {
+      "startLine": 73,
+      "endLine": 75,
+      "kind": "FUNCTION",
+      "summary": "TextField(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export const TextField = forwardRef<HTMLInputElement, FieldProps>((props, ref)",
+      "symbolName": "TextField",
+      "annotations": [],
+      "details": [],
+      "identityKey": "hooks.tsx::TextField::442c90f938e1#0",
+      "bodyHash": "2302093e04c4"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 15,
+      "kind": "RETURN",
+      "label": "return () => { controller.abort(); }"
+    },
+    {
+      "line": 46,
+      "kind": "RETURN",
+      "label": "return { ...state, ...action }"
+    },
+    {
+      "line": 49,
+      "kind": "RETURN",
+      "label": "return (<section onClick={handleClick} data-width={width}>…"
+    },
+    {
+      "line": 74,
+      "kind": "RETURN",
+      "label": "return <input ref={ref} {...props} />"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 11,
+      "text": "Load the user whenever the id changes",
+      "standalone": true
+    },
+    {
+      "line": 52,
+      "text": "One badge per role",
+      "standalone": true
+    },
+    {
+      "line": 58,
+      "text": "Only admins may edit",
+      "standalone": true
+    }
+  ]
+}

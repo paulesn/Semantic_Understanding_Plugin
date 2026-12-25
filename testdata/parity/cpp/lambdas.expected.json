@@ -1,0 +1,228 @@
+{
+  "language": "cpp",
+  "blocks": [
+    {
+      "startLine": 8,
+      "endLine": 56,
+      "kind": "FUNCTION",
+      "summary": "schedule(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "void schedule(std::vector<Task>& tasks, int limit)",
+      "symbolName": "schedule",
+      "annotations": [],
+      "details": [],
+      "identityKey": "lambdas.cpp::schedule::b50ecd42f6b5#0",
+      "bodyHash": "956434b03a99"
+    },
+    {
+      "startLine": 9,
+      "endLine": 12,
+      "kind": "CLOSURE",
+      "summary": "Urgent tasks first",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "lambdas.cpp::CLOSURE::42d058ff8034#0",
+      "bodyHash": "b35bceca819c"
+    },
+    {
+      "startLine": 14,
+      "endLine": 19,
+      "kind": "CLOSURE",
+      "summary": "is_due = [&, count = 0](const Task& task) mutable { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "lambdas.cpp::CLOSURE::17fbc4ec6863#0",
+      "bodyHash": "da586be090e9"
+    },
+    {
+      "startLine": 15,
+      "endLine": 17,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (++count > limit)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "lambdas.cpp::CONTROL_FLOW::d383d4a6ae4d#0",
+      "bodyHash": "b77b3c3ad508"
+    },
+    {
+      "startLine": 21,
+      "endLine": 27,
+      "kind": "CLOSURE",
+      "summary": "[&tasks] { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "lambdas.cpp::CLOSURE::7a3e22791324#0",
+      "bodyHash": "18275a6cca0a"
+    },
+    {
+      "startLine": 22,
+      "endLine": 26,
+      "kind": "LOOP",
+      "summary": "Runs until the queue is empty",
+      "description": "or an action fails.",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "lambdas.cpp::LOOP::281bed0d32c2#0",
+      "bodyHash": "ac2811cab0bf"
+    },
+    {
+      "startLine": 30,
+      "endLine": 33,
+      "kind": "CLOSURE",
+      "summary": "[]<typename T>(T task) noexcept { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "lambdas.cpp::CLOSURE::3a3548f8d18f#0",
+      "bodyHash": "180fe5233a91"
+    },
+    {
+      "startLine": 38,
+      "endLine": 40,
+      "kind": "CLOSURE",
+      "summary": "[table](int x) { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "lambdas.cpp::CLOSURE::716c3cf51b40#0",
+      "bodyHash": "e39a3cc5f6ee"
+    },
+    {
+      "startLine": 44,
+      "endLine": 45,
+      "kind": "CLOSURE",
+      "summary": "[&] { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "lambdas.cpp::CLOSURE::0c7aa2a27057#0",
+      "bodyHash": "8b109b63eb3d"
+    },
+    {
+      "startLine": 46,
+      "endLine": 49,
+      "kind": "CLOSURE",
+      "summary": "Nothing to clean up",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "insertionLine": 47,
+      "docLines": [
+        47,
+        47
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "lambdas.cpp::CLOSURE::f221bae56b1e#0",
+      "bodyHash": "167e0f82823c"
+    },
+    {
+      "startLine": 51,
+      "endLine": 55,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (std::any_of(tasks.begin(), tasks.end(),)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "lambdas.cpp::CONTROL_FLOW::6d75e03b32f7#0",
+      "bodyHash": "2518da55bb40"
+    },
+    {
+      "startLine": 51,
+      "endLine": 53,
+      "kind": "CLOSURE",
+      "summary": "[&](const Task& task) { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 52,
+      "annotations": [],
+      "details": [],
+      "identityKey": "lambdas.cpp::CLOSURE::e6b1934dea86#0",
+      "bodyHash": "983e8be0e1bd"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 11,
+      "kind": "RETURN",
+      "label": "return a.priority > b.priority"
+    },
+    {
+      "line": 16,
+      "kind": "RETURN",
+      "label": "return false"
+    },
+    {
+      "line": 18,
+      "kind": "RETURN",
+      "label": "return task.priority > 0"
+    },
+    {
+      "line": 32,
+      "kind": "RETURN",
+      "label": "return task"
+    },
+    {
+      "line": 37,
+      "kind": "RETURN",
+      "label": "return x + 1"
+    },
+    {
+      "line": 39,
+      "kind": "RETURN",
+      "label": "return x * table[0]"
+    },
+    {
+      "line": 52,
+      "kind": "RETURN",
+      "label": "return is_due(task)"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 9,
+      "text": "Urgent tasks first",
+      "standalone": true
+    },
+    {
+      "line": 22,
+      "text": "Runs until the queue is empty",
+      "standalone": true
+    },
+    {
+      "line": 23,
+      "text": "or an action fails.",
+      "standalone": true
+    },
+    {
+      "line": 47,
+      "text": "Nothing to clean up",
+      "standalone": true
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "language": "rust",
+  "blocks": [
+    {
+      "startLine": 0,
+      "endLine": 71,
+      "kind": "FUNCTION",
+      "summary": "fn classify(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "fn classify(frame: &Frame, limits: &Limits) -> Verdict",
+      "symbolName": "classify",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.rs::classify::12515daac863#0",
+      "bodyHash": "3dc155cc60df"
+    },
+    {
+      "startLine": 1,
+      "endLine": 13,
+      "kind": "CONTROL_FLOW",
+      "summary": "Oversized frames never reach the parser",
+      "description": "The limit is negotiated per connection.",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.rs::CONTROL_FLOW::50baa7c49ed1#0",
+      "bodyHash": "fe27a88e3c86"
+    },
+    {
+      "startLine": 8,
+      "endLine": 12,
+      "kind": "CONTROL_FLOW",
+      "summary": "if frame.is_control() && !limits.allow_cont",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.rs::CONTROL_FLOW::9f6b2dc0edcd#0",
+      "bodyHash": "378d95d7baf4"
+    },
+    {
+      "startLine": 15,
+      "endLine": 17,
+      "kind": "CONTROL_FLOW",
+      "summary": "if let Some(origin) = frame.origin() && !or",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.rs::CONTROL_FLOW::f9be594c7c56#0",
+      "bodyHash": "1df6807f43bc"
+    },
+    {
+      "startLine": 20,
+      "endLine": 22,
+      "kind": "CONTROL_FLOW",
+      "summary": "let Some(header) = frame.header() else",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.rs::CONTROL_FLOW::1ba46d11268b#0",
+      "bodyHash": "46c596313c46"
+    },
+    {
+      "startLine": 24,
+      "endLine": 27,
+      "kind": "CONTROL_FLOW",
+      "summary": "Both parts are required",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.rs::CONTROL_FLOW::44ca4329600d#0",
+      "bodyHash": "79ef663a41d5"
+    },
+    {
+      "startLine": 29,
+      "endLine": 31,
+      "kind": "CONTROL_FLOW",
+      "summary": "let (Some(first), Some(last)): (Option<u8>, else",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.rs::CONTROL_FLOW::a6a7f7f9e857#0",
+      "bodyHash": "65465285ef7e"
+    },
+    {
+      "startLine": 37,
+      "endLine": 57,
+      "kind": "CONTROL_FLOW",
+      "summary": "match kind",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.rs::CONTROL_FLOW::cd2c062ea324#0",
+      "bodyHash": "6e63d7f43bf5"
+    },
+    {
+      "startLine": 38,
+      "endLine": 40,
+      "kind": "CONTROL_FLOW",
+      "summary": "Kind::Data if size > 0 => ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.rs::CONTROL_FLOW::a195cf757cb9#0",
+      "bodyHash": "a2dceb8f97a1"
+    },
+    {
+      "startLine": 41,
+      "endLine": 43,
+      "kind": "CONTROL_FLOW",
+      "summary": "Keep-alive frames carry no payload",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.rs::CONTROL_FLOW::20482b7c08f3#0",
+      "bodyHash": "20f9914c79b9"
+    },
+    {
+      "startLine": 44,
+      "endLine": 45,
+      "kind": "CONTROL_FLOW",
+      "summary": "Kind::Reset | Kind::Close => ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.rs::CONTROL_FLOW::e0116b001960#0",
+      "bodyHash": "53554b8645bb"
+    },
+    {
+      "startLine": 46,
+      "endLine": 49,
+      "kind": "CONTROL_FLOW",
+      "summary": "Kind::Legacy { version, .. } if version < limits.olde => ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [
+        "#[cfg(feature = \"legacy\")]"
+      ],
+      "details": [],
+      "identityKey": "control_flow.rs::CONTROL_FLOW::8937dcfdbd20#0",
+      "bodyHash": "3e7b45e1c2e1"
+    },
+    {
+      "startLine": 52,
+      "endLine": 55,
+      "kind": "CONTROL_FLOW",
+      "summary": "Kind::Batch(frames) => ...",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.rs::CONTROL_FLOW::c29ef1010aa9#0",
+      "bodyHash": "66b8f78a0b77"
+    },
+    {
+      "startLine": 59,
+      "endLine": 64,
+      "kind": "CONTROL_FLOW",
+      "summary": "SAFETY: `tail` is at least four bytes long.",
+      "description": "Checked by `Frame::tail`.",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [
+        "#[allow(clippy::cast_ptr_alignment)]"
+      ],
+      "details": [],
+      "identityKey": "control_flow.rs::CONTROL_FLOW::2382c8350036#0",
+      "bodyHash": "0a0509063606"
+    },
+    {
+      "startLine": 65,
+      "endLine": 67,
+      "kind": "CONTROL_FLOW",
+      "summary": "unsafe",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "control_flow.rs::CONTROL_FLOW::629e3fc948fb#0",
+      "bodyHash": "ad23aee674ce"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 4,
+      "kind": "RETURN",
+      "label": "return Verdict::Reject"
+    },
+    {
+      "line": 6,
+      "kind": "RETURN",
+      "label": "return Verdict::Ignore"
+    },
+    {
+      "line": 11,
+      "kind": "RETURN",
+      "label": "return Verdict::Reject"
+    },
+    {
+      "line": 21,
+      "kind": "RETURN",
+      "label": "return Verdict::Ignore"
+    },
+    {
+      "line": 26,
+      "kind": "RETURN",
+      "label": "return Verdict::Reject"
+    },
+    {
+      "line": 30,
+      "kind": "RETURN",
+      "label": "return Verdict::Reject"
+    },
+    {
+      "line": 35,
+      "kind": "RETURN",
+      "label": "return Verdict::Accept"
+    },
+    {
+      "line": 56,
+      "kind": "THROW",
+      "label": "unreachable!(\"filtered above\")"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 1,
+      "text": "Oversized frames never reach the parser",
+      "standalone": true
+    },
+    {
+      "line": 2,
+      "text": "The limit is negotiated per connection.",
+      "standalone": true
+    },
+    {
+      "line": 24,
+      "text": "Both parts are required",
+      "standalone": true
+    },
+    {
+      "line": 41,
+      "text": "Keep-alive frames carry no payload",
+      "standalone": true
+    },
+    {
+      "line": 59,
+      "text": "SAFETY: `tail` is at least four bytes long.",
+      "standalone": true
+    },
+    {
+      "line": 60,
+      "text": "Checked by `Frame::tail`.",
+      "standalone": true
+    }
+  ]
+}

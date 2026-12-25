@@ -1,0 +1,317 @@
+{
+  "language": "python",
+  "blocks": [
+    {
+      "startLine": 0,
+      "endLine": 19,
+      "kind": "FUNCTION",
+      "summary": "def load(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "def load(path)",
+      "symbolName": "load",
+      "insertionLine": 1,
+      "annotations": [],
+      "details": [],
+      "identityKey": "errors.py::load::fd82603fbaac#0",
+      "bodyHash": "d9ab12b5f94d"
+    },
+    {
+      "startLine": 1,
+      "endLine": 19,
+      "kind": "ERROR",
+      "summary": "A missing file is fine, a broken one is not",
+      "description": "",
+      "explicit": true,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [
+        "Catches: FileNotFoundError, UnicodeDecodeError, PermissionError, ConfigError, BaseException"
+      ],
+      "identityKey": "errors.py::ERROR::9740033751fc#0",
+      "bodyHash": "637247bf732a"
+    },
+    {
+      "startLine": 5,
+      "endLine": 7,
+      "kind": "ERROR",
+      "summary": "First start",
+      "description": "",
+      "explicit": true,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "errors.py::ERROR::4b94e7446a23#0",
+      "bodyHash": "6ff00f7e4025"
+    },
+    {
+      "startLine": 8,
+      "endLine": 9,
+      "kind": "ERROR",
+      "summary": "except (UnicodeDecodeError, PermissionError) as error",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "errors.py::ERROR::e3fab8ab6c51#0",
+      "bodyHash": "620397f5e658"
+    },
+    {
+      "startLine": 11,
+      "endLine": 13,
+      "kind": "ERROR",
+      "summary": "except",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "errors.py::ERROR::b11279547bc4#0",
+      "bodyHash": "ee5ef4d160bd"
+    },
+    {
+      "startLine": 14,
+      "endLine": 16,
+      "kind": "CONTROL_FLOW",
+      "summary": "else (no exception)",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "errors.py::CONTROL_FLOW::ea93dee4f835#0",
+      "bodyHash": "e601509aad3c"
+    },
+    {
+      "startLine": 17,
+      "endLine": 19,
+      "kind": "ERROR",
+      "summary": "finally",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "errors.py::ERROR::205c3e16c66f#0",
+      "bodyHash": "e6e9ceb2a0cc"
+    },
+    {
+      "startLine": 22,
+      "endLine": 35,
+      "kind": "FUNCTION",
+      "summary": "def transfer(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "def transfer(source, target, amount)",
+      "symbolName": "transfer",
+      "insertionLine": 23,
+      "annotations": [],
+      "details": [],
+      "identityKey": "errors.py::transfer::cbbcf9515d69#0",
+      "bodyHash": "8b299831a3a8"
+    },
+    {
+      "startLine": 24,
+      "endLine": 35,
+      "kind": "ERROR",
+      "summary": "try / finally",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "errors.py::ERROR::d05361cf1397#0",
+      "bodyHash": "2c2e0b01ebc5"
+    },
+    {
+      "startLine": 26,
+      "endLine": 33,
+      "kind": "ERROR",
+      "summary": "try / except",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [
+        "Catches: InsufficientFunds, AccountClosed"
+      ],
+      "identityKey": "errors.py::ERROR::d98352176578#0",
+      "bodyHash": "ee0691f50ad0"
+    },
+    {
+      "startLine": 28,
+      "endLine": 33,
+      "kind": "ERROR",
+      "summary": "except (InsufficientFunds, AccountClosed)",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "errors.py::ERROR::9e30e846d082#0",
+      "bodyHash": "863ba2540526"
+    },
+    {
+      "startLine": 34,
+      "endLine": 35,
+      "kind": "ERROR",
+      "summary": "finally",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "errors.py::ERROR::205c3e16c66f#1",
+      "bodyHash": "be6af27f6bb0"
+    },
+    {
+      "startLine": 38,
+      "endLine": 47,
+      "kind": "FUNCTION",
+      "summary": "async def supervise(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "async def supervise(tasks)",
+      "symbolName": "supervise",
+      "insertionLine": 39,
+      "annotations": [],
+      "details": [],
+      "identityKey": "errors.py::supervise::ad9509eff10b#0",
+      "bodyHash": "24eb69640067"
+    },
+    {
+      "startLine": 39,
+      "endLine": 44,
+      "kind": "ERROR",
+      "summary": "try / except",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [
+        "Catches: TimeoutError, OSError"
+      ],
+      "identityKey": "errors.py::ERROR::d98352176578#1",
+      "bodyHash": "7b4145e6c07c"
+    },
+    {
+      "startLine": 41,
+      "endLine": 42,
+      "kind": "ERROR",
+      "summary": "except* TimeoutError as group",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "errors.py::ERROR::9b5abdaa4f8e#0",
+      "bodyHash": "e9ff935a0dec"
+    },
+    {
+      "startLine": 43,
+      "endLine": 44,
+      "kind": "ERROR",
+      "summary": "except* OSError",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "errors.py::ERROR::1e841d168c03#0",
+      "bodyHash": "e8977e1eae7b"
+    },
+    {
+      "startLine": 46,
+      "endLine": 47,
+      "kind": "ERROR",
+      "summary": "try / except",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [
+        "Catches: OSError"
+      ],
+      "identityKey": "errors.py::ERROR::d98352176578#2",
+      "bodyHash": "ac3b1ae2683d"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 7,
+      "kind": "RETURN",
+      "label": "return {}"
+    },
+    {
+      "line": 9,
+      "kind": "THROW",
+      "label": "raise ConfigError(path) from error"
+    },
+    {
+      "line": 10,
+      "kind": "THROW",
+      "label": "raise"
+    },
+    {
+      "line": 13,
+      "kind": "THROW",
+      "label": "raise"
+    },
+    {
+      "line": 16,
+      "kind": "RETURN",
+      "label": "return parse(text)"
+    },
+    {
+      "line": 17,
+      "kind": "FINALLY",
+      "label": "finally"
+    },
+    {
+      "line": 33,
+      "kind": "THROW",
+      "label": "raise"
+    },
+    {
+      "line": 34,
+      "kind": "FINALLY",
+      "label": "finally"
+    },
+    {
+      "line": 40,
+      "kind": "AWAIT",
+      "label": "await run_all(tasks)"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 1,
+      "text": "A missing file is fine, a broken one is not",
+      "standalone": true
+    },
+    {
+      "line": 4,
+      "text": "Nothing read yet",
+      "standalone": true
+    },
+    {
+      "line": 5,
+      "text": "First start",
+      "standalone": true
+    },
+    {
+      "line": 18,
+      "text": "Release the handle early",
+      "standalone": true
+    },
+    {
+      "line": 30,
+      "text": "since 2.0",
+      "standalone": false
+    }
+  ]
+}

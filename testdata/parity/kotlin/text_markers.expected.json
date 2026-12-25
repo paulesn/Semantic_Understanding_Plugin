@@ -1,0 +1,64 @@
+{
+  "language": "kotlin",
+  "blocks": [
+    {
+      "startLine": 9,
+      "endLine": 25,
+      "kind": "FUNCTION",
+      "summary": "Prints the help text.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun printHelp(verbose: Boolean)",
+      "symbolName": "printHelp",
+      "annotations": [],
+      "details": [],
+      "identityKey": "text_markers.kt::printHelp::c079fade14bc#0",
+      "bodyHash": "e7587f8e9118"
+    },
+    {
+      "startLine": 11,
+      "endLine": 15,
+      "kind": "IO",
+      "summary": "Print the usage",
+      "description": "Always goes to standard output.",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "text_markers.kt::IO::08ba6a0e292a#0",
+      "bodyHash": "e0adea4e28e6"
+    },
+    {
+      "startLine": 21,
+      "endLine": 24,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (verbose)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "text_markers.kt::CONTROL_FLOW::289cd288db84#0",
+      "bodyHash": "6d6ee35e2919"
+    }
+  ],
+  "exitPoints": [],
+  "inlineComments": [
+    {
+      "line": 13,
+      "text": "the raw string above",
+      "standalone": false
+    },
+    {
+      "line": 14,
+      "text": "a comment",
+      "standalone": false
+    },
+    {
+      "line": 23,
+      "text": "a quote character",
+      "standalone": false
+    }
+  ]
+}

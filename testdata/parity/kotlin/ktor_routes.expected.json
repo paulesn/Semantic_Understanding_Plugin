@@ -1,0 +1,176 @@
+{
+  "language": "kotlin",
+  "blocks": [
+    {
+      "startLine": 2,
+      "endLine": 23,
+      "kind": "FUNCTION",
+      "summary": "fun configureRouting(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun Application.configureRouting(repository: UserRepository)",
+      "symbolName": "configureRouting",
+      "annotations": [],
+      "details": [],
+      "identityKey": "ktor_routes.kt::configureRouting::e2091aa365df#0",
+      "bodyHash": "77267b137fe5"
+    },
+    {
+      "startLine": 3,
+      "endLine": 22,
+      "kind": "DSL",
+      "summary": "routing { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "ktor_routes.kt::DSL::843cbc113494#0",
+      "bodyHash": "6d896d138376"
+    },
+    {
+      "startLine": 4,
+      "endLine": 21,
+      "kind": "DSL",
+      "summary": "route(\"/api/v1/organisations/{organisation}/members\") { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "ktor_routes.kt::DSL::d64d1beb4665#0",
+      "bodyHash": "4d0437b83dc3"
+    },
+    {
+      "startLine": 5,
+      "endLine": 11,
+      "kind": "DSL",
+      "summary": "Returns one user.",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "ktor_routes.kt::DSL::83e759ca488b#0",
+      "bodyHash": "b646fb2c5a4d"
+    },
+    {
+      "startLine": 13,
+      "endLine": 20,
+      "kind": "DSL",
+      "summary": "authenticate(\"admin\", optional = false) { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "ktor_routes.kt::DSL::f10a2cbe538e#0",
+      "bodyHash": "b5b6416c961c"
+    },
+    {
+      "startLine": 14,
+      "endLine": 19,
+      "kind": "DSL",
+      "summary": "post { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "ktor_routes.kt::DSL::d08a54db77c6#0",
+      "bodyHash": "095398606b89"
+    },
+    {
+      "startLine": 15,
+      "endLine": 18,
+      "kind": "CONTROL_FLOW",
+      "summary": "call.receive<User>().let { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "ktor_routes.kt::CONTROL_FLOW::bf5c21d4227c#0",
+      "bodyHash": "3fabd73f5306"
+    },
+    {
+      "startLine": 25,
+      "endLine": 35,
+      "kind": "TYPE",
+      "summary": "class UserRoutesTest",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "class UserRoutesTest : FunSpec({ ... })",
+      "symbolName": "UserRoutesTest",
+      "annotations": [],
+      "details": [],
+      "identityKey": "ktor_routes.kt::UserRoutesTest::259044341c14#0",
+      "bodyHash": "b2cb4ca8721e"
+    },
+    {
+      "startLine": 26,
+      "endLine": 30,
+      "kind": "DSL",
+      "summary": "test(\"returns 404 when the user does not exist\") { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "ktor_routes.kt::DSL::63c4c286290c#0",
+      "bodyHash": "6b0ee1508ada"
+    },
+    {
+      "startLine": 27,
+      "endLine": 29,
+      "kind": "DSL",
+      "summary": "withClient<HttpClient> { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "ktor_routes.kt::DSL::f44b316728b8#0",
+      "bodyHash": "78fe8d2a86a3"
+    },
+    {
+      "startLine": 32,
+      "endLine": 34,
+      "kind": "DSL",
+      "summary": "\"a string can name a block\" { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "ktor_routes.kt::DSL::2537fc247026#0",
+      "bodyHash": "88324e3b19d3"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 7,
+      "kind": "RETURN",
+      "label": "?: return@get call.respond(HttpStatusCode.BadRequest)"
+    },
+    {
+      "line": 9,
+      "kind": "THROW",
+      "label": "?: throw NotFoundException(\"user $id\")"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 5,
+      "text": "Returns one user.",
+      "standalone": true
+    },
+    {
+      "line": 33,
+      "text": "trailing",
+      "standalone": false
+    }
+  ]
+}

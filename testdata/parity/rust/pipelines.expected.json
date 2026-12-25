@@ -1,0 +1,173 @@
+{
+  "language": "rust",
+  "blocks": [
+    {
+      "startLine": 0,
+      "endLine": 54,
+      "kind": "FUNCTION",
+      "summary": "fn summarize(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "fn summarize(orders: &[Order], index: &Index) -> Result<Report, Error>",
+      "symbolName": "summarize",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.rs::summarize::c0554fc2f55f#0",
+      "bodyHash": "55689d1c34ee"
+    },
+    {
+      "startLine": 1,
+      "endLine": 9,
+      "kind": "TRANSFORM",
+      "summary": "Paid orders, newest first",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.rs::TRANSFORM::306e97f13181#0",
+      "bodyHash": "847200722b4e"
+    },
+    {
+      "startLine": 5,
+      "endLine": 8,
+      "kind": "CLOSURE",
+      "summary": "|order| { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.rs::CLOSURE::3dcd374cb096#0",
+      "bodyHash": "64e78ee4cc36"
+    },
+    {
+      "startLine": 11,
+      "endLine": 15,
+      "kind": "TRANSFORM",
+      "summary": "Add up all lines",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.rs::TRANSFORM::92e7c6884f15#0",
+      "bodyHash": "0da247d305f9"
+    },
+    {
+      "startLine": 17,
+      "endLine": 22,
+      "kind": "TRANSFORM",
+      "summary": "load_lines()?.lines.into_iter().map().collect()?.len()",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.rs::TRANSFORM::50f81b4abef2#0",
+      "bodyHash": "c9732fded92f"
+    },
+    {
+      "startLine": 24,
+      "endLine": 30,
+      "kind": "LOOP",
+      "summary": "Describes the loop, not the closure in its head",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.rs::LOOP::3f9498211c4e#0",
+      "bodyHash": "e372600a429c"
+    },
+    {
+      "startLine": 25,
+      "endLine": 28,
+      "kind": "CLOSURE",
+      "summary": "Orders of one day form a bucket",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "insertionLine": 26,
+      "docLines": [
+        26,
+        26
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.rs::CLOSURE::a52a17ff7020#0",
+      "bodyHash": "f3efa18a9825"
+    },
+    {
+      "startLine": 41,
+      "endLine": 43,
+      "kind": "TRANSFORM",
+      "summary": "(0..10).map().sum()",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.rs::TRANSFORM::ccb94b04b7ed#0",
+      "bodyHash": "f6b13f5b5e46"
+    },
+    {
+      "startLine": 45,
+      "endLine": 51,
+      "kind": "TRANSFORM",
+      "summary": "orders.iter().flat_map().filter().enumerate().skip().max_by_",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "pipelines.rs::TRANSFORM::8de061f860b3#0",
+      "bodyHash": "e605b0d4803c"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 17,
+      "kind": "PROPAGATE",
+      "label": "load_lines(index.path(), Mode::Read)?"
+    },
+    {
+      "line": 21,
+      "kind": "PROPAGATE",
+      "label": "load_lines(index.path(), Mode::Read)? .lines .into_iter() .…"
+    },
+    {
+      "line": 36,
+      "kind": "PROPAGATE",
+      "label": "Request::builder() .method(\"POST\") .uri(index.uri()) .body(…"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 1,
+      "text": "Paid orders, newest first",
+      "standalone": true
+    },
+    {
+      "line": 11,
+      "text": "Add up all lines",
+      "standalone": true
+    },
+    {
+      "line": 24,
+      "text": "Describes the loop, not the closure in its head",
+      "standalone": true
+    },
+    {
+      "line": 26,
+      "text": "Orders of one day form a bucket",
+      "standalone": true
+    },
+    {
+      "line": 32,
+      "text": "A builder, not a pipeline",
+      "standalone": true
+    }
+  ]
+}

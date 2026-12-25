@@ -1,0 +1,150 @@
+{
+  "language": "python",
+  "blocks": [
+    {
+      "startLine": 0,
+      "endLine": 23,
+      "kind": "FUNCTION",
+      "summary": "Read all measurements of a log file.",
+      "description": "Lines that cannot be parsed are skipped,\nbecause sensors write garbage while booting.",
+      "explicit": true,
+      "template": "DOCSTRING",
+      "header": "def read_log(path, *, encoding=\"utf-8\", **options)",
+      "symbolName": "read_log",
+      "insertionLine": 1,
+      "docLines": [
+        1,
+        22
+      ],
+      "annotations": [],
+      "details": [
+        "Parameter path (Path): File to read, relative to the data directory.",
+        "Parameter encoding: Text encoding of the file.",
+        "Parameter **options: Passed on to the parser.",
+        "Returns list[float]: The measurements in file order. Empty if the file has no valid line.",
+        "Raises FileNotFoundError: If there is no such file.",
+        "Raises errors.CorruptLog: If the header is damaged."
+      ],
+      "identityKey": "docstring_styles.py::read_log::773211c69f8d#0",
+      "bodyHash": "ccf516b76993"
+    },
+    {
+      "startLine": 26,
+      "endLine": 46,
+      "kind": "FUNCTION",
+      "summary": "Bring a series to a fixed rate (see \\cite{nyquist}).",
+      "description": "",
+      "explicit": true,
+      "template": "DOCSTRING",
+      "header": "def resample(series, rate)",
+      "symbolName": "resample",
+      "insertionLine": 27,
+      "docLines": [
+        27,
+        45
+      ],
+      "annotations": [],
+      "details": [
+        "Parameter series (list of float): Raw values, oldest first.",
+        "Parameter rate (int, optional)",
+        "Returns out (list of float): The resampled values."
+      ],
+      "identityKey": "docstring_styles.py::resample::cbd66a8cb0e8#0",
+      "bodyHash": "04a1a2b27077"
+    },
+    {
+      "startLine": 49,
+      "endLine": 63,
+      "kind": "FUNCTION",
+      "summary": "Open a connection to a logger.",
+      "description": "",
+      "explicit": true,
+      "template": "DOCSTRING",
+      "header": "def connect(host, port, timeout=None)",
+      "symbolName": "connect",
+      "insertionLine": 50,
+      "docLines": [
+        50,
+        62
+      ],
+      "annotations": [],
+      "details": [
+        "Parameter host (str): Name or address of the logger",
+        "Parameter port (int): TCP port, usually 4001",
+        "Parameter timeout: Seconds to wait",
+        "Returns Connection: The open connection",
+        "Raises OSError: if the logger is unreachable"
+      ],
+      "identityKey": "docstring_styles.py::connect::994bc08e6ca3#0",
+      "bodyHash": "51763152949d"
+    },
+    {
+      "startLine": 66,
+      "endLine": 81,
+      "kind": "FUNCTION",
+      "summary": "Write a series to a spreadsheet.",
+      "description": "",
+      "explicit": true,
+      "template": "DOCSTRING",
+      "header": "def export(series, target, options)",
+      "symbolName": "export",
+      "insertionLine": 67,
+      "docLines": [
+        67,
+        79
+      ],
+      "annotations": [],
+      "details": [
+        "Parameter series: The values to write.",
+        "Parameter target (str | Path): Where to put the file. Missing directories are created on the way, and an existing file is replaced without asking, which has su…",
+        "Parameter sheet: Name of the sheet.",
+        "Raises OSError"
+      ],
+      "identityKey": "docstring_styles.py::export::db384f3a3d44#0",
+      "bodyHash": "5e2c9ab778aa"
+    },
+    {
+      "startLine": 84,
+      "endLine": 95,
+      "kind": "FUNCTION",
+      "summary": "Checksum",
+      "description": "Detects truncated files.",
+      "explicit": true,
+      "template": "DOCSTRING",
+      "header": "def checksum(data)",
+      "symbolName": "checksum",
+      "insertionLine": 85,
+      "docLines": [
+        85,
+        94
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "docstring_styles.py::checksum::63a2a6537a60#0",
+      "bodyHash": "60ab795360be"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 23,
+      "kind": "RETURN",
+      "label": "return parse(path.read_text(encoding), **options)"
+    },
+    {
+      "line": 46,
+      "kind": "RETURN",
+      "label": "return [interpolate(series, step) for step in range(rate)]"
+    },
+    {
+      "line": 63,
+      "kind": "RETURN",
+      "label": "return Connection(host, port, timeout)"
+    },
+    {
+      "line": 95,
+      "kind": "RETURN",
+      "label": "return sum(data) % 256"
+    }
+  ],
+  "inlineComments": []
+}

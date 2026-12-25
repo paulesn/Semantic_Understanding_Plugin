@@ -1,0 +1,185 @@
+{
+  "language": "rust",
+  "blocks": [
+    {
+      "startLine": 3,
+      "endLine": 4,
+      "kind": "TYPE",
+      "summary": "Shorthand for results in this module.",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "pub type Result<T>",
+      "symbolName": "Result",
+      "annotations": [],
+      "details": [],
+      "identityKey": "items.rs::Result::cecc1bd6e76b#0",
+      "bodyHash": "234d16cca0dd"
+    },
+    {
+      "startLine": 6,
+      "endLine": 7,
+      "kind": "TYPE",
+      "summary": "type Listener",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "type Listener",
+      "symbolName": "Listener",
+      "annotations": [],
+      "details": [],
+      "identityKey": "items.rs::Listener::cf71553ba162#0",
+      "bodyHash": "2fa410b44c32"
+    },
+    {
+      "startLine": 9,
+      "endLine": 20,
+      "kind": "TYPE",
+      "summary": "A single measurement.",
+      "description": "Values are stored in SI units.",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "pub struct Reading",
+      "symbolName": "Reading",
+      "annotations": [
+        "#[derive(Debug, Clone)]",
+        "#[cfg_attr( feature = \"serde\", derive(serde::Serialize), )]"
+      ],
+      "details": [],
+      "identityKey": "items.rs::Reading::cd6ba9a6fd7c#0",
+      "bodyHash": "c236dffbefc0"
+    },
+    {
+      "startLine": 27,
+      "endLine": 30,
+      "kind": "TYPE",
+      "summary": "struct Span",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "struct Span",
+      "symbolName": "Span",
+      "annotations": [],
+      "details": [],
+      "identityKey": "items.rs::Span::4b78e1532200#0",
+      "bodyHash": "5556973d18ca"
+    },
+    {
+      "startLine": 32,
+      "endLine": 36,
+      "kind": "TYPE",
+      "summary": "union RawValue",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "pub union RawValue",
+      "symbolName": "RawValue",
+      "annotations": [
+        "#[repr(C)]"
+      ],
+      "details": [],
+      "identityKey": "items.rs::RawValue::89e6e7910897#0",
+      "bodyHash": "784d6efb3220"
+    },
+    {
+      "startLine": 38,
+      "endLine": 46,
+      "kind": "TYPE",
+      "summary": "Everything that can go wrong.",
+      "description": "Callers usually retry on `Busy`.",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "pub enum StoreError",
+      "symbolName": "StoreError",
+      "annotations": [
+        "#[derive(Debug, Clone, PartialEq, Eq)]"
+      ],
+      "details": [],
+      "identityKey": "items.rs::StoreError::e808c4ac946d#0",
+      "bodyHash": "5dfa610570d6"
+    },
+    {
+      "startLine": 48,
+      "endLine": 58,
+      "kind": "TYPE",
+      "summary": "Persists readings.",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "pub trait Store: Send + Sync",
+      "symbolName": "Store",
+      "annotations": [],
+      "details": [],
+      "identityKey": "items.rs::Store::ec12dee4f71c#0",
+      "bodyHash": "5f3a2f800169"
+    },
+    {
+      "startLine": 54,
+      "endLine": 57,
+      "kind": "FUNCTION",
+      "summary": "Stores several readings in order.",
+      "description": "",
+      "explicit": true,
+      "template": "DOC_COMMENT",
+      "header": "fn put_all(&mut self, readings: Vec<Reading>) -> Result<()>",
+      "symbolName": "put_all",
+      "annotations": [],
+      "details": [],
+      "identityKey": "items.rs::put_all::587a4641d91d#0",
+      "bodyHash": "6652bcf7fd94"
+    },
+    {
+      "startLine": 60,
+      "endLine": 64,
+      "kind": "IMPL",
+      "summary": "impl fmt::Display for StoreError",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "impl fmt::Display for StoreError",
+      "symbolName": "StoreError",
+      "annotations": [],
+      "details": [],
+      "identityKey": "items.rs::StoreError::4a58dc32e57b#0",
+      "bodyHash": "e0c6af5d9198"
+    },
+    {
+      "startLine": 61,
+      "endLine": 63,
+      "kind": "FUNCTION",
+      "summary": "fn fmt(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result",
+      "symbolName": "fmt",
+      "annotations": [],
+      "details": [],
+      "identityKey": "items.rs::fmt::19190eef3769#0",
+      "bodyHash": "3c251406bc9b"
+    },
+    {
+      "startLine": 66,
+      "endLine": 73,
+      "kind": "IMPL",
+      "summary": "impl Cache<K, V>",
+      "description": "",
+      "explicit": false,
+      "template": "DOC_COMMENT",
+      "header": "impl<K, V> Cache<K, V> where K: Eq + std::hash::Hash, V: Clone,",
+      "symbolName": "Cache",
+      "annotations": [],
+      "details": [],
+      "identityKey": "items.rs::Cache::88668031b704#0",
+      "bodyHash": "49f00158cc56"
+    }
+  ],
+  "exitPoints": [],
+  "inlineComments": [
+    {
+      "line": 68,
+      "text": "needed by the map",
+      "standalone": false
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "language": "tsjs",
+  "blocks": [
+    {
+      "startLine": 1,
+      "endLine": 17,
+      "kind": "FUNCTION",
+      "summary": "Loads a file and",
+      "description": "parses it.",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "export async function load(path: string)",
+      "symbolName": "load",
+      "annotations": [],
+      "details": [],
+      "identityKey": "banners.ts::load::728f76abedb3#0",
+      "bodyHash": "840627bc6529"
+    },
+    {
+      "startLine": 5,
+      "endLine": 16,
+      "kind": "ERROR",
+      "summary": "try / catch / finally",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "banners.ts::ERROR::289233d23213#0",
+      "bodyHash": "8f3b264bbd9e"
+    },
+    {
+      "startLine": 7,
+      "endLine": 12,
+      "kind": "ERROR",
+      "summary": "Falls back to an empty file",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "insertionLine": 8,
+      "docLines": [
+        9,
+        11
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "banners.ts::ERROR::cfdf9fc63de7#0",
+      "bodyHash": "0e3a34d00fc6"
+    },
+    {
+      "startLine": 13,
+      "endLine": 16,
+      "kind": "ERROR",
+      "summary": "finally",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 14,
+      "annotations": [],
+      "details": [],
+      "identityKey": "banners.ts::ERROR::205c3e16c66f#0",
+      "bodyHash": "8fca23528fbb"
+    },
+    {
+      "startLine": 20,
+      "endLine": 34,
+      "kind": "FUNCTION",
+      "summary": "function undocumented(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "function undocumented(rows: Row[])",
+      "symbolName": "undocumented",
+      "annotations": [],
+      "details": [],
+      "identityKey": "banners.ts::undocumented::32567852d750#0",
+      "bodyHash": "007b83a72593"
+    },
+    {
+      "startLine": 21,
+      "endLine": 22,
+      "kind": "CLOSURE",
+      "summary": "(row) => { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "banners.ts::CLOSURE::abf82353d655#0",
+      "bodyHash": "3db7c8a56888"
+    },
+    {
+      "startLine": 23,
+      "endLine": 27,
+      "kind": "CLOSURE",
+      "summary": "Sends the row",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "insertionLine": 24,
+      "docLines": [
+        25,
+        26
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "banners.ts::CLOSURE::3d1a5714134b#0",
+      "bodyHash": "7c8a2e27e801"
+    },
+    {
+      "startLine": 28,
+      "endLine": 33,
+      "kind": "CLOSURE",
+      "summary": "(row) => { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 29,
+      "annotations": [],
+      "details": [],
+      "identityKey": "banners.ts::CLOSURE::abf82353d655#1",
+      "bodyHash": "0b717a3d71bf"
+    },
+    {
+      "startLine": 30,
+      "endLine": 32,
+      "kind": "STEP",
+      "summary": "Archive",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "banners.ts::STEP::66f4804ee23d#0",
+      "bodyHash": "c8171a11aba5"
+    },
+    {
+      "startLine": 36,
+      "endLine": 47,
+      "kind": "FUNCTION",
+      "summary": "Counts the rows.",
+      "description": "| kind  | counted |\n|-------|---------|\n| empty | no      |",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "function count(rows: Row[]): number",
+      "symbolName": "count",
+      "annotations": [],
+      "details": [
+        "Returns the number of rows"
+      ],
+      "identityKey": "banners.ts::count::f6da63229045#0",
+      "bodyHash": "f08ee10d721d"
+    },
+    {
+      "startLine": 50,
+      "endLine": 52,
+      "kind": "FUNCTION",
+      "summary": "function ruled(...)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "header": "function ruled()",
+      "symbolName": "ruled",
+      "annotations": [],
+      "details": [],
+      "identityKey": "banners.ts::ruled::63420752a61e#0",
+      "bodyHash": "5299c4febc3d"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 6,
+      "kind": "RETURN",
+      "label": "return parse(await read(path))"
+    },
+    {
+      "line": 6,
+      "kind": "AWAIT",
+      "label": "await read(path)"
+    },
+    {
+      "line": 13,
+      "kind": "FINALLY",
+      "label": "finally"
+    },
+    {
+      "line": 46,
+      "kind": "RETURN",
+      "label": "return rows.filter((row) => !row.isEmpty).length"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 0,
+      "text": "------------------------------------------------",
+      "standalone": true
+    },
+    {
+      "line": 1,
+      "text": "Loads a file and",
+      "standalone": true
+    },
+    {
+      "line": 2,
+      "text": "parses it.",
+      "standalone": true
+    },
+    {
+      "line": 3,
+      "text": "------------------------------------------------",
+      "standalone": true
+    },
+    {
+      "line": 8,
+      "text": "--------------------",
+      "standalone": true
+    },
+    {
+      "line": 9,
+      "text": "Falls back to an empty file",
+      "standalone": true
+    },
+    {
+      "line": 11,
+      "text": "--------------------",
+      "standalone": true
+    },
+    {
+      "line": 14,
+      "text": "====================",
+      "standalone": true
+    },
+    {
+      "line": 19,
+      "text": "================================================",
+      "standalone": true
+    },
+    {
+      "line": 24,
+      "text": "----",
+      "standalone": true
+    },
+    {
+      "line": 25,
+      "text": "Sends the row",
+      "standalone": true
+    },
+    {
+      "line": 26,
+      "text": "----",
+      "standalone": true
+    },
+    {
+      "line": 29,
+      "text": "----",
+      "standalone": true
+    }
+  ]
+}

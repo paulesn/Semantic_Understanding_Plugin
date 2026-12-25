@@ -1,0 +1,253 @@
+{
+  "language": "python",
+  "blocks": [
+    {
+      "startLine": 0,
+      "endLine": 46,
+      "kind": "FUNCTION",
+      "summary": "def report(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "def report(orders, customers)",
+      "symbolName": "report",
+      "insertionLine": 1,
+      "annotations": [],
+      "details": [],
+      "identityKey": "comprehensions.py::report::63b0104fac02#0",
+      "bodyHash": "73780a9cfc25"
+    },
+    {
+      "startLine": 1,
+      "endLine": 7,
+      "kind": "TRANSFORM",
+      "summary": "Names of everybody who still owes money",
+      "description": "",
+      "explicit": true,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "comprehensions.py::TRANSFORM::5c96f2a6c355#0",
+      "bodyHash": "e349a7686f60"
+    },
+    {
+      "startLine": 9,
+      "endLine": 13,
+      "kind": "TRANSFORM",
+      "summary": "{…: … for order in orders if …}",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "comprehensions.py::TRANSFORM::e49f25aa2b13#0",
+      "bodyHash": "5cdefd3c3691"
+    },
+    {
+      "startLine": 14,
+      "endLine": 17,
+      "kind": "TRANSFORM",
+      "summary": "{… for customer in customers}",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "comprehensions.py::TRANSFORM::200891d3ed95#0",
+      "bodyHash": "e74a9301b5d3"
+    },
+    {
+      "startLine": 18,
+      "endLine": 23,
+      "kind": "TRANSFORM",
+      "summary": "[… for row in table.rows for cell in row.cells if …]",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "comprehensions.py::TRANSFORM::12a2044d3b59#0",
+      "bodyHash": "2e170754242e"
+    },
+    {
+      "startLine": 28,
+      "endLine": 32,
+      "kind": "TRANSFORM",
+      "summary": "(… for order in orders if …)",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "comprehensions.py::TRANSFORM::4561a566ddb4#0",
+      "bodyHash": "217264c471a9"
+    },
+    {
+      "startLine": 36,
+      "endLine": 38,
+      "kind": "TRANSFORM",
+      "summary": "any(… for order in orders)",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "comprehensions.py::TRANSFORM::34fee93b3776#0",
+      "bodyHash": "2e136cc4eb15"
+    },
+    {
+      "startLine": 39,
+      "endLine": 42,
+      "kind": "TRANSFORM",
+      "summary": "[… for row in cells]",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "comprehensions.py::TRANSFORM::9f39ebeace9c#0",
+      "bodyHash": "546dbc94eb6a"
+    },
+    {
+      "startLine": 43,
+      "endLine": 46,
+      "kind": "TRANSFORM",
+      "summary": "\", \".join(… for region in regions)",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "comprehensions.py::TRANSFORM::368352c7bf6e#0",
+      "bodyHash": "f45cd9e9f3e0"
+    },
+    {
+      "startLine": 49,
+      "endLine": 62,
+      "kind": "FUNCTION",
+      "summary": "def compare(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "def compare(before, after)",
+      "symbolName": "compare",
+      "insertionLine": 50,
+      "annotations": [],
+      "details": [],
+      "identityKey": "comprehensions.py::compare::9c5f695765bb#0",
+      "bodyHash": "bdbc2f083744"
+    },
+    {
+      "startLine": 50,
+      "endLine": 52,
+      "kind": "TRANSFORM",
+      "summary": "[… for item in before]",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "comprehensions.py::TRANSFORM::f1ed18a1cd5c#0",
+      "bodyHash": "164b84303587"
+    },
+    {
+      "startLine": 53,
+      "endLine": 56,
+      "kind": "TRANSFORM",
+      "summary": "[… for item in after]",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "comprehensions.py::TRANSFORM::e475c2c81af7#0",
+      "bodyHash": "45b069f963c3"
+    },
+    {
+      "startLine": 57,
+      "endLine": 61,
+      "kind": "TRANSFORM",
+      "summary": "{…: … for word in sorted(set(before.description.l… if …}",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "comprehensions.py::TRANSFORM::25f213bf9784#0",
+      "bodyHash": "77cceab77bb8"
+    },
+    {
+      "startLine": 65,
+      "endLine": 71,
+      "kind": "FUNCTION",
+      "summary": "async def fetch_all(...)",
+      "description": "",
+      "explicit": false,
+      "template": "DOCSTRING",
+      "header": "async def fetch_all(urls)",
+      "symbolName": "fetch_all",
+      "insertionLine": 66,
+      "annotations": [],
+      "details": [],
+      "identityKey": "comprehensions.py::fetch_all::05d18ff9e5df#0",
+      "bodyHash": "53bf7c62dbea"
+    },
+    {
+      "startLine": 66,
+      "endLine": 70,
+      "kind": "TRANSFORM",
+      "summary": "[… async for page in crawl(urls) if …]",
+      "description": "",
+      "explicit": false,
+      "template": "HASH_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "comprehensions.py::TRANSFORM::8cd5bb822d90#0",
+      "bodyHash": "0031731a2b2b"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 43,
+      "kind": "RETURN",
+      "label": "return \", \".join( f\"{region}: {len(debtors)}\" for region in…"
+    },
+    {
+      "line": 62,
+      "kind": "RETURN",
+      "label": "return changes, words"
+    },
+    {
+      "line": 67,
+      "kind": "AWAIT",
+      "label": "await page.text()"
+    },
+    {
+      "line": 68,
+      "kind": "AWAIT",
+      "label": "async for page in crawl(urls)"
+    },
+    {
+      "line": 71,
+      "kind": "RETURN",
+      "label": "return pages"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 1,
+      "text": "Names of everybody who still owes money",
+      "standalone": true
+    },
+    {
+      "line": 12,
+      "text": "drafts have no total",
+      "standalone": false
+    },
+    {
+      "line": 26,
+      "text": "Cheapest first",
+      "standalone": true
+    }
+  ]
+}

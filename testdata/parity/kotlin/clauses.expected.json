@@ -1,0 +1,428 @@
+{
+  "language": "kotlin",
+  "blocks": [
+    {
+      "startLine": 2,
+      "endLine": 38,
+      "kind": "FUNCTION",
+      "summary": "fun charge(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun charge(order: Order)",
+      "symbolName": "charge",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.kt::charge::4a05c1fb4c90#0",
+      "bodyHash": "42a97321f2d3"
+    },
+    {
+      "startLine": 3,
+      "endLine": 37,
+      "kind": "ERROR",
+      "summary": "try / catch / finally",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [
+        "Catches: DeclinedException, TimeoutException, IOException, RuntimeException"
+      ],
+      "identityKey": "clauses.kt::ERROR::289233d23213#0",
+      "bodyHash": "f4897d803886"
+    },
+    {
+      "startLine": 5,
+      "endLine": 10,
+      "kind": "ERROR",
+      "summary": "Ask for another card",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "insertionLine": 6,
+      "docLines": [
+        6,
+        6
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.kt::ERROR::702fb267f690#0",
+      "bodyHash": "067b5e151fbd"
+    },
+    {
+      "startLine": 8,
+      "endLine": 10,
+      "kind": "CONTROL_FLOW",
+      "summary": "if (order.isOnline)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.kt::CONTROL_FLOW::32a0fbbe4a75#0",
+      "bodyHash": "c62270dcb6b1"
+    },
+    {
+      "startLine": 11,
+      "endLine": 16,
+      "kind": "ERROR",
+      "summary": "catch (e: TimeoutException)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 12,
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.kt::ERROR::faf25acfee00#0",
+      "bodyHash": "5e924be36004"
+    },
+    {
+      "startLine": 12,
+      "endLine": 16,
+      "kind": "CONTROL_FLOW",
+      "summary": "Repeating the request is safe",
+      "description": "because the gateway knows its number",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.kt::CONTROL_FLOW::b22ede13b70a#0",
+      "bodyHash": "bd9b93cb96a4"
+    },
+    {
+      "startLine": 17,
+      "endLine": 21,
+      "kind": "ERROR",
+      "summary": "catch (e: IOException)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 18,
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.kt::ERROR::9225d4ef374f#0",
+      "bodyHash": "52e040b0475b"
+    },
+    {
+      "startLine": 18,
+      "endLine": 21,
+      "kind": "CONTROL_FLOW",
+      "summary": "when (e.reason)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.kt::CONTROL_FLOW::1ba27e63dab0#0",
+      "bodyHash": "7bd766ded056"
+    },
+    {
+      "startLine": 22,
+      "endLine": 28,
+      "kind": "ERROR",
+      "summary": "Nobody knows whether the customer has paid",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "insertionLine": 23,
+      "docLines": [
+        23,
+        23
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.kt::ERROR::3f36615a4d86#0",
+      "bodyHash": "c8f0c772fa71"
+    },
+    {
+      "startLine": 25,
+      "endLine": 28,
+      "kind": "RESOURCE",
+      "summary": "Keep others from charging again",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [
+        "Manages: pending"
+      ],
+      "identityKey": "clauses.kt::RESOURCE::c223d2a31381#0",
+      "bodyHash": "c540caf11858"
+    },
+    {
+      "startLine": 29,
+      "endLine": 37,
+      "kind": "ERROR",
+      "summary": "finally",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 30,
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.kt::ERROR::205c3e16c66f#0",
+      "bodyHash": "a2fd315203a6"
+    },
+    {
+      "startLine": 30,
+      "endLine": 36,
+      "kind": "ERROR",
+      "summary": "try / catch",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [
+        "Catches: IOException"
+      ],
+      "identityKey": "clauses.kt::ERROR::0025f8739282#0",
+      "bodyHash": "b77906bcfc0f"
+    },
+    {
+      "startLine": 32,
+      "endLine": 36,
+      "kind": "ERROR",
+      "summary": "The connection is gone anyway",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "insertionLine": 33,
+      "docLines": [
+        33,
+        33
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.kt::ERROR::07b852c0b1e7#0",
+      "bodyHash": "e3acd5cedcd4"
+    },
+    {
+      "startLine": 40,
+      "endLine": 72,
+      "kind": "FUNCTION",
+      "summary": "fun listen(...)",
+      "description": "",
+      "explicit": false,
+      "template": "BLOCK_DOC_LINE",
+      "header": "fun listen(queue: Queue)",
+      "symbolName": "listen",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.kt::listen::3aa105945dd7#0",
+      "bodyHash": "6343eeb36501"
+    },
+    {
+      "startLine": 41,
+      "endLine": 42,
+      "kind": "CLOSURE",
+      "summary": "{ message -> ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.kt::CLOSURE::8f93f6f365e5#0",
+      "bodyHash": "b8bdb18ceb77"
+    },
+    {
+      "startLine": 43,
+      "endLine": 47,
+      "kind": "CLOSURE",
+      "summary": "{ failure -> ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 44,
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.kt::CLOSURE::3995f235e705#0",
+      "bodyHash": "1eba58b8f401"
+    },
+    {
+      "startLine": 44,
+      "endLine": 47,
+      "kind": "CONTROL_FLOW",
+      "summary": "Broken messages are kept for inspection",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.kt::CONTROL_FLOW::706006cd8d6b#0",
+      "bodyHash": "6c5d53f0686e"
+    },
+    {
+      "startLine": 48,
+      "endLine": 53,
+      "kind": "CLOSURE",
+      "summary": "{ ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 49,
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.kt::CLOSURE::061718346200#0",
+      "bodyHash": "8be18706ee05"
+    },
+    {
+      "startLine": 49,
+      "endLine": 53,
+      "kind": "STEP",
+      "summary": "Reconnect",
+      "description": "The server closes idle connections",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.kt::STEP::e1ea4d98cde6#0",
+      "bodyHash": "73f7bfc9d9ad"
+    },
+    {
+      "startLine": 54,
+      "endLine": 58,
+      "kind": "CLOSURE",
+      "summary": "{ rest -> ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 55,
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.kt::CLOSURE::813cb9cc1bb6#0",
+      "bodyHash": "b3d0b87c0a32"
+    },
+    {
+      "startLine": 55,
+      "endLine": 58,
+      "kind": "CLOSURE",
+      "summary": "rest.forEach { ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.kt::CLOSURE::65ac8b62f306#0",
+      "bodyHash": "7ffa29a0a1ba"
+    },
+    {
+      "startLine": 59,
+      "endLine": 65,
+      "kind": "CLOSURE",
+      "summary": "Runs before the queue is closed",
+      "description": "",
+      "explicit": true,
+      "template": "LINE_COMMENT",
+      "insertionLine": 60,
+      "docLines": [
+        60,
+        60
+      ],
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.kt::CLOSURE::85293571d0f0#0",
+      "bodyHash": "fa762a5d0070"
+    },
+    {
+      "startLine": 61,
+      "endLine": 64,
+      "kind": "TYPE",
+      "summary": "Counts what was left.",
+      "description": "",
+      "explicit": true,
+      "template": "BLOCK_DOC_LINE",
+      "header": "class Counter",
+      "symbolName": "Counter",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.kt::Counter::5343c5281015#0",
+      "bodyHash": "a8ad4f0857f1"
+    },
+    {
+      "startLine": 66,
+      "endLine": 71,
+      "kind": "CLOSURE",
+      "summary": "{ ... }",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "insertionLine": 67,
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.kt::CLOSURE::061718346200#1",
+      "bodyHash": "0e948cf3d018"
+    },
+    {
+      "startLine": 68,
+      "endLine": 70,
+      "kind": "LOOP",
+      "summary": "while (queue.isOpen)",
+      "description": "",
+      "explicit": false,
+      "template": "LINE_COMMENT",
+      "annotations": [],
+      "details": [],
+      "identityKey": "clauses.kt::LOOP::3d6e2f412880#0",
+      "bodyHash": "b861489171e0"
+    }
+  ],
+  "exitPoints": [
+    {
+      "line": 29,
+      "kind": "FINALLY",
+      "label": "finally"
+    }
+  ],
+  "inlineComments": [
+    {
+      "line": 6,
+      "text": "Ask for another card",
+      "standalone": true
+    },
+    {
+      "line": 12,
+      "text": "Repeating the request is safe",
+      "standalone": true
+    },
+    {
+      "line": 13,
+      "text": "because the gateway knows its number",
+      "standalone": true
+    },
+    {
+      "line": 23,
+      "text": "Nobody knows whether the customer has paid",
+      "standalone": true
+    },
+    {
+      "line": 25,
+      "text": "Keep others from charging again",
+      "standalone": true
+    },
+    {
+      "line": 33,
+      "text": "The connection is gone anyway",
+      "standalone": true
+    },
+    {
+      "line": 44,
+      "text": "Broken messages are kept for inspection",
+      "standalone": true
+    },
+    {
+      "line": 50,
+      "text": "The server closes idle connections",
+      "standalone": true
+    },
+    {
+      "line": 56,
+      "text": "Too late to handle it",
+      "standalone": true
+    },
+    {
+      "line": 60,
+      "text": "Runs before the queue is closed",
+      "standalone": true
+    }
+  ]
+}
