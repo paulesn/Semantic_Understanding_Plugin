@@ -1,0 +1,19 @@
+{
+  "annotation deleted": [["    /// Must hold the lock.\n    #[inline]\n", ""]],
+  "comment above a block deleted": [["        // Oldest first\n", ""]],
+  "only a comment changed": [["Keeps orders.", "Keeps all orders."]],
+  "last statement deleted": [["        Ok(())\n", ""]],
+  "line moved out of a loop": [["            log(order);\n        }\n", "        }\n        log(order);\n"]],
+  "function inserted": [["    fn state(", "    fn clear(&mut self) {\n        self.orders.clear();\n    }\n\n    fn state("]],
+  "implementation deleted": [["impl Drop for Store {\n    fn drop(&mut self) {\n        let _ = self.save();\n    }\n}\n\n", ""]],
+  "code wrapped in an if": [["        match self.orders.len() {\n            0 => State::Empty,\n            1..=9 => {\n                count(\"few\");\n                log(\"few\");\n                State::Few\n            }\n            _ => State::Many,\n        }\n", "        if true {\n            match self.orders.len() {\n                0 => State::Empty,\n                1..=9 => {\n                    count(\"few\");\n                    log(\"few\");\n                    State::Few\n                }\n                _ => State::Many,\n            }\n        }\n"]],
+  "only imports changed": [["use std::io;\n", "use std::io;\nuse std::time;\n"]],
+  "one of several arms changed": [["_ => State::Many", "_ => State::Lots"]],
+  "first of two entangled closures changed": [["        login(attempt);\n", ""]],
+  "second of two entangled closures changed": [["        wait(timeout);\n", ""]],
+  "code before entangled closures changed": [["    retry(|attempt| {\n", "    start();\n    retry(|attempt| {\n"]],
+  "text in a string indented": [["    from orders\n", "        from orders\n"]],
+  "implementations swapped": [["impl Drop for Store {\n    fn drop(&mut self) {\n        let _ = self.save();\n    }\n}\n\n", ""], ["impl Store {\n", "impl Drop for Store {\n    fn drop(&mut self) {\n        let _ = self.save();\n    }\n}\n\nimpl Store {\n"]],
+  "element of a list deleted": [["    Level {\n        name: \"high\",\n    },\n", ""]],
+  "implementation deleted and a function changed": [["impl Drop for Store {\n    fn drop(&mut self) {\n        let _ = self.save();\n    }\n}\n\n", ""], ["        login(attempt);\n", ""]]
+}

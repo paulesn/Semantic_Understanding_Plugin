@@ -1,0 +1,269 @@
+{
+  "annotation deleted": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "6-48 open Store",
+      "10-14 open add",
+      "16-26 card save",
+      "18-25 card file.bufferedWriter().use { ... }",
+      "19-23 card Oldest first",
+      "30-40 card describe",
+      "32-38 card State.CLOSED -> ...",
+      "42-47 card companion",
+      "62-68 card main",
+      "63-66 card Open the store"
+    ],
+    "openLines": "6-15 27-29 41 48"
+  },
+  "comment above a block deleted": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "6-48 open Store",
+      "10-15 card add",
+      "17-26 open save",
+      "19-25 open file.bufferedWriter().use { ... }",
+      "20-23 open for (order in orders.sortedBy { it.time })",
+      "30-40 card describe",
+      "32-38 card State.CLOSED -> ...",
+      "42-47 card companion",
+      "62-68 card main",
+      "63-66 card Open the store"
+    ],
+    "openLines": "6-9 16-29 41 48"
+  },
+  "only a comment changed": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "6-49 open Store",
+      "10-15 card add",
+      "17-27 open save",
+      "19-26 card file.bufferedWriter().use { ... }",
+      "20-24 card Oldest first",
+      "31-41 card describe",
+      "33-39 card State.CLOSED -> ...",
+      "43-48 card companion",
+      "63-69 card main",
+      "64-67 card Open the store"
+    ],
+    "openLines": "6-9 16-18 27-30 42 49"
+  },
+  "last statement deleted": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "6-48 open Store",
+      "10-14 open add",
+      "16-26 card save",
+      "18-25 card file.bufferedWriter().use { ... }",
+      "19-23 card Oldest first",
+      "30-40 card describe",
+      "32-38 card State.CLOSED -> ...",
+      "42-47 card companion",
+      "62-68 card main",
+      "63-66 card Open the store"
+    ],
+    "openLines": "6-15 27-29 41 48"
+  },
+  "function inserted": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "6-53 open Store",
+      "10-15 card add",
+      "17-27 card save",
+      "19-26 card file.bufferedWriter().use { ... }",
+      "20-24 card Oldest first",
+      "29-31 open clear",
+      "35-45 card describe",
+      "37-43 card State.CLOSED -> ...",
+      "47-52 card companion",
+      "67-73 card main",
+      "68-71 card Open the store"
+    ],
+    "openLines": "6-9 16 28-34 46 53"
+  },
+  "function deleted": {
+    "message": "1 block changed since the last commit. Removed: save.",
+    "blocks": [
+      "6-37 open Store",
+      "10-15 card add",
+      "19-29 card describe",
+      "21-27 card State.CLOSED -> ...",
+      "31-36 card companion",
+      "51-57 card main",
+      "52-55 card Open the store"
+    ],
+    "openLines": "6-9 16-18 30 37"
+  },
+  "function on a single line deleted": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "6-47 open Store",
+      "10-15 card add",
+      "17-27 card save",
+      "19-26 card file.bufferedWriter().use { ... }",
+      "20-24 card Oldest first",
+      "29-39 card describe",
+      "31-37 card State.CLOSED -> ...",
+      "41-46 card companion",
+      "61-67 card main",
+      "62-65 card Open the store"
+    ],
+    "openLines": "6-9 16 28 40 47"
+  },
+  "function put on a single line": {
+    "message": "Code outside of blocks changed since the last commit. Some blocks were moved or removed.",
+    "blocks": [
+      "6-49 card Store",
+      "10-15 card add",
+      "17-27 card save",
+      "19-26 card file.bufferedWriter().use { ... }",
+      "20-24 card Oldest first",
+      "31-41 card describe",
+      "33-39 card State.CLOSED -> ...",
+      "43-48 card companion"
+    ],
+    "openLines": "63"
+  },
+  "code wrapped in an if": {
+    "message": "2 blocks changed since the last commit.",
+    "blocks": [
+      "6-51 open Store",
+      "10-15 card add",
+      "17-29 open save",
+      "19-28 open file.bufferedWriter().use { ... }",
+      "20-26 open Oldest first",
+      "22-25 open for (order in orders.sortedBy { it.time })",
+      "33-43 card describe",
+      "35-41 card State.CLOSED -> ...",
+      "45-50 card companion",
+      "65-71 card main",
+      "66-69 card Open the store"
+    ],
+    "openLines": "6-9 16-32 44 51"
+  },
+  "only imports changed": {
+    "message": "Code outside of blocks changed since the last commit.",
+    "blocks": [
+      "7-50 card Store",
+      "11-16 card add",
+      "18-28 card save",
+      "20-27 card file.bufferedWriter().use { ... }",
+      "21-25 card Oldest first",
+      "32-42 card describe",
+      "34-40 card State.CLOSED -> ...",
+      "44-49 card companion",
+      "64-70 card main",
+      "65-68 card Open the store"
+    ],
+    "openLines": "4"
+  },
+  "one of several branches changed": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "6-49 open Store",
+      "10-15 card add",
+      "17-27 card save",
+      "19-26 card file.bufferedWriter().use { ... }",
+      "20-24 card Oldest first",
+      "31-41 open describe",
+      "33-39 card State.CLOSED -> ...",
+      "43-48 card companion",
+      "63-69 card main",
+      "64-67 card Open the store"
+    ],
+    "openLines": "6-9 16 28-32 40-42 49"
+  },
+  "constant changed": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "6-49 open Store",
+      "10-15 card add",
+      "17-27 card save",
+      "19-26 card file.bufferedWriter().use { ... }",
+      "20-24 card Oldest first",
+      "31-41 card describe",
+      "33-39 card State.CLOSED -> ...",
+      "43-48 card companion",
+      "63-69 card main",
+      "64-67 card Open the store"
+    ],
+    "openLines": "6-9 16 28-30 42 49"
+  },
+  "text in a string indented": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "6-49 open Store",
+      "10-15 card add",
+      "17-27 card save",
+      "19-26 card file.bufferedWriter().use { ... }",
+      "20-24 card Oldest first",
+      "31-41 card describe",
+      "33-39 card State.CLOSED -> ...",
+      "43-48 open companion",
+      "63-69 card main",
+      "64-67 card Open the store"
+    ],
+    "openLines": "6-9 16 28-30 42-49"
+  },
+  "step markers deleted": {
+    "message": "1 block changed since the last commit. Other blocks were moved or removed.",
+    "blocks": [
+      "6-49 card Store",
+      "10-15 card add",
+      "17-27 card save",
+      "19-26 card file.bufferedWriter().use { ... }",
+      "20-24 card Oldest first",
+      "31-41 card describe",
+      "33-39 card State.CLOSED -> ...",
+      "43-48 card companion",
+      "63-67 open main"
+    ],
+    "openLines": "63-67"
+  },
+  "function moved to the top level": {
+    "message": "1 block changed since the last commit. Other blocks were moved or removed.",
+    "blocks": [
+      "6-42 open Store",
+      "10-20 card save",
+      "12-19 card file.bufferedWriter().use { ... }",
+      "13-17 card Oldest first",
+      "24-34 card describe",
+      "26-32 card State.CLOSED -> ...",
+      "36-41 card companion",
+      "56-61 card add",
+      "63-69 card main",
+      "64-67 card Open the store"
+    ],
+    "openLines": "6-9 21-23 35 42"
+  },
+  "element of a list deleted": {
+    "message": "Code outside of blocks changed since the last commit.",
+    "blocks": [
+      "6-49 card Store",
+      "10-15 card add",
+      "17-27 card save",
+      "19-26 card file.bufferedWriter().use { ... }",
+      "20-24 card Oldest first",
+      "31-41 card describe",
+      "33-39 card State.CLOSED -> ...",
+      "43-48 card companion",
+      "60-66 card main",
+      "61-64 card Open the store"
+    ],
+    "openLines": "55-56"
+  },
+  "function put on a single line with other modifiers": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "6-44 open Store",
+      "12-22 card save",
+      "14-21 card file.bufferedWriter().use { ... }",
+      "15-19 card Oldest first",
+      "26-36 card describe",
+      "28-34 card State.CLOSED -> ...",
+      "38-43 card companion",
+      "58-64 card main",
+      "59-62 card Open the store"
+    ],
+    "openLines": "6-11 23-25 37 44"
+  }
+}

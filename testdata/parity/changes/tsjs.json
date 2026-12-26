@@ -1,0 +1,328 @@
+{
+  "annotation deleted": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "4-23 open Store",
+      "9-18 open remove",
+      "11-16 card Several orders may share an id",
+      "13-15 code if (order.id === id)",
+      "20-22 card refresh",
+      "25-52 card OrderList",
+      "27-32 card useEffect(...)",
+      "28-30 code () => { ... }",
+      "41-49 card {orders.map(…)}",
+      "54-59 card (store) => { ... }",
+      "55-57 code if (!store.isOpen)",
+      "61-64 card format"
+    ],
+    "openLines": "4-10 17-19 23"
+  },
+  "comment above a block deleted": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "4-23 open Store",
+      "9-18 open remove",
+      "12-16 open for (const order of [...this.orders])",
+      "13-15 code if (order.id === id)",
+      "20-22 card refresh",
+      "25-52 card OrderList",
+      "27-32 card useEffect(...)",
+      "28-30 code () => { ... }",
+      "41-49 card {orders.map(…)}",
+      "54-59 card (store) => { ... }",
+      "55-57 code if (!store.isOpen)",
+      "61-64 card format"
+    ],
+    "openLines": "4-19 23"
+  },
+  "only a comment changed": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "4-24 open Store",
+      "9-19 card remove",
+      "12-17 card Several orders may share an id",
+      "14-16 code if (order.id === id)",
+      "21-23 card refresh",
+      "26-53 card OrderList",
+      "28-33 card useEffect(...)",
+      "29-31 code () => { ... }",
+      "42-50 card {orders.map(…)}",
+      "55-60 card (store) => { ... }",
+      "56-58 code if (!store.isOpen)",
+      "62-65 card format"
+    ],
+    "openLines": "4-8 20 24"
+  },
+  "last statement deleted": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "4-23 open Store",
+      "9-18 open remove",
+      "12-17 card Several orders may share an id",
+      "14-16 code if (order.id === id)",
+      "20-22 card refresh",
+      "25-52 card OrderList",
+      "27-32 card useEffect(...)",
+      "28-30 code () => { ... }",
+      "41-49 card {orders.map(…)}",
+      "54-59 card (store) => { ... }",
+      "55-57 code if (!store.isOpen)",
+      "61-64 card format"
+    ],
+    "openLines": "4-11 18-19 23"
+  },
+  "function inserted": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "4-28 open Store",
+      "9-19 card remove",
+      "12-17 card Several orders may share an id",
+      "14-16 code if (order.id === id)",
+      "21-23 open clear",
+      "25-27 card refresh",
+      "30-57 card OrderList",
+      "32-37 card useEffect(...)",
+      "33-35 code () => { ... }",
+      "46-54 card {orders.map(…)}",
+      "59-64 card (store) => { ... }",
+      "60-62 code if (!store.isOpen)",
+      "66-69 card format"
+    ],
+    "openLines": "4-8 20-24 28"
+  },
+  "function deleted": {
+    "message": "No block changed since the last commit. Removed: format.",
+    "blocks": [
+      "4-24 card Store",
+      "9-19 card remove",
+      "12-17 card Several orders may share an id",
+      "14-16 code if (order.id === id)",
+      "21-23 card refresh",
+      "26-53 card OrderList",
+      "28-33 card useEffect(...)",
+      "29-31 code () => { ... }",
+      "42-50 card {orders.map(…)}",
+      "55-60 card (store) => { ... }",
+      "56-58 code if (!store.isOpen)"
+    ],
+    "openLines": ""
+  },
+  "code wrapped in an if": {
+    "message": "2 blocks changed since the last commit.",
+    "blocks": [
+      "4-26 open Store",
+      "9-21 open remove",
+      "12-19 open Several orders may share an id",
+      "14-18 open for (const order of [...this.orders])",
+      "15-17 code if (order.id === id)",
+      "23-25 card refresh",
+      "28-55 card OrderList",
+      "30-35 card useEffect(...)",
+      "31-33 code () => { ... }",
+      "44-52 card {orders.map(…)}",
+      "57-62 card (store) => { ... }",
+      "58-60 code if (!store.isOpen)",
+      "64-67 card format"
+    ],
+    "openLines": "4-22 26"
+  },
+  "only imports changed": {
+    "message": "Code outside of blocks changed since the last commit.",
+    "blocks": [
+      "4-24 card Store",
+      "9-19 card remove",
+      "12-17 card Several orders may share an id",
+      "14-16 code if (order.id === id)",
+      "21-23 card refresh",
+      "26-53 card OrderList",
+      "28-33 card useEffect(...)",
+      "29-31 code () => { ... }",
+      "42-50 card {orders.map(…)}",
+      "55-60 card (store) => { ... }",
+      "56-58 code if (!store.isOpen)",
+      "62-65 card format"
+    ],
+    "openLines": "2"
+  },
+  "dependencies of an effect changed": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "4-24 card Store",
+      "9-19 card remove",
+      "12-17 card Several orders may share an id",
+      "14-16 code if (order.id === id)",
+      "21-23 card refresh",
+      "26-53 open OrderList",
+      "28-33 open useEffect(...)",
+      "29-31 code () => { ... }",
+      "42-50 card {orders.map(…)}",
+      "55-60 card (store) => { ... }",
+      "56-58 code if (!store.isOpen)",
+      "62-65 card format"
+    ],
+    "openLines": "26-41 51-53"
+  },
+  "markup changed": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "4-24 card Store",
+      "9-19 card remove",
+      "12-17 card Several orders may share an id",
+      "14-16 code if (order.id === id)",
+      "21-23 card refresh",
+      "26-52 open OrderList",
+      "28-33 card useEffect(...)",
+      "29-31 code () => { ... }",
+      "42-49 open {orders.map(…)}",
+      "54-59 card (store) => { ... }",
+      "55-57 code if (!store.isOpen)",
+      "61-64 card format"
+    ],
+    "openLines": "26-27 34-52"
+  },
+  "text in a string indented": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "4-24 card Store",
+      "9-19 card remove",
+      "12-17 card Several orders may share an id",
+      "14-16 code if (order.id === id)",
+      "21-23 card refresh",
+      "26-53 open OrderList",
+      "28-33 card useEffect(...)",
+      "29-31 code () => { ... }",
+      "42-50 card {orders.map(…)}",
+      "55-60 card (store) => { ... }",
+      "56-58 code if (!store.isOpen)",
+      "62-65 card format"
+    ],
+    "openLines": "26-27 34-41 51-53"
+  },
+  "text in a string inside of markup indented": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "4-24 card Store",
+      "9-19 card remove",
+      "12-17 card Several orders may share an id",
+      "14-16 code if (order.id === id)",
+      "21-23 card refresh",
+      "26-53 open OrderList",
+      "28-33 card useEffect(...)",
+      "29-31 code () => { ... }",
+      "42-50 open {orders.map(…)}",
+      "55-60 card (store) => { ... }",
+      "56-58 code if (!store.isOpen)",
+      "62-65 card format"
+    ],
+    "openLines": "26-27 34-53"
+  },
+  "only formatting changed": {
+    "message": "Nothing has changed."
+  },
+  "function copied": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "4-24 card Store",
+      "9-19 card remove",
+      "12-17 card Several orders may share an id",
+      "14-16 code if (order.id === id)",
+      "21-23 card refresh",
+      "26-53 card OrderList",
+      "28-33 card useEffect(...)",
+      "29-31 code () => { ... }",
+      "42-50 card {orders.map(…)}",
+      "55-60 card (store) => { ... }",
+      "56-58 code if (!store.isOpen)",
+      "62-65 open format2",
+      "67-70 card format"
+    ],
+    "openLines": "62-65"
+  },
+  "block without a name deleted and a function changed": {
+    "message": "1 block changed since the last commit. Other blocks were moved or removed.",
+    "blocks": [
+      "4-24 card Store",
+      "9-19 card remove",
+      "12-17 card Several orders may share an id",
+      "14-16 code if (order.id === id)",
+      "21-23 card refresh",
+      "26-53 card OrderList",
+      "28-33 card useEffect(...)",
+      "29-31 code () => { ... }",
+      "42-50 card {orders.map(…)}",
+      "55-58 open format"
+    ],
+    "openLines": "55-58"
+  },
+  "blocks changed places and a function changed": {
+    "message": "1 block changed since the last commit. Other blocks were moved or removed.",
+    "blocks": [
+      "4-23 open Store",
+      "9-19 card remove",
+      "12-17 card Several orders may share an id",
+      "14-16 code if (order.id === id)",
+      "21-22 open refresh",
+      "25-30 card (store) => { ... }",
+      "26-28 code if (!store.isOpen)",
+      "32-59 card OrderList",
+      "34-39 card useEffect(...)",
+      "35-37 code () => { ... }",
+      "48-56 card {orders.map(…)}",
+      "61-64 card format"
+    ],
+    "openLines": "4-8 20-23"
+  },
+  "method deleted whose name is still used": {
+    "message": "2 blocks changed since the last commit. Removed: refresh.",
+    "blocks": [
+      "4-21 open Store",
+      "9-19 card remove",
+      "12-17 card Several orders may share an id",
+      "14-16 code if (order.id === id)",
+      "23-50 card OrderList",
+      "25-30 card useEffect(...)",
+      "26-28 code () => { ... }",
+      "39-47 card {orders.map(…)}",
+      "52-57 open (store) => { ... }",
+      "53-55 code if (!store.isOpen)",
+      "59-62 card format"
+    ],
+    "openLines": "4-8 20-21 52-57"
+  },
+  "block without a name deleted and another one added": {
+    "message": "1 block changed since the last commit. Other blocks were moved or removed.",
+    "blocks": [
+      "4-24 card Store",
+      "9-19 card remove",
+      "12-17 card Several orders may share an id",
+      "14-16 code if (order.id === id)",
+      "21-23 card refresh",
+      "26-53 card OrderList",
+      "28-33 card useEffect(...)",
+      "29-31 code () => { ... }",
+      "42-50 card {orders.map(…)}",
+      "55-61 open format",
+      "56-58 open if (!order.name)"
+    ],
+    "openLines": "55-61"
+  },
+  "function extracted above": {
+    "message": "2 blocks changed since the last commit.",
+    "blocks": [
+      "4-24 card Store",
+      "9-19 card remove",
+      "12-17 card Several orders may share an id",
+      "14-16 code if (order.id === id)",
+      "21-23 card refresh",
+      "26-53 card OrderList",
+      "28-33 card useEffect(...)",
+      "29-31 code () => { ... }",
+      "42-50 card {orders.map(…)}",
+      "55-60 card (store) => { ... }",
+      "56-58 code if (!store.isOpen)",
+      "62-65 open nameOf",
+      "67-69 open format"
+    ],
+    "openLines": "62-65 67-69"
+  }
+}

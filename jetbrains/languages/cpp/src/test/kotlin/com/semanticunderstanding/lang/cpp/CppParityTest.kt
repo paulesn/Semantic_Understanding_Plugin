@@ -1,6 +1,7 @@
 package com.semanticunderstanding.lang.cpp
 
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
+import com.semanticunderstanding.testing.ChangedSamples
 import com.semanticunderstanding.testing.FoldArrows
 import com.semanticunderstanding.testing.InsertedDescriptions
 import com.semanticunderstanding.testing.MovedBlocks
@@ -43,6 +44,9 @@ class CppParityTest : BasePlatformTestCase() {
             InsertedDescriptions(CppSemanticLanguageSupport(), myFixture::configureByText).placesIn("a.cpp", text),
         )
     }
+
+    fun testChangesMatchGoldenFile() =
+        ChangedSamples(CppSemanticLanguageSupport(), myFixture::configureByText).assertMatchesGoldenFile("cpp")
 
     fun testMovedBlocksLeaveTheCodeIntact() =
         MovedBlocks(CppSemanticLanguageSupport(), myFixture::configureByText).assertCodeStaysIntact("cpp")

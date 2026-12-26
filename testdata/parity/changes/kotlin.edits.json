@@ -1,0 +1,19 @@
+{
+  "annotation deleted": [["    @Transactional\n", ""]],
+  "comment above a block deleted": [["            // Oldest first\n", ""]],
+  "only a comment changed": [["Writes all orders.", "Writes the orders."]],
+  "last statement deleted": [["        save()\n", ""]],
+  "function inserted": [["    fun find(", "    fun clear() {\n        orders.clear()\n    }\n\n    fun find("]],
+  "function deleted": [["    /** Writes all orders. */\n    fun save() {\n        file.bufferedWriter().use { writer ->\n            // Oldest first\n            for (order in orders.sortedBy { it.time }) {\n                writer.write(order.id)\n                writer.newLine()\n            }\n            writer.flush()\n        }\n    }\n\n", ""]],
+  "function on a single line deleted": [["    fun find(id: String): Order? = orders.firstOrNull { it.id == id }\n\n", ""]],
+  "function put on a single line": [["fun main() {\n    // @step: Open the store\n    val store = Store(File(\"orders\"))\n    store.add(Order(Instant.now()))\n    // @end\n    println(store.find(\"1\"))\n}\n", "fun main() = println(\"moved\")\n"]],
+  "code wrapped in an if": [["            for (order in orders.sortedBy { it.time }) {\n                writer.write(order.id)\n                writer.newLine()\n            }\n", "            if (orders.isNotEmpty()) {\n                for (order in orders.sortedBy { it.time }) {\n                    writer.write(order.id)\n                    writer.newLine()\n                }\n            }\n"]],
+  "only imports changed": [["import java.io.File\n", "import java.io.File\nimport java.nio.file.Path\n"]],
+  "one of several branches changed": [["State.LOST -> \"lost\"", "State.LOST -> \"gone\""]],
+  "constant changed": [["mutableListOf<Order>()", "mutableSetOf<Order>()"]],
+  "text in a string indented": [["            from orders\n", "                from orders\n"]],
+  "step markers deleted": [["    // @step: Open the store\n", ""], ["    // @end\n", ""]],
+  "function moved to the top level": [["    @Transactional\n    fun add(order: Order) {\n        require(order.isValid)\n        orders += order\n        save()\n    }\n\n", ""], ["fun main() {\n", "@Transactional\nfun add(order: Order) {\n    require(order.isValid)\n    orders += order\n    save()\n}\n\nfun main() {\n"]],
+  "element of a list deleted": [["    Level(\n        \"high\",\n    ),\n", ""]],
+  "function put on a single line with other modifiers": [["    @Transactional\n    fun add(order: Order) {\n        require(order.isValid)\n        orders += order\n        save()\n    }\n", "    internal fun add(order: Order) = orders.add(order)\n"]]
+}

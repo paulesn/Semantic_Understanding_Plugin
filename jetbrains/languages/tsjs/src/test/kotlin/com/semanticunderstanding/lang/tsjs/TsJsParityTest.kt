@@ -1,6 +1,7 @@
 package com.semanticunderstanding.lang.tsjs
 
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
+import com.semanticunderstanding.testing.ChangedSamples
 import com.semanticunderstanding.testing.FoldArrows
 import com.semanticunderstanding.testing.InsertedDescriptions
 import com.semanticunderstanding.testing.MovedBlocks
@@ -62,6 +63,9 @@ class TsJsParityTest : BasePlatformTestCase() {
             InsertedDescriptions(TsJsSemanticLanguageSupport(), myFixture::configureByText).placesIn("a.ts", text),
         )
     }
+
+    fun testChangesMatchGoldenFile() =
+        ChangedSamples(TsJsSemanticLanguageSupport(), myFixture::configureByText).assertMatchesGoldenFile("tsjs")
 
     fun testMovedBlocksLeaveTheCodeIntact() =
         MovedBlocks(TsJsSemanticLanguageSupport(), myFixture::configureByText).assertCodeStaysIntact("tsjs")

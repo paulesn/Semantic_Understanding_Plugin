@@ -1,6 +1,7 @@
 package com.semanticunderstanding.lang.rust
 
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
+import com.semanticunderstanding.testing.ChangedSamples
 import com.semanticunderstanding.testing.FoldArrows
 import com.semanticunderstanding.testing.InsertedDescriptions
 import com.semanticunderstanding.testing.MovedBlocks
@@ -37,6 +38,9 @@ class RustParityTest : BasePlatformTestCase() {
             InsertedDescriptions(RustSemanticLanguageSupport(), myFixture::configureByText).placesIn("a.rs", text),
         )
     }
+
+    fun testChangesMatchGoldenFile() =
+        ChangedSamples(RustSemanticLanguageSupport(), myFixture::configureByText).assertMatchesGoldenFile("rust")
 
     fun testMovedBlocksLeaveTheCodeIntact() =
         MovedBlocks(RustSemanticLanguageSupport(), myFixture::configureByText).assertCodeStaysIntact("rust")

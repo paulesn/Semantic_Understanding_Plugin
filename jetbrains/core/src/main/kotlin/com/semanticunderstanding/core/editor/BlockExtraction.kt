@@ -8,7 +8,9 @@ import com.intellij.psi.PsiFileFactory
 import com.semanticunderstanding.core.blocks.SemanticBlock
 import com.semanticunderstanding.core.blocks.SemanticBlockMerger
 import com.semanticunderstanding.core.blocks.SemanticBlockParser
+import com.semanticunderstanding.core.changes.TextVersion
 import com.semanticunderstanding.core.lang.CommentSyntax
+import com.semanticunderstanding.core.lang.SemanticBlockFactory
 import com.semanticunderstanding.core.lang.SemanticLanguageSupport
 import com.semanticunderstanding.core.settings.SemanticUnderstandingSettings
 
@@ -63,6 +65,10 @@ object BlockExtraction {
          * the lines and the code of the blocks are the same as in an editor.
          */
         fun extract(): ExtractedBlocks = extract(document, psiFile, language)
+
+        /** Prepares the copy for being compared with another version of the file. */
+        fun version(): TextVersion =
+            TextVersion.of(SemanticBlockFactory.readLines(document), extract().blocks, language.commentSyntax)
 
         /** Like [extract], but without the comment-delimited blocks. */
         fun extractPsiBlocks(): List<SemanticBlock> = language.extractPsiBlocks(psiFile, document)

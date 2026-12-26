@@ -6,6 +6,7 @@ import com.intellij.psi.PsiManager
 import com.intellij.psi.util.PsiTreeUtil
 import com.intellij.testFramework.LightVirtualFile
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
+import com.semanticunderstanding.testing.ChangedSamples
 import com.semanticunderstanding.testing.FoldArrows
 import com.semanticunderstanding.testing.InsertedDescriptions
 import com.semanticunderstanding.testing.MovedBlocks
@@ -51,6 +52,9 @@ class KotlinParityTest : BasePlatformTestCase() {
         val text = "val a = b {\n    c()\n} ?: when (d) {\n    1 -> 2\n    else -> 3\n}"
         assertNull(InsertedDescriptions(KotlinSemanticLanguageSupport(), ::parse).placesIn("a.kt", text).getValue("when (d)"))
     }
+
+    fun testChangesMatchGoldenFile() =
+        ChangedSamples(KotlinSemanticLanguageSupport(), ::parse).assertMatchesGoldenFile("kotlin")
 
     fun testMovedBlocksLeaveTheCodeIntact() =
         MovedBlocks(KotlinSemanticLanguageSupport(), ::parse).assertCodeStaysIntact("kotlin")

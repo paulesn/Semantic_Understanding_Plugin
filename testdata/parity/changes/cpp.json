@@ -1,0 +1,266 @@
+{
+  "annotation deleted": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "4-68 open shop",
+      "6-30 open Store",
+      "9-12 card add",
+      "14-26 open remove",
+      "16-24 card Several orders may share an id",
+      "18-23 card if (it->id == id)",
+      "32-35 card enum",
+      "37-47 card check",
+      "38-45 card #ifdef DEBUG",
+      "39-44 card for (int i = 0; i < 3; ++i)",
+      "61-66 card query"
+    ],
+    "openLines": "4-8 13-15 25-31 36 48-60 67-68"
+  },
+  "comment above a block deleted": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "4-68 open shop",
+      "6-30 open Store",
+      "9-12 card add",
+      "14-26 open remove",
+      "17-24 open for (auto it = orders_.begin(); it != orders_)",
+      "18-23 card if (it->id == id)",
+      "32-35 card enum",
+      "37-47 card check",
+      "38-45 card #ifdef DEBUG",
+      "39-44 card for (int i = 0; i < 3; ++i)",
+      "61-66 card query"
+    ],
+    "openLines": "4-8 13-17 24-31 36 48-60 67-68"
+  },
+  "only a comment changed": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "4-69 open shop",
+      "6-31 open Store",
+      "9-12 card add",
+      "14-27 card remove",
+      "17-25 card Several orders may share an id",
+      "19-24 card if (it->id == id)",
+      "33-36 card enum",
+      "38-48 card check",
+      "39-46 card #ifdef DEBUG",
+      "40-45 card for (int i = 0; i < 3; ++i)",
+      "62-67 card query"
+    ],
+    "openLines": "4-8 13 28-32 37 49-61 68-69"
+  },
+  "last statement deleted": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "4-68 open shop",
+      "6-30 open Store",
+      "9-12 card add",
+      "14-26 open remove",
+      "17-25 card Several orders may share an id",
+      "19-24 card if (it->id == id)",
+      "32-35 card enum",
+      "37-47 card check",
+      "38-45 card #ifdef DEBUG",
+      "39-44 card for (int i = 0; i < 3; ++i)",
+      "61-66 card query"
+    ],
+    "openLines": "4-8 13-16 26-31 36 48-60 67-68"
+  },
+  "line moved out of a loop": {
+    "message": "2 blocks changed since the last commit.",
+    "blocks": [
+      "4-69 open shop",
+      "6-31 card Store",
+      "9-12 card add",
+      "14-27 card remove",
+      "17-25 card Several orders may share an id",
+      "19-24 card if (it->id == id)",
+      "33-36 card enum",
+      "38-48 open check",
+      "39-46 open #ifdef DEBUG",
+      "40-44 open for (int i = 0; i < 3; ++i)",
+      "62-67 card query"
+    ],
+    "openLines": "4-5 32 37-61 68-69"
+  },
+  "function inserted": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "4-73 open shop",
+      "6-35 open Store",
+      "9-12 card add",
+      "14-16 open clear",
+      "18-31 card remove",
+      "21-29 card Several orders may share an id",
+      "23-28 card if (it->id == id)",
+      "37-40 card enum",
+      "42-52 card check",
+      "43-50 card #ifdef DEBUG",
+      "44-49 card for (int i = 0; i < 3; ++i)",
+      "66-71 card query"
+    ],
+    "openLines": "4-8 13-17 32-36 41 53-65 72-73"
+  },
+  "function deleted": {
+    "message": "1 block changed since the last commit. Removed: add.",
+    "blocks": [
+      "4-64 open shop",
+      "6-26 open Store",
+      "9-22 card remove",
+      "12-20 card Several orders may share an id",
+      "14-19 card if (it->id == id)",
+      "28-31 card enum",
+      "33-43 card check",
+      "34-41 card #ifdef DEBUG",
+      "35-40 card for (int i = 0; i < 3; ++i)",
+      "57-62 card query"
+    ],
+    "openLines": "4-8 23-27 32 44-56 63-64"
+  },
+  "code wrapped in an if": {
+    "message": "2 blocks changed since the last commit.",
+    "blocks": [
+      "4-71 open shop",
+      "6-33 open Store",
+      "9-12 card add",
+      "14-29 open remove",
+      "17-27 open Several orders may share an id",
+      "19-26 open for (auto it = orders_.begin(); it != orders_)",
+      "20-25 card if (it->id == id)",
+      "35-38 card enum",
+      "40-50 card check",
+      "41-48 card #ifdef DEBUG",
+      "42-47 card for (int i = 0; i < 3; ++i)",
+      "64-69 card query"
+    ],
+    "openLines": "4-8 13-19 26-34 39 51-63 70-71"
+  },
+  "condition of the preprocessor deleted": {
+    "message": "1 block changed since the last commit. Other blocks were moved or removed.",
+    "blocks": [
+      "4-67 open shop",
+      "6-31 card Store",
+      "9-12 card add",
+      "14-27 card remove",
+      "17-25 card Several orders may share an id",
+      "19-24 card if (it->id == id)",
+      "33-36 card enum",
+      "38-46 open check",
+      "39-44 card for (int i = 0; i < 3; ++i)",
+      "60-65 card query"
+    ],
+    "openLines": "4-5 32 37-38 45-59 66-67"
+  },
+  "only imports changed": {
+    "message": "Code outside of blocks changed since the last commit.",
+    "blocks": [
+      "5-70 card shop",
+      "7-32 card Store",
+      "10-13 card add",
+      "15-28 card remove",
+      "18-26 card Several orders may share an id",
+      "20-25 card if (it->id == id)",
+      "34-37 card enum",
+      "39-49 card check",
+      "40-47 card #ifdef DEBUG",
+      "41-46 card for (int i = 0; i < 3; ++i)",
+      "63-68 card query"
+    ],
+    "openLines": "3"
+  },
+  "one of two branches changed": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "4-69 open shop",
+      "6-31 open Store",
+      "9-12 card add",
+      "14-27 open remove",
+      "17-25 open Several orders may share an id",
+      "19-24 open if (it->id == id)",
+      "33-36 card enum",
+      "38-48 card check",
+      "39-46 card #ifdef DEBUG",
+      "40-45 card for (int i = 0; i < 3; ++i)",
+      "62-67 card query"
+    ],
+    "openLines": "4-8 13-32 37 49-61 68-69"
+  },
+  "text in a string indented": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "4-69 open shop",
+      "6-31 card Store",
+      "9-12 card add",
+      "14-27 card remove",
+      "17-25 card Several orders may share an id",
+      "19-24 card if (it->id == id)",
+      "33-36 card enum",
+      "38-48 card check",
+      "39-46 card #ifdef DEBUG",
+      "40-45 card for (int i = 0; i < 3; ++i)",
+      "62-67 open query"
+    ],
+    "openLines": "4-5 32 37 49-69"
+  },
+  "class deleted": {
+    "message": "1 block changed since the last commit. Removed: Store.",
+    "blocks": [
+      "4-42 open shop",
+      "6-9 card enum",
+      "11-21 card check",
+      "12-19 card #ifdef DEBUG",
+      "13-18 card for (int i = 0; i < 3; ++i)",
+      "35-40 card query"
+    ],
+    "openLines": "4-5 10 22-34 41-42"
+  },
+  "element of a list deleted": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "4-66 open shop",
+      "6-31 card Store",
+      "9-12 card add",
+      "14-27 card remove",
+      "17-25 card Several orders may share an id",
+      "19-24 card if (it->id == id)",
+      "33-36 card enum",
+      "38-48 card check",
+      "39-46 card #ifdef DEBUG",
+      "40-45 card for (int i = 0; i < 3; ++i)",
+      "59-64 card query"
+    ],
+    "openLines": "4-5 32 37 49-58 65-66"
+  },
+  "condition of the preprocessor deleted with its code": {
+    "message": "2 blocks changed since the last commit. Other blocks were moved or removed.",
+    "blocks": [
+      "4-60 open shop",
+      "6-30 open Store",
+      "9-11 open add",
+      "13-26 card remove",
+      "16-24 card Several orders may share an id",
+      "18-23 card if (it->id == id)",
+      "32-35 card enum",
+      "37-39 open check",
+      "53-58 card query"
+    ],
+    "openLines": "4-12 27-31 36-52 59-60"
+  },
+  "type without a name deleted": {
+    "message": "1 block changed since the last commit. Other blocks were moved or removed.",
+    "blocks": [
+      "4-64 open shop",
+      "6-31 card Store",
+      "9-12 card add",
+      "14-27 card remove",
+      "17-25 card Several orders may share an id",
+      "19-24 card if (it->id == id)",
+      "33-43 card check",
+      "34-41 card #ifdef DEBUG",
+      "35-40 card for (int i = 0; i < 3; ++i)",
+      "57-62 card query"
+    ],
+    "openLines": "4-5 32 44-56 63-64"
+  }
+}

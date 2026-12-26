@@ -1,0 +1,414 @@
+{
+  "annotation deleted": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "8-35 open Store",
+      "16-25 open load",
+      "19-23 card Skips empty rows",
+      "21-22 code if row",
+      "27-35 card save",
+      "28-34 card with open(path, \"w\") as file",
+      "29-34 card for order in orders",
+      "38-50 card main",
+      "40-46 card Read everything",
+      "41-45 code [… for path in paths for order in store.load(path)]",
+      "47-48 code if not orders",
+      "53-56 card usage",
+      "59-62 code if __name__ == \"__main__\"",
+      "60-61 code if len(sys.argv) < 2"
+    ],
+    "openLines": "8-18 24-26"
+  },
+  "comment above a block deleted": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "8-35 open Store",
+      "16-25 open load",
+      "20-23 open for row in open(path)",
+      "21-22 code if row",
+      "27-35 card save",
+      "28-34 card with open(path, \"w\") as file",
+      "29-34 card for order in orders",
+      "38-50 card main",
+      "40-46 card Read everything",
+      "41-45 code [… for path in paths for order in store.load(path)]",
+      "47-48 code if not orders",
+      "53-56 card usage",
+      "59-62 code if __name__ == \"__main__\"",
+      "60-61 code if len(sys.argv) < 2"
+    ],
+    "openLines": "8-26"
+  },
+  "only a comment changed": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "8-36 open Store",
+      "16-26 open load",
+      "20-24 open Skips empty lines",
+      "22-23 code if row",
+      "28-36 card save",
+      "29-35 card with open(path, \"w\") as file",
+      "30-35 card for order in orders",
+      "39-51 card main",
+      "41-47 card Read everything",
+      "42-46 code [… for path in paths for order in store.load(path)]",
+      "48-49 code if not orders",
+      "54-57 card usage",
+      "60-63 code if __name__ == \"__main__\"",
+      "61-62 code if len(sys.argv) < 2"
+    ],
+    "openLines": "8-27"
+  },
+  "docstring changed": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "8-36 open Store",
+      "16-26 open load",
+      "20-24 card Skips empty rows",
+      "22-23 code if row",
+      "28-36 card save",
+      "29-35 card with open(path, \"w\") as file",
+      "30-35 card for order in orders",
+      "39-51 card main",
+      "41-47 card Read everything",
+      "42-46 code [… for path in paths for order in store.load(path)]",
+      "48-49 code if not orders",
+      "54-57 card usage",
+      "60-63 code if __name__ == \"__main__\"",
+      "61-62 code if len(sys.argv) < 2"
+    ],
+    "openLines": "8-19 25-27"
+  },
+  "last statement deleted": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "8-35 open Store",
+      "16-26 card load",
+      "20-24 card Skips empty rows",
+      "22-23 code if row",
+      "28-35 open save",
+      "29-35 card with open(path, \"w\") as file",
+      "30-35 card for order in orders",
+      "38-50 card main",
+      "40-46 card Read everything",
+      "41-45 code [… for path in paths for order in store.load(path)]",
+      "47-48 code if not orders",
+      "53-56 card usage",
+      "59-62 code if __name__ == \"__main__\"",
+      "60-61 code if len(sys.argv) < 2"
+    ],
+    "openLines": "8-15 27-28"
+  },
+  "last statement commented out": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "8-36 open Store",
+      "16-26 card load",
+      "20-24 card Skips empty rows",
+      "22-23 code if row",
+      "28-36 open save",
+      "29-35 card with open(path, \"w\") as file",
+      "30-35 card for order in orders",
+      "39-51 card main",
+      "41-47 card Read everything",
+      "42-46 code [… for path in paths for order in store.load(path)]",
+      "48-49 code if not orders",
+      "54-57 card usage",
+      "60-63 code if __name__ == \"__main__\"",
+      "61-62 code if len(sys.argv) < 2"
+    ],
+    "openLines": "8-15 27-28 36"
+  },
+  "line moved out of a loop": {
+    "message": "2 blocks changed since the last commit.",
+    "blocks": [
+      "8-36 open Store",
+      "16-26 open load",
+      "20-23 open Skips empty rows",
+      "22-23 code if row",
+      "28-36 card save",
+      "29-35 card with open(path, \"w\") as file",
+      "30-35 card for order in orders",
+      "39-51 card main",
+      "41-47 card Read everything",
+      "42-46 code [… for path in paths for order in store.load(path)]",
+      "48-49 code if not orders",
+      "54-57 card usage",
+      "60-63 code if __name__ == \"__main__\"",
+      "61-62 code if len(sys.argv) < 2"
+    ],
+    "openLines": "8-27"
+  },
+  "function inserted": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "8-36 card Store",
+      "16-26 card load",
+      "20-24 card Skips empty rows",
+      "22-23 code if row",
+      "28-36 card save",
+      "29-35 card with open(path, \"w\") as file",
+      "30-35 card for order in orders",
+      "39-51 card main",
+      "41-47 card Read everything",
+      "42-46 code [… for path in paths for order in store.load(path)]",
+      "48-49 code if not orders",
+      "54-56 open version",
+      "59-62 card usage",
+      "65-68 code if __name__ == \"__main__\"",
+      "66-67 code if len(sys.argv) < 2"
+    ],
+    "openLines": "54-56"
+  },
+  "function deleted": {
+    "message": "No block changed since the last commit. Removed: usage.",
+    "blocks": [
+      "8-36 card Store",
+      "16-26 card load",
+      "20-24 card Skips empty rows",
+      "22-23 code if row",
+      "28-36 card save",
+      "29-35 card with open(path, \"w\") as file",
+      "30-35 card for order in orders",
+      "39-51 card main",
+      "41-47 card Read everything",
+      "42-46 code [… for path in paths for order in store.load(path)]",
+      "48-49 code if not orders",
+      "56-59 code if __name__ == \"__main__\"",
+      "57-58 code if len(sys.argv) < 2"
+    ],
+    "openLines": "56"
+  },
+  "class deleted": {
+    "message": "No block changed since the last commit. Removed: Store.",
+    "blocks": [
+      "8-20 card main",
+      "10-16 card Read everything",
+      "11-15 code [… for path in paths for order in store.load(path)]",
+      "17-18 code if not orders",
+      "23-26 card usage",
+      "29-32 code if __name__ == \"__main__\"",
+      "30-31 code if len(sys.argv) < 2"
+    ],
+    "openLines": "5"
+  },
+  "function renamed": {
+    "message": "1 block changed since the last commit. Removed: usage.",
+    "blocks": [
+      "8-36 card Store",
+      "16-26 card load",
+      "20-24 card Skips empty rows",
+      "22-23 code if row",
+      "28-36 card save",
+      "29-35 card with open(path, \"w\") as file",
+      "30-35 card for order in orders",
+      "39-51 card main",
+      "41-47 card Read everything",
+      "42-46 code [… for path in paths for order in store.load(path)]",
+      "48-49 code if not orders",
+      "54-57 open show_usage",
+      "60-63 code if __name__ == \"__main__\"",
+      "61-62 code if len(sys.argv) < 2"
+    ],
+    "openLines": "54-57"
+  },
+  "code wrapped in an if": {
+    "message": "2 blocks changed since the last commit.",
+    "blocks": [
+      "8-37 open Store",
+      "16-26 card load",
+      "20-24 card Skips empty rows",
+      "22-23 code if row",
+      "28-37 open save",
+      "29-36 open with open(path, \"w\") as file",
+      "30-36 open if orders",
+      "31-36 open for order in orders",
+      "40-52 card main",
+      "42-48 card Read everything",
+      "43-47 code [… for path in paths for order in store.load(path)]",
+      "49-50 code if not orders",
+      "55-58 card usage",
+      "61-64 code if __name__ == \"__main__\"",
+      "62-63 code if len(sys.argv) < 2"
+    ],
+    "openLines": "8-15 27-37"
+  },
+  "only imports changed": {
+    "message": "Code outside of blocks changed since the last commit.",
+    "blocks": [
+      "9-37 card Store",
+      "17-27 card load",
+      "21-25 card Skips empty rows",
+      "23-24 code if row",
+      "29-37 card save",
+      "30-36 card with open(path, \"w\") as file",
+      "31-36 card for order in orders",
+      "40-52 card main",
+      "42-48 card Read everything",
+      "43-47 code [… for path in paths for order in store.load(path)]",
+      "49-50 code if not orders",
+      "55-58 card usage",
+      "61-64 code if __name__ == \"__main__\"",
+      "62-63 code if len(sys.argv) < 2"
+    ],
+    "openLines": "4"
+  },
+  "import deleted": {
+    "message": "Code outside of blocks changed since the last commit.",
+    "blocks": [
+      "7-35 card Store",
+      "15-25 card load",
+      "19-23 card Skips empty rows",
+      "21-22 code if row",
+      "27-35 card save",
+      "28-34 card with open(path, \"w\") as file",
+      "29-34 card for order in orders",
+      "38-50 card main",
+      "40-46 card Read everything",
+      "41-45 code [… for path in paths for order in store.load(path)]",
+      "47-48 code if not orders",
+      "53-56 card usage",
+      "59-62 code if __name__ == \"__main__\"",
+      "60-61 code if len(sys.argv) < 2"
+    ],
+    "openLines": "1-2"
+  },
+  "short block changed": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "8-36 card Store",
+      "16-26 card load",
+      "20-24 card Skips empty rows",
+      "22-23 code if row",
+      "28-36 card save",
+      "29-35 card with open(path, \"w\") as file",
+      "30-35 card for order in orders",
+      "39-51 open main",
+      "41-47 card Read everything",
+      "42-46 code [… for path in paths for order in store.load(path)]",
+      "48-49 open if not orders",
+      "54-57 card usage",
+      "60-63 code if __name__ == \"__main__\"",
+      "61-62 code if len(sys.argv) < 2"
+    ],
+    "openLines": "39-40 48-51"
+  },
+  "only blank lines changed": {
+    "message": "Nothing has changed."
+  },
+  "text in a string indented": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "8-36 open Store",
+      "16-26 card load",
+      "20-24 card Skips empty rows",
+      "22-23 code if row",
+      "28-36 card save",
+      "29-35 card with open(path, \"w\") as file",
+      "30-35 card for order in orders",
+      "39-51 card main",
+      "41-47 card Read everything",
+      "42-46 code [… for path in paths for order in store.load(path)]",
+      "48-49 code if not orders",
+      "54-57 card usage",
+      "60-63 code if __name__ == \"__main__\"",
+      "61-62 code if len(sys.argv) < 2"
+    ],
+    "openLines": "8-15 27"
+  },
+  "step markers added": {
+    "message": "2 blocks changed since the last commit.",
+    "blocks": [
+      "8-36 card Store",
+      "16-26 card load",
+      "20-24 card Skips empty rows",
+      "22-23 code if row",
+      "28-36 card save",
+      "29-35 card with open(path, \"w\") as file",
+      "30-35 card for order in orders",
+      "39-53 open main",
+      "41-47 card Read everything",
+      "42-46 code [… for path in paths for order in store.load(path)]",
+      "48-49 code if not orders",
+      "50-52 open Write everything",
+      "56-59 card usage",
+      "62-65 code if __name__ == \"__main__\"",
+      "63-64 code if len(sys.argv) < 2"
+    ],
+    "openLines": "39-40 48-53"
+  },
+  "step markers deleted": {
+    "message": "1 block changed since the last commit. Other blocks were moved or removed.",
+    "blocks": [
+      "8-36 card Store",
+      "16-26 card load",
+      "20-24 card Skips empty rows",
+      "22-23 code if row",
+      "28-36 card save",
+      "29-35 card with open(path, \"w\") as file",
+      "30-35 card for order in orders",
+      "39-49 open main",
+      "41-45 code [… for path in paths for order in store.load(path)]",
+      "46-47 code if not orders",
+      "52-55 card usage",
+      "58-61 code if __name__ == \"__main__\"",
+      "59-60 code if len(sys.argv) < 2"
+    ],
+    "openLines": "39-49"
+  },
+  "functions swapped": {
+    "message": "No block changed since the last commit. Some blocks were moved or removed.",
+    "blocks": [
+      "8-36 card Store",
+      "16-26 card load",
+      "20-24 card Skips empty rows",
+      "22-23 code if row",
+      "28-36 card save",
+      "29-35 card with open(path, \"w\") as file",
+      "30-35 card for order in orders",
+      "39-42 card usage",
+      "45-57 card main",
+      "47-53 card Read everything",
+      "48-52 code [… for path in paths for order in store.load(path)]",
+      "54-55 code if not orders",
+      "60-63 code if __name__ == \"__main__\"",
+      "61-62 code if len(sys.argv) < 2"
+    ],
+    "openLines": "60"
+  },
+  "block without a name deleted and a function changed": {
+    "message": "1 block changed since the last commit. Other blocks were moved or removed.",
+    "blocks": [
+      "8-36 card Store",
+      "16-26 card load",
+      "20-24 card Skips empty rows",
+      "22-23 code if row",
+      "28-36 card save",
+      "29-35 card with open(path, \"w\") as file",
+      "30-35 card for order in orders",
+      "39-50 open main",
+      "41-47 card Read everything",
+      "42-46 code [… for path in paths for order in store.load(path)]",
+      "48-49 code if not orders",
+      "53-56 card usage"
+    ],
+    "openLines": "39-40 48-50"
+  },
+  "class renamed and its last function deleted": {
+    "message": "1 block changed since the last commit. Removed: Store and save.",
+    "blocks": [
+      "8-26 open Shelf",
+      "16-26 card load",
+      "20-24 card Skips empty rows",
+      "22-23 code if row",
+      "30-42 card main",
+      "32-38 card Read everything",
+      "33-37 code [… for path in paths for order in store.load(path)]",
+      "39-40 code if not orders",
+      "45-48 card usage",
+      "51-54 code if __name__ == \"__main__\"",
+      "52-53 code if len(sys.argv) < 2"
+    ],
+    "openLines": "8-15"
+  }
+}

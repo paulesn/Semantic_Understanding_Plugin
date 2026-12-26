@@ -1,6 +1,7 @@
 package com.semanticunderstanding.lang.python
 
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
+import com.semanticunderstanding.testing.ChangedSamples
 import com.semanticunderstanding.testing.FoldArrows
 import com.semanticunderstanding.testing.InsertedDescriptions
 import com.semanticunderstanding.testing.MovedBlocks
@@ -51,6 +52,9 @@ class PythonParityTest : BasePlatformTestCase() {
             InsertedDescriptions(PythonSemanticLanguageSupport(), myFixture::configureByText).placesIn("a.py", text),
         )
     }
+
+    fun testChangesMatchGoldenFile() =
+        ChangedSamples(PythonSemanticLanguageSupport(), myFixture::configureByText).assertMatchesGoldenFile("python")
 
     fun testMovedBlocksLeaveTheCodeIntact() =
         MovedBlocks(PythonSemanticLanguageSupport(), myFixture::configureByText).assertCodeStaysIntact("python")

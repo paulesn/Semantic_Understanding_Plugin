@@ -1,6 +1,7 @@
 package com.semanticunderstanding.lang.java
 
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
+import com.semanticunderstanding.testing.ChangedSamples
 import com.semanticunderstanding.testing.FoldArrows
 import com.semanticunderstanding.testing.InsertedDescriptions
 import com.semanticunderstanding.testing.MovedBlocks
@@ -52,6 +53,9 @@ class JavaParityTest : BasePlatformTestCase() {
             InsertedDescriptions(JavaSemanticLanguageSupport(), myFixture::configureByText).placesIn("A.java", text),
         )
     }
+
+    fun testChangesMatchGoldenFile() =
+        ChangedSamples(JavaSemanticLanguageSupport(), myFixture::configureByText).assertMatchesGoldenFile("java")
 
     fun testMovedBlocksLeaveTheCodeIntact() =
         MovedBlocks(JavaSemanticLanguageSupport(), myFixture::configureByText).assertCodeStaysIntact("java")

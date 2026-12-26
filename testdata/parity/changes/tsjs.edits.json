@@ -1,0 +1,21 @@
+{
+  "annotation deleted": [["    @Guard('admin')\n", ""]],
+  "comment above a block deleted": [["        // Several orders may share an id\n", ""]],
+  "only a comment changed": [["Keeps orders.", "Keeps all orders."]],
+  "last statement deleted": [["        return before - this.orders.length;\n", ""]],
+  "function inserted": [["    async refresh(): Promise<void> {\n", "    clear(): void {\n        this.orders = [];\n    }\n\n    async refresh(): Promise<void> {\n"]],
+  "function deleted": [["\nexport const format = (order: Order): string => {\n    const name = order.name.trim();\n    return `${order.id}: ${name}`;\n};\n", ""]],
+  "code wrapped in an if": [["        for (const order of [...this.orders]) {\n            if (order.id === id) {\n                this.orders.splice(this.orders.indexOf(order), 1);\n            }\n        }\n", "        if (id !== '') {\n            for (const order of [...this.orders]) {\n                if (order.id === id) {\n                    this.orders.splice(this.orders.indexOf(order), 1);\n                }\n            }\n        }\n"]],
+  "only imports changed": [["import { load } from './load';\n", "import { load } from './files';\n"]],
+  "dependencies of an effect changed": [["    }, [store]);\n", "    }, []);\n"]],
+  "markup changed": [["                    <i>{order.id}</i>\n", ""]],
+  "text in a string indented": [["        width: 100%;\n", "            width: 100%;\n"]],
+  "text in a string inside of markup indented": [["                    open\n", "                        open\n"]],
+  "only formatting changed": [["                    <b>{order.name}</b>\n", "                  <b>{order.name}</b>\n\n"]],
+  "function copied": [["export const format =", "export const format2 = (order: Order): string => {\n    const name = order.name.trim();\n    return `${order.id}: ${name}`;\n};\n\nexport const format ="]],
+  "block without a name deleted and a function changed": [["onStart((store) => {\n    if (!store.isOpen) {\n        return;\n    }\n    store.refresh();\n});\n\n", ""], ["    const name = order.name.trim();\n", "    const name = order.name;\n"]],
+  "blocks changed places and a function changed": [["onStart((store) => {\n    if (!store.isOpen) {\n        return;\n    }\n    store.refresh();\n});\n\n", ""], ["export function OrderList(", "onStart((store) => {\n    if (!store.isOpen) {\n        return;\n    }\n    store.refresh();\n});\n\nexport function OrderList("], ["        this.orders = await load();\n", ""]],
+  "method deleted whose name is still used": [["    async refresh(): Promise<void> {\n        this.orders = await load();\n    }\n", ""], ["    store.refresh();\n", "    files.refresh();\n"]],
+  "block without a name deleted and another one added": [["onStart((store) => {\n    if (!store.isOpen) {\n        return;\n    }\n    store.refresh();\n});\n\n", ""], ["    const name = order.name.trim();\n", "    if (!order.name) {\n        return '';\n    }\n    const name = order.name.trim();\n"]],
+  "function extracted above": [["export const format = (order: Order): string => {\n    const name = order.name.trim();\n", "export const nameOf = (order: Order): string => {\n    const name = order.name.trim();\n    return name;\n};\n\nexport const format = (order: Order, name = nameOf(order)): string => {\n"]]
+}

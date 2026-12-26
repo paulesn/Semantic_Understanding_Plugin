@@ -1,0 +1,18 @@
+{
+  "annotation deleted": [["    [[nodiscard]]\n", ""]],
+  "comment above a block deleted": [["        // Several orders may share an id\n", ""]],
+  "only a comment changed": [["Keeps orders.", "Keeps all orders."]],
+  "last statement deleted": [["        return count;\n", ""]],
+  "line moved out of a loop": [["        flush();\n    }\n", "    }\n    flush();\n"]],
+  "function inserted": [["    [[nodiscard]]\n", "    void clear() {\n        orders_.clear();\n    }\n\n    [[nodiscard]]\n"]],
+  "function deleted": [["    void add(const Order& order) {\n        orders_.push_back(order);\n        save();\n    }\n\n", ""]],
+  "code wrapped in an if": [["        for (auto it = orders_.begin(); it != orders_.end();) {\n            if (it->id == id) {\n                it = orders_.erase(it);\n                ++count;\n            } else {\n                ++it;\n            }\n        }\n", "        if (!id.empty()) {\n            for (auto it = orders_.begin(); it != orders_.end();) {\n                if (it->id == id) {\n                    it = orders_.erase(it);\n                    ++count;\n                } else {\n                    ++it;\n                }\n            }\n        }\n"]],
+  "condition of the preprocessor deleted": [["#ifdef DEBUG\n", ""], ["#endif\n", ""]],
+  "only imports changed": [["#include <vector>\n", "#include <vector>\n#include <map>\n"]],
+  "one of two branches changed": [["                ++it;\n", "                it++;\n"]],
+  "text in a string indented": [["        from orders\n", "            from orders\n"]],
+  "class deleted": [["// Keeps orders.\nclass Store {\npublic:\n    void add(const Order& order) {\n        orders_.push_back(order);\n        save();\n    }\n\n    [[nodiscard]]\n    int remove(const std::string& id) {\n        int count = 0;\n        // Several orders may share an id\n        for (auto it = orders_.begin(); it != orders_.end();) {\n            if (it->id == id) {\n                it = orders_.erase(it);\n                ++count;\n            } else {\n                ++it;\n            }\n        }\n        return count;\n    }\n\nprivate:\n    std::vector<Order> orders_;\n};\n\n", ""]],
+  "element of a list deleted": [["    {\n        \"high\"\n    },\n", ""]],
+  "condition of the preprocessor deleted with its code": [["#ifdef DEBUG\n    for (int i = 0; i < 3; ++i) {\n        verify(store);\n        log(store);\n        count(\"check\");\n        flush();\n    }\n#endif\n", ""], ["        save();\n", ""]],
+  "type without a name deleted": [["enum {\n    kMaxOrders = 100,\n    kMaxStores = 20,\n};\n\n", ""]]
+}

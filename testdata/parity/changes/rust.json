@@ -1,0 +1,323 @@
+{
+  "annotation deleted": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "4-9 card Store",
+      "11-37 open Store",
+      "12-15 open add",
+      "17-24 card save",
+      "18-22 card Oldest first",
+      "26-36 card state",
+      "27-35 card match self.orders.len()",
+      "29-33 code 1..=9 => ...",
+      "39-43 card Store",
+      "40-42 card drop",
+      "62-74 card main",
+      "63-68 card |attempt| { ... }",
+      "68-73 card |timeout| { ... }"
+    ],
+    "openLines": "11-16 25 37"
+  },
+  "comment above a block deleted": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "4-9 card Store",
+      "11-38 open Store",
+      "12-17 card add",
+      "19-25 open save",
+      "20-23 open for order in self.orders.iter().rev()",
+      "27-37 card state",
+      "28-36 card match self.orders.len()",
+      "30-34 code 1..=9 => ...",
+      "40-44 card Store",
+      "41-43 card drop",
+      "63-75 card main",
+      "64-69 card |attempt| { ... }",
+      "69-74 card |timeout| { ... }"
+    ],
+    "openLines": "11 18-26 38"
+  },
+  "only a comment changed": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "4-9 open Store",
+      "11-39 card Store",
+      "12-17 card add",
+      "19-26 card save",
+      "20-24 card Oldest first",
+      "28-38 card state",
+      "29-37 card match self.orders.len()",
+      "31-35 code 1..=9 => ...",
+      "41-45 card Store",
+      "42-44 card drop",
+      "64-76 card main",
+      "65-70 card |attempt| { ... }",
+      "70-75 card |timeout| { ... }"
+    ],
+    "openLines": "4-9"
+  },
+  "last statement deleted": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "4-9 card Store",
+      "11-38 open Store",
+      "12-17 card add",
+      "19-25 open save",
+      "20-24 card Oldest first",
+      "27-37 card state",
+      "28-36 card match self.orders.len()",
+      "30-34 code 1..=9 => ...",
+      "40-44 card Store",
+      "41-43 card drop",
+      "63-75 card main",
+      "64-69 card |attempt| { ... }",
+      "69-74 card |timeout| { ... }"
+    ],
+    "openLines": "11 18-19 25-26 38"
+  },
+  "line moved out of a loop": {
+    "message": "2 blocks changed since the last commit.",
+    "blocks": [
+      "4-9 card Store",
+      "11-39 open Store",
+      "12-17 card add",
+      "19-26 open save",
+      "20-23 open Oldest first",
+      "28-38 card state",
+      "29-37 card match self.orders.len()",
+      "31-35 code 1..=9 => ...",
+      "41-45 card Store",
+      "42-44 card drop",
+      "64-76 card main",
+      "65-70 card |attempt| { ... }",
+      "70-75 card |timeout| { ... }"
+    ],
+    "openLines": "11 18-27 39"
+  },
+  "function inserted": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "4-9 card Store",
+      "11-43 open Store",
+      "12-17 card add",
+      "19-26 card save",
+      "20-24 card Oldest first",
+      "28-30 open clear",
+      "32-42 card state",
+      "33-41 card match self.orders.len()",
+      "35-39 code 1..=9 => ...",
+      "45-49 card Store",
+      "46-48 card drop",
+      "68-80 card main",
+      "69-74 card |attempt| { ... }",
+      "74-79 card |timeout| { ... }"
+    ],
+    "openLines": "11 18 27-31 43"
+  },
+  "implementation deleted": {
+    "message": "No block changed since the last commit. Removed: impl Drop for Store.",
+    "blocks": [
+      "4-9 card Store",
+      "11-39 card Store",
+      "12-17 card add",
+      "19-26 card save",
+      "20-24 card Oldest first",
+      "28-38 card state",
+      "29-37 card match self.orders.len()",
+      "31-35 code 1..=9 => ...",
+      "58-70 card main",
+      "59-64 card |attempt| { ... }",
+      "64-69 card |timeout| { ... }"
+    ],
+    "openLines": "41"
+  },
+  "code wrapped in an if": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "4-9 card Store",
+      "11-41 open Store",
+      "12-17 card add",
+      "19-26 card save",
+      "20-24 card Oldest first",
+      "28-40 open state",
+      "29-39 open if true",
+      "30-38 card match self.orders.len()",
+      "32-36 code 1..=9 => ...",
+      "43-47 card Store",
+      "44-46 card drop",
+      "66-78 card main",
+      "67-72 card |attempt| { ... }",
+      "72-77 card |timeout| { ... }"
+    ],
+    "openLines": "11 18 27-29 39-41"
+  },
+  "only imports changed": {
+    "message": "Code outside of blocks changed since the last commit.",
+    "blocks": [
+      "5-10 card Store",
+      "12-40 card Store",
+      "13-18 card add",
+      "20-27 card save",
+      "21-25 card Oldest first",
+      "29-39 card state",
+      "30-38 card match self.orders.len()",
+      "32-36 code 1..=9 => ...",
+      "42-46 card Store",
+      "43-45 card drop",
+      "65-77 card main",
+      "66-71 card |attempt| { ... }",
+      "71-76 card |timeout| { ... }"
+    ],
+    "openLines": "3"
+  },
+  "one of several arms changed": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "4-9 card Store",
+      "11-39 open Store",
+      "12-17 card add",
+      "19-26 card save",
+      "20-24 card Oldest first",
+      "28-38 open state",
+      "29-37 open match self.orders.len()",
+      "31-35 code 1..=9 => ...",
+      "41-45 card Store",
+      "42-44 card drop",
+      "64-76 card main",
+      "65-70 card |attempt| { ... }",
+      "70-75 card |timeout| { ... }"
+    ],
+    "openLines": "11 18 27-39"
+  },
+  "first of two entangled closures changed": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "4-9 card Store",
+      "11-39 card Store",
+      "12-17 card add",
+      "19-26 card save",
+      "20-24 card Oldest first",
+      "28-38 card state",
+      "29-37 card match self.orders.len()",
+      "31-35 code 1..=9 => ...",
+      "41-45 card Store",
+      "42-44 card drop",
+      "64-75 open main",
+      "65-69 open |attempt| { ... }",
+      "69-74 code |timeout| { ... }"
+    ],
+    "openLines": "64-75"
+  },
+  "second of two entangled closures changed": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "4-9 card Store",
+      "11-39 card Store",
+      "12-17 card add",
+      "19-26 card save",
+      "20-24 card Oldest first",
+      "28-38 card state",
+      "29-37 card match self.orders.len()",
+      "31-35 code 1..=9 => ...",
+      "41-45 card Store",
+      "42-44 card drop",
+      "64-75 open main",
+      "65-70 code |attempt| { ... }",
+      "70-74 open |timeout| { ... }"
+    ],
+    "openLines": "64-75"
+  },
+  "code before entangled closures changed": {
+    "message": "1 block changed since the last commit.",
+    "blocks": [
+      "4-9 card Store",
+      "11-39 card Store",
+      "12-17 card add",
+      "19-26 card save",
+      "20-24 card Oldest first",
+      "28-38 card state",
+      "29-37 card match self.orders.len()",
+      "31-35 code 1..=9 => ...",
+      "41-45 card Store",
+      "42-44 card drop",
+      "64-77 open main",
+      "66-71 card |attempt| { ... }",
+      "71-76 card |timeout| { ... }"
+    ],
+    "openLines": "64-65 77"
+  },
+  "text in a string indented": {
+    "message": "Code outside of blocks changed since the last commit.",
+    "blocks": [
+      "4-9 card Store",
+      "11-39 card Store",
+      "12-17 card add",
+      "19-26 card save",
+      "20-24 card Oldest first",
+      "28-38 card state",
+      "29-37 card match self.orders.len()",
+      "31-35 code 1..=9 => ...",
+      "41-45 card Store",
+      "42-44 card drop",
+      "64-76 card main",
+      "65-70 card |attempt| { ... }",
+      "70-75 card |timeout| { ... }"
+    ],
+    "openLines": "49"
+  },
+  "implementations swapped": {
+    "message": "No block changed since the last commit. Some blocks were moved or removed.",
+    "blocks": [
+      "4-9 card Store",
+      "11-15 card Store",
+      "12-14 card drop",
+      "17-45 card Store",
+      "18-23 card add",
+      "25-32 card save",
+      "26-30 card Oldest first",
+      "34-44 card state",
+      "35-43 card match self.orders.len()",
+      "37-41 code 1..=9 => ...",
+      "64-76 card main",
+      "65-70 card |attempt| { ... }",
+      "70-75 card |timeout| { ... }"
+    ],
+    "openLines": ""
+  },
+  "element of a list deleted": {
+    "message": "Code outside of blocks changed since the last commit.",
+    "blocks": [
+      "4-9 card Store",
+      "11-39 card Store",
+      "12-17 card add",
+      "19-26 card save",
+      "20-24 card Oldest first",
+      "28-38 card state",
+      "29-37 card match self.orders.len()",
+      "31-35 code 1..=9 => ...",
+      "41-45 card Store",
+      "42-44 card drop",
+      "61-73 card main",
+      "62-67 card |attempt| { ... }",
+      "67-72 card |timeout| { ... }"
+    ],
+    "openLines": "56-57"
+  },
+  "implementation deleted and a function changed": {
+    "message": "1 block changed since the last commit. Removed: impl Drop for Store.",
+    "blocks": [
+      "4-9 card Store",
+      "11-39 card Store",
+      "12-17 card add",
+      "19-26 card save",
+      "20-24 card Oldest first",
+      "28-38 card state",
+      "29-37 card match self.orders.len()",
+      "31-35 code 1..=9 => ...",
+      "58-69 open main",
+      "59-63 open |attempt| { ... }",
+      "63-68 code |timeout| { ... }"
+    ],
+    "openLines": "41 58-69"
+  }
+}
