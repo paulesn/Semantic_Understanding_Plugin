@@ -129,7 +129,8 @@ test('git: files missing in a partial clone are not downloaded', { skip: !isUnix
     const clone = join(directory, 'clone');
     const readMissing = async (): Promise<void> => {
         const { result, contents } = await readGitObjects(clone, ['HEAD^:./a.txt']);
-        assert.equal(result.status === 'finished' && result.exitCode, 128);
+        // Git may also be ended by writing to a download that has failed already
+        assert.ok(result.status === 'finished' && result.exitCode !== 0);
         assert.deepEqual(contents, []);
         assert.ok(!existsSync(trace));
         assert.deepEqual((await readGitObjects(clone, ['HEAD:./a.txt'])).contents, [Buffer.from('new\n')], 'what is there can be read');
