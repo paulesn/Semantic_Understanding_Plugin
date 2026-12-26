@@ -18,6 +18,7 @@ const COMMANDS = {
     edit: 'semanticUnderstanding.editDescription',
     generate: 'semanticUnderstanding.generateDescription',
     setUp: 'semanticUnderstanding.setupProvider',
+    showChanges: 'semanticUnderstanding.showChanges',
     markAccurate: 'semanticUnderstanding.markAccurate',
     moveUp: 'semanticUnderstanding.moveBlockUp',
     moveDown: 'semanticUnderstanding.moveBlockDown',
@@ -78,7 +79,10 @@ function links(block: SemanticBlock, { uri, isModelConfigured, isBusy }: CardHov
             : link('edit', 'Add description', COMMANDS.edit, 'Write a comment describing this block'),
         ...(hasExplicitDescription && !isBusy ? [] : [generate()]),
         ...(hasExplicitDescription && freshness === 'STALE'
-            ? [link('check', 'Mark as accurate', COMMANDS.markAccurate, 'The description still matches the code')]
+            ? [
+                  link('diff', 'Show changes', COMMANDS.showChanges, 'Compare the code with that at the time of the description'),
+                  link('check', 'Mark as accurate', COMMANDS.markAccurate, 'The description still matches the code'),
+              ]
             : []),
         link('arrow-up', 'Move up', COMMANDS.moveUp, 'Move this block up'),
         link('arrow-down', 'Move down', COMMANDS.moveDown, 'Move this block down'),

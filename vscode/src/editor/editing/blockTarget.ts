@@ -71,12 +71,13 @@ export function nodeAtCursor(
 
 /**
  * Finds the block given by the `argument` of a command or, without one, the innermost block at the cursor that satisfies
- * `accept`.
+ * `accept`. If there is none, `obstacle` tells the user.
  */
 export async function blockTarget(
     services: Services,
     argument: unknown,
     accept?: (block: SemanticBlock) => boolean,
+    obstacle = 'There is no semantic block at the cursor.',
 ): Promise<BlockTarget> {
     const reference = parseReference(argument);
     const context = await analyzedEditor(services, reference);
@@ -90,7 +91,7 @@ export async function blockTarget(
     }
     const node = nodeAtCursor(services, context, accept);
     if (node === undefined) {
-        throw new NotApplicable('There is no semantic block at the cursor.');
+        throw new NotApplicable(obstacle);
     }
     return { ...context, node };
 }

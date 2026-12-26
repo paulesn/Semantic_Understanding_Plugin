@@ -9,6 +9,7 @@ import type { AnalysisService, CardService, DocumentAnalysis, LlmService } from 
 import { plainMessage } from '../../plainMessage.ts';
 import { readSettings } from '../../settings/config.ts';
 import { parseReference } from '../editing/blockTarget.ts';
+import { explain } from '../editing/problems.ts';
 import { BusyBlocks } from './busyBlocks.ts';
 import { CardPainter } from './cardPainter.ts';
 import { cardHoverMarkdown, HOVER_COMMANDS } from './cardHover.ts';
@@ -539,9 +540,4 @@ function checkFolding(document: vscode.TextDocument): boolean {
 
 function showMessage(message: string): void {
     void vscode.window.showInformationMessage(plainMessage(message));
-}
-
-/** Like `showMessage` for longer texts: VS Code only shows the first line of a message without a button. */
-function explain(message: string): void {
-    void vscode.window.showInformationMessage(plainMessage(message), 'OK');
 }

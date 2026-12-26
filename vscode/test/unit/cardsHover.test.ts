@@ -46,11 +46,13 @@ function linksOf(markdown: string): Record<string, string> {
 
 test('cards: the hover offers what is possible', () => {
     const links = linksOf(cardHoverMarkdown(BLOCK, OPTIONS));
-    assert.deepEqual(Object.keys(links), ['Expand', 'Edit description', 'Mark as accurate', 'Move up', 'Move down']);
+    assert.deepEqual(Object.keys(links), ['Expand', 'Edit description', 'Show changes', 'Mark as accurate', 'Move up', 'Move down']);
     const [command, query = ''] = links['Expand']?.split('?') ?? [];
     assert.equal(command, 'semanticUnderstanding.toggleBlock');
     assert.deepEqual(JSON.parse(decodeURIComponent(query)), [{ uri: OPTIONS.uri, startLine: 9, endLine: 19 }]);
 
+    const upToDate = linksOf(cardHoverMarkdown({ ...BLOCK, freshness: 'FRESH' }, OPTIONS));
+    assert.deepEqual(Object.keys(upToDate), ['Expand', 'Edit description', 'Move up', 'Move down']);
     const undocumented = { ...BLOCK, hasExplicitDescription: false };
     assert.deepEqual(Object.keys(linksOf(cardHoverMarkdown(undocumented, OPTIONS))), ['Expand', 'Add description', 'Generate with AI', 'Move up', 'Move down']);
     const unconfigured = linksOf(cardHoverMarkdown(undocumented, { ...OPTIONS, isModelConfigured: false }));

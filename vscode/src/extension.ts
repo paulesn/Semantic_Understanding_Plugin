@@ -3,6 +3,7 @@ import { createAnalysisService } from './editor/analysis.ts';
 import { registerBlockEditing } from './editor/blockEditing.ts';
 import { registerBlocksView } from './editor/blocksView.ts';
 import { createCardService } from './editor/cards/cardService.ts';
+import { isFormerText, registerComparison } from './editor/comparison.ts';
 import { registerExitMarkers } from './editor/exitMarkers.ts';
 import { registerFade } from './editor/fade.ts';
 import { registerStatusBar } from './editor/statusBar.ts';
@@ -32,6 +33,7 @@ export function activate(context: vscode.ExtensionContext): Services | undefined
         cards,
         registerBlockEditing(services),
         registerBlocksView(services),
+        registerComparison(services),
         registerAiCommands(services),
         registerSplitComments(services),
         registerExitMarkers(services),
@@ -46,7 +48,9 @@ function trackSupportedEditor(analysis: Services['analysis']): vscode.Disposable
     let current: vscode.TextEditor | undefined;
     const update = (): void => {
         const { activeTextEditor, visibleTextEditors } = vscode.window;
-        current = activeTextEditor ?? visibleTextEditors.find((editor) => editor === current);
+        // The left side of a comparison belongs to the file on the right
+        const isWorkedOn = activeTextEditor !== undefined && !isFormerText(activeTextEditor.document);
+        current = isWorkedOn ? activeTextEditor : visibleTextEditors.find((editor) => editor === current);
         const setContext = (key: string, editor: vscode.TextEditor | undefined): void => {
             void vscode.commands.executeCommand('setContext', key, editor !== undefined && analysis.isSupported(editor.document));
         };

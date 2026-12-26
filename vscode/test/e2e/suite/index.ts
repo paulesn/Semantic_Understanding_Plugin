@@ -10,6 +10,7 @@ import './statusBar.test.ts';
 import './ai.test.ts';
 import './cards.test.ts';
 import './unchanged.test.ts';
+import './comparison.test.ts';
 
 /** Entry point called by VS Code's extension test runner. */
 export function run(): Promise<void> {

@@ -18,3 +18,8 @@ export async function reportProblems(services: Services, run: () => Promise<void
         void vscode.window.showErrorMessage(error instanceof Error ? plainMessage(error.message) : 'The command failed.');
     }
 }
+
+/** Tells the user something in a longer text: VS Code only shows the first line of a message without a button. */
+export function explain(message: string): void {
+    void vscode.window.showInformationMessage(plainMessage(message), 'OK');
+}

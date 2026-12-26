@@ -5,7 +5,7 @@
 - **Summary cards:** Collapse all blocks from the status bar, or fold any block as usual: instead of `{...}`, you see its comment, signature, attributes, and size. Click a card to expand it, hover it for details and actions.
 - **Reviewing changes:** **Collapse Unchanged Code** in the Command Palette leaves only the blocks open that have changed since the last commit, or since the last one shared with the main branch if everything is committed. Run it again to go back.
 - **Steps inside of functions:** Wrap lines between `// @step: Summary` and `// @end` to give a phase of a long function its own card. Select code and choose **Collect as Semantic Block** from the context menu to do so.
-- **Outdated descriptions:** A dot on each described card shows whether its code has changed since the description was verified.
+- **Outdated descriptions:** A dot on each described card shows whether its code has changed since the description was verified. **Show changes** in its hover compares the block with the code the description was about, even if that was never committed.
 - **AI summaries:** Let a model of your choice describe blocks: Ollama, LM Studio, OpenAI, Anthropic, Google Gemini, OpenCode Go, or any OpenAI-compatible server.
 - **Split-view comments:** Move trailing comments out of the code into a pane beside it, and edit them there.
 - **Exit points:** The gutter marks where control flow leaves early (`return`, `throw`, `?`, `break`, ...) or is suspended (`await`, `yield`).
@@ -26,6 +26,8 @@ To use AI summaries, run **Semantic Understanding: Set Up AI Provider...**
 ## Privacy
 
 Nothing leaves your machine unless you ask for an AI summary. Then the block and the lines around it are sent to the provider you configured, after you have confirmed that once for each remote server. API keys are kept in VS Code's secret storage. In untrusted workspaces, AI features are switched off.
+
+To show what has changed since a description was verified, the extension keeps copies of verified code on your computer, at most 500 blocks of up to 100,000 characters per workspace. They are in VS Code's storage for the workspace, not in your repository.
 
 ## Good to Know
 

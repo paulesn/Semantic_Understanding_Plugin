@@ -78,8 +78,20 @@
         "icon": "$(sparkle)"
       },
       {
+        "command": "semanticUnderstanding.showChanges",
+        "title": "Show Changes Since Description Was Verified",
+        "category": "Semantic Understanding",
+        "icon": "$(diff)"
+      },
+      {
         "command": "semanticUnderstanding.markAccurate",
         "title": "Mark Block Description as Accurate",
+        "category": "Semantic Understanding",
+        "icon": "$(check)"
+      },
+      {
+        "command": "semanticUnderstanding.confirmComparison",
+        "title": "Mark Description as Accurate",
         "category": "Semantic Understanding",
         "icon": "$(check)"
       },
@@ -172,8 +184,16 @@
           "when": "semanticUnderstanding.supportedEditor"
         },
         {
+          "command": "semanticUnderstanding.showChanges",
+          "when": "semanticUnderstanding.supportedEditor"
+        },
+        {
           "command": "semanticUnderstanding.markAccurate",
           "when": "semanticUnderstanding.supportedEditor"
+        },
+        {
+          "command": "semanticUnderstanding.confirmComparison",
+          "when": "false"
         },
         {
           "command": "semanticUnderstanding.moveBlockUp",
@@ -208,6 +228,13 @@
           "group": "1_modification@91"
         }
       ],
+      "editor/title": [
+        {
+          "command": "semanticUnderstanding.confirmComparison",
+          "when": "diffEditorOriginalUri in semanticUnderstanding.outdatedComparisons",
+          "group": "navigation@-10"
+        }
+      ],
       "view/title": [
         {
           "command": "semanticUnderstanding.collapseAll",
@@ -232,9 +259,14 @@
           "group": "inline@2"
         },
         {
-          "command": "semanticUnderstanding.markAccurate",
+          "command": "semanticUnderstanding.showChanges",
           "when": "view == semanticUnderstanding.blocks && viewItem =~ /stale/",
           "group": "inline@2"
+        },
+        {
+          "command": "semanticUnderstanding.markAccurate",
+          "when": "view == semanticUnderstanding.blocks && viewItem =~ /stale/",
+          "group": "inline@3"
         },
         {
           "command": "semanticUnderstanding.moveBlockUp",

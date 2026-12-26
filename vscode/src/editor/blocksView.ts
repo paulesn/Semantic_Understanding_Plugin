@@ -3,6 +3,7 @@ import { KIND_LABELS, lineCountOf, type SemanticBlock } from '../core/blocks/mod
 import { indentationOf } from '../core/text.ts';
 import { codeSpan } from '../core/ui/markdown.ts';
 import type { Services } from '../services.ts';
+import { isFormerText } from './comparison.ts';
 import { contextValueFor, detailFor, iconFor, isInitiallyExpanded, labelFor } from './editing/blockPresentation.ts';
 import { type BlockReference, blockTarget, nodeAtCursor, parseReference } from './editing/blockTarget.ts';
 import { lineAfterMove, MOVE_OBSTACLES, planDrop, planDropAtEnd } from './editing/movement.ts';
@@ -180,8 +181,10 @@ class BlocksView
     #onEditorsChanged(): void {
         const { activeTextEditor, visibleTextEditors } = vscode.window;
         const isStillShown = this.#editor !== undefined && visibleTextEditors.includes(this.#editor);
-        // There is no active text editor while a webview such as the comment pane has the focus
-        const editor = activeTextEditor ?? (isStillShown ? this.#editor : undefined);
+        // While a webview such as the comment pane has the focus, there is no active text editor. The left side of a comparison
+        // belongs to the file on the right.
+        const isWorkedOn = activeTextEditor !== undefined && !isFormerText(activeTextEditor.document);
+        const editor = isWorkedOn ? activeTextEditor : isStillShown ? this.#editor : undefined;
         const isSameFile = editor?.document === this.#editor?.document;
         this.#editor = editor;
         if (!isSameFile || editor === undefined) {

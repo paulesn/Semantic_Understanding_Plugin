@@ -464,6 +464,16 @@ aiTest('only takes the code the model has seen for described', async (model) => 
         ]) {
             const editor = await generate(start, added);
             await until(async () => (await blockIn(editor, 'Generated summary')).freshness === freshness, `the description to be ${freshness}`);
+            if (freshness === 'STALE') {
+                const { startLine, endLine } = await blockIn(editor, 'Generated summary');
+                await run('showChanges', { uri: editor.document.uri.toString(), startLine, endLine });
+                const { input } = vscode.window.tabGroups.activeTabGroup.activeTab ?? {};
+                assert.ok(input instanceof vscode.TabInputTextDiff);
+                const former = await vscode.workspace.openTextDocument(input.original);
+                assert.ok(former.getText().includes('let mut totals') && !former.getText().includes(added), 'the code the model was shown');
+                await vscode.commands.executeCommand('workbench.action.closeActiveEditor');
+                await vscode.window.showTextDocument(editor.document);
+            }
             await vscode.commands.executeCommand('workbench.action.files.revert');
         }
     }
