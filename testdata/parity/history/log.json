@@ -1,0 +1,140 @@
+{
+  "a new, an edited, and a renamed file, the latest first": {
+    "log": [
+      "3333333333333333333333333333333333333333 300",
+      "\n:100644 100644 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb cccccccccccccccccccccccccccccccccccccccc R087",
+      "src/old.rs",
+      "src/new.rs",
+      "2222222222222222222222222222222222222222 200",
+      "\n:100644 100755 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb M",
+      "src/old.rs",
+      "1111111111111111111111111111111111111111 100",
+      "\n:000000 100644 0000000000000000000000000000000000000000 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa A",
+      "src/old.rs",
+      ""
+    ],
+    "versions": [
+      "3333333333333333333333333333333333333333 300 cccccccccccccccccccccccccccccccccccccccc",
+      "2222222222222222222222222222222222222222 200 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "1111111111111111111111111111111111111111 100 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "names": [
+      "src/old.rs",
+      "src/new.rs"
+    ]
+  },
+  "a merge with changes to both of its parents, one of them under another name": {
+    "log": [
+      "4444444444444444444444444444444444444444 400",
+      "\n:100644 100644 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa dddddddddddddddddddddddddddddddddddddddd M",
+      "a.rs",
+      "4444444444444444444444444444444444444444 400",
+      "\n:100644 100644 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb dddddddddddddddddddddddddddddddddddddddd C090",
+      "b.rs",
+      "a.rs",
+      ""
+    ],
+    "versions": [
+      "4444444444444444444444444444444444444444 400 dddddddddddddddddddddddddddddddddddddddd",
+      "4444444444444444444444444444444444444444 400 dddddddddddddddddddddddddddddddddddddddd"
+    ],
+    "names": [
+      "a.rs",
+      "b.rs"
+    ]
+  },
+  "several files in one commit": {
+    "log": [
+      "2222222222222222222222222222222222222222 200",
+      "\n:100644 000000 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 0000000000000000000000000000000000000000 D",
+      "a.rs",
+      ":000000 100644 0000000000000000000000000000000000000000 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa A",
+      "b.rs",
+      ""
+    ],
+    "versions": [
+      "2222222222222222222222222222222222222222 200 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "names": [
+      "a.rs",
+      "b.rs"
+    ]
+  },
+  "a symbolic link in between": {
+    "log": [
+      "3333333333333333333333333333333333333333 300",
+      "\n:120000 100644 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb cccccccccccccccccccccccccccccccccccccccc T",
+      "a.rs",
+      "2222222222222222222222222222222222222222 200",
+      "\n:100644 120000 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb T",
+      "a.rs",
+      ""
+    ],
+    "versions": [
+      "3333333333333333333333333333333333333333 300 cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "names": [
+      "a.rs"
+    ]
+  },
+  "longer hashes, strange times, and a commit without a change": {
+    "log": [
+      "1111111111111111111111111111111111111111111111111111111111111111 5",
+      "2222222222222222222222222222222222222222222222222222222222222222 -10",
+      "\n:100644 100644 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb M",
+      "a.rs",
+      "3333333333333333333333333333333333333333333333333333333333333333 ",
+      "\n:000000 100644 0000000000000000000000000000000000000000000000000000000000000000 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa A",
+      "a.rs",
+      ""
+    ],
+    "versions": [
+      "2222222222222222222222222222222222222222222222222222222222222222 -10 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "3333333333333333333333333333333333333333333333333333333333333333 0 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "names": [
+      "a.rs"
+    ]
+  },
+  "names that look like something else": {
+    "log": [
+      "2222222222222222222222222222222222222222 200",
+      "\n:100644 100644 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb R090",
+      "3333333333333333333333333333333333333333 300",
+      ":100644 100644 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa cccccccccccccccccccccccccccccccccccccccc M",
+      "1111111111111111111111111111111111111111 100",
+      "\n:000000 100644 0000000000000000000000000000000000000000 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa A",
+      "3333333333333333333333333333333333333333 300",
+      ""
+    ],
+    "versions": [
+      "2222222222222222222222222222222222222222 200 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "1111111111111111111111111111111111111111 100 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "names": [
+      "3333333333333333333333333333333333333333 300",
+      ":100644 100644 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa cccccccccccccccccccccccccccccccccccccccc M"
+    ]
+  },
+  "output that ends early": {
+    "log": [
+      "2222222222222222222222222222222222222222 200",
+      "\n:100644 100644 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb M",
+      "a.rs",
+      "1111111111111111111111111111111111111111 100"
+    ],
+    "versions": [
+      "2222222222222222222222222222222222222222 200 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    ],
+    "names": [
+      "a.rs"
+    ]
+  },
+  "no commit": {
+    "log": [
+      ""
+    ],
+    "versions": [],
+    "names": []
+  }
+}

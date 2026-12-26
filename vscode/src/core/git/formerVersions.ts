@@ -1,7 +1,8 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { type FileLog, type FileVersion, LOG_ARGUMENTS, parseFileLog } from './fileHistory.ts';
 import { OFFLINE, readGitObjects } from './objects.ts';
-import { type GitResult, locateForGit, parentsOf, runGit } from './runGit.ts';
+import { type GitOptions, type GitResult, locateForGit, parentsOf, runGit } from './runGit.ts';
 
 /** What git knows about a file in one commit. */
 export type FormerVersion =
@@ -99,6 +100,61 @@ export async function findBranchPoint(path: string): Promise<BranchPoint> {
     return isUnrelated ? { status: 'none', explanation: `No commit shared with ${mainBranch} was found.` } : UNREADABLE;
 }
 
+/** What git tells about the history of a file. */
+export type FileHistory =
+    | {
+          readonly status: 'found';
+          /** Empty if git does not know the file. */
+          readonly versions: readonly FileVersion[];
+          /** Whether these are all versions. Otherwise, git has taken too long. */
+          readonly isComplete: boolean;
+      }
+    /** The `reason` is the end of a sentence. */
+    | { readonly status: 'failed'; readonly reason: string };
+
+/**
+ * Lists the versions of a file in the history of the last commit, including those under former names.
+ *
+ * @param paths Its current path, followed by those it had before it was renamed, see `AnalysisService.gitPaths`.
+ */
+export async function listVersions(
+    [path, ...formerPaths]: readonly [string, ...string[]],
+    limits: Pick<GitOptions, 'signal' | 'timeoutMs'> = {},
+): Promise<FileHistory> {
+    const options = { ...limits, environment: ENVIRONMENT };
+    const check = await runGit(locateForGit(path).directory, ['rev-parse', '--verify', '--quiet', 'HEAD^{commit}'], options);
+    if (!isSuccessful(check)) {
+        const { status } = explain(check, path);
+        if (status === 'noCommit' || status === 'noRepository') {
+            return { status: 'found', versions: [], isComplete: true };
+        }
+        return { status: 'failed', reason: status === 'noGit' ? 'it was not found' : reasonOf(check) };
+    }
+    const versions: FileVersion[] = [];
+    let isComplete = true;
+    for (const candidate of [path, ...formerPaths]) {
+        const { directory, relativePath } = locateForGit(candidate);
+        const log = async (...args: readonly string[]): Promise<FileLog & { readonly result: GitResult }> => {
+            const result = await runGit(directory, [...LOG_ARGUMENTS, ...args], options);
+            return { result, ...parseFileLog(result.status === 'finished' ? result.output.toString('utf8') : '') };
+        };
+        // Fails in a partial clone where the file was added, since git compares it with others then. What it has told is right.
+        const followed = await log('--follow', '-M', 'HEAD', '--', relativePath);
+        // Git follows one name at a time, and loses versions where a branch was merged that did not know a new name yet
+        const root = await runGit(directory, ['rev-parse', '--show-cdup'], options);
+        const parents = isSuccessful(root) ? root.output.toString('utf8').trimEnd() : '';
+        const names = new Set([relativePath, ...[...followed.names].map((name) => parents + name)]);
+        const all = await log('--full-history', '--no-renames', 'HEAD', '--', ...names);
+        const isTimedOut = [followed, all].some(({ result }) => result.status === 'timedOut');
+        if (candidate === path && !isSuccessful(all.result) && !isTimedOut) {
+            return { status: 'failed', reason: reasonOf(all.result) };
+        }
+        isComplete &&= !isTimedOut;
+        versions.push(...followed.versions, ...all.versions);
+    }
+    return { status: 'found', versions, isComplete };
+}
+
 function run(directory: string, ...args: readonly string[]): Promise<GitResult> {
     return runGit(directory, args, { environment: ENVIRONMENT });
 }
@@ -150,6 +206,9 @@ function explain(result: GitResult, path: string): FormerVersion {
 /** What git has to say about its failure, as part of a sentence. */
 function reasonOf(result: GitResult): string {
     if (result.status === 'finished') {
+        if (result.errors.includes('promisor remote')) {
+            return 'parts of the repository were not downloaded yet';
+        }
         const [, reason] = /^(?:fatal|error): (.*)$/m.exec(result.errors) ?? [];
         return reason ?? `exit code ${result.exitCode}`;
     }

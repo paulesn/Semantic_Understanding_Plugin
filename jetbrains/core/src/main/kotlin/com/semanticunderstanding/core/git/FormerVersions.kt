@@ -42,6 +42,19 @@ sealed interface BranchPoint {
     data class None(val explanation: String) : BranchPoint
 }
 
+/** What git tells about the history of a file. */
+sealed interface FileHistory {
+
+    /**
+     * @property versions Empty if git does not know the file. A merge may list the same version several times.
+     * @property isComplete Whether these are all versions. Otherwise, git has taken too long.
+     */
+    data class Found(val versions: List<FileVersion>, val isComplete: Boolean = true) : FileHistory
+
+    /** Git has failed for the given [reason]. */
+    data class Failed(val reason: String) : FileHistory
+}
+
 /**
  * Finds the versions a file can be compared with.
  *
@@ -104,6 +117,42 @@ class FormerVersions(private val git: GitProcess, private val paths: List<Path>)
         }
     }
 
+    /** Lists the versions of the file in the history of the last commit, including those under former names. */
+    fun list(): FileHistory {
+        val check = run("rev-parse", "--verify", "--quiet", "HEAD^{commit}")
+        if (!check.isSuccessful) {
+            return when (val reason = explain(check)) {
+                FormerVersion.NoCommit, FormerVersion.NoRepository -> FileHistory.Found(emptyList())
+                FormerVersion.NoGit -> FileHistory.Failed("it was not found")
+                else -> FileHistory.Failed((reason as? FormerVersion.Failed)?.reason.orEmpty())
+            }
+        }
+        val versions = mutableListOf<FileVersion>()
+        var isComplete = true
+        for (path in paths) {
+            val location = GitLocation.of(path)
+            var isTimedOut = false
+            fun run(arguments: List<String>) =
+                git.run(location.directory, arguments, environment = ENVIRONMENT).also { if (it == GitResult.TimedOut) isTimedOut = true }
+            fun outputOf(result: GitResult) = (result as? GitResult.Finished)?.output?.decodeToString().orEmpty()
+            // Fails in a partial clone where the file was added, since git compares it with others then. What it has told is right.
+            val followed = FileLog.parse(outputOf(run(FileLog.ARGUMENTS + listOf("--follow", "-M", "HEAD", "--", location.relativePath))))
+            // Git follows one name at a time, and loses versions where a branch was merged that did not know a new name yet
+            val parents = outputOf(run(listOf("rev-parse", "--show-cdup"))).trimEnd()
+            val names = setOf(location.relativePath) + followed.names.map { parents + it }
+            val all = run(FileLog.ARGUMENTS + listOf("--full-history", "--no-renames", "HEAD", "--") + names)
+            if (path == paths.first() && !all.isSuccessful && !isTimedOut) {
+                return FileHistory.Failed((failure(all) as? FormerVersion.Failed)?.reason.orEmpty())
+            }
+            isComplete = isComplete && !isTimedOut
+            versions += followed.versions + FileLog.parse(outputOf(all)).versions
+        }
+        return FileHistory.Found(versions, isComplete)
+    }
+
+    /** Reads a [version] of the file, or returns `null` if that is not possible, for example because it was not downloaded. */
+    fun read(version: FileVersion): ByteArray? = GitObjects.read(git, directory, listOf(version.blob)).contents.firstOrNull()
+
     private fun run(vararg arguments: String): GitResult = git.run(directory, arguments.asList(), environment = ENVIRONMENT)
 
     /** Lines printed by git, `null` if it failed. */
@@ -127,8 +176,13 @@ class FormerVersions(private val git: GitProcess, private val paths: List<Path>)
         GitResult.Aborted -> FormerVersion.Aborted
         GitResult.TimedOut -> FormerVersion.Failed("it took too long")
         GitResult.NotFound -> FormerVersion.Failed("it could not be run")
-        is GitResult.Finished ->
-            FormerVersion.Failed(errorRegex.find(result.errors)?.groupValues?.get(1) ?: "exit code ${result.exitCode}")
+        is GitResult.Finished -> FormerVersion.Failed(
+            if ("promisor remote" in result.errors) {
+                "parts of the repository were not downloaded yet"
+            } else {
+                errorRegex.find(result.errors)?.groupValues?.get(1) ?: "exit code ${result.exitCode}"
+            },
+        )
     }
 
     private companion object {

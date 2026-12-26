@@ -6,15 +6,12 @@ import com.intellij.openapi.fileEditor.FileDocumentManager
 import com.intellij.openapi.fileEditor.FileEditor
 import com.intellij.openapi.fileEditor.FileEditorManager
 import com.intellij.openapi.fileEditor.TextEditor
-import com.intellij.openapi.progress.ProcessCanceledException
 import com.intellij.openapi.progress.ProgressIndicator
 import com.intellij.openapi.progress.ProgressManager
 import com.intellij.openapi.progress.Task
-import com.intellij.openapi.progress.util.ProgressIndicatorUtils
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.vfs.VirtualFile
 import com.intellij.psi.PsiDocumentManager
-import com.intellij.util.concurrency.AppExecutorUtil
 import com.semanticunderstanding.core.changes.TextVersion
 import com.semanticunderstanding.core.freshness.SemanticFreshnessService
 import com.semanticunderstanding.core.git.BranchPoint
@@ -22,6 +19,7 @@ import com.semanticunderstanding.core.git.FormerVersion
 import com.semanticunderstanding.core.git.FormerVersions
 import com.semanticunderstanding.core.git.GitProcess
 import com.semanticunderstanding.core.git.GitText
+import com.semanticunderstanding.core.git.awaitCancellable
 import com.semanticunderstanding.core.lang.SemanticLanguageRegistry
 import com.semanticunderstanding.core.lang.SemanticLanguageSupport
 import com.semanticunderstanding.core.ui.EditorMessage
@@ -78,7 +76,7 @@ class CollapseUnchangedAction internal constructor(private val showMessage: (Edi
         }
 
         private fun compare(indicator: ProgressIndicator): Outcome {
-            val committed = when (val version = awaitGit { versions.read() }) {
+            val committed = when (val version = git.awaitCancellable { versions.read() }) {
                 is FormerVersion.Found -> GitText.decode(version.content, file)
                 is FormerVersion.Missing -> return Outcome(obstacle = version.message)
             }
@@ -86,12 +84,12 @@ class CollapseUnchangedAction internal constructor(private val showMessage: (Edi
 
             // Whoever has written the changes, such as an agent, may already have committed them
             val nothing = "No code or comment has changed since the last commit"
-            val branch = when (val point = awaitGit { versions.findBranchPoint() }) {
+            val branch = when (val point = git.awaitCancellable { versions.findBranchPoint() }) {
                 is BranchPoint.Found -> point
                 is BranchPoint.None -> return Outcome(obstacle = "$nothing. ${point.explanation}".trimEnd())
             }
             val main = branch.mainBranch
-            return when (val version = awaitGit { versions.read(branch.commit) }) {
+            return when (val version = git.awaitCancellable { versions.read(branch.commit) }) {
                 is FormerVersion.Found -> {
                     val original = GitText.decode(version.content, file)
                     if (isDifferent(original)) {
@@ -121,17 +119,6 @@ class CollapseUnchangedAction internal constructor(private val showMessage: (Edi
                 .wrapProgress(indicator)
                 .executeSynchronously()
             return if (version == null) Outcome(obstacle = "The former version could not be analyzed.") else Outcome(version, base)
-        }
-
-        /** Runs [ask] elsewhere, so that git is ended if the user cancels the task. */
-        private fun <T> awaitGit(ask: () -> T): T {
-            val answer = AppExecutorUtil.getAppExecutorService().submit(Callable(ask))
-            try {
-                return ProgressIndicatorUtils.awaitWithCheckCanceled(answer)
-            } catch (e: ProcessCanceledException) {
-                git.abort()
-                throw e
-            }
         }
 
         override fun onSuccess() {
