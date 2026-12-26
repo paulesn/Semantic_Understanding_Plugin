@@ -78,7 +78,8 @@ test('cards: obstacles for folds are found', () => {
     assert.deepEqual(find([1, 5]), [{ start: 1, end: 5 }], 'another range on the same line');
     assert.deepEqual(find([1, 5], [1, 20]), [{ start: 1, end: 5 }], 'only the first range on a line counts');
     assert.deepEqual(find([0, 2], [1, 20]), [{ start: 0, end: 2 }], 'an overlapping range before it');
-    assert.deepEqual(find([0, 2], [1, 2], [1, 20]), [{ start: 1, end: 2 }]);
+    assert.deepEqual(find([0, 2], [1, 2], [1, 20]), [{ start: 0, end: 2 }], 'even if another one on the same line is accepted');
+    assert.deepEqual(find([0, 15], [1, 20], [1, 3]), [{ start: 0, end: 15 }]);
     assert.deepEqual(find([0, 20], [0, 2], [1, 20]), [], 'a guard makes VS Code ignore the overlapping range');
     assert.deepEqual(find([0, 0], [1, 20]), []);
 });

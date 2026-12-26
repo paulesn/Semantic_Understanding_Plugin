@@ -1499,6 +1499,360 @@ cardTest('other extensions offering folds', async () => {
     }
 });
 
+cardTest('folds of other extensions that end before the block', async () => {
+    const { cards } = await services();
+    const folder = vscode.workspace.workspaceFolders?.[0]?.uri;
+    assert.ok(folder);
+    const uri = vscode.Uri.joinPath(folder, 'branches.rs');
+    const text = [
+        'fn resolve(base: &Path) -> &Path {',
+        '    let directory = if base.is_file() {',
+        '        base.parent().unwrap()',
+        '    } else {',
+        '        base',
+        '    };',
+        '    // Oversized frames never reach the parser',
+        '    if directory.is_large() {',
+        '        reject();',
+        '    } else {',
+        '        parse();',
+        '    }',
+        '    // @step: Finish',
+        '    // Writes the result',
+        '    write(directory);',
+        '    // @end',
+        '    directory',
+        '}',
+        '',
+    ].join('\n');
+    await vscode.workspace.fs.writeFile(uri, Buffer.from(text));
+    const editor = await openExpanded('branches.rs');
+    const range = (start: number, end: number): vscode.FoldingRange => new vscode.FoldingRange(start, end);
+    const folds = [range(0, 16), range(1, 2), range(3, 4), range(7, 8), range(9, 10), range(12, 13)];
+    const expected = [
+        [1, 'if base.is_file()'],
+        [7, 'Oversized frames never reach the parser'],
+        [12, 'Finish'],
+    ] as const;
+    for (const [line, card] of expected) {
+        // Language servers register late, so that their folds have precedence until a card needs the line
+        const provider = vscode.languages.registerFoldingRangeProvider({ language: 'rust' }, { provideFoldingRanges: () => folds });
+        try {
+            await delay(1200);
+            await vscode.commands.executeCommand('editor.fold', { selectionLines: [line], levels: 1 });
+            await untilCards(editor, [card], `the card after folding line ${line}`);
+            await assertSettled(editor);
+            const [block] = cards.collapsedBlocks(editor);
+            assert.ok(block);
+            await untilFolded(editor, block, 1);
+            await cards.expand(editor, [block]);
+            await untilCards(editor, []);
+            await assertSettled(editor);
+            assert.equal(visibleLines(editor).filter((visible) => visible < 18).length, 18, 'no other fold remains');
+        } finally {
+            provider.dispose();
+        }
+    }
+    await vscode.commands.executeCommand('workbench.action.closeActiveEditor');
+    await vscode.workspace.fs.delete(uri);
+});
+
+/** Opens a new Rust file for which another extension offers `folds`, which have precedence as with a language server. */
+async function withForeignFolds(
+    name: string,
+    lines: readonly string[],
+    folds: readonly (readonly [number, number, vscode.FoldingRangeKind?])[],
+    body: (editor: vscode.TextEditor) => Promise<void>,
+): Promise<void> {
+    const folder = vscode.workspace.workspaceFolders?.[0]?.uri;
+    assert.ok(folder);
+    const uri = vscode.Uri.joinPath(folder, name);
+    await vscode.workspace.fs.writeFile(uri, Buffer.from(lines.join('\n')));
+    const editor = await openExpanded(name);
+    const provider = vscode.languages.registerFoldingRangeProvider(
+        { language: 'rust', pattern: `**/${name}` },
+        { provideFoldingRanges: () => folds.map(([start, end, kind]) => new vscode.FoldingRange(start, end, kind)) },
+    );
+    try {
+        await delay(1200);
+        await body(editor);
+    } finally {
+        provider.dispose();
+        await vscode.commands.executeCommand('workbench.action.closeActiveEditor');
+        await vscode.workspace.fs.delete(uri);
+    }
+}
+
+/** Folds the range starting on `line` like a click on its arrow. */
+async function foldAt(line: number): Promise<void> {
+    await vscode.commands.executeCommand('editor.fold', { selectionLines: [line], levels: 1 });
+}
+
+const STEPS = [
+    'fn run() {',
+    '    // @step: First',
+    '    // Reads it',
+    '    let a = read();',
+    '    check(a);',
+    '    // @end',
+    '',
+    '    // @step: Second',
+    '    // Writes it',
+    '    write(a);',
+    '    close(a);',
+    '    // @end',
+    '}',
+    '',
+];
+
+cardTest('folding all comments leaves the code visible', async () => {
+    const { Comment } = vscode.FoldingRangeKind;
+    await withForeignFolds('steps_folded.rs', STEPS, [[0, 11], [1, 2, Comment], [7, 8, Comment]], async (editor) => {
+        await vscode.commands.executeCommand('editor.foldAllBlockComments');
+        await until(() => !visibleLines(editor).includes(8), 'the comments to be folded');
+        await assertSettled(editor);
+        assert.deepEqual(await cardNames(editor), []);
+        assert.deepEqual(visibleLines(editor).slice(0, 11), [0, 1, 3, 4, 5, 6, 7, 9, 10, 11, 12]);
+
+        // Unfolding one of them does not turn the other one into a card
+        await vscode.commands.executeCommand('editor.unfold', { selectionLines: [1] });
+        await until(() => visibleLines(editor).includes(2), 'the first comment');
+        await assertSettled(editor);
+        assert.deepEqual(await cardNames(editor), []);
+        await vscode.commands.executeCommand('editor.unfoldAll');
+        await until(() => visibleLines(editor).includes(8), 'the second comment');
+        await assertSettled(editor);
+        await foldAt(1);
+        await untilCards(editor, ['First'], 'the arrow of a single step still collapses it');
+    });
+});
+
+cardTest('folds inside of a call are left alone', async () => {
+    const lines = [
+        'fn run() {',
+        '    let task = spawn(async move {',
+        '        // Shared by all',
+        '        // of the requests',
+        '        let config = Config {',
+        '            a: 1,',
+        '            b: 2,',
+        '        };',
+        '        send(config);',
+        '    });',
+        '    task.join();',
+        '}',
+        '',
+    ];
+    await withForeignFolds('callback.rs', lines, [[0, 10], [1, 8], [2, 3], [4, 6]], async (editor) => {
+        for (const [line, hidden] of [
+            [2, 3],
+            [4, 5],
+        ] as const) {
+            await foldAt(line);
+            await until(() => !visibleLines(editor).includes(hidden), 'the lines to be folded');
+            await assertSettled(editor);
+            assert.deepEqual(await cardNames(editor), []);
+            assert.ok(!visibleLines(editor).includes(hidden));
+        }
+    });
+});
+
+const BRANCHES = [
+    'fn run(a: bool) {',
+    '    start(); // Unless it runs already',
+    '    // or is about to',
+    '    if a {',
+    '        one();',
+    '        two();',
+    '    } else {',
+    '        three();',
+    '    }',
+    '}',
+    '',
+];
+
+cardTest('a fold stays as it is if the card cannot take its place', async () => {
+    // The first one crosses the block with its comment, and VS Code prefers it because it starts earlier
+    await withForeignFolds('impossible.rs', BRANCHES, [[0, 8], [1, 2], [3, 5]], async (editor) => {
+        await foldAt(3);
+        await until(() => !visibleLines(editor).includes(5), 'the branch to be folded');
+        await delay(3000);
+        await assertSettled(editor);
+        assert.deepEqual(await cardNames(editor), []);
+        assert.deepEqual(visibleLines(editor), [0, 1, 2, 3, 6, 7, 8, 9, 10], 'the branch stays folded');
+    });
+});
+
+cardTest('folding and unfolding a branch at once', async () => {
+    await withForeignFolds('hasty.rs', BRANCHES, [[0, 8], [3, 5]], async (editor) => {
+        for (const pause of [0, 40, 80, 150, 250]) {
+            await foldAt(3);
+            await delay(pause);
+            await vscode.commands.executeCommand('editor.unfold', { selectionLines: [3], levels: 1 });
+            await delay(600);
+            await assertSettled(editor);
+            const names = await cardNames(editor);
+            // Later on, the card is already there, whose fold starts on another line
+            if (names.length === 0) {
+                assert.equal(visibleLines(editor).length, BRANCHES.length, `all lines are visible after ${pause} ms`);
+            }
+            await expandAll(editor);
+            await assertSettled(editor);
+        }
+        // A cursor in the other branch does not keep the block open
+        editor.selection = new vscode.Selection(7, 0, 7, 0);
+        await foldAt(3);
+        await untilCards(editor, ['or is about to']);
+    });
+});
+
+cardTest('a function whose first statement is folded as well', async () => {
+    const lines = ['fn run(a: bool) {', '    if a {', '        one();', '        two();', '    }', '}', '', 'fn other() {}', ''];
+    // Like most language servers, this one leaves the closing brackets visible
+    await withForeignFolds('nested_folds.rs', lines, [[0, 4], [1, 3]], async (editor) => {
+        await foldAt(1);
+        await untilCards(editor, ['if a']);
+        await assertSettled(editor);
+        await vscode.commands.executeCommand('editor.unfold', { selectionLines: [1], levels: 1 });
+        await untilCards(editor, [], 'the card to be expanded at the first attempt');
+        await assertSettled(editor);
+        assert.deepEqual(await cardNames(editor), []);
+    });
+    await withForeignFolds('nested_folds.rs', lines, [[0, 4], [1, 3]], async (editor) => {
+        await foldAt(0);
+        await untilCards(editor, ['run'], 'the card of the function');
+        await assertSettled(editor);
+        await untilFolded(editor, await blockNamed(editor.document, 'run'), 2);
+    });
+});
+
+/** Clicks the arrow next to `line` in the leftmost editor with the mouse. */
+async function clickArrow(workbench: Workbench, line: number): Promise<void> {
+    const { x, y } = await until(
+        () =>
+            workbench.evaluate<{ x: number; y: number } | null>(`(() => {
+                const left = (element) => element.getBoundingClientRect().x;
+                const [editor] = [...document.querySelectorAll('.editor-instance')].sort((a, b) => left(a) - left(b));
+                const row = [...editor.querySelectorAll('.margin-view-overlays > div')]
+                    .find((element) => element.querySelector('.line-numbers')?.textContent.trim() === '${line + 1}');
+                const arrow = row?.querySelector('[class*="codicon-folding"]')?.getBoundingClientRect();
+                return arrow === undefined ? null : { x: arrow.x + arrow.width / 2, y: arrow.y + arrow.height / 2 };
+            })()`),
+        `the arrow on line ${line}`,
+    );
+    await workbench.click(x, y);
+}
+
+/** Three `if` statements with descriptions of two lines, on whose code lines only the first branch can be folded. */
+const DESCRIBED = [
+    'fn run() {',
+    ...['a', 'b', 'c'].flatMap((name) => [
+        `    // Explains ${name}`,
+        '    // in two lines',
+        `    if ${name} {`,
+        '        one();',
+        '        two();',
+        '    } else {',
+        '        three();',
+        '    }',
+    ]),
+    '}',
+    '',
+];
+const DESCRIBED_FOLDS = [[0, 24], [3, 5], [11, 13], [19, 21]] as const;
+
+cardTest('several arrows clicked in a row', async (workbench) => {
+    for (const pause of [150, 400]) {
+        await withForeignFolds('quick.rs', DESCRIBED, DESCRIBED_FOLDS, async (editor) => {
+            for (const line of [3, 11, 19]) {
+                await clickArrow(workbench, line);
+                await delay(pause);
+            }
+            await untilCards(editor, ['Explains a', 'Explains b', 'Explains c'], `all cards after clicks every ${pause} ms`);
+            await assertSettled(editor);
+        });
+    }
+});
+
+cardTest('arrows clicked in an editor without the focus', async (workbench) => {
+    await withForeignFolds('unfocused.rs', DESCRIBED, DESCRIBED_FOLDS, async (editor) => {
+        const { document } = editor;
+        await vscode.window.showTextDocument(await vscode.workspace.openTextDocument({ content: 'text' }), vscode.ViewColumn.Two);
+        await delay(500);
+        for (const line of [3, 11]) {
+            await clickArrow(workbench, line);
+            await delay(500);
+        }
+        const focused = await vscode.window.showTextDocument(document, vscode.ViewColumn.One);
+        await untilCards(focused, ['Explains a', 'Explains b'], 'the cards once the editor has the focus');
+        await assertSettled(focused);
+        await vscode.window.showTextDocument(vscode.window.visibleTextEditors.find(({ viewColumn }) => viewColumn === 2)?.document ?? document, 2);
+        await vscode.commands.executeCommand('workbench.action.revertAndCloseActiveEditor');
+        await vscode.window.showTextDocument(document, vscode.ViewColumn.One);
+    });
+});
+
+cardTest('a cursor below the block does not keep it open', async (workbench) => {
+    const lines = ['fn run(a: bool) {', '    start();', '    if a {', '        one();', '        two();', '    } else {', '        three();', '    }', '    end();', '}', '', ''];
+    for (const cursor of [6, 7, 8]) {
+        await withForeignFolds('cursor.rs', lines, [[0, 8], [2, 4]], async (editor) => {
+            editor.selection = new vscode.Selection(cursor, 0, cursor, 0);
+            await delay(300);
+            await clickArrow(workbench, 2);
+            await untilCards(editor, ['if a'], `the card with the cursor on line ${cursor}`);
+            await assertSettled(editor);
+        });
+    }
+    for (const cursor of [9, 10]) {
+        await withForeignFolds('cursor.rs', lines, [[0, 8], [2, 4]], async (editor) => {
+            editor.selection = new vscode.Selection(cursor, 0, cursor, 0);
+            await delay(300);
+            await clickArrow(workbench, 0);
+            await untilCards(editor, ['run'], `the card of the function with the cursor on line ${cursor}`);
+            await assertSettled(editor);
+        });
+    }
+});
+
+cardTest('folding all comments of documented functions', async () => {
+    const { Comment } = vscode.FoldingRangeKind;
+    const lines = ['a', 'b', 'c'].flatMap((name) => [
+        `/// Does ${name}`,
+        '/// in two lines',
+        `fn ${name}() {`,
+        ...(name === 'b' ? ['    // @step: Only', '    // With a text', '    one();', '    // @end'] : ['    one();', '    two();']),
+        '}',
+        '',
+    ]);
+    const folds = [[0, 1, Comment], [2, 4], [7, 8, Comment], [9, 13], [10, 11, Comment], [16, 17, Comment], [18, 20]] as const;
+    await withForeignFolds('documented.rs', lines, folds, async (editor) => {
+        await vscode.commands.executeCommand('editor.foldAllBlockComments');
+        await until(() => !visibleLines(editor).includes(17), 'the comments to be folded');
+        await assertSettled(editor);
+        assert.deepEqual(await cardNames(editor), []);
+        assert.ok(visibleLines(editor).includes(12), 'the code of the step');
+        // A folded comment stays one when a card needs its fold to have precedence
+        await foldAt(18);
+        await untilCards(editor, ['c']);
+        await assertSettled(editor);
+        assert.deepEqual(await cardNames(editor), ['c']);
+        assert.ok(!visibleLines(editor).includes(1) && visibleLines(editor).includes(3), 'only the comment is folded');
+    });
+});
+
+cardTest('ranges folded by hand are left alone', async () => {
+    await withForeignFolds('manual.rs', BRANCHES, [[0, 8], [3, 5]], async (editor) => {
+        editor.selection = new vscode.Selection(3, 0, 4, 5);
+        await vscode.commands.executeCommand('editor.createFoldingRangeFromSelection');
+        await until(() => !visibleLines(editor).includes(4), 'the range to be folded');
+        await delay(2500);
+        await assertSettled(editor);
+        assert.deepEqual(await cardNames(editor), []);
+        assert.deepEqual(visibleLines(editor), [0, 1, 2, 3, 5, 6, 7, 8, 9, 10]);
+        await vscode.commands.executeCommand('editor.removeManualFoldingRanges');
+    });
+});
+
 cardTest('rapid changes come to rest', async () => {
     const { cards } = await services();
     const editor = await openExpanded(SAMPLE);

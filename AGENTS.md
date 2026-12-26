@@ -58,6 +58,8 @@ Content hashes and identity keys must stay identical in both variants: `.idea/se
    - **Expanding a card** = `foldingModel.removeFoldRegion(customRegion)` inside `runBatchFoldingOperation`.
    - Editor actions of the platform delete such regions or edit the hidden lines unseen. Every action that changes text at the caret needs a `CardGuard` in `plugin.xml`.
    - The platform refuses such a region if an ordinary fold overlaps it, unless that fold lies completely inside of it or extends beyond it on both sides.
+   - The gutter shows one arrow per line, that of the shortest fold. The IDE's folds often end elsewhere than the block starting there, so match them with `matchBlockForFold` *and* `matchBlockForArrow`. Tests need the real folds of the language, see `FoldArrows`.
+   - The IDE creates some folds collapsed, such as one-line methods. Only folds collapsed by the user become cards that way.
    - Actions of a language plugin can replace the text under a card, such as Move Statement in Python. Match a card with its block by the code, not by the position alone (see `CardMemory`).
    - A handler for pasted text must not swallow text dropped with the mouse: the editor deletes it at its old place even if nothing was inserted.
 2. **Coordinate space for card hit-testing (`EditorPainter` viewport shift).**
@@ -82,7 +84,7 @@ Content hashes and identity keys must stay identical in both variants: `.idea/se
 
 1. **There are no custom fold regions.** A card is N real lines left visible by a fold starting at `startLine + N - 1`; their text is hidden by a decoration, and each line shows one horizontal slice of the card's SVG.
 2. **Fold state is only observable through `editor.visibleRanges`**, which skips folded lines but covers the visible part only. Keep the last known state for blocks outside of it.
-3. **VS Code keeps one folding range per start line**, and the most recently registered provider wins. Language servers register late, so verify after folding and re-register when shadowed.
+3. **VS Code keeps one folding range per start line**, and the most recently registered provider wins. Language servers register late, so verify after folding and re-register when shadowed. Until then, the user may fold their ranges, which often end before the block (see `matchBlockForArrow`). Take such a fold for a click only if its lines were visible right before: it may also have been scrolled into view, or come from a command.
 4. **Folding commands run late.** They wait 200 ms or longer until VS Code has processed the latest folds, so lines computed before may be wrong by then. Wait with `untilFoldsApplied` first, then compute them.
 5. **`visibleRanges` is wrong for a moment** after an edit of folded lines (visible lines count as hidden) and in a newly shown editor (its folds and scroll position are not restored yet). Conclude nothing from it until VS Code has reported again.
 6. **VS Code never forgets a range that was folded once**, not even after unfolding it or when no provider offers it any more. It blocks folds that cross it until a fold is offered that starts on the same line, or that starts before it and ends inside it (see `FoldingProvider.sweep`).

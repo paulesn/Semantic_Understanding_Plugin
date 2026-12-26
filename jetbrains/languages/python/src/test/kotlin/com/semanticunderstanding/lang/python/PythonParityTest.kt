@@ -1,6 +1,7 @@
 package com.semanticunderstanding.lang.python
 
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
+import com.semanticunderstanding.testing.FoldArrows
 import com.semanticunderstanding.testing.InsertedDescriptions
 import com.semanticunderstanding.testing.MovedBlocks
 import com.semanticunderstanding.testing.ParityFixtures
@@ -53,4 +54,7 @@ class PythonParityTest : BasePlatformTestCase() {
 
     fun testMovesMatchGoldenFile() =
         MovedBlocks(PythonSemanticLanguageSupport(), myFixture::configureByText).assertMatchesGoldenFile("python")
+
+    fun testEachBlockCanBeCollapsedByItsArrow() =
+        FoldArrows(myFixture, PythonSemanticLanguageSupport(), testRootDisposable).assertCollapseEachBlock("python")
 }

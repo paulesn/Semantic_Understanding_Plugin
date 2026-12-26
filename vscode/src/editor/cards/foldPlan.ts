@@ -12,6 +12,8 @@ export interface Foldable {
      * block. VS Code would drop the fold of the card in favor of that one, so the whole block has to be offered there.
      */
     readonly guards: readonly number[];
+    /** Whether a range of another extension is folded on the first line of the block, which is not to be replaced. */
+    readonly hasForeignFold?: boolean;
 }
 
 /** Card of a collapsed block. */
@@ -90,7 +92,8 @@ export function planFolds<T extends Foldable>(entries: readonly T[]): FoldPlan<T
     }
     for (const entry of entries) {
         const end = foldEndOf(entry);
-        if (!entry.isCollapsed && end > entry.startLine && !folds.has(entry.startLine) && !rows.coversStartOf(entry)) {
+        const isOffered = !entry.isCollapsed && entry.hasForeignFold !== true && end > entry.startLine;
+        if (isOffered && !folds.has(entry.startLine) && !rows.coversStartOf(entry)) {
             folds.set(entry.startLine, { start: entry.startLine, end, entry, role: 'expanded' });
         }
     }
@@ -148,14 +151,14 @@ export interface FoldObstacle<T extends LineRange> {
  */
 export function findObstacles<T extends LineRange>(offered: readonly LineRange[], wanted: readonly T[]): FoldObstacle<T>[] {
     const accepted = new Map<number, LineRange>();
-    /** For each range that is not nested, the one it overlaps with. */
+    /** For each range that is not nested, the one before it that it overlaps with. */
     const crossed = new Map<string, LineRange>();
     const enclosing: LineRange[] = [];
     for (const range of offered) {
         while ((enclosing.at(-1)?.end ?? Number.MAX_VALUE) < range.start) {
             enclosing.pop();
         }
-        const parent = enclosing.at(-1);
+        const parent = enclosing.findLast(({ start }) => start < range.start);
         if (parent !== undefined && parent.end < range.end) {
             crossed.set(`${range.start}-${range.end}`, parent);
         } else if (!accepted.has(range.start)) {
@@ -165,6 +168,7 @@ export function findObstacles<T extends LineRange>(offered: readonly LineRange[]
     }
     return wanted.flatMap((fold) => {
         const actual = accepted.get(fold.start);
-        return actual?.end === fold.end ? [] : [{ fold, blockedBy: actual ?? crossed.get(`${fold.start}-${fold.end}`) }];
+        // Another range on the same line may only have been accepted because the wanted one crosses a third one
+        return actual?.end === fold.end ? [] : [{ fold, blockedBy: crossed.get(`${fold.start}-${fold.end}`) ?? actual }];
     });
 }

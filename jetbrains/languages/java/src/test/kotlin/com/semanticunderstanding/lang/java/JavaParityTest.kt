@@ -1,6 +1,7 @@
 package com.semanticunderstanding.lang.java
 
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
+import com.semanticunderstanding.testing.FoldArrows
 import com.semanticunderstanding.testing.InsertedDescriptions
 import com.semanticunderstanding.testing.MovedBlocks
 import com.semanticunderstanding.testing.ParityFixtures
@@ -75,4 +76,7 @@ class JavaParityTest : BasePlatformTestCase() {
         assertEquals("UNSUITABLE", blocks.drop("Op.java", text, "PLUS", 7))
         assertEquals(text.replace("        c();\n", "").replace("        }\n", "        }\n        c();\n"), blocks.drop("Op.java", text, "if (d)", 7))
     }
+
+    fun testEachBlockCanBeCollapsedByItsArrow() =
+        FoldArrows(myFixture, JavaSemanticLanguageSupport(), testRootDisposable).assertCollapseEachBlock("java")
 }

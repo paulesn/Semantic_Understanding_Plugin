@@ -67,7 +67,12 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
 
     private var isUpdating = false
     private var hasRestoredPersistedFolds = false
-    private val pendingCollapsedRegions = mutableListOf<FoldRegion>()
+
+    /** Folds to be turned into cards, and whether the user collapsed them, as opposed to the IDE creating them collapsed. */
+    private val pendingCollapsedRegions = mutableMapOf<FoldRegion, Boolean>()
+
+    /** Folds created or expanded in the current folding operation. */
+    private val newlyExpandedRegions = mutableSetOf<FoldRegion>()
     private val managedVirtualFolds = mutableSetOf<FoldRegion>()
     private val memory = CardMemory(editor.document)
 
@@ -87,14 +92,19 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
         override fun onFoldRegionStateChange(region: FoldRegion) {
             if (isUpdating) return
             if (region.getUserData(SplitCommentController.SPLIT_COMMENT_FOLD_KEY) == true) return
-            if (region !is CustomFoldRegion && region.isValid && !region.isExpanded) {
-                pendingCollapsedRegions.add(region)
+            if (region is CustomFoldRegion || !region.isValid) return
+            if (region.isExpanded) {
+                newlyExpandedRegions.add(region)
+            } else {
+                // The IDE creates a fold first and collapses it next, for example those of one-line methods
+                pendingCollapsedRegions[region] = region !in newlyExpandedRegions
             }
         }
 
         override fun onFoldProcessingEnd() {
+            newlyExpandedRegions.clear()
             if (isUpdating || pendingCollapsedRegions.isEmpty()) return
-            val toConvert = pendingCollapsedRegions.toList()
+            val toConvert = pendingCollapsedRegions.toMap()
             pendingCollapsedRegions.clear()
             ApplicationManager.getApplication().invokeLater {
                 if (!editor.isDisposed) {
@@ -220,8 +230,14 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
             }
             // A handle collapsed by the user becomes a card in a later event. Recreating the handles below would
             // swallow that click if this refresh runs first (e.g. because `git blame` finished), so convert it here.
-            val collapsedHandles = managedVirtualFolds.filter { it.isValid && !it.isExpanded }.map { it.liveLines() }
-            collapsedRanges.addAll(collapsedHandles)
+            val collapsedHandles = managedVirtualFolds.filter { it.isValid && !it.isExpanded }
+            if (collapsedHandles.isNotEmpty()) {
+                val bodies = bodyIndex()
+                collapsedHandles.mapNotNullTo(collapsedRanges) { handle ->
+                    val (startLine, endLine) = handle.liveLines()
+                    matchBlockForFold(blocks, startLine, endLine, bodies::bodyOpenLine)?.let { it.startLine to it.endLine }
+                }
+            }
 
             if (!hasRestoredPersistedFolds && blocks.isNotEmpty()) {
                 hasRestoredPersistedFolds = true
@@ -381,7 +397,8 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
         return editor.caretModel.allCarets.filter { it.offset > start && it.offset < end }
     }
 
-    private fun convertCollapsedFoldsToCards(regions: List<FoldRegion>) {
+    /** @param regions Collapsed folds, and whether the user collapsed them. */
+    private fun convertCollapsedFoldsToCards(regions: Map<FoldRegion, Boolean>) {
         if (editor.document.lineCount == 0) return
         if (memory.hasDeletedCards) syncFolding()
         val extracted = extractAllBlocks()
@@ -390,9 +407,16 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
 
         val bodies = bodyIndex()
         // Cards take the place of folds, possibly including others that were collapsed at the same time
-        val matches = regions.filter { it.isValid && !it.isExpanded }.mapNotNull { stdRegion ->
+        val matches = regions.filterKeys { it.isValid && !it.isExpanded }.mapNotNull { (stdRegion, isByUser) ->
             val (startLine, endLine) = stdRegion.liveLines()
-            matchBlockForFold(blocks, startLine, endLine, bodies::bodyOpenLine)?.let { stdRegion to it }
+            val matched = matchBlockForFold(blocks, startLine, endLine, bodies::bodyOpenLine)
+                // Folds within a line have no arrow
+                ?: if (isByUser && startLine < endLine) {
+                    matchBlockForArrow(blocks, startLine, endLine) { extracted.headerLines(it, bodies) }
+                } else {
+                    null
+                }
+            matched?.let { stdRegion to it }
         }
         var convertedAny = false
         withBatchUpdate {
@@ -450,41 +474,80 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
 
     /** Lets the user collapse all blocks but those in [collapsedRanges]. */
     private fun addVirtualFoldHandles(extracted: ExtractedBlocks, collapsedRanges: Set<Pair<Int, Int>>) {
-        val folds = FoldIndex(editor)
         val bodies = bodyIndex()
+        removeCommentFoldsAcross(extracted.virtualRanges, bodies)
+        val folds = FoldIndex(editor)
+        val handles = managedVirtualFolds.filter { it.isValid }.mapTo(mutableSetOf()) { it.startOffset to it.endOffset }
+        val blocksByEndLine = extracted.blocks.groupBy { it.endLine }
         for (block in extracted.blocks) {
-            if ((block.startLine to block.endLine) in collapsedRanges) continue
-            if (needsVirtualFoldHandle(block, extracted, folds, bodies)) addVirtualFoldHandle(block, folds)
+            val range = block.startLine to block.endLine
+            if (range in collapsedRanges) continue
+            if (range in extracted.virtualRanges || !hasFoldOfItsOwn(block, blocksByEndLine.getValue(block.endLine), folds, bodies)) {
+                addVirtualFoldHandle(block, extracted.headerLines(block, bodies), folds, handles, bodies)
+            }
         }
     }
 
     /**
-     * Comment-delimited blocks never have a fold of their own; language blocks only need a handle when the IDE
-     * does not already fold their body.
+     * Whether collapsing one of the IDE's folds collapses [block] rather than another one of [blocksEndingTogether].
+     * Comment-delimited blocks never have such a fold.
      */
-    private fun needsVirtualFoldHandle(
+    private fun hasFoldOfItsOwn(
         block: SemanticBlock,
-        extracted: ExtractedBlocks,
+        blocksEndingTogether: List<SemanticBlock>,
         folds: FoldIndex,
         bodies: BlockBodyIndex,
-    ): Boolean {
-        if ((block.startLine to block.endLine) in extracted.virtualRanges) return true
-        val lastHeaderLine = bodies.bodyOpenLine(block) ?: block.endLine
-        return !folds.hasFoldEndingAt(block.endLine, startLines = block.startLine..lastHeaderLine)
+    ): Boolean = folds.startLinesOfFoldsEndingAt(block.endLine).any {
+        matchBlockForFold(blocksEndingTogether, it, block.endLine, bodies::bodyOpenLine) === block
     }
 
-    private fun addVirtualFoldHandle(block: SemanticBlock, folds: FoldIndex) {
+    /**
+     * Removes the IDE's folds of consecutive comments that begin or end in the middle of one of [ranges], such as from the
+     * `@end` of a step to the description of the next one. The platform would refuse to fold the step because of them.
+     */
+    private fun removeCommentFoldsAcross(ranges: Set<Pair<Int, Int>>, bodies: BlockBodyIndex) {
+        if (ranges.isEmpty()) return
+        for (fold in editor.foldingModel.allFoldRegions) {
+            if (fold is CustomFoldRegion || !fold.isValid || fold in managedVirtualFolds) continue
+            val (startLine, endLine) = fold.liveLines()
+            val isAcross = ranges.any { (first, last) ->
+                (startLine < first && endLine in first until last) || (startLine in (first + 1)..last && endLine > last)
+            }
+            if (isAcross && bodies.isOnlyComments(startLine..endLine)) editor.foldingModel.removeFoldRegion(fold)
+        }
+    }
+
+    /**
+     * @param headerLines Lines on which the code of [block] starts, see [BlockBodyIndex.headerLines].
+     * @param handles Offsets of the handles that existed before.
+     */
+    private fun addVirtualFoldHandle(
+        block: SemanticBlock,
+        headerLines: List<Int>,
+        folds: FoldIndex,
+        handles: Set<Pair<Int, Int>>,
+        bodies: BlockBodyIndex,
+    ) {
         val document = editor.document
         if (block.startLine !in 0 until document.lineCount || block.endLine !in (block.startLine + 1) until document.lineCount) {
             return
         }
-        val startOffset = document.getLineStartOffset(block.startLine)
+        // The arrow next to a comment that the IDE folds, such as Javadoc, belongs to the comment
+        val firstLine = headerLines.firstOrNull()?.takeIf { it < block.endLine && folds.hasFoldStartingAt(block.startLine) } ?: block.startLine
+        val lastHeaderLine = headerLines.lastOrNull()?.takeIf { it < block.endLine } ?: firstLine
         val endOffset = document.getLineEndOffset(block.endLine)
         // Around a card ending together with the block, a fold has to include the following line break
         val possibleEnds = endOffset..(endOffset + 1).coerceAtMost(document.textLength)
+        val startOffset = document.getLineStartOffset(firstLine)
         if (possibleEnds.any { folds.contains(startOffset, it) }) return
 
-        val fold = possibleEnds.firstNotNullOfOrNull { editor.foldingModel.addFoldRegion(startOffset, it, block.summary) } ?: return
+        // Another fold may be in the way at the start of the line
+        val otherStarts = setOf(firstLine, lastHeaderLine)
+            .flatMap { line -> bodies.foldableColumns(line).map { document.getLineStartOffset(line) + it } }
+        val possibleRanges = (listOf(startOffset) + otherStarts).flatMap { start -> possibleEnds.map { start to it } }
+        if (possibleRanges.any { it in handles }) return
+        val fold = possibleRanges.filterNot { (start, end) -> folds.contains(start, end) }
+            .firstNotNullOfOrNull { (start, end) -> editor.foldingModel.addFoldRegion(start, end, block.summary) } ?: return
         fold.isExpanded = true
         managedVirtualFolds.add(fold)
         folds.add(fold)
@@ -539,7 +602,11 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
     private class ExtractedBlocks(
         val blocks: List<SemanticBlock>,
         val virtualRanges: Set<Pair<Int, Int>>,
-    )
+    ) {
+        /** Lines of the header of [block], which is the marker in case of a comment-delimited one. */
+        fun headerLines(block: SemanticBlock, bodies: BlockBodyIndex): List<Int> =
+            if ((block.startLine to block.endLine) in virtualRanges) listOf(block.startLine) else bodies.headerLines(block)
+    }
 
     private fun extractAllBlocks(): ExtractedBlocks {
         val document = editor.document
@@ -705,6 +772,24 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
                 .filter { it.endLine == foldEndLine && foldStartLine in it.startLine..(bodyOpenLine(it) ?: it.endLine) }
                 .maxByOrNull { it.startLine }
         }
+
+        /**
+         * Matches a collapsed fold spanning [foldStartLine]..[foldEndLine] to the narrowest [SemanticBlock] that has the
+         * arrow in the gutter next to one of its [headerLines], in case [matchBlockForFold] finds none.
+         *
+         * The gutter has one arrow per line, that of the shortest fold. The IDE folds the branches of `if ... else` and
+         * `try ... catch` one by one, the comments of a step without its code, and one-line functions in two parts, so that
+         * this fold may end anywhere in the block. It may also include the first line of the next one, as in `}, |error| {`.
+         */
+        fun matchBlockForArrow(
+            blocks: List<SemanticBlock>,
+            foldStartLine: Int,
+            foldEndLine: Int,
+            headerLines: (SemanticBlock) -> List<Int>,
+        ): SemanticBlock? = blocks
+            .filter { foldStartLine in it.startLine..it.endLine && foldEndLine <= it.endLine + 1 }
+            .filter { foldStartLine in headerLines(it) }
+            .minByOrNull { it.endLine - it.startLine }
 
         /**
          * Finds the up-to-date version of [cardBlock], whose card now covers [liveLines], among freshly extracted

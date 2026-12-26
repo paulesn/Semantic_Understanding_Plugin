@@ -162,6 +162,80 @@ class SemanticFoldingPlatformTest : FakeLanguageTestCase() {
         assertEquals(listOf("6-7 try"), cards())
     }
 
+    fun testAFoldOfTheFirstBranchStandsForTheWholeStatement() {
+        val controller = openWithController("start()\ntry:\n    prepare()\n    go()\nexcept Error:\n    stop()\nfinally:\n    end()\n")
+        val statement = SemanticFoldingController.currentBlocks(myFixture.editor).single { it.startLine == 1 }
+        addFold(1, statement.endLine - 1)
+        controller.syncFolding()
+        collapse(standardFolds().single { it.liveLines() == 1 to statement.endLine - 1 })
+        assertEquals(listOf("1-${statement.endLine} ${statement.summary}"), cards())
+    }
+
+    fun testFoldsTheIdeCollapsesOnItsOwnAreNoCards() {
+        openWithController("def run():\n    go()\n    stop()\n").syncFolding()
+        val editor = myFixture.editor
+        editor.foldingModel.runBatchFoldingOperation { newFold(0, 1).isExpanded = false }
+        PlatformTestUtil.dispatchAllInvocationEventsInIdeEventQueue()
+        assertEquals(emptyList<String>(), cards())
+
+        val fold = standardFolds().single { it.liveLines() == 0 to 1 }
+        assertFalse(fold.isExpanded)
+        editor.foldingModel.runBatchFoldingOperation { fold.isExpanded = true }
+        collapse(fold)
+        assertEquals(listOf("0-2 def run()"), cards())
+    }
+
+    fun testAFoldOfCommentsBetweenTwoStepsDoesNotKeepThemFromBeingCollapsed() {
+        val controller = openWithController(
+            """
+            # @step: First
+            # Goes
+            go()
+            # @end
+
+            # @step: Second
+            # Stops
+            stop()
+            # @end
+            """,
+        )
+        myFixture.editor.foldingModel.runBatchFoldingOperation {
+            myFixture.editor.foldingModel.allFoldRegions.forEach { myFixture.editor.foldingModel.removeFoldRegion(it) }
+        }
+        addFold(0, 1)
+        addFold(3, 6)
+        controller.syncFolding()
+        assertEquals(listOf(0 to 3, 0 to 1, 5 to 8), standardFolds().map { it.liveLines() })
+
+        // The arrow is that of the shorter fold
+        collapse(standardFolds().single { it.liveLines() == 0 to 1 })
+        collapse(standardFolds().single { it.liveLines() == 5 to 8 })
+        assertEquals(listOf("0-3 First", "5-8 Second"), cards())
+    }
+
+    fun testAHandleBelowAFoldedCommentBecomesACard() {
+        val controller = openWithController("# Loads\n# everything\ndef load():\n    go()\n    stop()\n")
+        val block = SemanticFoldingController.currentBlocks(myFixture.editor).single()
+        addFold(0, 1)
+        controller.syncFolding()
+        val handle = standardFolds().single { it.liveLines() == 2 to 4 }
+
+        // A refresh that runs before the queued conversion must not lose the click
+        myFixture.editor.foldingModel.runBatchFoldingOperation { handle.isExpanded = false }
+        controller.syncFolding()
+        assertEquals(listOf("${block.startLine}-4 ${block.summary}"), cards())
+    }
+
+    /** Adds a fold like the IDE does for code between brackets or for comments. */
+    private fun addFold(startLine: Int, endLine: Int) =
+        myFixture.editor.foldingModel.runBatchFoldingOperation { newFold(startLine, endLine) }
+
+    private fun newFold(startLine: Int, endLine: Int): FoldRegion {
+        val document = myFixture.editor.document
+        val start = document.getLineEndOffset(startLine) - 1
+        return myFixture.editor.foldingModel.addFoldRegion(start, document.getLineEndOffset(endLine), "...")!!
+    }
+
     fun testCollapsedStateIsPersisted() {
         val controller = openWithController(source)
         controller.collapseRange(6, 7)

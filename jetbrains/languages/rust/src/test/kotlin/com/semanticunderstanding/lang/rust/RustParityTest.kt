@@ -1,6 +1,7 @@
 package com.semanticunderstanding.lang.rust
 
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
+import com.semanticunderstanding.testing.FoldArrows
 import com.semanticunderstanding.testing.InsertedDescriptions
 import com.semanticunderstanding.testing.MovedBlocks
 import com.semanticunderstanding.testing.ParityFixtures
@@ -39,4 +40,7 @@ class RustParityTest : BasePlatformTestCase() {
 
     fun testMovesMatchGoldenFile() =
         MovedBlocks(RustSemanticLanguageSupport(), myFixture::configureByText).assertMatchesGoldenFile("rust")
+
+    fun testEachBlockCanBeCollapsedByItsArrow() =
+        FoldArrows(myFixture, RustSemanticLanguageSupport(), testRootDisposable).assertCollapseEachBlock("rust")
 }

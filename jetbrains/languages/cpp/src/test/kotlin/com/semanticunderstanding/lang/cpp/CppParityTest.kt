@@ -1,6 +1,7 @@
 package com.semanticunderstanding.lang.cpp
 
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
+import com.semanticunderstanding.testing.FoldArrows
 import com.semanticunderstanding.testing.InsertedDescriptions
 import com.semanticunderstanding.testing.MovedBlocks
 import com.semanticunderstanding.testing.ParityFixtures
@@ -45,4 +46,9 @@ class CppParityTest : BasePlatformTestCase() {
 
     fun testMovesMatchGoldenFile() =
         MovedBlocks(CppSemanticLanguageSupport(), myFixture::configureByText).assertMatchesGoldenFile("cpp")
+
+    /** The IDE of this test only matches braces, among them those in raw strings and in branches of the preprocessor. */
+    fun testEachBlockCanBeCollapsedByItsArrow() =
+        FoldArrows(myFixture, CppSemanticLanguageSupport(), testRootDisposable)
+            .assertCollapseEachBlock("cpp", unreachable = setOf("preprocessor.cpp:38", "preprocessor.cpp:73", "steps.cpp:20"))
 }

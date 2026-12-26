@@ -1,6 +1,7 @@
 package com.semanticunderstanding.lang.tsjs
 
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
+import com.semanticunderstanding.testing.FoldArrows
 import com.semanticunderstanding.testing.InsertedDescriptions
 import com.semanticunderstanding.testing.MovedBlocks
 import com.semanticunderstanding.testing.ParityFixtures
@@ -74,4 +75,7 @@ class TsJsParityTest : BasePlatformTestCase() {
             blocks.drop("a.ts", text, "save(...)", 2),
         )
     }
+
+    fun testEachBlockCanBeCollapsedByItsArrow() =
+        FoldArrows(myFixture, TsJsSemanticLanguageSupport(), testRootDisposable).assertCollapseEachBlock("tsjs")
 }

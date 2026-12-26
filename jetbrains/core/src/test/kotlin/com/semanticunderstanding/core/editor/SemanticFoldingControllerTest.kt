@@ -7,7 +7,7 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 /**
- * Unit tests for [SemanticFoldingController.matchBlockForFold].
+ * Unit tests for [SemanticFoldingController.matchBlockForFold] and [SemanticFoldingController.matchBlockForArrow].
  */
 class SemanticFoldingControllerTest {
 
@@ -78,4 +78,22 @@ class SemanticFoldingControllerTest {
 
         assertNull(SemanticFoldingController.matchBlockForFold(listOf(fnBlock), 2, 9))
     }
+
+    @Test
+    fun `an arrow in the header stands for the narrowest block around its fold`() {
+        val function = block(0, 20)
+        val statement = block(2, 10)
+        val closure = block(2, 5)
+        fun match(startLine: Int, endLine: Int) =
+            SemanticFoldingController.matchBlockForArrow(listOf(function, statement, closure), startLine, endLine) { listOf(it.startLine) }
+
+        assertEquals("The last line may belong to the next block, too", closure, match(2, 6))
+        assertEquals(statement, match(2, 7))
+        assertEquals("One-line functions are folded in two parts", function, match(0, 1))
+        assertNull("The second part is not in the header", match(3, 4))
+        assertNull("Other code around the block", match(2, 12))
+    }
+
+    private fun block(startLine: Int, endLine: Int) =
+        SemanticBlock(startLine, endLine, "block $startLine-$endLine", "", SemanticBlockKind.CONTROL_FLOW, 0)
 }

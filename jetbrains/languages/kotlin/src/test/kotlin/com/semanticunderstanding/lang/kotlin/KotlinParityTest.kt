@@ -6,6 +6,7 @@ import com.intellij.psi.PsiManager
 import com.intellij.psi.util.PsiTreeUtil
 import com.intellij.testFramework.LightVirtualFile
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
+import com.semanticunderstanding.testing.FoldArrows
 import com.semanticunderstanding.testing.InsertedDescriptions
 import com.semanticunderstanding.testing.MovedBlocks
 import com.semanticunderstanding.testing.ParityFixtures
@@ -81,4 +82,7 @@ class KotlinParityTest : BasePlatformTestCase() {
     /** Opening `.kts` files in an editor would start the IDE's script configuration service in the background. */
     private fun parse(fileName: String, text: String): PsiFile =
         PsiManager.getInstance(project).findFile(LightVirtualFile(fileName, KotlinFileType.INSTANCE, text))!!
+
+    fun testEachBlockCanBeCollapsedByItsArrow() =
+        FoldArrows(myFixture, KotlinSemanticLanguageSupport(), testRootDisposable).assertCollapseEachBlock("kotlin")
 }

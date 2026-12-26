@@ -21,6 +21,13 @@ export class BlockEntry implements Foldable {
     guards: number[] = [];
     /** Last visible line of the fold hiding the lines of this block, as far as known. */
     fold: number | undefined;
+    /**
+     * Last visible line of a fold of another extension that made the user's wish to collapse the block known, but only hides
+     * a part of it. It has to be replaced by that of the card.
+     */
+    partialFold: number | undefined;
+    /** Whether something else than the block is folded on its first line, such as its comment. */
+    hasForeignFold = false;
     /** Whether an edit may have removed or displaced the fold. */
     isUncertain = false;
     /** Whether the block is about to be expanded, so that a fold does not turn it into a card but has to be removed. */
@@ -67,6 +74,9 @@ export class BlockEntry implements Foldable {
     request(isCollapsed: boolean): void {
         this.isCollapsed = isCollapsed;
         this.isExpanding = !isCollapsed;
+        if (!isCollapsed) {
+            this.#adoptPartialFold();
+        }
         this.isInQuestion = false;
         this.isRequested = isCollapsed;
         this.#flips = [];
@@ -76,6 +86,13 @@ export class BlockEntry implements Foldable {
     expand(): void {
         this.isExpanding = this.isCollapsed;
         this.isCollapsed = false;
+        this.#adoptPartialFold();
+    }
+
+    /** Makes sure that a partial fold is unfolded together with the block. */
+    #adoptPartialFold(): void {
+        this.fold ??= this.partialFold;
+        this.partialFold = undefined;
     }
 
     /** Uses the version of the block found by a later analysis. */
@@ -95,6 +112,7 @@ export class BlockEntry implements Foldable {
         const follow = (line: number): number => changes.reduce(shiftEnd, line);
         this.guards = this.guards.map(follow);
         this.fold = this.fold === undefined ? undefined : follow(this.fold);
+        this.partialFold = this.partialFold === undefined ? undefined : follow(this.partialFold);
         this.isUncertain ||= isAffected && this.fold !== undefined;
         this.hasStrayFolds ||= isAffected && this.isCollapsed;
         return isAffected;

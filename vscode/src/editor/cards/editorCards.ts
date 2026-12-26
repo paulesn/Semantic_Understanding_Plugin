@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { BlockBodyIndex, matchBlockForFold } from '../../core/blocks/foldMatching.ts';
+import { BlockBodyIndex, matchBlockForArrow, matchBlockForFold } from '../../core/blocks/foldMatching.ts';
 import { containsLine, type LineRange, type SemanticBlock } from '../../core/blocks/models.ts';
 import { isBlank } from '../../core/text.ts';
 import { computeIndentColumns } from '../../core/ui/cardText.ts';
@@ -125,6 +125,11 @@ export class EditorCards {
     #isCursorSeen: boolean | undefined;
     /** When folds were swept for the sake of another editor. */
     #sweptAt = 0;
+    /** What VS Code has reported last, to tell new folds from those that came into view. */
+    #lastReport: { readonly generation: number; readonly visible: VisibleLines } | undefined;
+    /** First lines of the folds that appeared one at a time, because the user has clicked their arrows. */
+    readonly #clicked = new Set<number>();
+    #isSweeping = false;
     /** Incremented with every change to the lines, to notice changes during asynchronous work. */
     #generation = 0;
     /** Shown cards when listeners were last notified. */
@@ -184,6 +189,8 @@ export class EditorCards {
         this.#entries.onReopened(this.#detachedVersion === this.document.version);
         this.#isCursorDisplaced = false;
         this.#isCursorSeen = undefined;
+        this.#lastReport = undefined;
+        this.#clicked.clear();
         this.#resetRetries();
         // The lines visible at this moment are those from before that
         this.#isOpening = true;
@@ -305,6 +312,7 @@ export class EditorCards {
         if (this.#editor === undefined) {
             return;
         }
+        this.#noteClick();
         if (this.#isReconciling || this.#isOpening || !this.#isUpToDate()) {
             this.#paint();
             return;
@@ -526,6 +534,7 @@ export class EditorCards {
             entry.isUncertain = false;
             if (entry.fold !== undefined) {
                 explained.add(entry.fold);
+                entry.partialFold = undefined;
             }
             if (entry.fold !== before) {
                 this.#painted = undefined;
@@ -541,24 +550,104 @@ export class EditorCards {
             const unclear = [...this.#entries.disarranged, ...this.#outermostCards().map(({ entry, foldEnd }) => ({ start: entry.startLine, end: foldEnd }))];
             const isRelevant = ({ start }: LineRange): boolean => !explained.has(start) && !unclear.some((lines) => containsLine(lines, start));
             for (const fold of visible.folds.filter(isRelevant)) {
-                const entry = this.#blockFoldedBy(fold);
-                if (entry?.isRestless === true) {
-                    this.#refreshLater(FLIP_PERIOD_MS);
-                } else if (entry !== undefined) {
-                    entry.fold = fold.start;
-                    if (!entry.isExpanding) {
-                        entry.isCollapsed = true;
-                        entry.isRequested = true;
-                        entry.noteFlip();
-                        folded.push(entry);
-                    }
+                const { entry, isPartial = false } = this.#blockFoldedBy(fold) ?? {};
+                if (entry === undefined || (isPartial && (entry.isExpanding || this.#isReconciling || !this.#clicked.has(fold.start)))) {
+                    continue;
                 }
+                if (entry.isRestless) {
+                    this.#refreshLater(FLIP_PERIOD_MS);
+                    continue;
+                }
+                entry.fold = isPartial ? undefined : fold.start;
+                if (!entry.isExpanding) {
+                    entry.partialFold = isPartial ? fold.start : undefined;
+                    entry.isCollapsed = true;
+                    entry.isRequested = true;
+                    entry.noteFlip();
+                    folded.push(entry);
+                }
+            }
+            if (!this.#isReconciling) {
+                this.#noteForeignFolds(visible);
             }
         }
         if (folded.length > 0) {
             this.#invalidate();
         }
         return { folded, unfolded };
+    }
+
+    /**
+     * Compares what is in view with what VS Code has reported before. A click on an arrow adds a single fold in lines that were
+     * visible. Several at once are the result of a command, such as the one that folds all comments. After an edit, VS Code may
+     * report wrong lines, and others may have been folded for long when they are scrolled into view.
+     */
+    #noteClick(): void {
+        if (this.#isOpening || !this.#isUpToDate()) {
+            return;
+        }
+        const visible = this.#visibleLines();
+        const before = this.#lastReport;
+        this.#lastReport = { generation: this.#generation, visible };
+        if (before?.generation !== this.#generation || this.#isSweeping) {
+            this.#clicked.clear();
+            return;
+        }
+        for (const line of [...this.#clicked].filter((start) => visible.includes(start) && visible.includes(start + 1))) {
+            this.#clicked.delete(line);
+        }
+        const cards = this.#outermostCards();
+        const added = visible.folds.filter(
+            ({ start }) =>
+                before.visible.includes(start) &&
+                before.visible.includes(start + 1) &&
+                !cards.some(({ entry, foldEnd }) => containsLine({ start: entry.startLine, end: foldEnd }, start)),
+        );
+        const [first] = added;
+        if (first !== undefined && added.length === 1) {
+            this.#clicked.add(first.start);
+        }
+    }
+
+    /**
+     * Notes on which lines the user has folded something else than the block starting there, such as its comment. If this
+     * extension offered the block there, VS Code would fold that instead as soon as it gives precedence to it.
+     */
+    #noteForeignFolds(visible: VisibleLines): void {
+        const starts = new Set(visible.folds.map(({ start }) => start));
+        for (const entry of this.#expandedEntries().filter(({ isRestless }) => !isRestless)) {
+            const isFolded = starts.has(entry.startLine) && entry.fold === undefined;
+            const isKnown = isFolded || (visible.includes(entry.startLine) && visible.includes(entry.startLine + 1));
+            if (isKnown && entry.hasForeignFold !== isFolded) {
+                entry.hasForeignFold = isFolded;
+                this.#invalidate();
+            }
+        }
+    }
+
+    /**
+     * Leaves alone what the user has folded with a range of their own instead of an `offered` one. VS Code would always prefer
+     * it to that of a card. Returns whether there was any.
+     */
+    #giveUpManualFolds(offered: readonly LineRange[]): boolean {
+        const { folds } = this.#visibleLines();
+        const manual = [...this.plan.cards.values()].filter(({ entry: { partialFold } }) => {
+            const fold = partialFold === undefined ? undefined : folds.find(({ start }) => start === partialFold);
+            return fold !== undefined && !offered.some(({ start, end }) => start === fold.start && end === fold.end);
+        });
+        manual.forEach(({ entry }) => this.#giveUp(entry));
+        if (manual.length > 0) {
+            this.#invalidate();
+        }
+        return manual.length > 0;
+    }
+
+    /** Leaves the lines the way the user has folded them, because the card cannot take their place. */
+    #giveUp(entry: BlockEntry): void {
+        entry.isCollapsed = false;
+        entry.isRequested = false;
+        entry.fold = undefined;
+        entry.partialFold = undefined;
     }
 
     /** Where the lines of a card are actually folded, see `VisibleLines.foldLineOf`. */
@@ -576,18 +665,21 @@ export class EditorCards {
         return line === 'unfolded' && isNative ? entry.fold : line;
     }
 
-    /** The expanded block that the user wants to collapse by folding `fold`. */
-    #blockFoldedBy(fold: LineRange): BlockEntry | undefined {
+    /**
+     * The expanded block that the user wants to collapse by folding `fold`, and whether that hides only a part of it, such as
+     * the first branch of `if ... else`.
+     */
+    #blockFoldedBy(fold: LineRange): { readonly entry: BlockEntry; readonly isPartial?: boolean } | undefined {
         const offered = this.plan.folds.find(({ start, end }) => start === fold.start && end === fold.end)?.entry;
         if (offered !== undefined) {
-            return offered.isCollapsed ? undefined : offered;
+            return offered.isCollapsed ? undefined : { entry: offered };
         }
         // The block may be a card in another editor, for which it is offered on the last row
         const elsewhere = this.plan.folds.find(
             ({ start, end, entry, role }) => role === 'expanded' && end === fold.end && start < fold.start && fold.start < start + entry.wantedRows,
         );
         if (elsewhere !== undefined) {
-            return elsewhere.entry;
+            return elsewhere;
         }
         const { source, language } = this.#analysis ?? {};
         if (source === undefined || language === undefined) {
@@ -599,8 +691,10 @@ export class EditorCards {
         const match = (end: number): SemanticBlock | undefined =>
             matchBlockForFold(candidates, { start: fold.start, end }, (block) => bodies.bodyOpenLine(block));
         const hasClosingLine = /^[\s)\]}>;,]*[)\]}>][\s)\]}>;,]*$/.test(source.line(fold.end + 1));
-        const block = match(fold.end) ?? (hasClosingLine ? match(fold.end + 1) : undefined);
-        return block && this.#entries.find([block])[0];
+        const whole = match(fold.end) ?? (hasClosingLine ? match(fold.end + 1) : undefined);
+        const block = whole ?? matchBlockForArrow(candidates, fold, (candidate) => bodies.headerLines(candidate));
+        const entry = block && this.#entries.find([block])[0];
+        return entry && { entry, isPartial: whole === undefined };
     }
 
     /** Whether the first lines of an expanded block are in view. */
@@ -629,7 +723,10 @@ export class EditorCards {
         entries.forEach((entry) => (entry.isInQuestion = true));
         const offered = await this.#host.folding.offeredFolds(this.document);
         const isImpaired = ({ foldLine, foldEnd }: PlannedCard<BlockEntry>): boolean =>
-            offered !== undefined && findObstacles(offered, [{ start: foldLine, end: foldEnd }]).length > 0;
+            offered !== undefined &&
+            findObstacles(offered, [{ start: foldLine, end: foldEnd }]).length > 0 &&
+            // A fold that leaves the closing bracket visible serves the card as well
+            !offered.some(({ start, end }) => start === foldLine && end === foldEnd - 1);
         const expanded = entries.filter((entry) => {
             const card = this.plan.cards.get(entry);
             const isFoldedAgain = card !== undefined && entry.fold !== undefined && entry.fold <= card.foldLine;
@@ -682,12 +779,22 @@ export class EditorCards {
     /** Expands the blocks of `cards` whose folds have disappeared, because the user has unfolded them as well. */
     #expandUnfolded(cards: readonly PlannedCard<BlockEntry>[]): boolean {
         const visible = this.#visibleLines();
+        const cursors = this.#cursorLines();
         const unfolded = cards.filter((card) => {
-            const { fold, isUncertain } = card.entry;
-            return fold !== undefined && !isUncertain && this.#observedFold(card, visible) === 'unfolded';
+            const { fold, isUncertain, partialFold, isRequested } = card.entry;
+            const start = fold ?? partialFold;
+            // VS Code itself unfolds the lines if there is a cursor in those of the longer fold of the card, or right below them
+            if (start === undefined || (isRequested && cursors.some((line) => start < line && line <= card.foldEnd + 1))) {
+                return false;
+            }
+            if (fold === undefined) {
+                return visible.includes(start) && visible.includes(start + 1);
+            }
+            return !isUncertain && this.#observedFold(card, visible) === 'unfolded';
         });
         unfolded.forEach(({ entry }) => {
             entry.fold = undefined;
+            entry.partialFold = undefined;
             entry.expand();
         });
         this.#invalidate();
@@ -740,6 +847,11 @@ export class EditorCards {
             for (let attempt = 1; attempt < MAX_ATTEMPTS && isCurrent && this.#hasPendingWork(); attempt++) {
                 isCurrent = await this.#foldPending(false);
             }
+            const impossible = isCurrent ? this.#pendingWork().fold.filter(({ entry }) => entry.partialFold !== undefined) : [];
+            if (impossible.length > 0) {
+                impossible.forEach(({ entry }) => this.#giveUp(entry));
+                this.#invalidate();
+            }
             if (!isCurrent || !this.#hasPendingWork()) {
                 this.#resetRetries();
             } else if (this.#failures < MAX_RETRIES) {
@@ -771,7 +883,8 @@ export class EditorCards {
         const unfolded = [...expanded, ...this.#entries.lost];
         this.#paint();
         if (sweep !== undefined) {
-            await this.#host.sweepFolds(this, editor, sweep);
+            this.#isSweeping = true;
+            await this.#host.sweepFolds(this, editor, sweep).finally(() => (this.#isSweeping = false));
             this.#entries.onSwept(sweep);
             if (!isCurrent()) {
                 this.#host.announceFolds(this.document);
@@ -853,12 +966,17 @@ export class EditorCards {
     /** Folds the lines of `cards`, replacing the folds they had before. */
     async #fold(editor: vscode.TextEditor, cards: readonly PlannedCard<BlockEntry>[]): Promise<void> {
         const planned = new Set([...this.plan.cards.values()].map(({ foldLine }) => foldLine));
-        const outdated = cards.flatMap(({ entry: { fold, isUncertain } }) => (fold === undefined || isUncertain || planned.has(fold) ? [] : [fold]));
+        const outdated = cards
+            .flatMap(({ entry: { fold, isUncertain, partialFold } }) => [isUncertain ? undefined : fold, partialFold])
+            .filter((line) => line !== undefined)
+            .filter((line) => !planned.has(line));
         const hidden = cards.map(({ foldLine, foldEnd }) => ({ start: foldLine, end: foldEnd }));
         const changed = cards.filter(({ entry, foldLine }) => entry.fold !== foldLine);
         await foldLines(this.#target(editor), { fold: hidden.map(({ start }) => start), unfold: outdated }, hidden);
         for (const { entry, foldLine } of cards) {
             entry.fold = foldLine;
+            // Until it turns out whether VS Code has accepted the fold of the card
+            entry.partialFold = entry.partialFold === undefined ? undefined : foldLine;
             entry.isUncertain = false;
         }
         this.#invalidate();
@@ -887,6 +1005,9 @@ export class EditorCards {
                 .filter(({ isFoldable }) => isFoldable)
                 .map(({ entry, foldLine, foldEnd }) => ({ start: foldLine, end: foldEnd, entry }));
             const offered = await this.#host.folding.offeredFolds(this.document);
+            if (round === 1 && offered !== undefined && isCurrent() && this.#giveUpManualFolds(offered)) {
+                return this.#removeObstacles(isCurrent);
+            }
             const obstacles = offered === undefined || !isCurrent() ? [] : findObstacles(offered, wanted);
             if (obstacles.length === 0) {
                 return isChanged;
@@ -897,7 +1018,11 @@ export class EditorCards {
                 const { entry, start } = fold;
                 const line = blockedBy?.start ?? start;
                 if (line < entry.startLine || round === MAX_ATTEMPTS) {
-                    entry.isCollapsed = false;
+                    if (entry.partialFold === undefined) {
+                        entry.isCollapsed = false;
+                    } else {
+                        this.#giveUp(entry);
+                    }
                     failures++;
                 } else if (line < start && !entry.guards.includes(line)) {
                     entry.guards = [...entry.guards, line];

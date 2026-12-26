@@ -24,6 +24,7 @@ internal class FoldIndex(private val editor: Editor) {
 
     private val regionsByOffsets = HashMap<Pair<Int, Int>, MutableList<FoldRegion>>()
     private val startLinesByEndLine = HashMap<Int, MutableSet<Int>>()
+    private val startLines = HashSet<Int>()
 
     init {
         editor.foldingModel.allFoldRegions.filter { it.isValid }.forEach(::add)
@@ -35,14 +36,24 @@ internal class FoldIndex(private val editor: Editor) {
         if (region is CustomFoldRegion) return
         if (region.getUserData(SplitCommentController.SPLIT_COMMENT_FOLD_KEY) == true) return
         val (startLine, endLine) = region.liveLines()
+        // The gutter has no arrow for the others
+        if (startLine == endLine) return
         startLinesByEndLine.getOrPut(endLine) { mutableSetOf() }.add(startLine)
+        startLines.add(startLine)
     }
 
     /** Whether any region spans exactly these offsets. */
     fun contains(startOffset: Int, endOffset: Int): Boolean =
         regionsByOffsets[startOffset to endOffset]?.any { it.isValid } == true
 
-    /** Whether a standard fold starting on one of [startLines] ends on [endLine]. */
-    fun hasFoldEndingAt(endLine: Int, startLines: IntRange): Boolean =
-        startLinesByEndLine[endLine]?.any { it in startLines } == true
+    /** Whether a standard fold starts on [line] and ends on a later one. */
+    fun hasFoldStartingAt(line: Int): Boolean = line in startLines
+
+    /**
+     * The lines on which standard folds start that end on [endLine], a later one. Those whose arrow in the gutter is hidden
+     * are left out: a line has only one, which marks the end of a preceding fold if that is not longer.
+     */
+    fun startLinesOfFoldsEndingAt(endLine: Int): List<Int> = startLinesByEndLine[endLine].orEmpty().filter { startLine ->
+        startLinesByEndLine[startLine].orEmpty().none { startLine - it <= endLine - startLine }
+    }
 }

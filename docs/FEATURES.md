@@ -44,6 +44,7 @@ Custom semantic folding cards apply to:
   - Color-coded by semantic kind / PSI type (e.g., functions/impls, control-flow branches, loops, virtual `@step` blocks).
   - Displays the one-line summary in high-contrast text, plus subtle metadata (e.g., line count).
 - **Hover popup:** `EditorMouseMotionListener` + `JBPopupFactory` / `HintManager` displays the multi-line description (from `///` doc comments or contiguous `@step` comment lines) when hovering over a collapsed card.
+- **Collapsing with the arrow in the gutter:** The arrow next to the first line of a block collapses the whole block into its card, also where the IDE or a language server folds only a part of it, such as one branch of `if ... else` or `try ... catch`, or the comments below a `@step` marker. Folds that the IDE collapses on its own, such as one-line methods, do not become cards. A line has only one arrow: behind the closing bracket of a preceding block, as in `} catch (...) {`, it may be the one of that block.
 - **Hidden code stays safe:** Navigating to code inside of a card expands it. In JetBrains IDEs, a key that would delete or change code hidden by a card only expands the card when pressed for the first time. Commenting is the exception: as with the IDE's own folds, it applies to the hidden code at once, which is visible afterwards.
 - Cards and the comment pane appear only in editors for writing code, not in comparisons, previews, or consoles.
 
