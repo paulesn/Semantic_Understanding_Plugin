@@ -11,6 +11,7 @@ import com.intellij.openapi.editor.Document
 import com.intellij.openapi.fileEditor.FileDocumentManager
 import com.intellij.openapi.fileEditor.FileDocumentManagerListener
 import com.intellij.openapi.project.Project
+import com.intellij.openapi.project.getProjectDataPath
 import com.intellij.openapi.roots.ProjectFileIndex
 import com.intellij.openapi.roots.ProjectRootManager
 import com.intellij.openapi.util.Disposer
@@ -35,8 +36,10 @@ import com.semanticunderstanding.core.lang.CommentSyntax
 import com.semanticunderstanding.core.lang.SemanticBlockFactory
 import com.semanticunderstanding.core.split.SplitViewStateService
 import org.jetbrains.annotations.TestOnly
+import java.io.IOException
 import java.nio.file.Path
 import java.util.WeakHashMap
+import java.util.concurrent.Callable
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.io.path.invariantSeparatorsPathString
@@ -63,6 +66,7 @@ class SemanticFreshnessService(private val project: Project) : Disposable {
         var stamp = -1L
         var descriptions: List<BlockDescription> = emptyList()
         var lines: List<String> = emptyList()
+        var commentSyntax: CommentSyntax = CommentSyntax.C_STYLE
 
         /** Last judgements of [descriptions] by identity key. */
         var judgements: Map<String, Judgement> = emptyMap()
@@ -115,6 +119,11 @@ class SemanticFreshnessService(private val project: Project) : Disposable {
 
     private val blameExecutor =
         AppExecutorUtil.createBoundedApplicationPoolExecutor("Semantic Understanding git blame", MAX_BLAME_PROCESSES)
+
+    private val copies by lazy { CodeCopies(project.getProjectDataPath("semantic-understanding").resolve("verified-code")) }
+
+    /** Accesses the [copies], one request after the other. */
+    private val copyExecutor = AppExecutorUtil.createBoundedApplicationPoolExecutor("Semantic Understanding verified code", 1)
 
     /** Documents anything is kept in memory for. */
     @get:TestOnly
@@ -205,8 +214,12 @@ class SemanticFreshnessService(private val project: Project) : Disposable {
         val lines = SemanticBlockFactory.readLines(document)
         val keys = BlockContentHasher.computeIdentityKeys(relativePathOf(file.path), blocks).map { it.toStorageKey() }
         val state = states.getOrPut(document, ::DocumentState)
+        val former = state.descriptions
+        val formerLines = state.lines
+        val formerJudgements = state.judgements
         state.stamp = document.modificationStamp
         state.lines = lines
+        state.commentSyntax = commentSyntax
         val codeLinesOf = BlockContentHasher.codeLineFinder(lines, commentSyntax)
         val described = blocks.zip(keys).filter { (block, _) -> block.hasExplicitDescription }
         state.descriptions = described.map { (block, key) ->
@@ -220,6 +233,9 @@ class SemanticFreshnessService(private val project: Project) : Disposable {
         if (!isStoring) settleUnsavedHashes(file, state)
         evaluate(document, file, state)
         if (isStoring) settleUnsavedHashes(file, state)
+        // Nobody else may have the code that descriptions did match before
+        val abandoned = CodeCopies.findAbandonedCode(formerJudgements, state.judgements)
+        keepCode(file, former.filter { it.key in abandoned }.map { VerifiedCode(it.key, it.bodyHash, linesOf(it.block, formerLines)) })
         refreshStore()
         return blocks.zip(keys) { block, key ->
             val status = if (block.hasExplicitDescription) state.judgements[key]?.status else null
@@ -228,26 +244,91 @@ class SemanticFreshnessService(private val project: Project) : Disposable {
     }
 
     /**
-     * Remembers that the description of [block], one of those last [annotated][annotate], matches the code hashed to
-     * [bodyHash], by default the current one.
+     * Remembers that the description of [block], one of those last [annotated][annotate], matches the lines of [code], by default
+     * the current ones.
      */
-    fun markFresh(document: Document, block: SemanticBlock, bodyHash: String? = null) {
+    fun markFresh(document: Document, block: SemanticBlock, code: List<String>? = null) {
         val file = FileDocumentManager.getInstance().getFile(document) ?: return
         val state = states[document] ?: return
-        val description = state.descriptions
-            .firstOrNull { it.block.startLine == block.startLine && it.block.endLine == block.endLine } ?: return
-        remember(document, file, state, mapOf(description.key to (bodyHash ?: description.bodyHash)))
+        val description = descriptionOf(block, state) ?: return
+        val bodyHash = if (code == null) description.bodyHash else hashOf(code, state)
+        remember(document, file, state, mapOf(description.key to bodyHash))
+        // The file may be closed before it is changed by something else, and nobody else has the code that was shown to a model
+        keepCode(file, listOf(VerifiedCode(description.key, bodyHash, code ?: linesOf(block, state.lines))))
         reevaluate(document, state)
     }
 
+    private fun descriptionOf(block: SemanticBlock, state: DocumentState): BlockDescription? =
+        state.descriptions.firstOrNull { it.block.startLine == block.startLine && it.block.endLine == block.endLine }
+
+    private fun linesOf(block: SemanticBlock, lines: List<String>): List<String> = lines.subList(block.startLine, block.endLine + 1)
+
+    private fun hashOf(code: List<String>, state: DocumentState): String =
+        BlockContentHasher.computeBodyHash(code, code.indices, state.commentSyntax)
+
+    /** Copies verified [code], unless [file] is outside of the project. */
+    private fun keepCode(file: VirtualFile, code: List<VerifiedCode>) {
+        if (code.isEmpty() || storeOf(file) == null) return
+        copyExecutor.execute {
+            try {
+                copies.save(code)
+            } catch (e: IOException) {
+                thisLogger().warn("Verified code could not be copied", e)
+            }
+        }
+    }
+
     /**
-     * Remembers that [comment], which was inserted into [document], describes the code hashed to [bodyHash], although its
-     * block cannot be found because the code is incomplete for the moment. Recorded as soon as there is such a block.
+     * Lines of the block with the given identity [key] when its description was verified against the code hashed to [bodyHash], or
+     * `null` if there is no copy of them on this computer. Must not be called on the UI thread.
      */
-    fun expectDescription(document: Document, comment: String, bodyHash: String) {
+    fun verifiedCode(key: String, bodyHash: String, commentSyntax: CommentSyntax): List<String>? =
+        // What was given to it before is written by then
+        copyExecutor.submit(Callable { copies.read(key, bodyHash, commentSyntax) }).get()
+
+    /**
+     * The code that the description of [block], one of those last [annotated][annotate], did match before it became outdated.
+     * `null` if it is not outdated, or if that is not known.
+     */
+    fun baselineOf(document: Document, block: SemanticBlock): Baseline? {
+        val file = FileDocumentManager.getInstance().getFile(document) ?: return null
+        val state = states[document] ?: return null
+        val description = descriptionOf(block, state) ?: return null
+        val key = description.key
+        if (state.judgements[key]?.status != FreshnessStatus.STALE) return null
+        val verified = if (key in state.unsavedHashes) {
+            state.unsavedHashes[key]?.let { Baseline.Verified(it, time = null) }
+        } else {
+            storeOf(file)?.entry(key)?.let { Baseline.Verified(it.bodyHash, it.updatedAtEpochSec) }
+        }
+        val known = knownDescriptions[relativePathOf(file.path)]?.get(description.code)
+        return verified ?: known?.time?.let(Baseline::Written) ?: known?.verifiedHash?.let { Baseline.Verified(it, time = null) }
+    }
+
+    /**
+     * Whether the description with the given identity [key], without the path, may be outdated: it is, the current text of
+     * [document] was not analyzed yet, or the block was renamed or exchanged for another one whose description is outdated.
+     */
+    fun mayBeOutdated(document: Document, key: String): Boolean {
+        val file = FileDocumentManager.getInstance().getFile(document) ?: return false
+        val state = states[document]?.takeIf { it.stamp == document.modificationStamp } ?: return true
+        fun isStale(judgement: Judgement) = judgement.status == FreshnessStatus.STALE
+        val judgement = state.judgements[relativePathOf(file.path) + key]
+        if (judgement != null) return isStale(judgement)
+        return state.judgements.any { (other, last) -> isStale(last) && BlockIdentityKey.summaryHashOf(other) == BlockIdentityKey.summaryHashOf(key) }
+    }
+
+    /**
+     * Remembers that [comment], which was inserted into [document], describes the lines of [code], although its block cannot be
+     * found because the code is incomplete for the moment. Recorded as soon as there is such a block.
+     */
+    fun expectDescription(document: Document, comment: String, code: List<String>) {
+        val file = FileDocumentManager.getInstance().getFile(document) ?: return
         val state = states[document] ?: return
+        val bodyHash = hashOf(code, state)
         val known = KnownDescription(comment.lines().joinToString("\n") { it.trim() }.trim(), bodyHash)
         state.hidden += HiddenDescription(known, siblingKey = null, count = Int.MAX_VALUE)
+        keepCode(file, listOf(VerifiedCode(key = null, bodyHash, code)))
     }
 
     private fun onSaved(document: Document) {

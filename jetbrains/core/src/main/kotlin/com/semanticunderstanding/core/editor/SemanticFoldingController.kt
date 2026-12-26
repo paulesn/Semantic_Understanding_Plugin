@@ -976,15 +976,15 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
         }
 
         /**
-         * Records that [comment], the new description of the block on lines [startLine]..[endLine], was written for the code
-         * hashed to [bodyHash], which the user has changed since unless it [isUpToDate].
+         * Records that [comment], the new description of the block on lines [startLine]..[endLine], was written for the lines of
+         * [code], which the user has changed since unless it [isUpToDate].
          */
         internal fun markDescribed(
             editor: Editor,
             startLine: Int,
             endLine: Int,
             comment: String,
-            bodyHash: String,
+            code: List<String>,
             isUpToDate: Boolean,
         ) {
             val service = SemanticFreshnessService.getInstance(editor.project ?: return)
@@ -992,9 +992,9 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
                 .firstOrNull { it.startLine == startLine && it.endLine == endLine && it.hasExplicitDescription }
             if (block != null) {
                 // The description may be next to other comments that change what the hash covers
-                service.markFresh(editor.document, block, bodyHash.takeUnless { isUpToDate })
+                service.markFresh(editor.document, block, code.takeUnless { isUpToDate })
             } else {
-                service.expectDescription(editor.document, comment, bodyHash)
+                service.expectDescription(editor.document, comment, code)
             }
         }
 

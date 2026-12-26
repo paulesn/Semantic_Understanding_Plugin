@@ -1,6 +1,7 @@
 import type * as vscode from 'vscode';
 import type { SemanticBlock } from './core/blocks/models.ts';
 import type { ExitPoint } from './core/exits/models.ts';
+import type { Baseline } from './core/freshness/baseline.ts';
 import type { LanguageSupport } from './core/lang/languageSupport.ts';
 import type { ParsedSource } from './core/source.ts';
 
@@ -37,15 +38,25 @@ export interface AnalysisService {
     /** Analysis of the document's current version, computing it if needed. */
     get(document: vscode.TextDocument): Promise<DocumentAnalysis | undefined>;
     /**
-     * Records that the description of `block` matches the code hashed to `bodyHash`, by default its current one. Stored when
-     * the document is saved.
+     * Records that the description of `block` matches the lines of `code`, by default its current ones. Stored when the document
+     * is saved.
      */
-    markFresh(document: vscode.TextDocument, block: SemanticBlock, bodyHash?: string): Promise<void>;
+    markFresh(document: vscode.TextDocument, block: SemanticBlock, code?: readonly string[]): Promise<void>;
     /**
-     * Remembers that `comment`, which was inserted into `document`, describes the code hashed to `bodyHash`, although its
-     * block cannot be found because the code is incomplete for the moment. Recorded as soon as there is such a block.
+     * Remembers that `comment`, which was inserted into `document`, describes the lines of `code`, although its block cannot be
+     * found because the code is incomplete for the moment. Recorded as soon as there is such a block.
      */
-    expectDescription(document: vscode.TextDocument, comment: string, bodyHash: string): void;
+    expectDescription(document: vscode.TextDocument, comment: string, code: readonly string[]): void;
+    /**
+     * The code that the description of `block`, one of the latest analysis, did match before it became outdated. `undefined` if it
+     * is not outdated, or if that is not known yet.
+     */
+    baselineOf(document: vscode.TextDocument, block: SemanticBlock): Baseline | undefined;
+    /**
+     * Lines of the block with the given identity `key` when its description was verified against the code hashed to `bodyHash`, or
+     * `undefined` if there is no copy of them on this computer.
+     */
+    verifiedCode(document: vscode.TextDocument, key: string, bodyHash: string): Promise<readonly string[] | undefined>;
     /**
      * Finds the blocks of `text`, another version of the file in `document`, e.g. a former one. Resolves to `undefined` if the
      * text is too large or cannot be parsed.

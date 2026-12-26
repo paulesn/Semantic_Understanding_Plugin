@@ -93,6 +93,11 @@ export function siblingKeyOf(key: string): string {
     return key.slice(0, key.lastIndexOf('#'));
 }
 
+/** The hash of the description in the identity `key`, see `summaryHash`. */
+export function summaryHashOf(key: string): string {
+    return siblingKeyOf(key).split('::').at(-1) ?? '';
+}
+
 /** Identifies the code hashed to `bodyHash` together with the name and wording in the identity `key`. */
 export function codeKeyOf(key: string, bodyHash: string): string {
     return `${siblingKeyOf(key)}@${bodyHash}`;

@@ -97,7 +97,7 @@ class Describer {
             await this.#whileBusy(followed, tracker, block, async () => {
                 const response = await this.#ask(followed.document, analysis, live, block.kind, signal);
                 if (response !== undefined) {
-                    await this.#insertDescription(followed, tracker, hashOf(analysis, live), response);
+                    await this.#insertDescription(followed, tracker, linesIn(analysis, live), response);
                 }
             });
         });
@@ -131,8 +131,8 @@ class Describer {
         }
     }
 
-    /** Inserts the description of the code hashed to `sentHash` contained in `response` and leaves the card as it was. */
-    async #insertDescription(followed: FollowedDocument, tracker: BlockTracker, sentHash: string, response: string): Promise<void> {
+    /** Inserts the description of `sentCode` contained in `response` and leaves the card as it was. */
+    async #insertDescription(followed: FollowedDocument, tracker: BlockTracker, sentCode: readonly string[], response: string): Promise<void> {
         const { analysis, cards } = this.#services;
         const { target, insertion } = await this.#edit(followed, (current) => {
             const located = undescribed(tracker, current);
@@ -147,7 +147,7 @@ class Describer {
             }
             const collapsedIn = editorsOf(followed.document).filter((editor) => cards.isCollapsed(editor, located.block));
             const start = { line: planned.line, column: 0 };
-            const isUpToDate = hashOf(current, located.live) === sentHash;
+            const isUpToDate = isSameCode(current, located.live, sentCode);
             return { target: { ...located, collapsedIn, isUpToDate }, insertion: planned, edits: [{ start, end: start, text: planned.text }] };
         });
 
@@ -159,14 +159,14 @@ class Describer {
         const described = updated?.blocks.find(isTarget) ?? (updated && tracker.locate(updated)?.block);
         // While the user is typing, the block may be missing because its code is incomplete
         if (described?.hasExplicitDescription === true) {
-            await analysis.markFresh(document, described, target.isUpToDate ? undefined : sentHash);
+            await analysis.markFresh(document, described, target.isUpToDate ? undefined : sentCode);
             for (const editor of target.collapsedIn) {
                 if (editorsOf(document).includes(editor) && !cards.isCollapsed(editor, described)) {
                     await cards.collapse(editor, [described]);
                 }
             }
         } else {
-            analysis.expectDescription(document, insertion.text, sentHash);
+            analysis.expectDescription(document, insertion.text, sentCode);
         }
     }
 
@@ -203,7 +203,7 @@ class Describer {
             const editor = vscode.window.activeTextEditor;
             // Whoever has gone on working does not want the cursor to jump
             const hasWaited = selection !== undefined && editor?.document === followed.document && editor.selection.isEqual(selection);
-            const sentHash = hashOf(analysis, lines);
+            const sentCode = linesIn(analysis, lines);
             const { caret, opening, step, isUpToDate } = await this.#edit(followed, (current) => {
                 const range = selectionIn(anchor, current);
                 const plan = planCollectWithResponse(current.source.lines, range, markerSyntax(current, range), response);
@@ -216,7 +216,7 @@ class Describer {
                     caret: plan.caret,
                     opening: plan.opening,
                     step: { start: range.start, end: range.end + plan.opening.split('\n').length },
-                    isUpToDate: hashOf(current, range) === sentHash,
+                    isUpToDate: isSameCode(current, range, sentCode),
                     edits: [
                         { start: first, end: first, text: plan.opening },
                         { start: last, end: last, text: plan.closing },
@@ -226,16 +226,14 @@ class Describer {
             if (hasWaited && editor !== undefined) {
                 await placeCursor(editor, caret);
             }
-            if (!isUpToDate) {
-                const service = this.#services.analysis;
-                const { document } = followed;
-                const updated = await service.get(document);
-                const block = updated?.blocks.find(({ startLine, endLine }) => startLine === step.start && endLine === step.end);
-                if (block !== undefined) {
-                    await service.markFresh(document, block, sentHash);
-                } else {
-                    service.expectDescription(document, opening, sentHash);
-                }
+            const service = this.#services.analysis;
+            const { document } = followed;
+            const updated = await service.get(document);
+            const block = updated?.blocks.find(({ startLine, endLine }) => startLine === step.start && endLine === step.end);
+            if (block !== undefined) {
+                await service.markFresh(document, block, isUpToDate ? undefined : sentCode);
+            } else {
+                service.expectDescription(document, opening, sentCode);
             }
         });
     }
@@ -338,9 +336,17 @@ function undescribed(tracker: BlockTracker, analysis: DocumentAnalysis): NonNull
     return located;
 }
 
-/** Tells whether the user has changed the code while the model was describing it, see `linesHash`. */
-function hashOf({ language, source }: DocumentAnalysis, lines: LineRange): string {
-    return linesHash(source.lines, lines, language.commentSyntax);
+function linesIn({ source }: DocumentAnalysis, { start, end }: LineRange): readonly string[] {
+    return source.lines.slice(start, end + 1);
+}
+
+/**
+ * Whether the code in `lines` only differs from `code` in its formatting and comments, so that the user has not changed it while the
+ * model was describing it.
+ */
+function isSameCode({ language, source }: DocumentAnalysis, lines: LineRange, code: readonly string[]): boolean {
+    const { commentSyntax } = language;
+    return linesHash(source.lines, lines, commentSyntax) === linesHash(code, { start: 0, end: code.length - 1 }, commentSyntax);
 }
 
 function selectionIn(anchor: CodeAnchor, { source }: DocumentAnalysis): LineRange {

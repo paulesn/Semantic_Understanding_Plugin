@@ -15,13 +15,15 @@ internal class TrackedCode(document: Document, startLine: Int, endLine: Int) {
     private val range: RangeMarker =
         document.createRangeMarker(document.getLineStartOffset(startLine), document.getLineEndOffset(endLine))
 
-    private val original = SemanticBlockFactory.readLines(document).slice(startLine..endLine)
+    /** The lines as they were at the beginning. */
+    val original: List<String> = SemanticBlockFactory.readLines(document).slice(startLine..endLine)
 
     /** Trimmed lines, because moving code often changes its indentation. */
     private val code = original.map { it.trim() }
 
-    /** Hash of the code as it was at the beginning, see [BlockContentHasher.computeBodyHash]. */
-    fun originalHash(syntax: CommentSyntax): String = BlockContentHasher.computeBodyHash(original, original.indices, syntax)
+    /** Whether the code in [range] of [lines] only differs from the [original] in its formatting and comments. */
+    fun isUnchangedIn(lines: List<String>, range: IntRange, syntax: CommentSyntax): Boolean =
+        BlockContentHasher.computeBodyHash(lines, range, syntax) == BlockContentHasher.computeBodyHash(original, original.indices, syntax)
 
     /** Returns where the code is in the current [lines] of the document, or `null` if it was deleted or rewritten. */
     fun locate(lines: List<String>): IntRange? = range.liveLines()?.takeIf { isIn(lines, it) } ?: findCopy(lines)

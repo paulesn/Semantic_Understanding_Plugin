@@ -5,15 +5,18 @@ import type { Tree } from 'web-tree-sitter';
 import { extractBlocks, type Extraction } from '../core/blocks/extraction.ts';
 import type { SemanticBlock } from '../core/blocks/models.ts';
 import { compareExitPoints } from '../core/exits/grouping.ts';
+import type { Baseline } from '../core/freshness/baseline.ts';
 import type { LineTimestamps } from '../core/freshness/blame.ts';
+import { CodeCopies, type VerifiedCode } from '../core/freshness/codeCopies.ts';
 import { evaluateFreshness, type Judgement, type KnownDescription } from '../core/freshness/evaluate.ts';
 import { blameLines } from '../core/freshness/gitBlame.ts';
-import { blockBodyHash, identityKeys, pathOfKey } from '../core/freshness/hasher.ts';
+import { codeKeyOf, identityKeys, linesHash, pathOfKey } from '../core/freshness/hasher.ts';
 import { HASH_FILE_NAME } from '../core/freshness/hashFile.ts';
 import { HashStore } from '../core/freshness/hashStore.ts';
 import type { HiddenDescription } from '../core/freshness/hidden.ts';
 import { FileRenames, isWithin, renamedPath } from '../core/freshness/renames.ts';
 import type { HashChanges } from '../core/freshness/siblings.ts';
+import { findAbandonedCode } from '../core/freshness/verifiedCode.ts';
 import type { ExtractionContext, GrammarName, LanguageSupport } from '../core/lang/languageSupport.ts';
 import { trim } from '../core/text.ts';
 import { extensionOf, resolveLanguage } from '../languages/registry.ts';
@@ -34,7 +37,9 @@ const MAX_CACHED_FILES = 64;
 
 /** Creates the service analyzing all open documents of supported languages. */
 export function createAnalysisService(context: vscode.ExtensionContext, log: vscode.LogOutputChannel): AnalysisService & vscode.Disposable {
-    return new DocumentAnalyzer(join(context.extensionUri.fsPath, 'dist', 'grammars'), log);
+    // Without a folder, there is no storage for the workspace, and nothing is recorded about the files anyway
+    const copies = context.storageUri && new CodeCopies(join(context.storageUri.fsPath, 'verified-code'));
+    return new DocumentAnalyzer(join(context.extensionUri.fsPath, 'dist', 'grammars'), copies, log);
 }
 
 /** History of one version of a document. */
@@ -79,6 +84,7 @@ class DocumentAnalyzer implements AnalysisService, vscode.Disposable {
     readonly #changes = new vscode.EventEmitter<vscode.TextDocument>();
     readonly #log: vscode.LogOutputChannel;
     readonly #grammars: GrammarLoader;
+    readonly #copies: CodeCopies | undefined;
     readonly #states = new Map<vscode.TextDocument, DocumentState>();
     /** Stores by the path of their file. */
     readonly #stores = new Map<string, HashStore>();
@@ -92,10 +98,11 @@ class DocumentAnalyzer implements AnalysisService, vscode.Disposable {
     readonly #supersededTrees = new Map<Tree, NodeJS.Timeout>();
     readonly #subscriptions: vscode.Disposable;
 
-    constructor(grammarDirectory: string, log: vscode.LogOutputChannel) {
+    constructor(grammarDirectory: string, copies: CodeCopies | undefined, log: vscode.LogOutputChannel) {
         this.onDidChange = this.#changes.event;
         this.#log = log;
         this.#grammars = new GrammarLoader(grammarDirectory);
+        this.#copies = copies;
         const storeWatcher = vscode.workspace.createFileSystemWatcher(`**/.vscode/${HASH_FILE_NAME}`);
         const onStoreChanged = (uri: vscode.Uri): void => this.#onStoreChanged(uri.fsPath);
         this.#subscriptions = vscode.Disposable.from(
@@ -157,7 +164,7 @@ class DocumentAnalyzer implements AnalysisService, vscode.Disposable {
         return undefined;
     }
 
-    async markFresh(document: vscode.TextDocument, block: SemanticBlock, bodyHash?: string): Promise<void> {
+    async markFresh(document: vscode.TextDocument, block: SemanticBlock, code?: readonly string[]): Promise<void> {
         const analysis = await this.get(document);
         const state = this.#states.get(document);
         if (analysis === undefined || state === undefined) {
@@ -167,17 +174,49 @@ class DocumentAnalyzer implements AnalysisService, vscode.Disposable {
         const current = analysis.blocks[index];
         const key = identityKeys(relativePathOf(document.uri), analysis.blocks)[index];
         if (current !== undefined && key !== undefined) {
-            this.#remember(state, new Map([[key, bodyHash ?? blockBodyHash(current, analysis.source.lines, state.language.commentSyntax)]]));
+            const verified = verifiedCode(state, key, code ?? linesOf(analysis, current));
+            this.#remember(state, new Map([[key, verified.bodyHash]]));
+            // The file may be closed before it is changed by something else, and nobody else has the code that was shown to a model
+            this.#keepCode(document, [verified]);
             this.#refreshFreshness(state);
         }
     }
 
-    expectDescription(document: vscode.TextDocument, comment: string, bodyHash: string): void {
+    expectDescription(document: vscode.TextDocument, comment: string, code: readonly string[]): void {
         const state = this.#states.get(document);
         if (state !== undefined) {
-            const known = { text: comment.split('\n').map(trim).join('\n').trim(), verifiedHash: bodyHash };
+            const verified = verifiedCode(state, undefined, code);
+            const known = { text: comment.split('\n').map(trim).join('\n').trim(), verifiedHash: verified.bodyHash };
             state.hidden = [...state.hidden, { known, count: Infinity }];
+            this.#keepCode(document, [verified]);
         }
+    }
+
+    baselineOf(document: vscode.TextDocument, block: SemanticBlock): Baseline | undefined {
+        const state = this.#states.get(document);
+        const blocks = state?.analysis?.blocks ?? [];
+        const key = identityKeys(relativePathOf(document.uri), blocks)[findBlock(blocks, block)] ?? '';
+        const judgement = state?.judgements.get(key);
+        if (state === undefined || judgement?.status !== 'STALE') {
+            return undefined;
+        }
+        const store = this.#storeOf(document.uri);
+        const stored = store?.entry(key);
+        const isUnsaved = state.unsavedHashes.has(key);
+        const bodyHash = isUnsaved ? state.unsavedHashes.get(key) : stored?.bodyHash;
+        if (bodyHash !== undefined) {
+            return { status: 'verified', bodyHash, time: isUnsaved ? undefined : stored?.updatedAtEpochSec };
+        }
+        const { time, verifiedHash } = (store?.knownDescriptions ?? this.#knownElsewhere).get(codeKeyOf(key, judgement.bodyHash)) ?? {};
+        if (time !== undefined) {
+            return { status: 'written', time };
+        }
+        return verifiedHash === undefined ? undefined : { status: 'verified', bodyHash: verifiedHash, time: undefined };
+    }
+
+    async verifiedCode(document: vscode.TextDocument, key: string, bodyHash: string): Promise<readonly string[] | undefined> {
+        const language = languageOf(document);
+        return language && this.#copies?.read(key, bodyHash, language.commentSyntax);
     }
 
     async analyzeOther(document: vscode.TextDocument, text: string): Promise<OtherVersion | undefined> {
@@ -355,9 +394,12 @@ class DocumentAnalyzer implements AnalysisService, vscode.Disposable {
             this.#releaseLater(analysis);
             return;
         }
-        const previous = state.analysis;
+        const { analysis: previous, judgements } = state;
         state.analyzedVersion = version;
         state.analysis = analysis && this.#withFreshness(state, analysis);
+        if (previous !== undefined && analysis !== undefined) {
+            this.#keepAbandonedCode(state, previous, judgements);
+        }
         this.#releaseLater(previous);
         if (previous !== undefined || analysis !== undefined) {
             this.#changes.fire(document);
@@ -478,6 +520,26 @@ class DocumentAnalyzer implements AnalysisService, vscode.Disposable {
         return { ...analysis, blocks };
     }
 
+    /** Keeps the code that descriptions did match in the `previous` version, as nobody else may have it. */
+    #keepAbandonedCode(state: DocumentState, previous: DocumentAnalysis, judgements: DocumentState['judgements']): void {
+        const abandoned = findAbandonedCode(judgements, state.judgements);
+        if (abandoned.length > 0) {
+            const keys = identityKeys(relativePathOf(state.document.uri), previous.blocks);
+            const code = abandoned.flatMap((key) => {
+                const block = previous.blocks[keys.indexOf(key)];
+                return block === undefined ? [] : [verifiedCode(state, key, linesOf(previous, block))];
+            });
+            this.#keepCode(state.document, code);
+        }
+    }
+
+    /** Copies verified code, unless the file is outside of the workspace. */
+    #keepCode({ uri }: vscode.TextDocument, code: readonly VerifiedCode[]): void {
+        if (this.#storeOf(uri) !== undefined) {
+            this.#copies?.save(code).catch((error: unknown) => this.#log.warn('Verified code could not be copied.', error));
+        }
+    }
+
     /** Remembers the code hashes against which descriptions in the last analysis were verified. */
     #remember({ document, analyzedVersion, unsavedHashes }: DocumentState, hashes: HashChanges): void {
         const isSaved = !document.isDirty && analyzedVersion === document.version;
@@ -586,6 +648,14 @@ function grammarOf({ uri, languageId }: vscode.TextDocument, language: LanguageS
 function relativePathOf(uri: vscode.Uri): string {
     const folder = vscode.workspace.getWorkspaceFolder(uri);
     return folder === undefined ? uri.path : relative(folder.uri.fsPath, uri.fsPath).replaceAll('\\', '/');
+}
+
+function linesOf({ source }: DocumentAnalysis, { startLine, endLine }: SemanticBlock): readonly string[] {
+    return source.lines.slice(startLine, endLine + 1);
+}
+
+function verifiedCode({ language }: DocumentState, key: string | undefined, lines: readonly string[]): VerifiedCode {
+    return { key, bodyHash: linesHash(lines, { start: 0, end: lines.length - 1 }, language.commentSyntax), lines };
 }
 
 /** Index of the current version of `block`, which may come from an earlier analysis, or -1 if it is gone. */

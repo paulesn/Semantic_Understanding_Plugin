@@ -33,6 +33,9 @@ data class BlockIdentityKey(
         /** The [storageKey] without its counter. Blocks sharing it have the same name and wording. */
         fun siblingKeyOf(storageKey: String): String = storageKey.substringBeforeLast('#')
 
+        /** The hash of the description in the [storageKey], see [summaryHash]. */
+        fun summaryHashOf(storageKey: String): String = siblingKeyOf(storageKey).substringAfterLast("::")
+
         /** Identifies the code hashed to [bodyHash] together with the name and wording in [storageKey]. */
         fun codeKeyOf(storageKey: String, bodyHash: String): String = "${siblingKeyOf(storageKey)}@$bodyHash"
 

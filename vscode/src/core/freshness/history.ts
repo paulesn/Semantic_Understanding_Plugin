@@ -1,6 +1,7 @@
 import type { Description, Judgement, KnownDescription } from './evaluate.ts';
-import { codeKeyOf } from './hasher.ts';
+import { codeKeyOf, summaryHashOf } from './hasher.ts';
 import { type HiddenDescription, HiddenDescriptions } from './hidden.ts';
+import type { HashChanges } from './siblings.ts';
 
 /** What is known from earlier evaluations about the descriptions of a file. */
 export class DescriptionHistory {
@@ -12,6 +13,10 @@ export class DescriptionHistory {
     readonly #newCodes: ReadonlySet<string>;
     /** Codes that are no longer found under their former key. */
     readonly #lostCodes: ReadonlySet<string>;
+    /** Judgements of descriptions whose key does not exist anymore. */
+    readonly #gone: readonly (readonly [key: string, judgement: Judgement])[];
+    /** Keys that did not exist before, if any are gone. */
+    readonly #added: ReadonlySet<string>;
 
     /**
      * @param lines Lines of the file.
@@ -30,6 +35,8 @@ export class DescriptionHistory {
         const current = new Map(descriptions.map((description) => [description.key, description]));
         this.#newCodes = codesOnlyIn(current, previous);
         this.#lostCodes = codesOnlyIn(previous, current);
+        this.#gone = [...previous].filter(([key]) => !current.has(key));
+        this.#added = new Set(this.#gone.length === 0 ? [] : [...current.keys()].filter((key) => !previous.has(key)));
 
         const lastCodes = descriptions.map((description) => {
             const { key, text } = description;
@@ -69,6 +76,25 @@ export class DescriptionHistory {
         }
         const isMoved = this.#newCodes.has(codeKeyOf(key, last.bodyHash)) || this.#lostCodes.has(codeOf(description));
         return isMoved ? undefined : last;
+    }
+
+    /**
+     * Hash of the code that a description was verified against before its block was renamed, which has given it another key.
+     * `undefined` if it was not renamed just now, or if several descriptions with the same text have come and gone.
+     *
+     * @param hashes Verified hashes by identity key.
+     */
+    formerHashOf(description: Description, hashes: HashChanges): string | undefined {
+        if (!this.#added.has(description.key)) {
+            return this.previousOf(description)?.formerHash;
+        }
+        const hasSameText = (key: string): boolean => summaryHashOf(key) === summaryHashOf(description.key);
+        const [former, ...others] = this.#gone.filter(([key]) => hasSameText(key));
+        if (former === undefined || others.length > 0 || [...this.#added].filter(hasSameText).length > 1) {
+            return undefined;
+        }
+        const [key, last] = former;
+        return hashes.get(key) ?? last.formerHash;
     }
 
     /** What was last found out about a description, wherever it was. */

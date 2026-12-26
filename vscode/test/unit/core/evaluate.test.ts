@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { newBlock } from '../../../src/core/blocks/models.ts';
-import { evaluateFreshness, type FreshnessInput } from '../../../src/core/freshness/evaluate.ts';
+import { evaluateFreshness, type FreshnessInput, type Judgement } from '../../../src/core/freshness/evaluate.ts';
 import { blockBodyHash, codeKeyOf } from '../../../src/core/freshness/hasher.ts';
 import { C_STYLE, HASH_STYLE } from '../../../src/core/lang/commentSyntax.ts';
 
@@ -82,6 +82,38 @@ test('evaluate: moving or indenting a block does not verify its description', ()
 test('evaluate: keeps the last status until the age of the lines is known', () => {
     assert.deepEqual(evaluate({}), { status: 'UNKNOWN', baselines: [], needsBlame: true, known: undefined });
     assert.deepEqual(evaluate({ previous: new Map([[KEY, { bodyHash: hash, status: 'STALE' }]]) }), { status: 'STALE', baselines: [], needsBlame: true, known: undefined });
+});
+
+test('evaluate: a verified hash follows a block that is renamed', () => {
+    const FORMER = 'a.rs::sum::1#0';
+    const stale = new Map([[1, 10], [2, 20], [3, 10], [4, 10]]);
+    const former: Judgement = { bodyHash: 'former', status: 'FRESH' };
+    const storedHashes = new Map([[FORMER, 'former']]);
+    const baselinesAfter = (previous: FreshnessInput['previous'], hashes = storedHashes): unknown => {
+        const { status, baselines } = evaluate({ previous, storedHashes: hashes, blame: stale });
+        assert.equal(status, 'STALE');
+        return baselines;
+    };
+    assert.deepEqual(baselinesAfter(new Map([[FORMER, former]])), [[KEY, 'former']]);
+    assert.deepEqual(baselinesAfter(new Map([[FORMER, former]]), new Map([[FORMER, hash]])), [], 'only the name is another one');
+    // Git answers later, and by then the block may have been renamed again
+    const waiting = evaluateFreshness({
+        blocks: [block],
+        keys: ['a.rs::total::1#0'],
+        lines,
+        syntax: C_STYLE,
+        storedHashes,
+        unsavedHashes: new Map(),
+        blame: undefined,
+        known: () => undefined,
+        previous: new Map([[FORMER, former]]),
+    });
+    assert.deepEqual([...waiting.judgements.values()], [{ bodyHash: hash, status: 'UNKNOWN', formerHash: 'former' }]);
+    assert.deepEqual(baselinesAfter(waiting.judgements), [[KEY, 'former']]);
+    // Nobody can tell in these cases
+    assert.deepEqual(baselinesAfter(new Map([[FORMER, former], ['a.rs::plus::1#0', former]])), [], 'several have disappeared');
+    assert.deepEqual(baselinesAfter(new Map([['a.rs::sum::2#0', former]])), [], 'it had another text');
+    assert.deepEqual(baselinesAfter(new Map([[FORMER, former], [KEY, { bodyHash: hash, status: 'STALE' }]])), [], 'the other one was deleted');
 });
 
 test('evaluate: blocks without a description of their own have no status', () => {

@@ -10,7 +10,6 @@ import com.intellij.openapi.project.Project
 import com.intellij.openapi.util.Key
 import com.intellij.openapi.vfs.ReadonlyStatusHandler
 import com.semanticunderstanding.core.blocks.SemanticBlock
-import com.semanticunderstanding.core.freshness.BlockContentHasher
 import com.semanticunderstanding.core.lang.CommentSyntax
 import com.semanticunderstanding.core.lang.SemanticBlockFactory
 import com.semanticunderstanding.core.lang.SemanticLanguageRegistry
@@ -145,7 +144,9 @@ object GenerateDescriptionActionHandler {
     ) {
         /** Number of comment lines above the code of the block. */
         private val leadingLines = (block.annotationTargetLine - block.startLine).coerceIn(0, endLine - startLine)
-        private val code = TrackedCode(document, startLine + leadingLines, endLine)
+
+        /** The code the model was shown. */
+        val code = TrackedCode(document, startLine + leadingLines, endLine)
         private val firstLine: String
         private val insertionPoint: DescriptionPlacement.InsertionPoint
         private val insertionLine: RangeMarker
@@ -172,9 +173,6 @@ object GenerateDescriptionActionHandler {
             if (!code.isIn(lines, current.annotationTargetLine..current.endLine)) return null
             return LocatedBlock(current, DescriptionPlacement.insertionPoint(current, current.startLine, lines))
         }
-
-        /** Hash of the code the model was shown. */
-        fun originalHash(syntax: CommentSyntax): String = code.originalHash(syntax)
 
         /** Stops tracking. */
         fun dispose() {
@@ -242,8 +240,7 @@ object GenerateDescriptionActionHandler {
         val description = LlmPromptBuilder.formatGeneratedComments(rawResponse, indent, block.commentTemplate, syntax) +
             block.insertionSuffix
         val separator = DescriptionPlacement.separatorBefore(insertionLine, block.commentTemplate, lines, syntax)
-        val describedHash = target.originalHash(syntax)
-        val isUpToDate = BlockContentHasher.computeBlockBodyHash(block, lines, syntax) == describedHash
+        val isUpToDate = target.code.isUnchangedIn(lines, block.startLine..block.endLine, syntax)
         // The comment becomes part of the block: inserted above, it is where the block starts from now on (after a
         // separating blank line, if any). The block's last line moves down either way.
         val startLine = minOf(block.startLine, insertionLine) + separator.length
@@ -257,7 +254,7 @@ object GenerateDescriptionActionHandler {
             document.insertString(document.getLineStartOffset(insertionLine), separator + description)
         })
 
-        SemanticFoldingController.markDescribed(editor, startLine, endLine, description, describedHash, isUpToDate)
+        SemanticFoldingController.markDescribed(editor, startLine, endLine, description, target.code.original, isUpToDate)
         if (card != null) SemanticFoldingController.collapseRange(editor, startLine, endLine)
         return null
     }

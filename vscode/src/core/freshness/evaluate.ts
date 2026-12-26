@@ -22,6 +22,8 @@ export interface KnownDescription {
 export interface Judgement {
     readonly bodyHash: string;
     readonly status: FreshnessStatus;
+    /** Hash of the code it was verified against before its block was renamed, as long as the `status` is unknown. */
+    readonly formerHash?: string | undefined;
 }
 
 /** Everything needed to judge the descriptions of one version of a file. */
@@ -127,6 +129,10 @@ export function evaluateFreshness(input: FreshnessInput): FreshnessResult {
         const time = descriptionTime(blame, comment) ?? Infinity;
         if (freshnessFromBlame(blame, comment, codeLinesOf(block)) === 'STALE') {
             remember({ time: outdatedTime ?? time });
+            const formerHash = history.formerHashOf(description, hashes);
+            if (formerHash !== undefined && formerHash !== bodyHash) {
+                verified.set(key, formerHash);
+            }
             return 'STALE';
         }
         // If the lines are newer although the text is the same, they were only moved or indented together with the code
@@ -138,7 +144,11 @@ export function evaluateFreshness(input: FreshnessInput): FreshnessResult {
         return 'FRESH';
     };
     const judgements = new Map(
-        descriptions.map((description) => [description.key, { bodyHash: description.bodyHash, status: statusOf(description) }]),
+        descriptions.map((description): [string, Judgement] => {
+            const status = statusOf(description);
+            const formerHash = status === 'UNKNOWN' ? history.formerHashOf(description, hashes) : undefined;
+            return [description.key, { bodyHash: description.bodyHash, status, formerHash }];
+        }),
     );
     const annotated = blocks.map((block, index) => ({ ...block, freshness: judgements.get(keys[index] ?? '')?.status ?? 'UNKNOWN' }));
     return { blocks: annotated, judgements, verified, known, hidden: history.hidden, needsBlame };

@@ -23,8 +23,12 @@ class BlockDescription(
     val code: String get() = BlockIdentityKey.codeKeyOf(key, bodyHash)
 }
 
-/** What a description was found to be when its code was the one hashed to [bodyHash]. */
-data class Judgement(val bodyHash: String, val status: FreshnessStatus)
+/**
+ * What a description was found to be when its code was the one hashed to [bodyHash].
+ *
+ * @property formerHash Hash of the code it was verified against before its block was renamed, as long as the [status] is unknown.
+ */
+data class Judgement(val bodyHash: String, val status: FreshnessStatus, val formerHash: String? = null)
 
 /**
  * What was found out about a description with certain code.
@@ -119,6 +123,7 @@ object SemanticFreshnessEvaluator {
             val time = GitBlameFreshnessProvider.newestTime(lineTimestamps, description.commentLines) ?: Long.MAX_VALUE
             if (status == FreshnessStatus.STALE) {
                 remember(outdatedTime ?: time)
+                history.formerHashOf(description, hashes)?.takeIf { it != description.bodyHash }?.let { verified[description.key] = it }
                 return status
             }
             // If the lines are newer although the text is the same, they were only moved or indented with the code
@@ -128,7 +133,11 @@ object SemanticFreshnessEvaluator {
             return status
         }
 
-        val judgements = descriptions.associate { it.key to Judgement(it.bodyHash, statusOf(it)) }
+        val judgements = descriptions.associate { description ->
+            val status = statusOf(description)
+            val formerHash = if (status == FreshnessStatus.UNKNOWN) history.formerHashOf(description, hashes) else null
+            description.key to Judgement(description.bodyHash, status, formerHash)
+        }
         return FreshnessEvaluation(judgements, verified, newlyKnown, history.hidden, needsBlame)
     }
 }

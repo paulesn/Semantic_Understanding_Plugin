@@ -80,6 +80,11 @@ export class HashStore {
         return this.#entries.get(key)?.bodyHash;
     }
 
+    /** What is recorded about the description with the given identity key. */
+    entry(key: string): StoredHash | undefined {
+        return this.#entries.get(key);
+    }
+
     /** All verified code hashes in the file at the relative `path` by identity key. */
     verifiedHashes(path: string): ReadonlyMap<string, string> {
         const isInFile = ([key]: readonly [string, unknown]): boolean => key.startsWith(`${path}::`);

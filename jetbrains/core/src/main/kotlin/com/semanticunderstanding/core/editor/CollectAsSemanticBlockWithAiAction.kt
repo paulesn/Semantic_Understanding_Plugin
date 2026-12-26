@@ -12,7 +12,6 @@ import com.intellij.openapi.vfs.ReadonlyStatusHandler
 import com.semanticunderstanding.core.blocks.CommentTemplate
 import com.semanticunderstanding.core.blocks.SemanticBlock
 import com.semanticunderstanding.core.blocks.SemanticBlockKind
-import com.semanticunderstanding.core.freshness.BlockContentHasher
 import com.semanticunderstanding.core.lang.CommentSyntax
 import com.semanticunderstanding.core.lang.SemanticBlockFactory
 import com.semanticunderstanding.core.lang.SemanticLanguageRegistry
@@ -125,8 +124,7 @@ class CollectAsSemanticBlockWithAiAction : AnAction() {
         val opening = CollectSemanticBlockHelper.buildAiOpeningBlock(rawResponse, indent, syntax)
         if (opening.isBlank()) return DescriptionTask.EMPTY_ANSWER
         val fileSyntax = SemanticLanguageRegistry.forEditor(editor)?.commentSyntax ?: CommentSyntax.C_STYLE
-        val describedHash = selectedCode.originalHash(fileSyntax)
-        val isUpToDate = BlockContentHasher.computeBodyHash(lines, range, fileSyntax) == describedHash
+        val isUpToDate = selectedCode.isUnchangedIn(lines, range, fileSyntax)
 
         val endOfSummary = opening.lineSequence().first().removeSuffix(" ${syntax.lineSuffix}").length
         CollectSemanticBlockHelper.wrapLines(
@@ -139,10 +137,8 @@ class CollectAsSemanticBlockWithAiAction : AnAction() {
             caretOffsetInOpening = endOfSummary.takeIf { movesCaret },
             commandName = "Collect as Semantic Block with AI",
         )
-        if (!isUpToDate) {
-            val lastLine = range.last + opening.count { it == '\n' } + 1
-            SemanticFoldingController.markDescribed(editor, range.first, lastLine, opening, describedHash, isUpToDate = false)
-        }
+        val lastLine = range.last + opening.count { it == '\n' } + 1
+        SemanticFoldingController.markDescribed(editor, range.first, lastLine, opening, selectedCode.original, isUpToDate)
         return null
     }
 

@@ -22,6 +22,12 @@ internal class DescriptionHistory(
     /** Codes that are no longer found under their former key. */
     private val lostCodes: Set<String>
 
+    /** Judgements of descriptions whose key does not exist anymore. */
+    private val gone: Map<String, Judgement>
+
+    /** Keys that did not exist before, if any are [gone]. */
+    private val added: Set<String>
+
     private val knownByKey = mutableMapOf<String, KnownDescription?>()
 
     /** Descriptions that are still in the file although their blocks were not found. */
@@ -32,6 +38,8 @@ internal class DescriptionHistory(
         val formerHashes = previous.mapValues { it.value.bodyHash }
         newCodes = SiblingHashes.codesOf(currentHashes.filter { (key, hash) -> formerHashes[key] != hash })
         lostCodes = SiblingHashes.codesOf(formerHashes.filter { (key, hash) -> currentHashes[key] != hash })
+        gone = previous - currentHashes.keys
+        added = if (gone.isEmpty()) emptySet() else currentHashes.keys - previous.keys
 
         val lastCodes = descriptions.mapTo(mutableListOf()) { description ->
             val lastHash = previousOf(description)?.bodyHash ?: description.bodyHash
@@ -58,6 +66,19 @@ internal class DescriptionHistory(
     fun previousOf(description: BlockDescription): Judgement? = previous[description.key]?.takeIf {
         val isMoved = BlockIdentityKey.codeKeyOf(description.key, it.bodyHash) in newCodes || description.code in lostCodes
         it.bodyHash == description.bodyHash || !isMoved
+    }
+
+    /**
+     * Hash of the code that [description] was verified against before its block was renamed, which has given it another key.
+     * `null` if it was not renamed just now, or if several descriptions with the same text have come and gone.
+     *
+     * @param hashes Verified hashes by identity key.
+     */
+    fun formerHashOf(description: BlockDescription, hashes: Map<String, String?>): String? {
+        if (description.key !in added) return previousOf(description)?.formerHash
+        fun hasSameText(key: String) = BlockIdentityKey.summaryHashOf(key) == BlockIdentityKey.summaryHashOf(description.key)
+        val (key, last) = gone.entries.singleOrNull { hasSameText(it.key) } ?: return null
+        return (hashes[key] ?: last.formerHash).takeIf { added.count(::hasSameText) == 1 }
     }
 
     /** What was last found out about [description], wherever it was. */

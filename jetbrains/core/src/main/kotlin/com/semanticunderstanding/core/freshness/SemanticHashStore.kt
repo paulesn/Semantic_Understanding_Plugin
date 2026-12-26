@@ -76,6 +76,9 @@ class SemanticHashStore(val path: Path, private val warn: (String) -> Unit) {
     /** Code hash against which the description with the given identity [key] was last verified. */
     fun verifiedHash(key: String): String? = synchronized(lock) { entries[key]?.bodyHash }
 
+    /** What is recorded about the description with the given identity [key]. */
+    fun entry(key: String): StoredBlockHash? = synchronized(lock) { entries[key] }
+
     /** All verified code hashes in the file at the relative [path] by identity key. */
     fun verifiedHashes(path: String): Map<String, String> = synchronized(lock) {
         entries.filterKeys { it.startsWith("$path::") }.mapValues { it.value.bodyHash }

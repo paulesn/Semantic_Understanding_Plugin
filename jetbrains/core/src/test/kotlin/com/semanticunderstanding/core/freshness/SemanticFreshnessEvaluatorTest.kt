@@ -109,8 +109,35 @@ class SemanticFreshnessEvaluatorTest {
         assertEquals(Result(FreshnessStatus.STALE, needsBlame = true), evaluate(previousStatus = FreshnessStatus.STALE))
     }
 
+    @Test
+    fun `a verified hash follows a block that is renamed`() {
+        val former = Judgement("former", FreshnessStatus.FRESH)
+        fun evaluate(previous: Map<String, Judgement>, formerHash: String = "former", isAgeKnown: Boolean = true) = SemanticFreshnessEvaluator.evaluate(
+            listOf(description),
+            lines = listOf("// Adds.", "fn add() {", "    a + b", "}"),
+            storedHashes = mapOf(FORMER_KEY to formerHash),
+            unsavedHashes = emptyMap(),
+            lineTimestamps = mapOf(1 to 10L, 2 to 20L, 3 to 10L, 4 to 10L).takeIf { isAgeKnown },
+            known = { null },
+            previous = previous,
+        )
+        fun baselinesAfter(vararg previous: Pair<String, Judgement>) = evaluate(previous.toMap()).verified
+        assertEquals(mapOf(KEY to "former"), baselinesAfter(FORMER_KEY to former))
+        assertEquals("only the name is another one", emptyMap<String, String?>(), evaluate(mapOf(FORMER_KEY to former), formerHash = "hash").verified)
+        // Git answers later, and by then the block may have been renamed again
+        val waiting = evaluate(mapOf(FORMER_KEY to former), isAgeKnown = false).judgements
+        assertEquals(mapOf(KEY to Judgement("hash", FreshnessStatus.UNKNOWN, "former")), waiting)
+        assertEquals(mapOf(KEY to "former"), baselinesAfter("a.txt::total::1#0" to waiting.getValue(KEY)))
+        // Nobody can tell in these cases
+        val none = emptyMap<String, String?>()
+        assertEquals("several have disappeared", none, baselinesAfter(FORMER_KEY to former, "a.txt::plus::1#0" to former))
+        assertEquals("it had another text", none, baselinesAfter("a.txt::sum::2#0" to former))
+        assertEquals("the other one was deleted", none, baselinesAfter(FORMER_KEY to former, KEY to Judgement("hash", FreshnessStatus.STALE)))
+    }
+
     private companion object {
         const val KEY = "a.txt::add::1#0"
+        const val FORMER_KEY = "a.txt::sum::1#0"
         val VERIFIED = KnownDescription("// Adds.", verifiedHash = "hash")
         val OUTDATED = KnownDescription("// Adds.", time = 10)
     }
