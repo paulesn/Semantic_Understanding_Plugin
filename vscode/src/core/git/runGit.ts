@@ -1,6 +1,6 @@
 import { spawn } from 'node:child_process';
 import { existsSync, statSync } from 'node:fs';
-import { dirname, relative, sep } from 'node:path';
+import { dirname, isAbsolute, relative, sep } from 'node:path';
 
 const TIMEOUT_MS = 8000;
 
@@ -42,11 +42,18 @@ export function runGit(directory: string, args: readonly string[], options: GitO
     if (signal?.aborted) {
         return Promise.resolve({ status: 'aborted' });
     }
+    const inherited = { ...process.env };
+    // Git sets them for an editor it has started. Unless they name the root of the files, it would take each directory for that.
+    if (!isAbsolute(inherited['GIT_WORK_TREE'] ?? '')) {
+        delete inherited['GIT_DIR'];
+        delete inherited['GIT_INDEX_FILE'];
+        delete inherited['GIT_WORK_TREE'];
+    }
     const running = new Promise<GitResult>((resolve) => {
         const git = spawn('git', args, {
             cwd: directory,
             env: {
-                ...process.env,
+                ...inherited,
                 // Nothing here is worth keeping others from working with the repository
                 GIT_OPTIONAL_LOCKS: '0',
                 GIT_TERMINAL_PROMPT: '0',

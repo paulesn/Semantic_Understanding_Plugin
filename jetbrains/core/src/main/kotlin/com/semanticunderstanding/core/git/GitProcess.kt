@@ -1,6 +1,7 @@
 package com.semanticunderstanding.core.git
 
 import com.intellij.util.concurrency.AppExecutorUtil
+import java.io.File
 import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.Path
@@ -124,7 +125,10 @@ class GitProcess(private val timeoutMs: Long = 8000, private val executable: Str
         isTimedOut = false
         // Neither waits for somebody to read the errors, nor for commands started by git that keep the output open
         val builder = ProcessBuilder(listOf(executable) + arguments).directory(directory.toFile()).redirectError(errorFile.toFile())
-        builder.environment() += ENVIRONMENT + environment
+        val variables = builder.environment()
+        // Git sets them for an editor it has started. Unless they name the root of the files, it would take each directory for that.
+        if (!File(variables["GIT_WORK_TREE"].orEmpty()).isAbsolute) variables -= setOf("GIT_DIR", "GIT_INDEX_FILE", "GIT_WORK_TREE")
+        variables += ENVIRONMENT + environment
         return builder.start().also { process = it }
     }
 

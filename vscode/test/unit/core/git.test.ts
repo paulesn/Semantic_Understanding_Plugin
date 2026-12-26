@@ -1,26 +1,11 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { test, type TestContext } from 'node:test';
+import { test } from 'node:test';
 import { pathToFileURL } from 'node:url';
 import { parseGitObjects, readGitObjects } from '../../../src/core/git/objects.ts';
 import { type GitOptions, type GitResult, locateForGit, runGit } from '../../../src/core/git/runGit.ts';
-
-const isUnix = process.platform !== 'win32';
-
-/** Creates an empty directory, and a function preparing it with git. */
-function setUp(context: TestContext): { readonly directory: string; readonly git: (...args: readonly string[]) => void } {
-    const directory = mkdtempSync(join(tmpdir(), 'semantic-git-'));
-    context.after(() => rmSync(directory, { recursive: true, force: true }));
-    const identity = ['-c', 'user.name=Test', '-c', 'user.email=test@example.com', '-c', 'commit.gpgsign=false'];
-    // Whatever the developer has configured for all repositories
-    const defaults = ['core.autocrlf=false', 'core.safecrlf=false', 'core.excludesFile=', 'core.hooksPath='].flatMap((value) => ['-c', value]);
-    const git = (...args: readonly string[]): void =>
-        void execFileSync('git', [...identity, ...defaults, ...args], { cwd: directory, stdio: 'ignore' });
-    return { directory, git };
-}
+import { createRepository, isUnix } from './repository.ts';
 
 async function finished(directory: string, args: readonly string[], options?: GitOptions): Promise<Extract<GitResult, { status: 'finished' }>> {
     const result = await runGit(directory, args, options);
@@ -29,7 +14,7 @@ async function finished(directory: string, args: readonly string[], options?: Gi
 }
 
 test('git: returns the output of git and what went wrong', async (context) => {
-    const { directory, git } = setUp(context);
+    const { directory, git } = createRepository(context);
     const failure = await finished(directory, ['rev-parse', 'HEAD']);
     assert.equal(failure.exitCode, 128);
     assert.match(failure.errors, /^fatal: not a git repository/);
@@ -40,14 +25,14 @@ test('git: returns the output of git and what went wrong', async (context) => {
 });
 
 test('git: neither waits for others nor asks the user', { skip: !isUnix }, async (context) => {
-    const { directory, git } = setUp(context);
+    const { directory, git } = createRepository(context);
     git('init');
     git('config', 'alias.show-environment', '!echo $GIT_OPTIONAL_LOCKS $GIT_TERMINAL_PROMPT $LC_ALL');
     assert.equal((await finished(directory, ['show-environment'])).output.toString(), '0 0 C\n');
 });
 
 test('git: tells why git did not come to its end', async (context) => {
-    const { directory, git } = setUp(context);
+    const { directory, git } = createRepository(context);
     assert.deepEqual(await runGit(join(directory, 'missing'), ['version']), { status: 'notFound' });
     writeFileSync(join(directory, 'file'), '');
     assert.deepEqual(await runGit(join(directory, 'file'), ['version']), { status: 'notFound' });
@@ -69,7 +54,7 @@ test('git: tells why git did not come to its end', async (context) => {
 });
 
 test('git: does not wait for commands that outlive it', { skip: !isUnix }, async (context) => {
-    const { directory, git } = setUp(context);
+    const { directory, git } = createRepository(context);
     git('init');
     git('config', 'alias.fail', '!(sleep 10 >/dev/null &); echo Oops >&2; sleep 0.3; exit 3');
     const start = performance.now();
@@ -80,7 +65,7 @@ test('git: does not wait for commands that outlive it', { skip: !isUnix }, async
 });
 
 test('git: reads files from the history', async (context) => {
-    const { directory, git } = setUp(context);
+    const { directory, git } = createRepository(context);
     const nested = join(directory, 'src', 'in ner');
     mkdirSync(nested, { recursive: true });
     const bytes = Buffer.from([0, 255, 13, 10, 10]);
@@ -99,7 +84,7 @@ test('git: reads files from the history', async (context) => {
 });
 
 test('git: answers that are longer than git waits for do not block it', async (context) => {
-    const { directory, git } = setUp(context);
+    const { directory, git } = createRepository(context);
     writeFileSync(join(directory, 'large.txt'), 'x'.repeat(1_000_000));
     git('init');
     git('add', '.');
@@ -115,7 +100,7 @@ test('git: answers that are longer than git waits for do not block it', async (c
 });
 
 test('git: reading files does not run what the repository configures', { skip: !isUnix }, async (context) => {
-    const { directory, git } = setUp(context);
+    const { directory, git } = createRepository(context);
     const trace = join(directory, 'trace');
     writeFileSync(join(directory, '.gitattributes'), '*.txt filter=spy diff=spy text\n');
     writeFileSync(join(directory, 'a.txt'), 'a\n');
@@ -130,7 +115,7 @@ test('git: reading files does not run what the repository configures', { skip: !
 });
 
 test('git: files missing in a partial clone are not downloaded', { skip: !isUnix }, async (context) => {
-    const { directory, git } = setUp(context);
+    const { directory, git } = createRepository(context);
     const trace = join(directory, 'trace');
     git('init', 'origin');
     const origin = join(directory, 'origin');
@@ -160,7 +145,7 @@ test('git: files missing in a partial clone are not downloaded', { skip: !isUnix
 });
 
 test('git: failing git reads nothing', async (context) => {
-    const { directory } = setUp(context);
+    const { directory } = createRepository(context);
     const { result, contents } = await readGitObjects(directory, ['HEAD:./a.txt']);
     assert.equal(result.status === 'finished' && result.exitCode, 128);
     assert.deepEqual(contents, []);
@@ -168,7 +153,7 @@ test('git: failing git reads nothing', async (context) => {
 });
 
 test('git: locates files that do not exist', (context) => {
-    const { directory } = setUp(context);
+    const { directory } = createRepository(context);
     assert.deepEqual(locateForGit(join(directory, 'gone', 'too', 'a.txt')), { directory, relativePath: 'gone/too/a.txt' });
     if (isUnix) {
         assert.equal(locateForGit(join(directory, 'a\\b.txt')).relativePath, 'a\\b.txt', 'a file name may contain backslashes');

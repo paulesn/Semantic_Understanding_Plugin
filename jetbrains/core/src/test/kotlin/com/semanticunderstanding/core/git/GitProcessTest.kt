@@ -198,10 +198,6 @@ class GitProcessTest {
         GitProcess().run(root, arguments, input) as GitResult.Finished
 
     private fun git(vararg arguments: String) {
-        val identity = listOf("-c", "user.name=Test", "-c", "user.email=test@example.com", "-c", "commit.gpgsign=false")
-        // Whatever the developer has configured for all repositories
-        val defaults = listOf("core.autocrlf=false", "core.safecrlf=false", "core.excludesFile=", "core.hooksPath=")
-        val result = finished(identity + defaults.flatMap { listOf("-c", it) } + arguments)
-        assertTrue(result.errors, result.isSuccessful)
+        runGit(root, *arguments)
     }
 }

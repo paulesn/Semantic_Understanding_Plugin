@@ -13,11 +13,11 @@ class GitObjects private constructor(val result: GitResult, val contents: List<B
         private const val LINE_FEED = '\n'.code.toByte()
 
         /**
-         * Keeps git from downloading files missing in a partial clone, for which it would execute programs that the repository
-         * chooses. It only allows a protocol that no url or command in a configuration file can be named after. The variable made for
-         * this, `GIT_NO_LAZY_FETCH`, lets recent versions of git take such files for nonexistent.
+         * Environment that keeps git from downloading what is missing in a partial clone, for which it would execute programs that
+         * the repository chooses. It only allows a protocol that no url or command in a configuration file can be named after.
+         * The variable made for this, `GIT_NO_LAZY_FETCH`, lets recent versions of git take such files for nonexistent.
          */
-        private val OFFLINE = mapOf("GIT_ALLOW_PROTOCOL" to "\n")
+        val OFFLINE = mapOf("GIT_ALLOW_PROTOCOL" to "\n")
 
         private val headerRegex = Regex("([0-9a-f]{40,}) ([a-z]+) ([0-9]+)")
 
