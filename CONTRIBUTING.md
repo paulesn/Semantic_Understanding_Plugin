@@ -8,7 +8,7 @@ The repository holds two implementations of one product: a Kotlin plugin for Jet
 
 ## Prerequisites
 
-- **Git** (also used at runtime for the optional `git blame` freshness fallback).
+- **Git** (also used at runtime for the optional `git blame` freshness fallback and for *Collapse Unchanged Code*).
 - **JetBrains:** Java 21. If only a JRE is installed, Gradle provisions a JDK 21 toolchain. Always use the bundled `./gradlew` wrapper. The first build downloads RustRover, IntelliJ IDEA, and PyCharm SDKs (about 4 GB).
 - **VS Code:** Node.js 22.18 or newer, which runs the TypeScript tests without a build step. Integration tests need an installed VS Code.
 
@@ -44,6 +44,7 @@ npm run package         # installable .vsix
 │   │   ├── blocks/          @step/region parser and block model
 │   │   ├── lang/            Language SPI, comment handling, annotation badges
 │   │   ├── editor/          Folding, reordering, inserting descriptions
+│   │   ├── changes/         Comparing the blocks of two versions of a file
 │   │   ├── exits/, fade/    Exit-point markers, Fade Unrelated Code
 │   │   ├── freshness/       Content hashes, git blame fallback
 │   │   ├── git/             Running git, reading former versions of files
@@ -67,7 +68,7 @@ npm run package         # installable .vsix
 
 A language is added to both variants, starting with JetBrains because its PSI is the reference.
 
-1. **Fixtures:** Add realistic source files to `testdata/parity/<lang>/` that cover documented and undocumented blocks, annotations, `@step` blocks, comments inside string literals, and all exit points. File names must differ in more than their extension.
+1. **Fixtures:** Add realistic source files to `testdata/parity/<lang>/` that cover documented and undocumented blocks, annotations, `@step` blocks, comments inside string literals, and all exit points. File names must differ in more than their extension. Also add a file and edits to it to `testdata/parity/changes/` (see [`ChangedSamples`](jetbrains/test-support/kotlin/com/semanticunderstanding/testing/ChangedSamples.kt)).
 2. **JetBrains module:** Implement [`SemanticLanguageSupport`](jetbrains/core/src/main/kotlin/com/semanticunderstanding/core/lang/SemanticLanguageSupport.kt) in `jetbrains/languages/<lang>/`.
    - Build blocks with `SemanticBlockFactory`; set `header` and `symbolName` on `FUNCTION`, `TYPE`, and `IMPL` blocks to get two-line cards.
    - `extractPsiBlocks` runs on the UI thread, and in background read actions for copies of a file with other text. It must not read files; do that in `prepare`.

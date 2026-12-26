@@ -16,6 +16,7 @@ import com.intellij.testFramework.fixtures.CodeInsightTestFixture
 import com.semanticunderstanding.core.blocks.SemanticBlock
 import com.semanticunderstanding.core.blocks.SemanticBlockMerger
 import com.semanticunderstanding.core.blocks.SemanticBlockParser
+import com.semanticunderstanding.core.editor.BlockExtraction
 import com.semanticunderstanding.core.editor.FoldStatePersistenceService
 import com.semanticunderstanding.core.editor.SemanticFoldingController
 import com.semanticunderstanding.core.lang.SemanticLanguageRegistry
@@ -51,12 +52,21 @@ class FoldArrows(
         SemanticLanguageRegistry.EP_NAME.point.registerExtension(support, parentDisposable)
     }
 
-    /** Opens a file like the IDE does, including the folds it collapses on its own. */
-    fun open(fileName: String, text: String) {
-        FoldStatePersistenceService.getInstance(fixture.project).loadState(FoldStatePersistenceService.State())
+    /**
+     * Opens a file like the IDE does, including the folds it collapses on its own if it [hasFolds] already.
+     *
+     * @param saved Which blocks were collapsed when the file was closed.
+     */
+    fun open(
+        fileName: String,
+        text: String,
+        saved: FoldStatePersistenceService.State = FoldStatePersistenceService.State(),
+        hasFolds: Boolean = true,
+    ) {
         fixture.configureByText(fileName, text)
         // The fixture uses the same editor for all files
         editor.getUserData(SemanticFoldingController.CONTROLLER_KEY)?.let(Disposer::dispose)
+        FoldStatePersistenceService.getInstance(fixture.project).loadState(saved)
         editor.foldingModel.runBatchFoldingOperation {
             editor.foldingModel.allFoldRegions.forEach { editor.foldingModel.removeFoldRegion(it) }
         }
@@ -64,19 +74,39 @@ class FoldArrows(
         Disposer.register(parentDisposable, controller)
         editor.putUserData(SemanticFoldingController.CONTROLLER_KEY, controller)
         controller.install()
+        if (hasFolds) createFolds()
+        controller.syncFolding()
+    }
+
+    /** Lets the IDE create its folds, which it does some time after a file was opened, or adapt them [afterEdit]s. */
+    fun createFolds(afterEdit: Boolean = false) {
         val foldingManager = CodeFoldingManager.getInstance(fixture.project)
         val updating = ApplicationManager.getApplication().executeOnPooledThread<Runnable?> {
-            ReadAction.compute<Runnable?, RuntimeException> { foldingManager.updateFoldRegionsAsync(editor, true) }
+            ReadAction.compute<Runnable?, RuntimeException> { foldingManager.updateFoldRegionsAsync(editor, !afterEdit) }
         }
         PlatformTestUtil.waitForFuture(updating)?.run()
         PlatformTestUtil.dispatchAllInvocationEventsInIdeEventQueue()
+    }
+
+    /** Refreshes the cards at once after an edit. */
+    fun sync() {
         controller.syncFolding()
+        PlatformTestUtil.dispatchAllInvocationEventsInIdeEventQueue()
     }
 
     fun expandAll() {
         controller.expandAll()
         PlatformTestUtil.dispatchAllInvocationEventsInIdeEventQueue()
     }
+
+    /** Shows only the code that differs from the [former] text and returns the message for the user. */
+    fun collapseUnchanged(former: String): String {
+        val version = checkNotNull(BlockExtraction.Copy.of(fixture.file, support, former)).version()
+        return controller.collapseUnchanged(version, "yesterday").also { PlatformTestUtil.dispatchAllInvocationEventsInIdeEventQueue() }
+    }
+
+    /** See [SemanticFoldingController.restoreFormerCards]. */
+    fun restoreFormerCards(): Boolean = controller.restoreFormerCards()
 
     /** Clicks the arrow of a fold starting on the 0-based [line]. Returns `false` if there is none. */
     fun click(line: Int): Boolean {
@@ -92,9 +122,13 @@ class FoldArrows(
         .map { it.startLine..editor.document.getLineNumber(it.endOffset) }
 
     /** Placeholders of the collapsed folds that are not cards. */
-    fun collapsedFolds(): List<String> = editor.foldingModel.allFoldRegions
-        .filter { it !is CustomFoldRegion && !it.isExpanded }
-        .map { it.placeholderText }
+    fun collapsedFolds(): List<String> = foldsOfTheIde().map { it.placeholderText }
+
+    /** The 0-based first and last lines of the collapsed folds that are not cards. */
+    fun collapsedFoldLines(): List<IntRange> = foldsOfTheIde()
+        .map { editor.document.getLineNumber(it.startOffset)..editor.document.getLineNumber(it.endOffset) }
+
+    private fun foldsOfTheIde(): List<FoldRegion> = editor.foldingModel.allFoldRegions.filter { it !is CustomFoldRegion && !it.isExpanded }
 
     /**
      * Clicks each arrow in the golden sources of [language] and asserts that it leads to a card for every block, except for

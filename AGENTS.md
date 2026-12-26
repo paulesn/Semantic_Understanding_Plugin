@@ -37,6 +37,12 @@ body hashes expected for it. The JetBrains `*ParityTest` classes and `vscode/tes
 happens when each block is dropped on each other one (`MovedBlocks` describes the format). The rules behind that (`CodeLines`,
 `ScopeKinds`, `ScopeLines`, `BlockMovement`) are ported 1:1 to `vscode/src/editor/editing/`; change both together.
 
+`testdata/parity/changes/` holds a file per language and edits to it (`<language>.edits.json`), and `<language>.json` tells which
+blocks *Collapse Unchanged Code* finds changed after each (`ChangedSamples` describes the format). `core/changes/` is ported
+1:1 to `vscode/src/core/changes/`. When in doubt, a block has to count as changed: nobody looks for a change in a card. What
+the editor cannot show, such as a deleted block, has to be in the message. Look for blocks at their place (`hunks`), not by
+counting or by name: elsewhere in the file, something similar can always have been added.
+
 When changing what is extracted or how it is labelled:
 
 1. Change the JetBrains extractor, then run `PARITY_UPDATE=1 ./gradlew test` in `jetbrains/`.

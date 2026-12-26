@@ -137,6 +137,7 @@ internal class CardMemory(private val document: Document) {
     /** Waits for blocks that were collapsed when the file was closed, but cannot be found because of syntax errors. */
     fun awaitBlocks(keys: Set<String>) {
         lost = lost + (keys - cards.values.map { it.key }.toSet()).map { Card(it, codeHash = null) }
+        present = present - keys
         isIncomplete = true
         openedCode = codeOf(0, document.textLength)
         analyzedCode = openedCode

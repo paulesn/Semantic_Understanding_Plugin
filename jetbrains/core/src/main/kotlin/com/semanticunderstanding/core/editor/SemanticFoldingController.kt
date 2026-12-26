@@ -1,5 +1,6 @@
 package com.semanticunderstanding.core.editor
 
+import com.intellij.codeInsight.folding.CodeFoldingManager
 import com.intellij.openapi.Disposable
 import com.intellij.openapi.actionSystem.ActionManager
 import com.intellij.openapi.actionSystem.AnAction
@@ -14,6 +15,7 @@ import com.intellij.openapi.editor.CustomFoldRegion
 import com.intellij.openapi.editor.Editor
 import com.intellij.openapi.editor.EditorKind
 import com.intellij.openapi.editor.FoldRegion
+import com.intellij.openapi.editor.RangeMarker
 import com.intellij.openapi.editor.actionSystem.EditorAction
 import com.intellij.openapi.editor.event.CaretEvent
 import com.intellij.openapi.editor.event.CaretListener
@@ -29,6 +31,8 @@ import com.intellij.psi.util.PsiTreeUtil
 import com.intellij.util.Alarm
 import com.intellij.util.concurrency.AppExecutorUtil
 import com.semanticunderstanding.core.blocks.SemanticBlock
+import com.semanticunderstanding.core.changes.ChangedBlocks
+import com.semanticunderstanding.core.changes.TextVersion
 import com.semanticunderstanding.core.freshness.BlockContentHasher
 import com.semanticunderstanding.core.freshness.FreshnessStatus
 import com.semanticunderstanding.core.freshness.SemanticFreshnessService
@@ -76,6 +80,12 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
     /** Those found by the last [syncFolding]. */
     internal val analyzedBlocks = AnalyzedBlocks(editor)
 
+    /** The cards as they were before those of unchanged blocks were shown, until all blocks are collapsed or expanded. */
+    private var formerCards: FormerCards? = null
+
+    /** Lines with a change, which the IDE must not hide when it creates folds, until the user does. */
+    private var linesToKeepOpen: List<RangeMarker> = emptyList()
+
     /** Whether a card leaves out a line of its block because the user is writing there. */
     private var hasIncompleteCards = false
 
@@ -108,6 +118,7 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
             pendingCollapsedRegions.clear()
             ApplicationManager.getApplication().invokeLater {
                 if (!editor.isDisposed) {
+                    if (linesToKeepOpen.isNotEmpty()) expandLinesToKeepOpen(toConvert)
                     convertCollapsedFoldsToCards(toConvert)
                 }
             }
@@ -269,6 +280,8 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
     fun collapseAll() {
         val blocks = extractAllBlocks().blocks
         hasRestoredPersistedFolds = true
+        formerCards = null
+        keepOpen(emptySet())
 
         memory.forgetLost()
         withBatchUpdate {
@@ -292,6 +305,8 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
     fun expandAll() {
         val extracted = extractAllBlocks()
         hasRestoredPersistedFolds = true
+        formerCards = null
+        keepOpen(emptySet())
 
         memory.forgetLost()
         withBatchUpdate {
@@ -300,6 +315,87 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
             syncVirtualFoldHandles(extracted, collapsedRanges = emptySet())
         }
         recordAndPersistCards(extracted.blocks)
+    }
+
+    /**
+     * Shows the blocks that are the same as in the [former] version of the file as cards, and the code of all others.
+     *
+     * @param base When that version was current, as the end of a sentence with "since".
+     * @return what the user is to be told.
+     */
+    fun collapseUnchanged(former: TextVersion, base: String): String {
+        if (!hasRestoredPersistedFolds || memory.hasDeletedCards) syncFolding()
+        val all = extractBlocks()
+        val current = TextVersion.of(SemanticBlockFactory.readLines(editor.document), all.blocks, commentSyntax())
+        val changes = ChangedBlocks.find(former, current)
+        val before = formerCards?.keys ?: memory.collapsedKeys
+        showOnly(annotated(all), changes.cards.mapTo(mutableSetOf()) { it.startLine to it.endLine }, changes.openLines.toSet())
+        val after = memory.collapsedKeys
+        formerCards = if (before == after) null else FormerCards(before, after, editor.document.modificationStamp)
+        return changes.describe(base) + if (before == after) "" else " Run the command again to go back."
+    }
+
+    /**
+     * Shows the cards that there were before [collapseUnchanged]. Returns `false` if it was not called, or if the text or the
+     * cards have changed since.
+     */
+    fun restoreFormerCards(): Boolean {
+        val former = formerCards ?: return false
+        if (former.stamp != editor.document.modificationStamp || former.replacedBy != memory.collapsedKeys) return false
+        formerCards = null
+        val extracted = extractAllBlocks()
+        showOnly(extracted, rangesOf(extracted.blocks, former.keys), openLines = emptySet())
+        val missingKeys = former.keys - identityKeys(extracted.blocks).toSet()
+        if (missingKeys.isNotEmpty() && hasSyntaxErrors()) {
+            memory.awaitBlocks(missingKeys)
+            persistCards()
+        }
+        return true
+    }
+
+    /** Collapses the blocks on [collapsedRanges] and expands all others, together with the folds of the IDE on [openLines]. */
+    private fun showOnly(extracted: ExtractedBlocks, collapsedRanges: Set<Pair<Int, Int>>, openLines: Set<Int>) {
+        memory.forgetLost()
+        withBatchUpdate {
+            // Including those whose block is missing because of a syntax error: nobody knows what they hide
+            collapsedCards().forEach { editor.foldingModel.removeFoldRegion(it) }
+            clearVirtualFoldHandles()
+            expandStandardFolds { (startLine, endLine) ->
+                (startLine..endLine).any { it in openLines } || collapsedRanges.any { startLine >= it.first && endLine <= it.second }
+            }
+            extracted.blocks.filter { it.startLine to it.endLine in collapsedRanges }.forEach(::addCardRegion)
+            addVirtualFoldHandles(extracted, cardRanges())
+        }
+        recordCards(extracted.blocks)
+        // Until any block was found in the file, those that were collapsed when it was closed are still to be restored
+        if (hasRestoredPersistedFolds) persistCards()
+        keepOpen(openLines)
+    }
+
+    /** Expands the folds on [lines] again whenever the IDE creates them collapsed. */
+    private fun keepOpen(lines: Set<Int>) {
+        linesToKeepOpen.forEach { it.dispose() }
+        linesToKeepOpen = lines.map(editor.document::markLine)
+    }
+
+    /**
+     * The IDE creates its folds some time after a file was opened, and other ones after an edit. It collapses some of them, for
+     * example those of imports.
+     *
+     * @param collapsed Folds that were just collapsed, and whether the user has done it.
+     */
+    private fun expandLinesToKeepOpen(collapsed: Map<FoldRegion, Boolean>) {
+        val foldingManager = CodeFoldingManager.getInstance(editor.project ?: return)
+        val lines = linesToKeepOpen.mapNotNullTo(mutableSetOf()) { it.liveLines()?.first }
+        val hiding = collapsed.filterKeys { fold ->
+            fold.isValid && !fold.isExpanded && fold.liveLines().let { (startLine, endLine) -> (startLine..endLine).any { it in lines } }
+        }
+        // Also with "Fold Selection", which creates the fold itself
+        if (hiding.any { (fold, isByUser) -> isByUser || foldingManager.isCollapsedByDefault(fold) == null }) {
+            keepOpen(emptySet())
+        } else if (hiding.isNotEmpty()) {
+            withBatchUpdate { hiding.keys.forEach { it.isExpanded = true } }
+        }
     }
 
     private fun collapsedCards(): List<CustomFoldRegion> = collapsedCards(editor)
@@ -312,12 +408,14 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
         cards.filter { it !in kept }.forEach { editor.foldingModel.removeFoldRegion(it) }
     }
 
-    private fun expandStandardFolds() {
+    /** @param isAffected Whether to expand a fold on the given lines. */
+    private fun expandStandardFolds(isAffected: (Pair<Int, Int>) -> Boolean = { true }) {
         editor.foldingModel.allFoldRegions
             .filter {
                 it !is CustomFoldRegion &&
                     !it.isExpanded &&
-                    it.getUserData(SplitCommentController.SPLIT_COMMENT_FOLD_KEY) != true
+                    it.getUserData(SplitCommentController.SPLIT_COMMENT_FOLD_KEY) != true &&
+                    isAffected(it.liveLines())
             }
             .forEach { it.isExpanded = true }
     }
@@ -599,19 +697,26 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
         if (isCommentDelimited(block)) listOf(block.startLine) else bodies.headerLines(block)
 
     /** Analyzes the current text. Blocks on a single line are left out, as there is nothing to collapse. */
-    private fun extractAllBlocks(): ExtractedBlocks {
+    private fun extractAllBlocks(): ExtractedBlocks = annotated(extractBlocks())
+
+    /** Analyzes the current text without judging the descriptions. */
+    private fun extractBlocks(): ExtractedBlocks {
         val document = editor.document
         if (document.lineCount == 0) return ExtractedBlocks(emptyList(), emptySet())
 
-        val project = editor.project?.takeUnless { it.isDisposed }
-        val psiFile = project?.let(PsiDocumentManager::getInstance)?.run {
+        val psiFile = editor.project?.takeUnless { it.isDisposed }?.let(PsiDocumentManager::getInstance)?.run {
             if (isUncommited(document)) commitDocument(document)
             getPsiFile(document)
         }
-        val extracted = BlockExtraction.extract(document, psiFile, SemanticLanguageRegistry.forEditor(editor))
+        return BlockExtraction.extract(document, psiFile, SemanticLanguageRegistry.forEditor(editor))
+    }
+
+    /** The [extracted] blocks that can be collapsed, together with what is known about their descriptions. */
+    private fun annotated(extracted: ExtractedBlocks): ExtractedBlocks {
         val blocks = extracted.blocks.filter { it.startLine < it.endLine }
+        val project = editor.project?.takeUnless { it.isDisposed }
         val annotated =
-            project?.let { SemanticFreshnessService.getInstance(it).annotate(document, blocks, commentSyntax()) } ?: blocks
+            project?.let { SemanticFreshnessService.getInstance(it).annotate(editor.document, blocks, commentSyntax()) } ?: blocks
         return ExtractedBlocks(annotated, extracted.virtualRanges)
     }
 
@@ -701,7 +806,17 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
         Disposer.dispose(dragHandler)
         Disposer.dispose(alarm)
         Disposer.dispose(analyzedBlocks)
+        keepOpen(emptySet())
     }
+
+    /**
+     * Cards that were replaced by others.
+     *
+     * @property keys Blocks that were collapsed, see [CardMemory.collapsedKeys].
+     * @property replacedBy Those collapsed instead.
+     * @property stamp Modification stamp of the text at that time.
+     */
+    private class FormerCards(val keys: Set<String>, val replacedBy: Set<String>, val stamp: Long)
 
     companion object {
         val CONTROLLER_KEY: Key<SemanticFoldingController> =
@@ -808,16 +923,17 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
          * Collapses all semantic blocks in [editor] into their summary cards.
          */
         fun collapseAll(editor: Editor) {
-            val controller = editor.getUserData(CONTROLLER_KEY)
-            if (controller != null) {
-                controller.collapseAll()
-                return
-            }
-            if (!canHaveCards(editor)) return
-            val fallback = SemanticFoldingController(editor)
-            editor.putUserData(CONTROLLER_KEY, fallback)
-            fallback.install()
-            fallback.collapseAll()
+            attachTo(editor)?.collapseAll()
+        }
+
+        /** Returns the controller of [editor], a new one if there is none yet, or `null` if the editor cannot have cards. */
+        internal fun attachTo(editor: Editor): SemanticFoldingController? {
+            editor.getUserData(CONTROLLER_KEY)?.let { return it }
+            if (!canHaveCards(editor)) return null
+            val controller = SemanticFoldingController(editor)
+            editor.putUserData(CONTROLLER_KEY, controller)
+            controller.install()
+            return controller
         }
 
         /**

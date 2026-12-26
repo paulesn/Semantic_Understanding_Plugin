@@ -104,6 +104,7 @@ Run the setup wizard: **Tools → Set Up AI Provider...** in JetBrains IDEs, or 
 - **Hover Details & Quick Edit:** Hover a collapsed card to read its full description, documented parameters, managed resources, or caught exceptions. Jump directly to its comment, or insert one in the right form (`///`, `/** ... */`, docstring, `#`, `{/* */}`).
 - **Right-Click Collect Actions:** Highlight any lines → **Collect as Semantic Block** (inserts `@step:` / `@end` and focuses the cursor) or **Collect as Semantic Block with AI**.
 - **Global Controls:** The status bar provides **Collapse All**, **Expand All**, and toggles for split comments, exit points, and fading. In JetBrains IDEs, *Collapse All* and *Expand All* are in the *Folding* menu as well.
+- **Review Changes in the Normal Editor:** **Collapse Unchanged Code** leaves only the blocks open that have changed since the last commit, or since the last one shared with the main branch if everything is committed. Run it again to go back. It is in the *Folding* menu (JetBrains) or the Command Palette (VS Code).
 - **Per-File Persistence:** Folded blocks (surviving line shifts across sessions) and the split-view state are remembered per file across restarts.
 - **Customizable:** Accent colors per block category, number of comment lines on cards, context sent to the model, and fade strength.
 
