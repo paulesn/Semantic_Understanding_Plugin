@@ -45,7 +45,7 @@ object SemanticTooltipBuilder {
     private fun freshnessNote(block: SemanticBlock, freshness: FreshnessStatus): String? = when {
         !block.hasExplicitDescription -> null
         freshness == FreshnessStatus.STALE ->
-            "<span style='color:#E08B12;'><b>Potentially outdated</b> — click the amber dot to mark as accurate</span>"
+            "<span style='color:#E08B12;'><b>Potentially outdated</b> — click the amber dot to mark as accurate, right-click to show the changes</span>"
         freshness == FreshnessStatus.FRESH ->
             "<span style='color:#2EA043;'>Description up to date</span>"
         else -> null

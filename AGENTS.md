@@ -43,6 +43,10 @@ blocks *Collapse Unchanged Code* finds changed after each (`ChangedSamples` desc
 the editor cannot show, such as a deleted block, has to be in the message. Look for blocks at their place (`hunks`), not by
 counting or by name: elsewhere in the file, something similar can always have been added.
 
+`testdata/parity/history/` is written by hand: `log.json` holds output of `git log` and what has to be read from it, `search.json`
+which version of a file, which block in it, and which message *Show Changes Since Description Was Verified* comes to
+(`fileHistory.test.ts` and `baseline.test.ts` describe the format). `BaselineSearch`, `SearchOutcome`, and `FileLog` are ported 1:1.
+
 When changing what is extracted or how it is labelled:
 
 1. Change the JetBrains extractor, then run `PARITY_UPDATE=1 ./gradlew test` in `jetbrains/`.
@@ -85,6 +89,7 @@ Content hashes and identity keys must stay identical in both variants: `.idea/se
    - Call `PsiDocumentManager.getInstance(project).commitDocument(document)` when uncommitted before extracting PSI blocks.
 7. **C++ has no PSI to rely on.** CLion's Nova engine parses out of process, so `languages/cpp` scans source text. Keep `CppLexer`/`CppStructureScanner` free of `com.intellij.*`; they are ported 1:1 to TypeScript.
 8. **SDKs.** PyCharm Community no longer exists as of 2026.1: the Python module builds against the unified PyCharm. The TS/JS module builds against IntelliJ IDEA, which bundles the same `JavaScript` plugin as WebStorm.
+9. **Comparisons (`DiffManager`).** In the toolbar of a comparison, `CommonDataKeys.EDITOR` is `null`, so an action there has to know its document. Put `CONTEXT_ACTIONS` and `SCROLL_TO_LINE` on the request, but `PLACE` on the chain. The file may have no editor of its own meanwhile, so nobody analyzes edits: call `BlockExtraction.extractCurrent` before relying on the freshness service. Clicks on links in balloons arrive without the lock for reading code: wrap them in `WriteIntentReadAction`.
 
 ---
 
@@ -100,6 +105,7 @@ Content hashes and identity keys must stay identical in both variants: `.idea/se
 8. **Normalize line endings.** Analysis runs on `SourceText`, where `\r\n` became `\n`. Convert offsets through `lineAt`/`columnAt`, never apply them to the raw document.
 9. **Tree-sitter trees live in WASM memory** and must be `delete()`d when an analysis is superseded.
 10. **Provider settings have `application` scope** so that a repository cannot redirect the API key to another host.
+11. **Comparisons (`vscode.diff`).** The option `selection` really selects: pass an empty range, or the first key replaces the block. The left side is the active editor when it has the focus. Read `diffEditor` settings with the document, not its URI, as they depend on the language. A button in the title does not tell in which group it was clicked, so show it for the comparison in front only, by a `when` clause with `diffEditorOriginalUri`.
 
 ---
 
@@ -108,7 +114,8 @@ Content hashes and identity keys must stay identical in both variants: `.idea/se
 - OpenCode Go endpoints (`opencode.ai`) require the `x-opencode-session` header.
 - JetBrains: keep `HttpClient.Version.HTTP_1_1` in `LlmClient` to avoid `h2c` upgrade stalls on local servers (Ollama, LM Studio).
 - **Never** persist API keys in settings, JSON, logs, or repo files. JetBrains uses `LlmCredentialStore` (`PasswordSafe`), VS Code uses `SecretStorage`.
-- No `git` subprocess in untrusted projects or workspaces, nor for files outside of them: `git` runs commands from the repository's own configuration. Start it only through `GitProcess` / `runGit.ts`, for the paths that `gitPathsOf` / `gitPaths` allow. Read former versions of files with `GitObjects` / `objects.ts`: `--filters` and `--textconv` would execute programs. VS Code: no LLM requests in untrusted workspaces either.
+- No `git` subprocess in untrusted projects or workspaces, nor for files outside of them: `git` runs commands from the repository's own configuration. Start it only through `GitProcess` / `runGit.ts`, for the paths that `gitPathsOf` / `gitPaths` allow. Read former versions of files with `GitObjects` / `objects.ts`: `--filters` and `--textconv` would execute programs, and so would `git diff-tree` and `git log` without `--no-show-signature`. Use `git log` only with `FileLog.ARGUMENTS` / `LOG_ARGUMENTS`: settings of the user can hide versions without any error. VS Code: no LLM requests in untrusted workspaces either.
+- Copies of verified code (`CodeCopies`) stay on this computer, outside of the project. Look them up by description and code: many blocks have the same code. Never write code into `semantic-hashes.json`, which is shared.
 - API keys belong to an origin (scheme, host, port). Never send a key anywhere else, not even after the user has edited the Base URL.
 - Text from a model ends up in source files. Pass it through `DescriptionCommentFormatter` / `descriptionComments.ts`, which keep it from leaving the comment.
 

@@ -325,11 +325,13 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
      */
     fun collapseUnchanged(former: TextVersion, base: String): String {
         if (!hasRestoredPersistedFolds || memory.hasDeletedCards) syncFolding()
-        val all = extractBlocks()
+        val language = SemanticLanguageRegistry.forEditor(editor)
+        val all = BlockExtraction.extractUnannotated(editor.project, editor.document, language)
         val current = TextVersion.of(SemanticBlockFactory.readLines(editor.document), all.blocks, commentSyntax())
         val changes = ChangedBlocks.find(former, current)
         val before = formerCards?.keys ?: memory.collapsedKeys
-        showOnly(annotated(all), changes.cards.mapTo(mutableSetOf()) { it.startLine to it.endLine }, changes.openLines.toSet())
+        val collapsible = BlockExtraction.annotate(editor.project, editor.document, language, all)
+        showOnly(collapsible, changes.cards.mapTo(mutableSetOf()) { it.startLine to it.endLine }, changes.openLines.toSet())
         val after = memory.collapsedKeys
         formerCards = if (before == after) null else FormerCards(before, after, editor.document.modificationStamp)
         return changes.describe(base) + if (before == after) "" else " Run the command again to go back."
@@ -697,28 +699,8 @@ class SemanticFoldingController(private val editor: Editor) : Disposable {
         if (isCommentDelimited(block)) listOf(block.startLine) else bodies.headerLines(block)
 
     /** Analyzes the current text. Blocks on a single line are left out, as there is nothing to collapse. */
-    private fun extractAllBlocks(): ExtractedBlocks = annotated(extractBlocks())
-
-    /** Analyzes the current text without judging the descriptions. */
-    private fun extractBlocks(): ExtractedBlocks {
-        val document = editor.document
-        if (document.lineCount == 0) return ExtractedBlocks(emptyList(), emptySet())
-
-        val psiFile = editor.project?.takeUnless { it.isDisposed }?.let(PsiDocumentManager::getInstance)?.run {
-            if (isUncommited(document)) commitDocument(document)
-            getPsiFile(document)
-        }
-        return BlockExtraction.extract(document, psiFile, SemanticLanguageRegistry.forEditor(editor))
-    }
-
-    /** The [extracted] blocks that can be collapsed, together with what is known about their descriptions. */
-    private fun annotated(extracted: ExtractedBlocks): ExtractedBlocks {
-        val blocks = extracted.blocks.filter { it.startLine < it.endLine }
-        val project = editor.project?.takeUnless { it.isDisposed }
-        val annotated =
-            project?.let { SemanticFreshnessService.getInstance(it).annotate(editor.document, blocks, commentSyntax()) } ?: blocks
-        return ExtractedBlocks(annotated, extracted.virtualRanges)
-    }
+    private fun extractAllBlocks(): ExtractedBlocks =
+        BlockExtraction.extractCurrent(editor.project, editor.document, SemanticLanguageRegistry.forEditor(editor))
 
     private inline fun withBatchUpdate(crossinline action: () -> Unit) {
         isUpdating = true

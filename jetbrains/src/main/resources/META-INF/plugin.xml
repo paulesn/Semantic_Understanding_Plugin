@@ -119,6 +119,14 @@
                 relative-to-action="com.semanticunderstanding.core.editor.CollectAsSemanticBlockAction"/>
         </action>
         <action
+            id="com.semanticunderstanding.core.editor.ShowChangesAction"
+            class="com.semanticunderstanding.core.editor.ShowChangesAction"
+            text="Show Changes Since Description Was Verified"
+            description="Compare the semantic block at the caret with the code its outdated description was about"
+            icon="AllIcons.Actions.Diff">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </action>
+        <action
             id="com.semanticunderstanding.core.split.ToggleSplitCommentsAction"
             class="com.semanticunderstanding.core.split.ToggleSplitCommentsAction"
             text="Toggle Split-View Line Comments"

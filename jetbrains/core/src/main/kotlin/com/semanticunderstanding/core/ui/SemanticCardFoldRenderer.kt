@@ -145,7 +145,7 @@ class SemanticCardFoldRenderer(
     fun controlTooltip(control: CardControl): String = when (control) {
         CardControl.DRAG_HANDLE -> "Drag to move this block"
         CardControl.FRESHNESS_DOT -> if (effectiveFreshness == FreshnessStatus.STALE) {
-            "Potentially outdated: click to mark the description as accurate"
+            "Potentially outdated: click to mark the description as accurate, right-click to show the changes"
         } else {
             "Description up to date"
         }

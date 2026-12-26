@@ -46,7 +46,7 @@ npm run package         # installable .vsix
 │   │   ├── editor/          Folding, reordering, inserting descriptions
 │   │   ├── changes/         Comparing the blocks of two versions of a file
 │   │   ├── exits/, fade/    Exit-point markers, Fade Unrelated Code
-│   │   ├── freshness/       Content hashes, git blame fallback
+│   │   ├── freshness/       Content hashes, git blame fallback, search for verified code
 │   │   ├── git/             Running git, reading former versions of files
 │   │   ├── llm/, settings/  Model clients, setup wizard, settings page
 │   │   ├── split/           Split-view comment pane

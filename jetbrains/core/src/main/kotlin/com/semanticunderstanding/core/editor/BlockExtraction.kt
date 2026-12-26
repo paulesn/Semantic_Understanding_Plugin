@@ -2,13 +2,16 @@ package com.semanticunderstanding.core.editor
 
 import com.intellij.openapi.editor.Document
 import com.intellij.openapi.editor.EditorFactory
+import com.intellij.openapi.project.Project
 import com.intellij.openapi.util.text.StringUtil
+import com.intellij.psi.PsiDocumentManager
 import com.intellij.psi.PsiFile
 import com.intellij.psi.PsiFileFactory
 import com.semanticunderstanding.core.blocks.SemanticBlock
 import com.semanticunderstanding.core.blocks.SemanticBlockMerger
 import com.semanticunderstanding.core.blocks.SemanticBlockParser
 import com.semanticunderstanding.core.changes.TextVersion
+import com.semanticunderstanding.core.freshness.SemanticFreshnessService
 import com.semanticunderstanding.core.lang.CommentSyntax
 import com.semanticunderstanding.core.lang.SemanticBlockFactory
 import com.semanticunderstanding.core.lang.SemanticLanguageSupport
@@ -53,12 +56,41 @@ object BlockExtraction {
     }
 
     /**
+     * Finds the blocks in the current text of [document], including what is not saved yet, together with the freshness of their
+     * descriptions. Blocks on a single line are left out, as there is nothing to collapse. Must be called on the UI thread.
+     */
+    fun extractCurrent(project: Project?, document: Document, language: SemanticLanguageSupport?): ExtractedBlocks =
+        annotate(project, document, language, extractUnannotated(project, document, language))
+
+    /** Like [extractCurrent], but with all blocks and without judging the descriptions. */
+    fun extractUnannotated(project: Project?, document: Document, language: SemanticLanguageSupport?): ExtractedBlocks {
+        if (document.lineCount == 0) return ExtractedBlocks(emptyList(), emptySet())
+        val psiFile = project?.takeUnless { it.isDisposed }?.let(PsiDocumentManager::getInstance)?.run {
+            if (isUncommited(document)) commitDocument(document)
+            getPsiFile(document)
+        }
+        return extract(document, psiFile, language)
+    }
+
+    /** The [extracted] blocks that can be collapsed, together with what is known about their descriptions. */
+    fun annotate(project: Project?, document: Document, language: SemanticLanguageSupport?, extracted: ExtractedBlocks): ExtractedBlocks {
+        val blocks = extracted.blocks.filter { it.startLine < it.endLine }
+        val syntax = language?.commentSyntax ?: CommentSyntax.C_STYLE
+        val annotated =
+            project?.takeUnless { it.isDisposed }?.let { SemanticFreshnessService.getInstance(it).annotate(document, blocks, syntax) }
+        return ExtractedBlocks(annotated ?: blocks, extracted.virtualRanges)
+    }
+
+    /**
      * A copy of a file with other text, which exists in memory only. Nothing about it depends on the UI thread: it may be
      * created and analyzed in a background read action.
      */
     class Copy private constructor(val psiFile: PsiFile, private val language: SemanticLanguageSupport) {
 
         private val document: Document by lazy { EditorFactory.getInstance().createDocument(psiFile.text) }
+
+        /** The lines of the text without line breaks. */
+        val lines: List<String> by lazy { SemanticBlockFactory.readLines(document) }
 
         /**
          * Finds the blocks of the copy. Descriptions taken from other files, such as the header of a C++ file, are missing;
@@ -68,7 +100,7 @@ object BlockExtraction {
 
         /** Prepares the copy for being compared with another version of the file. */
         fun version(): TextVersion =
-            TextVersion.of(SemanticBlockFactory.readLines(document), extract().blocks, language.commentSyntax)
+            TextVersion.of(lines, extract().blocks, language.commentSyntax)
 
         /** Like [extract], but without the comment-delimited blocks. */
         fun extractPsiBlocks(): List<SemanticBlock> = language.extractPsiBlocks(psiFile, document)

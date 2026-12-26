@@ -31,6 +31,7 @@ Don't want to write every summary by hand—or worried comments will rot when th
 
 - **One-click AI generation:** Click the AI icon on any unannotated card (or right-click highlighted code → **Collect as Semantic Block with AI**) to generate a concise summary and hover description in the background using **Ollama / LM Studio**, **OpenAI**, **Anthropic**, **Google Gemini**, **OpenCode Go**, or any OpenAI-compatible model.
 - **Automatic staleness tracking:** Every annotated block is tracked via normalized code hashes (stored in `.idea/` or `.vscode/semantic-hashes.json`, ignoring formatting changes and line shifts) with an automatic `git blame` fallback. Potentially outdated cards display an **amber dot** on the left; click it to verify the description and turn it **green**.
+- **See what changed:** **Show Changes Since Description Was Verified** compares an outdated block with the code its description was about. Choose it from the context menu (JetBrains) or the hover of the card (VS Code). It also works for code that was never committed.
 
 | AI Summary Generation | Stale-Description Warning |
 | --- | --- |
