@@ -56,6 +56,11 @@
         "icon": "$(expand-all)"
       },
       {
+        "command": "semanticUnderstanding.collapseUnchanged",
+        "title": "Collapse Unchanged Code",
+        "category": "Semantic Understanding"
+      },
+      {
         "command": "semanticUnderstanding.toggleBlock",
         "title": "Collapse or Expand Block at Cursor",
         "category": "Semantic Understanding"
@@ -148,6 +153,10 @@
         },
         {
           "command": "semanticUnderstanding.expandAll",
+          "when": "semanticUnderstanding.supportedEditor && !isInDiffEditor"
+        },
+        {
+          "command": "semanticUnderstanding.collapseUnchanged",
           "when": "semanticUnderstanding.supportedEditor && !isInDiffEditor"
         },
         {

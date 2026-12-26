@@ -3,6 +3,7 @@
 **Read code at the level of intent, not syntax.** Functions, types, control flow, and logical steps collapse into color-coded cards that show what the code does. Works with Rust, Java, Kotlin, C/C++, Python, and TypeScript/JavaScript, without any setup.
 
 - **Summary cards:** Collapse all blocks from the status bar, or fold any block as usual: instead of `{...}`, you see its comment, signature, attributes, and size. Click a card to expand it, hover it for details and actions.
+- **Reviewing changes:** **Collapse Unchanged Code** in the Command Palette leaves only the blocks open that have changed since the last commit, or since the last one shared with the main branch if everything is committed. Run it again to go back.
 - **Steps inside of functions:** Wrap lines between `// @step: Summary` and `// @end` to give a phase of a long function its own card. Select code and choose **Collect as Semantic Block** from the context menu to do so.
 - **Outdated descriptions:** A dot on each described card shows whether its code has changed since the description was verified.
 - **AI summaries:** Let a model of your choice describe blocks: Ollama, LM Studio, OpenAI, Anthropic, Google Gemini, OpenCode Go, or any OpenAI-compatible server.

@@ -1,7 +1,12 @@
+import { basename } from 'node:path';
 import * as vscode from 'vscode';
 import { containsLine, type LineRange, type SemanticBlock } from '../../core/blocks/models.ts';
+import { describeChanges } from '../../core/changes/blockChanges.ts';
+import { findChangedBlocks } from '../../core/changes/changedBlocks.ts';
+import { textVersion } from '../../core/changes/textVersion.ts';
 import { isWithin } from '../../core/freshness/renames.ts';
-import type { AnalysisService, CardService, LlmService } from '../../services.ts';
+import type { AnalysisService, CardService, DocumentAnalysis, LlmService } from '../../services.ts';
+import { plainMessage } from '../../plainMessage.ts';
 import { readSettings } from '../../settings/config.ts';
 import { parseReference } from '../editing/blockTarget.ts';
 import { BusyBlocks } from './busyBlocks.ts';
@@ -12,12 +17,16 @@ import type { CardStyle } from './cardSvg.ts';
 import { CollapsedStateStore } from './collapsedStateStore.ts';
 import { type CardHost, EditorCards } from './editorCards.ts';
 import { foldingObstacle, foldLines } from './foldCommands.ts';
+import { type FormerText, findFormerText } from './formerText.ts';
 import { BLOCK_DOCUMENTS, FoldingProvider, type FoldSource, type ProvidedFold } from './foldingProvider.ts';
 import { mergeFolds, planFolds } from './foldPlan.ts';
 import { indentationFolds } from './indentationFolds.ts';
 
 /** VS Code always comes with an extension that folds these, so there is nothing to make up for. */
 const LANGUAGES_WITH_FOLDS: ReadonlySet<string> = new Set(['typescript', 'typescriptreact', 'javascript', 'javascriptreact']);
+
+/** How long the status bar tells what has changed. */
+const RESULT_DURATION_MS = 15_000;
 
 /** Creates the service that shows collapsed blocks as cards, and registers the commands for it. */
 export function createCardService(
@@ -55,6 +64,8 @@ class Cards implements CardService, CardHost, FoldSource, vscode.Disposable {
      * reported as changes of the selection by keyboard.
      */
     #lastEdit: vscode.TextDocumentChangeEvent | undefined;
+    /** Tells in the status bar what changes were found last. */
+    #result: vscode.StatusBarItem | undefined;
 
     constructor(context: vscode.ExtensionContext, log: vscode.LogOutputChannel, analysis: AnalysisService, llm: LlmService) {
         this.onDidChange = this.#changes.event;
@@ -101,6 +112,12 @@ class Cards implements CardService, CardHost, FoldSource, vscode.Disposable {
             vscode.languages.registerHoverProvider(BLOCK_DOCUMENTS, { provideHover: (document, position) => this.#hover(document, position) }),
             vscode.commands.registerCommand('semanticUnderstanding.collapseAll', () => this.#runInActiveEditor((editor) => this.collapseAll(editor))),
             vscode.commands.registerCommand('semanticUnderstanding.expandAll', () => this.#runInActiveEditor((editor) => this.expandAll(editor))),
+            vscode.commands.registerCommand('semanticUnderstanding.collapseUnchanged', () =>
+                this.#runInActiveEditor((editor) => this.collapseUnchanged(editor)),
+            ),
+            // What it says is about the active editor and its current text
+            vscode.window.onDidChangeActiveTextEditor(() => this.#hideResult()),
+            { dispose: () => this.#hideResult() },
             vscode.commands.registerCommand('semanticUnderstanding.toggleBlock', (argument: unknown) => this.#toggle(argument)),
         );
         this.#attachEditors();
@@ -129,11 +146,85 @@ class Cards implements CardService, CardHost, FoldSource, vscode.Disposable {
     }
 
     async collapseAll(editor: vscode.TextEditor): Promise<void> {
+        this.#hideResult();
         await (await this.#currentView(editor))?.setAllCollapsed(true);
     }
 
     async expandAll(editor: vscode.TextEditor): Promise<void> {
+        this.#hideResult();
         await (await this.#currentView(editor))?.setAllCollapsed(false);
+    }
+
+    async collapseUnchanged(editor: vscode.TextEditor): Promise<void> {
+        this.#hideResult();
+        const view = await this.#currentView(editor);
+        const { document } = editor;
+        if (view === undefined || (await view.restoreFormerCards())) {
+            return;
+        }
+        let analysis: DocumentAnalysis | undefined;
+        let former: FormerText | undefined;
+        // The text may be edited while git is running
+        while (former === undefined || analysis?.version !== document.version) {
+            analysis = await this.#analysis.get(document);
+            if (document.isClosed) {
+                return;
+            }
+            if (analysis === undefined) {
+                explain('This file is too large to be analyzed.');
+                return;
+            }
+            const { language } = analysis;
+            const progress = { location: vscode.ProgressLocation.Window, title: 'Comparing with the last commit' };
+            former = await vscode.window.withProgress(progress, () => findFormerText(document, language, this.#analysis));
+            // Whoever has gone on to another file would neither see the message nor know what has happened when they return
+            if (document.isClosed || vscode.window.activeTextEditor !== editor) {
+                return;
+            }
+        }
+        if ('obstacle' in former) {
+            explain(former.obstacle);
+            return;
+        }
+        const current = textVersion(analysis.source.lines, analysis.blocks, analysis.language.commentSyntax);
+        const changes = findChangedBlocks(former.version, current);
+        const canGoBack = await view.showOnly(changes.cards, changes.openLines);
+        if (view.isClosed || document.isClosed) {
+            return;
+        }
+        const isActive = vscode.window.activeTextEditor === editor;
+        const place = isActive ? '' : `${basename(document.uri.path)}: `;
+        if (document.version !== analysis.version) {
+            explain(`${place}The file has changed in the meantime. Run the command${isActive ? '' : ' there'} again.`);
+            return;
+        }
+        const hint = isActive && canGoBack ? ' Run the command again to go back.' : '';
+        const message = place + describeChanges(changes, former.base) + hint;
+        if (isActive) {
+            this.#showResult(message);
+        }
+        if (!isActive || changes.removed.length > 0 || changes.isRearranged) {
+            // Nothing in the editor shows what is gone, and the status bar has only little space
+            explain(message);
+        }
+    }
+
+    #showResult(message: string): void {
+        this.#hideResult();
+        const item = vscode.window.createStatusBarItem('changes', vscode.StatusBarAlignment.Left);
+        item.name = 'Semantic Understanding: Changes';
+        // The name of a branch must not be taken for an icon
+        item.text = message.replaceAll('$(', '$ (');
+        // The status bar cuts off long texts
+        item.tooltip = message;
+        item.show();
+        this.#result = item;
+        setTimeout(() => item.dispose(), RESULT_DURATION_MS);
+    }
+
+    #hideResult(): void {
+        this.#result?.dispose();
+        this.#result = undefined;
     }
 
     setBusy(document: vscode.TextDocument, block: SemanticBlock, busy: boolean): void {
@@ -321,6 +412,9 @@ class Cards implements CardService, CardHost, FoldSource, vscode.Disposable {
     #onEdited(event: vscode.TextDocumentChangeEvent): void {
         const { document, contentChanges, reason } = event;
         if (contentChanges.length > 0) {
+            if (document === vscode.window.activeTextEditor?.document) {
+                this.#hideResult();
+            }
             this.#lastEdit = event;
             this.#busy.get(document)?.onEdited(contentChanges);
             this.#viewsOf(document).forEach((view) => view.onEdited(contentChanges, reason !== undefined));
@@ -386,8 +480,14 @@ class Cards implements CardService, CardHost, FoldSource, vscode.Disposable {
         } else if (editor.viewColumn === undefined) {
             showMessage('Blocks cannot be shown as cards in comparisons and embedded editors.');
         } else if (checkFolding(editor.document)) {
-            // The commands of VS Code for folding need the focus
-            await action(activeTextEditor ?? (await vscode.window.showTextDocument(editor.document, editor.viewColumn)));
+            if (activeTextEditor === undefined) {
+                await action(await vscode.window.showTextDocument(editor.document, editor.viewColumn));
+                return;
+            }
+            // The commands of VS Code for folding need the focus, which may be elsewhere even now: the inputs for commit messages
+            // and chats do not count as editors
+            await vscode.commands.executeCommand('workbench.action.focusActiveEditorGroup');
+            await action(activeTextEditor);
         }
     }
 
@@ -438,5 +538,10 @@ function checkFolding(document: vscode.TextDocument): boolean {
 }
 
 function showMessage(message: string): void {
-    void vscode.window.showInformationMessage(message);
+    void vscode.window.showInformationMessage(plainMessage(message));
+}
+
+/** Like `showMessage` for longer texts: VS Code only shows the first line of a message without a button. */
+function explain(message: string): void {
+    void vscode.window.showInformationMessage(plainMessage(message), 'OK');
 }

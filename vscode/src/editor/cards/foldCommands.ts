@@ -64,10 +64,21 @@ export async function untilFoldsApplied(target: FoldingEditor): Promise<void> {
 
 /** Unfolds everything in the active editor, which has to be `target`. */
 export async function unfoldAll(target: FoldingEditor): Promise<void> {
-    const folded = visibleRangesOf(target.editor).map(({ end }) => end);
-    await withoutScrolling(target, folded, [], async () => {
+    await withoutScrolling(target, foldsInView(target), [], async () => {
         await vscode.commands.executeCommand('editor.unfoldAll');
     });
+}
+
+/** Unfolds all ranges that hide one of the `lines`, or start on one, in the active editor, which has to be `target`. */
+export async function revealLines(target: FoldingEditor, lines: readonly number[]): Promise<void> {
+    await withoutScrolling(target, foldsInView(target), [], async () => {
+        await vscode.commands.executeCommand('editor.unfold', { selectionLines: lines, levels: Number.MAX_SAFE_INTEGER, direction: 'up' });
+    });
+}
+
+/** Lines after which there may be hidden ones. */
+function foldsInView({ editor }: FoldingEditor): number[] {
+    return visibleRangesOf(editor).map(({ end }) => end);
 }
 
 /**

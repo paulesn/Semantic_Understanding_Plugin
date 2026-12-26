@@ -1,16 +1,17 @@
 import * as vscode from 'vscode';
 import { BlockBodyIndex, matchBlockForArrow, matchBlockForFold } from '../../core/blocks/foldMatching.ts';
 import { containsLine, type LineRange, type SemanticBlock } from '../../core/blocks/models.ts';
+import { identityKeys } from '../../core/freshness/hasher.ts';
 import { isBlank } from '../../core/text.ts';
 import { computeIndentColumns } from '../../core/ui/cardText.ts';
 import type { DocumentAnalysis } from '../../services.ts';
 import { BlockEntries, type BlockEntry, FLIP_PERIOD_MS } from './blockEntries.ts';
 import type { CardPainter, PaintedCard } from './cardPainter.ts';
 import { cardWidth, type CardStyle, rightEdgeOfCards, wantedRows } from './cardSvg.ts';
-import { foldLines, type FoldingEditor, isCursorReported, isEndFolded, requestVisibleRanges, unfoldAll, untilFoldsApplied, visibleRangesOf } from './foldCommands.ts';
+import { foldLines, type FoldingEditor, isCursorReported, isEndFolded, requestVisibleRanges, revealLines, unfoldAll, untilFoldsApplied, visibleRangesOf } from './foldCommands.ts';
 import type { FoldingProvider } from './foldingProvider.ts';
 import { findObstacles, type FoldPlan, type PlannedCard, planFolds } from './foldPlan.ts';
-import type { LineChange } from './trackedLines.ts';
+import { type LineChange, shiftEnd } from './trackedLines.ts';
 import { VisibleLines } from './visibleLines.ts';
 
 /** What the cards of all editors share. */
@@ -66,8 +67,20 @@ interface ShownCard {
 interface PendingWork {
     readonly fold: readonly PlannedCard<BlockEntry>[];
     readonly unfold: readonly number[];
+    /** Lines that must not be hidden by any fold. */
+    readonly reveal: readonly number[];
     /** Lines in which VS Code may have kept folds that are in the way of others. */
     readonly sweep: LineRange | undefined;
+}
+
+/** Cards that were replaced by others. */
+interface FormerCards {
+    /** Of the blocks that were collapsed, see `EditorCards.collapsedKeys`. */
+    readonly keys: ReadonlySet<string>;
+    /** Those of the ones collapsed instead. */
+    readonly replacedBy: readonly string[];
+    /** Version of the document at that time. */
+    readonly version: number;
 }
 
 /** What the user did according to the visible lines. */
@@ -130,6 +143,12 @@ export class EditorCards {
     /** First lines of the folds that appeared one at a time, because the user has clicked their arrows. */
     readonly #clicked = new Set<number>();
     #isSweeping = false;
+    /** The cards as they were before `showOnly` was called first, until all blocks are collapsed or expanded. */
+    #formerCards: FormerCards | undefined;
+    /** Lines that must not be hidden by any fold. Those hidden by cards do not matter anymore. */
+    #linesToReveal: readonly number[] = [];
+    /** Lines revealed without having been in view since. If the editor lost the focus meanwhile, the command had no effect on it. */
+    #unseenLines: readonly number[] = [];
     /** Incremented with every change to the lines, to notice changes during asynchronous work. */
     #generation = 0;
     /** Shown cards when listeners were last notified. */
@@ -234,6 +253,9 @@ export class EditorCards {
         const isInView = this.#isCursorSeen ?? (this.#editor !== undefined && isCursorReported(this.#editor));
         this.#isCursorSeen = isRevealed || (isInView && !isDisplaced);
         this.#entries.onEdited(changes);
+        const follow = (line: number): number => changes.reduce(shiftEnd, line);
+        this.#linesToReveal = this.#linesToReveal.map(follow);
+        this.#unseenLines = this.#unseenLines.map(follow);
         this.#invalidate();
         this.#generation++;
     }
@@ -281,9 +303,65 @@ export class EditorCards {
 
     /** Collapses or expands all blocks. Expanding also unfolds all other code. */
     async setAllCollapsed(isCollapsed: boolean): Promise<void> {
+        this.#formerCards = undefined;
+        this.#linesToReveal = [];
+        this.#unseenLines = [];
         this.#entries.forgetLost();
         this.#entries.all.forEach((entry) => entry.request(isCollapsed));
         await this.#applyRequest({ unfoldsAll: !isCollapsed });
+    }
+
+    /**
+     * Collapses exactly the blocks in `cards`, and unfolds everything else that hides one of the `openLines`. Resolves to whether
+     * there is something else that `restoreFormerCards` would show.
+     */
+    async showOnly(cards: readonly SemanticBlock[], openLines: readonly number[]): Promise<boolean> {
+        const { version } = this.document;
+        const keys = this.#formerCards?.keys ?? new Set(this.collapsedKeys);
+        const replaced = this.#replaceCards(cards, openLines);
+        const former = { keys, replacedBy: this.collapsedKeys, version };
+        this.#formerCards = former;
+        await replaced;
+        if (this.#formerCards !== former) {
+            return false;
+        }
+        // Some of the blocks may have turned out to be impossible to fold
+        const { collapsedKeys } = this;
+        const isSame = keys.size === collapsedKeys.length && collapsedKeys.every((key) => keys.has(key));
+        this.#formerCards = isSame ? undefined : { ...former, replacedBy: collapsedKeys };
+        return !isSame;
+    }
+
+    /**
+     * Shows the cards that there were before `showOnly` was called. Resolves to `false` if it was not, or if the text or the
+     * cards have changed since.
+     */
+    async restoreFormerCards(): Promise<boolean> {
+        const former = this.#formerCards;
+        const { collapsedKeys } = this;
+        const isUnchanged = former?.version === this.document.version && former.replacedBy.join('\n') === collapsedKeys.join('\n');
+        if (former === undefined || !isUnchanged) {
+            return false;
+        }
+        this.#formerCards = undefined;
+        const { blocks } = this;
+        const keys = identityKeys('', blocks);
+        const replaced = this.#replaceCards(blocks.filter((_, index) => former.keys.has(keys[index] ?? '')), []);
+        // Waits for those that cannot be found because of syntax errors
+        this.#entries.restore(former.keys);
+        this.#host.onStateChanged(this);
+        await replaced;
+        return true;
+    }
+
+    async #replaceCards(cards: readonly SemanticBlock[], openLines: readonly number[]): Promise<void> {
+        this.#entries.forgetLost();
+        const collapsed = new Set(this.#entries.find(cards));
+        this.#entries.all.forEach((entry) => entry.request(collapsed.has(entry)));
+        this.#linesToReveal = openLines;
+        this.#unseenLines = [];
+        this.#clicked.clear();
+        await this.#applyRequest();
     }
 
     /** Follows changes to the indentation settings of the editor. */
@@ -548,7 +626,9 @@ export class EditorCards {
         if (this.#canFold()) {
             // Folds that VS Code has kept on edited lines are not the user's. In a card that is not folded yet, there may be some as well
             const unclear = [...this.#entries.disarranged, ...this.#outermostCards().map(({ entry, foldEnd }) => ({ start: entry.startLine, end: foldEnd }))];
-            const isRelevant = ({ start }: LineRange): boolean => !explained.has(start) && !unclear.some((lines) => containsLine(lines, start));
+            const revealed = this.#findHiddenLines(visible);
+            const isRelevant = ({ start, end }: LineRange): boolean =>
+                !explained.has(start) && !unclear.some((lines) => containsLine(lines, start)) && !revealed.some((line) => start < line && line <= end);
             for (const fold of visible.folds.filter(isRelevant)) {
                 const { entry, isPartial = false } = this.#blockFoldedBy(fold) ?? {};
                 if (entry === undefined || (isPartial && (entry.isExpanding || this.#isReconciling || !this.#clicked.has(fold.start)))) {
@@ -578,6 +658,19 @@ export class EditorCards {
     }
 
     /**
+     * Finds out what has become of the lines that have not been in view since they were revealed. Those that are still hidden are
+     * revealed once more, unless the user has just folded them. Returns them.
+     */
+    #findHiddenLines(visible: VisibleLines): readonly number[] {
+        const foldOver = (line: number): LineRange | undefined => visible.folds.find(({ start, end }) => start < line && line <= end);
+        const isHiddenStill = (line: number): boolean => !this.#clicked.has(foldOver(line)?.start ?? NaN) && foldOver(line) !== undefined;
+        const hidden = this.#outsideOfCards(this.#unseenLines).filter(isHiddenStill);
+        this.#unseenLines = this.#unseenLines.filter((line) => !visible.includes(line) && foldOver(line) === undefined);
+        this.#linesToReveal = [...this.#linesToReveal, ...hidden];
+        return hidden;
+    }
+
+    /**
      * Compares what is in view with what VS Code has reported before. A click on an arrow adds a single fold in lines that were
      * visible. Several at once are the result of a command, such as the one that folds all comments. After an edit, VS Code may
      * report wrong lines, and others may have been folded for long when they are scrolled into view.
@@ -597,11 +690,17 @@ export class EditorCards {
             this.#clicked.delete(line);
         }
         const cards = this.#outermostCards();
+        const isInCard = (line: number): boolean => cards.some(({ entry, foldEnd }) => containsLine({ start: entry.startLine, end: foldEnd }, line));
+        const isNew = ({ start, end }: LineRange): boolean => !isInCard(start) && linesOf({ start: start + 1, end }).some((line) => before.visible.includes(line));
+        if (visible.folds.some(isNew)) {
+            // From now on, the user decides what is folded, be it with "Fold All", the keyboard, or the header on top
+            this.#unseenLines = [];
+        }
         const added = visible.folds.filter(
             ({ start }) =>
                 before.visible.includes(start) &&
                 before.visible.includes(start + 1) &&
-                !cards.some(({ entry, foldEnd }) => containsLine({ start: entry.startLine, end: foldEnd }, start)),
+                !isInCard(start),
         );
         const [first] = added;
         if (first !== undefined && added.length === 1) {
@@ -811,29 +910,29 @@ export class EditorCards {
             fold: cards.filter(
                 ({ entry, foldLine, isFoldable }) => isFoldable && !entry.isInQuestion && (entry.fold !== foldLine || entry.isUncertain),
             ),
-            unfold: [...folds.filter((line) => !cardFolds.has(line)), ...this.#disarrangedLines()],
+            unfold: [...folds.filter((line) => !cardFolds.has(line)), ...this.#outsideOfCards(this.#entries.disarranged.flatMap(linesOf))],
+            reveal: this.#outsideOfCards(this.#linesToReveal),
             sweep: this.#entries.scattered,
         };
     }
 
-    /** Lines on which there may be folds since they were edited, but should not. */
-    #disarrangedLines(): number[] {
-        const { disarranged } = this.#entries;
-        if (disarranged.length === 0) {
+    /** Those of the `lines` that do not belong to a card. */
+    #outsideOfCards(lines: readonly number[]): number[] {
+        if (lines.length === 0) {
             return [];
         }
-        const lines = new Set(disarranged.flatMap(({ start, end }) => Array.from({ length: end - start + 1 }, (_, index) => start + index)));
+        const remaining = new Set(lines);
         for (const { entry, foldEnd } of this.#outermostCards()) {
             for (let line = entry.startLine; line <= foldEnd; line++) {
-                lines.delete(line);
+                remaining.delete(line);
             }
         }
-        return [...lines];
+        return [...remaining];
     }
 
     #hasPendingWork(): boolean {
-        const { fold, unfold, sweep } = this.#pendingWork();
-        return fold.length > 0 || unfold.length > 0 || sweep !== undefined;
+        const { fold, unfold, reveal, sweep } = this.#pendingWork();
+        return fold.length > 0 || unfold.length > 0 || reveal.length > 0 || sweep !== undefined;
     }
 
     /** Folds and unfolds lines until the editor shows what it should. */
@@ -878,7 +977,8 @@ export class EditorCards {
         }
 
         // What is not needed anymore disappears immediately. New folds take a moment, because VS Code has to ask for them.
-        const { unfold, sweep } = this.#pendingWork();
+        const { unfold, reveal, sweep } = this.#pendingWork();
+        const linesToReveal = this.#linesToReveal;
         const expanded = this.#expandedEntries();
         const unfolded = [...expanded, ...this.#entries.lost];
         this.#paint();
@@ -891,7 +991,7 @@ export class EditorCards {
                 return false;
             }
         }
-        if (unfold.length > 0 && !unfoldsAll) {
+        if (unfold.length + reveal.length > 0 && !unfoldsAll) {
             await untilFoldsApplied(this.#target(editor));
             if (!isCurrent()) {
                 return false;
@@ -901,8 +1001,16 @@ export class EditorCards {
             await (unfoldsAll ? unfoldAll(this.#target(editor)) : foldLines(this.#target(editor), { unfold }));
             unfolded.forEach((entry) => (entry.fold = undefined));
         }
+        if (reveal.length > 0 && isCurrent()) {
+            await revealLines(this.#target(editor), reveal);
+        }
         if (isCurrent()) {
             this.#entries.onFoldsArranged(expanded);
+            // Others may have been added in the meantime
+            if (this.#linesToReveal === linesToReveal) {
+                this.#unseenLines = [...this.#unseenLines, ...linesToReveal];
+                this.#linesToReveal = [];
+            }
         }
         let isAnnounced = this.#host.announceFolds(this.document);
         let cards: readonly PlannedCard<BlockEntry>[] = [];
@@ -925,11 +1033,11 @@ export class EditorCards {
             return false;
         }
         // Folding does not affect other cards. If one is unfolded nevertheless, the user has done it without that being noticed
-        const isOnlyFolding = unfold.length === 0 && sweep === undefined && !unfoldsAll;
+        const isOnlyFolding = unfold.length + reveal.length === 0 && sweep === undefined && !unfoldsAll;
         const isOther = ({ entry, foldLine }: PlannedCard<BlockEntry>): boolean =>
             entry.fold === foldLine && !entry.isRequested && !cards.some((card) => card.entry === entry);
         const others = isOnlyFolding ? this.#outermostCards().filter(isOther) : [];
-        if (!this.#showsUnfolded(unfold)) {
+        if (reveal.length > 0 || !this.#showsUnfolded(unfold)) {
             await requestVisibleRanges(editor);
         }
         this.#observe();
@@ -1090,6 +1198,10 @@ export class EditorCards {
             frame: { width, rows, isBusy: this.#host.isBusy(block), isDimmed },
         };
     }
+}
+
+function linesOf({ start, end }: LineRange): number[] {
+    return Array.from({ length: end - start + 1 }, (_, index) => start + index);
 }
 
 function hasSameLines(first: readonly SemanticBlock[], second: readonly SemanticBlock[]): boolean {

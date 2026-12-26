@@ -71,6 +71,11 @@ export interface CardService {
     expand(editor: vscode.TextEditor, blocks: readonly SemanticBlock[]): Promise<void>;
     collapseAll(editor: vscode.TextEditor): Promise<void>;
     expandAll(editor: vscode.TextEditor): Promise<void>;
+    /**
+     * Collapses all blocks but those that have changed since the last commit, or since the last one shared with the main branch
+     * if the file was not touched after the last commit. Called again, it brings the former cards back. Tells the user about it.
+     */
+    collapseUnchanged(editor: vscode.TextEditor): Promise<void>;
     /** Marks a block as waiting for an AI summary, which its card indicates. */
     setBusy(document: vscode.TextDocument, block: SemanticBlock, busy: boolean): void;
     /** Dims cards starting on lines for which `isRelated` returns false; `undefined` clears the effect. */
